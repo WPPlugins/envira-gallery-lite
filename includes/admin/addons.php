@@ -81,7 +81,6 @@ class Envira_Gallery_Addons {
 
 		// Add the addons menu item to the Plugins table.
 		add_filter( 'plugin_action_links_' . plugin_basename( $this->base->file ), [ $this, 'addons_link' ] );
-
 	}
 
 	/**
@@ -106,7 +105,6 @@ class Envira_Gallery_Addons {
 			add_action( 'load-' . $this->hook, [ $this, 'maybe_refresh_addons' ] );
 			add_action( 'load-' . $this->hook, [ $this, 'addons_page_assets' ] );
 		}
-
 	}
 
 	/**
@@ -127,7 +125,6 @@ class Envira_Gallery_Addons {
 		}
 
 		$this->get_addons_data( $this->base->get_license_key() );
-
 	}
 
 	/**
@@ -139,7 +136,6 @@ class Envira_Gallery_Addons {
 
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_styles' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_scripts' ] );
-
 	}
 
 	/**
@@ -154,7 +150,6 @@ class Envira_Gallery_Addons {
 
 		// Run a hook to load in custom styles.
 		do_action( 'envira_gallery_addons_styles' );
-
 	}
 
 	/**
@@ -194,7 +189,6 @@ class Envira_Gallery_Addons {
 
 		// Run a hook to load in custom scripts.
 		do_action( 'envira_gallery_addons_scripts' );
-
 	}
 
 	/**
@@ -226,7 +220,6 @@ class Envira_Gallery_Addons {
 			</div>
 		</div>
 		<?php
-
 	}
 
 	/**
@@ -261,7 +254,7 @@ class Envira_Gallery_Addons {
 				</p>
 				<p>
 					<?php if ( ! empty( $_SERVER['REQUEST_URI'] ) ) { ?>
-					<a href="<?php echo esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ); ?>" class="button button-primary"><?php esc_html_e( 'Refresh Addons', 'envira-gallery-lite' ); ?></a>
+					<a href="<?php echo esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ); ?>" class="button envira-button-dark"><?php esc_html_e( 'Refresh Addons', 'envira-gallery-lite' ); ?></a>
 					<?php } ?>
 				</p>
 			</form>
@@ -310,7 +303,7 @@ class Envira_Gallery_Addons {
 				<div id="envira-addons-area-unlicensed" class="envira-addons-area unlicensed" class="envira-clear">
 					<h3><?php esc_html_e( 'Unlock More Addons', 'envira-gallery-lite' ); ?></h3>
 					<?php /* translators: %s: url */ ?>
-					<p><?php echo sprintf( wp_kses_post( __( '<strong>Want even more addons?</strong> <a href="%s">Upgrade your Envira Gallery account</a> and unlock the following addons.', 'envira-gallery-lite' ) ), esc_url( $upgrade_url ) ); ?></p>
+					<p><?php printf( wp_kses_post( __( '<strong>Want even more addons?</strong> <a href="%s">Upgrade your Envira Gallery account</a> and unlock the following addons.', 'envira-gallery-lite' ) ), esc_url( $upgrade_url ) ); ?></p>
 
 					<div id="envira-addons-unlicensed" class="envira-addons">
 						<?php
@@ -325,7 +318,6 @@ class Envira_Gallery_Addons {
 			?>
 		</div>
 		<?php
-
 	}
 
 	/**
@@ -395,7 +387,6 @@ class Envira_Gallery_Addons {
 
 		// Return Addons, split by licensed and unlicensed.
 		return $results;
-
 	}
 
 	/**
@@ -429,7 +420,6 @@ class Envira_Gallery_Addons {
 		// Otherwise, our request worked. Save the data and return it.
 		set_transient( '_eg_addons', $addons, DAY_IN_SECONDS );
 		return $addons;
-
 	}
 
 	/**
@@ -442,7 +432,6 @@ class Envira_Gallery_Addons {
 	public function is_refreshing_addons() {
 
 		return isset( $_POST['envira-gallery-refresh-addons'] ); // @codingStandardsIgnoreLine
-
 	}
 
 	/**
@@ -455,7 +444,6 @@ class Envira_Gallery_Addons {
 	public function refresh_addons_action() {
 
 		return isset( $_POST['envira-gallery-refresh-addons'] ) && wp_verify_nonce( sanitize_key( $_POST['envira-gallery-refresh-addons'] ), 'envira-gallery-refresh-addons' );
-
 	}
 
 	/**
@@ -477,7 +465,6 @@ class Envira_Gallery_Addons {
 		}
 
 		return $slug;
-
 	}
 
 	/**
@@ -506,7 +493,6 @@ class Envira_Gallery_Addons {
 		array_unshift( $links, $addons_link );
 
 		return $links;
-
 	}
 
 	/**
@@ -561,7 +547,7 @@ class Envira_Gallery_Addons {
 				<div class="envira-addon-active envira-addon-message">
 					<div class="interior">
 						<div class="envira-addon-upgrade">
-							<a href="<?php echo esc_url( $addon->upgrade_url ); ?>" target="_blank" class="button button-primary envira-addon-upgrade-button"  rel="<?php echo esc_attr( $plugin_basename ); ?>">
+							<a href="<?php echo esc_url( $addon->upgrade_url ); ?>" target="_blank" class="button envira-button-dark envira-addon-upgrade-button"  rel="<?php echo esc_attr( $plugin_basename ); ?>">
 								<?php esc_html_e( 'Upgrade Now', 'envira-gallery-lite' ); ?>
 							</a>
 							<span class="spinner envira-gallery-spinner"></span>
@@ -579,7 +565,7 @@ class Envira_Gallery_Addons {
 						<div class="interior">
 							<span class="addon-status"><?php esc_html_e( 'Status:', 'envira-gallery-lite' ); ?>&nbsp;<span><?php esc_html_e( 'Not Installed', 'envira-gallery-lite' ); ?></span></span>
 							<div class="envira-addon-action">
-								<a class="button button-primary envira-addon-action-button envira-install-addon" href="#" rel="<?php echo esc_url( $addon->url ); ?>">
+								<a class="button envira-button-dark envira-addon-action-button envira-install-addon" href="#" rel="<?php echo esc_url( $addon->url ); ?>">
 									<i class="envira-cloud-download"></i>
 									<?php esc_html_e( 'Install', 'envira-gallery-lite' ); ?>
 								</a>
@@ -597,7 +583,7 @@ class Envira_Gallery_Addons {
 							<div class="interior">
 								<span class="addon-status"><?php esc_html_e( 'Status:', 'envira-gallery-lite' ); ?>&nbsp;<span><?php esc_html_e( 'Active', 'envira-gallery-lite' ); ?></span></span>
 								<div class="envira-addon-action">
-									<a class="button button-primary envira-addon-action-button envira-deactivate-addon" href="#" rel="<?php echo esc_attr( $plugin_basename ); ?>">
+									<a class="button envira-button-dark envira-addon-action-button envira-deactivate-addon" href="#" rel="<?php echo esc_attr( $plugin_basename ); ?>">
 										<i class="envira-toggle-on"></i>
 										<?php esc_html_e( 'Deactivate', 'envira-gallery-lite' ); ?>
 									</a>
@@ -613,7 +599,7 @@ class Envira_Gallery_Addons {
 							<div class="interior">
 								<span class="addon-status"><?php esc_html_e( 'Status:', 'envira-gallery-lite' ); ?>&nbsp;<span><?php esc_html_e( 'Inactive', 'envira-gallery-lite' ); ?></span></span>
 								<div class="envira-addon-action">
-									<a class="button button-primary envira-addon-action-button envira-activate-addon" href="#" rel="<?php echo esc_attr( $plugin_basename ); ?>">
+									<a class="button envira-button-dark envira-addon-action-button envira-activate-addon" href="#" rel="<?php echo esc_attr( $plugin_basename ); ?>">
 										<i class="envira-toggle-on"></i>
 										<?php esc_html_e( 'Activate', 'envira-gallery-lite' ); ?>
 									</a>
@@ -628,7 +614,6 @@ class Envira_Gallery_Addons {
 			?>
 		</div>
 		<?php
-
 	}
 	/**
 	 * Queries the remote URL via wp_remote_post and returns a json decoded response.
@@ -682,7 +667,6 @@ class Envira_Gallery_Addons {
 
 		// Return the json decoded content.
 		return json_decode( $response_body );
-
 	}
 
 	/**
@@ -699,9 +683,7 @@ class Envira_Gallery_Addons {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the addons class.

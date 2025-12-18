@@ -71,7 +71,6 @@ class Envira_Gallery_Notice_Admin {
 		if ( ! is_array( $this->notices ) ) {
 			$this->notices = [];
 		}
-
 	}
 
 	/**
@@ -89,7 +88,6 @@ class Envira_Gallery_Notice_Admin {
 		}
 
 		return true;
-
 	}
 
 	/**
@@ -104,7 +102,6 @@ class Envira_Gallery_Notice_Admin {
 
 		$this->notices[ $notice ] = true;
 		update_option( 'envira_gallery_notices', $this->notices );
-
 	}
 
 
@@ -120,7 +117,6 @@ class Envira_Gallery_Notice_Admin {
 
 		unset( $this->notices[ $notice ] );
 		update_option( 'envira_gallery_notices', $this->notices );
-
 	}
 
 	/**
@@ -182,7 +178,6 @@ class Envira_Gallery_Notice_Admin {
 			?>
 		</div>
 		<?php
-
 	}
 
 	/**
@@ -199,9 +194,7 @@ class Envira_Gallery_Notice_Admin {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the notice admin class.

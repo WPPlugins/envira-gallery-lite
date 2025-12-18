@@ -70,7 +70,6 @@ class Envira_Gallery_Editor {
 		add_action( 'media_buttons', [ $this, 'media_button' ] );
 		add_action( 'save_post', [ $this, 'save_gallery_ids' ], 9999 );
 		add_action( 'before_delete_post', [ $this, 'remove_gallery_ids' ] );
-
 	}
 
 	/**
@@ -124,7 +123,6 @@ class Envira_Gallery_Editor {
 
 		// Append the button.
 		echo $button; // @codingStandardsIgnoreLine
-
 	}
 
 	/**
@@ -141,7 +139,6 @@ class Envira_Gallery_Editor {
 	public function save_gallery_ids( $post_id ) {
 
 		$this->update_gallery_post_ids( $post_id, false );
-
 	}
 
 	/**
@@ -154,7 +151,6 @@ class Envira_Gallery_Editor {
 	public function remove_gallery_ids( $post_id ) {
 
 		$this->update_gallery_post_ids( $post_id, true );
-
 	}
 
 	/**
@@ -234,7 +230,6 @@ class Envira_Gallery_Editor {
 			// Save.
 			update_post_meta( $gallery_id, '_eg_in_posts', $post_ids );
 		}
-
 	}
 
 	/**
@@ -251,9 +246,7 @@ class Envira_Gallery_Editor {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the editor class.

@@ -384,6 +384,57 @@ form#post.envira-gallery {
 			}
 		}
 
+		.envira-toggle {
+			cursor: pointer;
+			display: inline-block;
+		}
+		.envira-switch {
+			display: inline-block;
+			background: #ccc;
+			border-radius: 18px;
+			width: 32px;
+			height: 18px;
+			position: relative;
+			vertical-align: middle;
+			transition: background 0.25s;
+			&:before,
+			&:after {
+				content: "";
+			}
+			&:before {
+				display: block;
+				background: linear-gradient(to bottom, #fff 0%,#eee 100%);
+				border-radius: 50%;
+				box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+				width: 16px;
+				height: 16px;
+				position: absolute;
+				top: 1px;
+				left: 1px;
+				transition: left 0.25s;
+			}
+			.envira-toggle:hover &:before {
+				background: linear-gradient(to bottom, #fff 0%,#fff 100%);
+				box-shadow: 0 0 0 1px rgba(0,0,0,0.5);
+			}
+
+		}
+		input[type='checkbox']:checked + .envira-switch {
+			background: #3871AC;
+			&:before {
+				left: 15px;
+			}
+		}
+		input[type='checkbox'] {
+			position: absolute;
+			visibility: hidden;
+		}
+		.description {
+			margin-left: 5px;
+			position: relative;
+			top: 2px;
+		}
+
 		/* ==========================================================================
            Envira Gallery Type
            ========================================================================== */

@@ -30,7 +30,6 @@ class Envira_Lite_Installer_Skin extends WP_Upgrader_Skin {
 	public function __construct( $args = [] ) {
 
 		parent::__construct();
-
 	}
 
 	/**
@@ -45,7 +44,6 @@ class Envira_Lite_Installer_Skin extends WP_Upgrader_Skin {
 		if ( is_object( $upgrader ) ) {
 			$this->upgrader =& $upgrader;
 		}
-
 	}
 
 	/**
@@ -58,7 +56,6 @@ class Envira_Lite_Installer_Skin extends WP_Upgrader_Skin {
 	public function set_result( $result ) {
 
 		$this->result = $result;
-
 	}
 
 	/**
@@ -88,14 +85,8 @@ class Envira_Lite_Installer_Skin extends WP_Upgrader_Skin {
 
 		if ( ! empty( $errors ) ) {
 			echo wp_json_encode( [ 'error' => __( 'There was an error installing the addon. Please try again.', 'envira-gallery' ) ] );
-			/* log this for API issues */
-
-			error_log( 'Envira: There was an error installing the addon' );
-			error_log( print_r( $errors, true ) );
-
 			die;
 		}
-
 	}
 
 	/**
@@ -108,5 +99,4 @@ class Envira_Lite_Installer_Skin extends WP_Upgrader_Skin {
 	 * @param array  ...$args The args.
 	 */
 	public function feedback( $string, ...$args ) {}
-
 }

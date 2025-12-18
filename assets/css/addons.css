@@ -19,70 +19,70 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 .envira-configuration:before {
-	content: "\0041";
+	content: "A";
 }
 .envira-leaf:before {
-	content: "\0042";
+	content: "B";
 }
 .envira-lightbox:before {
-	content: "\0044";
+	content: "D";
 }
 .envira-misc:before {
-	content: "\0045";
+	content: "E";
 }
 .envira-mobile:before {
-	content: "\0046";
+	content: "F";
 }
 .envira-pagination:before {
-	content: "\0047";
+	content: "G";
 }
 .envira-proofing:before {
-	content: "\0048";
+	content: "H";
 }
 .envira-slideshow:before {
-	content: "\0049";
+	content: "I";
 }
 .envira-tags:before {
-	content: "\004a";
+	content: "J";
 }
 .envira-thumbnails:before {
-	content: "\004b";
+	content: "K";
 }
 .envira-video:before {
-	content: "\004c";
+	content: "L";
 }
 .envira-watermark:before {
-	content: "\004d";
+	content: "M";
 }
 .envira-cloud-download:before {
-	content: "\004e";
+	content: "N";
 }
 .envira-toggle-on:before {
-	content: "\004f";
+	content: "O";
 }
 .envira-plus-circle:before {
-	content: "\0050";
+	content: "P";
 }
 .envira-down-arrow:before {
-	content: "\0051";
+	content: "Q";
 }
 .envira-list:before {
-	content: "\0052";
+	content: "R";
 }
 .envira-grid:before {
-	content: "\0053";
+	content: "S";
 }
 .envira-pinterest-p:before {
-	content: "\0054";
+	content: "T";
 }
 .envira-pencil:before {
-	content: "\0055";
+	content: "U";
 }
 .envira-close:before {
-	content: "\0056";
+	content: "V";
 }
 .envira-check:before {
-	content: "\0057";
+	content: "W";
 }
 #addon-heading:after {
 	content: "";
@@ -135,25 +135,6 @@
 #envira-gallery-addons {
 	padding: 20px 0;
 }
-#envira-addons .button,
-#envira-addons .button-primary {
-	text-shadow: none;
-	background-color: #f7f7f7;
-	color: #23282d;
-	font-weight: 600;
-	border: 1px solid #ccc;
-	line-height: inherit;
-	height: inherit;
-	padding: 5px 15px;
-	box-shadow: none;
-	cursor: pointer;
-}
-#envira-addons .button:hover,
-#envira-addons .button-primary:hover {
-	color: #23282d;
-	background-color: #fafafa;
-	border-color: #999;
-}
 #envira-addons .envira-addon-action-button {
 	padding-left: 20px;
 	padding-right: 20px;
@@ -172,17 +153,9 @@
 	color: #7cc048;
 }
 #envira-addons .envira-addon-upgrade-button {
-	background-color: #7cc048;
-	color: #fff;
 	float: none !important;
 	margin: 0 auto;
 	display: table;
-	line-height: 25px;
-}
-#envira-addons .envira-addon-upgrade-button:hover {
-	background-color: #95dc5e;
-	color: #fff;
-	border-color: #95dc5e;
 }
 #envira-addons .envira-addon-action-button.envira-activate-addon .envira-toggle-on {
 	color: #e92c21;
@@ -504,18 +477,6 @@
 #envira-addons .envira-addons-area .envira-addon .envira-addon-action {
 	display: inline;
 	float: right;
-}
-#envira-addons .envira-addons-area .envira-addon .envira-addon-action .button-primary {
-	margin: -5px 0 0 0;
-	-webkit-border-radius: 3px;
-	-moz-border-radius: 3px;
-	-o-border-radius: 3px;
-	border-radius: 3px;
-}
-#envira-addons .envira-addons-area .envira-addon .envira-addon-action .button-primary:hover {
-	color: #23282d;
-	background-color: #fafafa;
-	border-color: #999;
 }
 #envira-addons .envira-addons-area .envira-addon .envira-addon-error {
 	bottom: 10px;

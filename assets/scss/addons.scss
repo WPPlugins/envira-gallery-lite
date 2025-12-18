@@ -80,29 +80,6 @@
 }
 
 #envira-addons {
-	/**
-	* Buttons
-	* - Make buttons beige
-	*/
-	.button,
-	.button-primary {
-		text-shadow: none;
-		background-color: $beige_light;
-		color: #23282d;
-		font-weight: 600;
-		border: 1px solid #ccc;
-		line-height: inherit;
-		height: inherit;
-		padding: 5px 15px;
-		box-shadow: none;
-		cursor: pointer;
-
-		&:hover {
-			color: #23282d;
-			background-color: #fafafa;
-			border-color: #999;
-		}
-	}
 
 	/**
 	* Action Buttons
@@ -127,17 +104,9 @@
 		}
 	}
 	.envira-addon-upgrade-button {
-		background-color: $primary_color;
-		color: $white;
 		float: none !important;
 		margin: 0 auto;
 		display: table;
-		line-height: 25px;
-		&:hover {
-			background-color: #95dc5e;
-			color: $white;
-			border-color: #95dc5e;
-		}
 	}
 	.envira-addon-action-button.envira-activate-addon {
 		.envira-toggle-on {
@@ -353,16 +322,6 @@
 			.envira-addon-action {
 				display: inline;
 				float: right;
-
-				.button-primary {
-					margin: -5px 0 0 0;
-					@include borderRadius(3px);
-				}
-				.button-primary:hover {
-					color: #23282d;
-					background-color: #fafafa;
-					border-color: #999;
-				}
 			}
 
 			/**

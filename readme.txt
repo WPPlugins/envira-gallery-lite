@@ -1,10 +1,10 @@
  === Gallery Plugin for WordPress - Envira Photo Gallery ===
-Contributors: enviragallery, nathansingh, chrisakelley, dimensionmedia
+Contributors: enviragallery
 Tags: gallery, image gallery, photo gallery, best gallery plugin, wordpress gallery plugin
-Requires at least: 5.0.0
-Tested up to: 6.2.2
+Requires at least: 5.5.0
+Tested up to: 6.4.1
 Requires PHP: 5.6
-Stable tag: 1.8.6.2
+Stable tag: 1.8.7
 License: GNU General Public License v2.0 or later
 
 Envira Gallery is the fastest, easiest to use WordPress image gallery plugin. Lightbox with Drag & Drop builder that helps you create beautiful galleries with just a few clicks.
@@ -208,6 +208,11 @@ You can get access to more features, Addons and support by <a href="http://envir
 Yes, Envira has full translation and localization support via the envira-gallery textdomain. To submit a translation, see https://translate.wordpress.org/projects/wp-plugins/envira-gallery-lite
 
 == Changelog ==
+
+1.8.7
+
+* Added: UI Enhancements
+* Fixed: Empty src on add image to gallery
 
 1.8.6.2
 

@@ -166,7 +166,6 @@ class Envira_Subscribe {
 		update_option( 'envira_gallery_subscribe', true );
 		die;
 	}
-
 }
 
 $envira_subscirbe = new Envira_Subscribe();

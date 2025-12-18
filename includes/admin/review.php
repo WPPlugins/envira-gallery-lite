@@ -72,26 +72,6 @@ class Envira_Lite_Review {
 
 		add_action( 'admin_notices', [ $this, 'review' ] );
 		add_action( 'wp_ajax_envira_dismiss_review', [ $this, 'dismiss_review' ] );
-		add_filter( 'admin_footer_text', [ $this, 'admin_footer' ], 1, 2 );
-
-	}
-
-	/**
-	 * When user is on a Envira related admin page, display footer text
-	 * that graciously asks them to rate us.
-	 *
-	 * @since
-	 * @param string $text Footer text.
-	 * @return string
-	 */
-	public function admin_footer( $text ) {
-		global $current_screen;
-		if ( ! empty( $current_screen->id ) && strpos( $current_screen->id, 'envira' ) !== false ) {
-			$url = 'https://wordpress.org/support/plugin/envira-gallery-lite/reviews/?filter=5#new-post';
-			/* translators: %s: url */
-			$text = sprintf( __( 'Please rate <strong>Envira Gallery</strong> <a href="%1$s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href="%2$s" target="_blank">WordPress.org</a> to help us spread the word. Thank you from the Envira Gallery team!', 'envira-gallery-lite' ), $url, $url );
-		}
-		return $text;
 	}
 
 	/**
@@ -160,7 +140,7 @@ class Envira_Lite_Review {
 		?>
 		<div class="notice notice-info is-dismissible envira-review-notice">
 			<p><?php esc_html_e( 'Hey, I noticed you created a photo gallery with Envira - that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?', 'envira-gallery-lite' ); ?></p>
-			<p><strong><?php esc_html_e( '~ Nathan Singh CEO of Envira Gallery', 'envira-gallery-lite' ); ?></strong></p>
+			<p><strong><?php esc_html_e( '~ Syed Balkhi, CEO of Envira Gallery', 'envira-gallery-lite' ); ?></strong></p>
 			<p>
 				<a href="https://wordpress.org/support/plugin/envira-gallery-lite/reviews/?filter=5#new-post" class="envira-dismiss-review-notice envira-review-out" target="_blank" rel="noopener"><?php esc_html_e( 'Ok, you deserve it', 'envira-gallery-lite' ); ?></a><br>
 				<a href="#" class="envira-dismiss-review-notice" target="_blank" rel="noopener"><?php esc_html_e( 'Nope, maybe later', 'envira-gallery-lite' ); ?></a><br>
@@ -219,7 +199,6 @@ class Envira_Lite_Review {
 		}
 
 		return self::$instance;
-
 	}
 }
 

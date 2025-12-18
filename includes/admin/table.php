@@ -76,7 +76,6 @@ class Envira_Gallery_Table_Admin {
 		// Append data to various admin columns.
 		add_filter( 'manage_edit-envira_columns', [ &$this, 'envira_columns' ] );
 		add_action( 'manage_envira_posts_custom_column', [ &$this, 'envira_custom_columns' ], 10, 2 );
-
 	}
 
 	/**
@@ -107,7 +106,6 @@ class Envira_Gallery_Table_Admin {
 
 		// Fire a hook to load in custom admin styles.
 		do_action( 'envira_gallery_table_styles' );
-
 	}
 
 	/**
@@ -150,7 +148,6 @@ class Envira_Gallery_Table_Admin {
 
 		// Fire a hook to load in custom admin scripts.
 		do_action( 'envira_gallery_admin_scripts' );
-
 	}
 
 	/**
@@ -180,7 +177,6 @@ class Envira_Gallery_Table_Admin {
 		// Return merged column set.  This allows plugins to output their columns (e.g. Yoast SEO),
 		// and column management plugins, such as Admin Columns, should play nicely.
 		return array_merge( $envira_columns, $columns );
-
 	}
 
 	/**
@@ -266,7 +262,6 @@ class Envira_Gallery_Table_Admin {
 				the_modified_date();
 				break;
 		}
-
 	}
 
 	/**
@@ -318,7 +313,6 @@ class Envira_Gallery_Table_Admin {
 		}
 
 		wp_nonce_field( 'envira-gallery', 'envira-gallery' );
-
 	}
 
 	/**
@@ -379,7 +373,6 @@ class Envira_Gallery_Table_Admin {
 		}
 
 		wp_nonce_field( 'envira-gallery', 'envira-gallery' );
-
 	}
 
 	/**
@@ -452,7 +445,6 @@ class Envira_Gallery_Table_Admin {
 			$this->metabox->flush_gallery_caches( $post_id, $settings['config']['slug'] );
 
 		}
-
 	}
 
 	/**
@@ -469,9 +461,7 @@ class Envira_Gallery_Table_Admin {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the table admin class.

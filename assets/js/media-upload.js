@@ -16,7 +16,7 @@
 				envira_status = $('#envira-gallery .envira-progress-bar div.envira-progress-bar-status'),
 				envira_output = $('#envira-gallery-output'),
 				envira_error = $('#envira-gallery-upload-error'),
-				envira_file_count = 0;
+				ENVIRA_LITE_FILE_count = 0;
 
 			// Uploader has initialized
 			uploader.bind('Init', function (up) {
@@ -31,11 +31,11 @@
 				$(envira_error).html('');
 
 				// Get the number of files to be uploaded
-				envira_file_count = files.length;
+				ENVIRA_LITE_FILE_count = files.length;
 
 				// Set the status text, to tell the user what's happening
 				$('.uploading .current', $(envira_status)).text('1');
-				$('.uploading .total', $(envira_status)).text(envira_file_count);
+				$('.uploading .total', $(envira_status)).text(ENVIRA_LITE_FILE_count);
 				$('.uploading', $(envira_status)).show();
 				$('.done', $(envira_status)).hide();
 
@@ -48,7 +48,9 @@
 			// File Uploading - show progress bar
 			uploader.bind('UploadProgress', function (up, file) {
 				// Update the status text
-				$('.uploading .current', $(envira_status)).text(envira_file_count - up.total.queued + 1);
+				$('.uploading .current', $(envira_status)).text(
+					ENVIRA_LITE_FILE_count - up.total.queued + 1
+				);
 
 				// Update the progress bar
 				$(envira_progress).css({

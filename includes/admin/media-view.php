@@ -60,7 +60,6 @@ class Envira_Gallery_Media_View {
 		// Modals.
 		add_filter( 'envira_gallery_media_view_strings', [ $this, 'media_view_strings' ] );
 		add_action( 'print_media_templates', [ $this, 'print_media_templates' ] );
-
 	}
 
 	/**
@@ -84,7 +83,6 @@ class Envira_Gallery_Media_View {
 		unset( $strings['insertFromUrlTitle'] );
 
 		return $strings;
-
 	}
 
 	/**
@@ -194,7 +192,7 @@ class Envira_Gallery_Media_View {
 						for ( $i = 1; $i <= 6; $i++ ) {
 							?>
 							<?php /* translators: %s: heading size integer*/ ?>
-							<option value="h<?php echo intval( $i ); ?>"><?php echo sprintf( esc_html__( 'Yes, as Heading H%s', 'envira-gallery-lite' ), intval( $i ) ); ?></option>
+							<option value="h<?php echo intval( $i ); ?>"><?php printf( esc_html__( 'Yes, as Heading H%s', 'envira-gallery-lite' ), intval( $i ) ); ?></option>
 							<?php
 						}
 						?>
@@ -519,7 +517,6 @@ class Envira_Gallery_Media_View {
 			<# } #>
 		</script>
 		<?php
-
 	}
 
 	/**
@@ -536,9 +533,7 @@ class Envira_Gallery_Media_View {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the media class.

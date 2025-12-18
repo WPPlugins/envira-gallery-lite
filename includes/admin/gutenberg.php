@@ -68,27 +68,8 @@ class Envira_Gutenberg {
 
 		$this->base   = Envira_Gallery_Lite::get_instance();
 		$this->common = Envira_Gallery_Common::get_instance();
-		add_action( 'enqueue_block_assets', [ $this, 'block_assets' ], 10 );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'editor_assets' ], 10 );
 		add_action( 'current_screen', [ $this, 'get_galleries' ] );
-	}
-
-	/**
-	 * Enqueue Gutenberg block assets for both frontend + backend.
-	 *
-	 * `wp-blocks`: includes block type registration and related functions.
-	 *
-	 * @since 1.0.0
-	 */
-	public function block_assets() {
-
-		wp_enqueue_style(
-			'envira_gutenberg-style-css', // Handle.
-			plugins_url( 'assets/css/blocks.style.build.css', $this->base->file ), // Block style CSS.
-			[ 'wp-blocks' ], // Dependency to include the CSS after it.
-			$this->base->version
-		);
-
 	}
 
 	/**
@@ -170,7 +151,6 @@ class Envira_Gutenberg {
 			'envira_args',
 			$args_array
 		);
-
 	}
 
 	/**
@@ -187,9 +167,7 @@ class Envira_Gutenberg {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 $envira_gutenberg = Envira_Gutenberg::get_instance();

@@ -151,7 +151,7 @@ class Envira_Gallery_Shortcode {
 		// Load the base class object.
 		$this->base      = Envira_Gallery_Lite::get_instance();
 		$this->common    = Envira_Gallery_Common::get_instance();
-		$this->is_mobile = envira_mobile_detect()->isMobile();
+		$this->is_mobile = envira_lite_mobile_detect()->isMobile();
 
 		// Register main gallery style.
 		wp_register_style( $this->base->plugin_slug . '-style', plugins_url( 'assets/css/envira.css', $this->base->file ), [], $this->base->version );
@@ -167,7 +167,6 @@ class Envira_Gallery_Shortcode {
 		add_filter( 'widget_text', 'do_shortcode' );
 
 		add_filter( 'style_loader_tag', [ $this, 'add_stylesheet_property_attribute' ] );
-
 	}
 
 	/**
@@ -309,7 +308,7 @@ class Envira_Gallery_Shortcode {
 			$gallery = $this->generate_gallery_item_markup( $gallery, $this->gallery_data, $item, $id, $i );
 
 			// Increment the iterator.
-			$i++;
+			++$i;
 
 		}
 				// End image loop.
@@ -326,7 +325,7 @@ class Envira_Gallery_Shortcode {
 		$gallery  = apply_filters( 'envira_gallery_output_end', $gallery, $this->gallery_data );
 
 		// Increment the counter.
-		$this->counter++;
+		++$this->counter;
 
 		// Remove any contextual filters so they don't affect other galleries on the page.
 		if ( $this->get_config( 'mobile', $this->gallery_data ) ) {
@@ -341,7 +340,6 @@ class Envira_Gallery_Shortcode {
 
 		// Return the gallery HTML.
 		return apply_filters( 'envira_gallery_output', $gallery, $this->gallery_data );
-
 	}
 
 
@@ -559,7 +557,6 @@ class Envira_Gallery_Shortcode {
 		$gallery = apply_filters( 'envira_gallery_output_after_item', $gallery, $id, $item, $data, $i );
 
 		return $gallery;
-
 	}
 
 	/**
@@ -621,7 +618,6 @@ class Envira_Gallery_Shortcode {
 
 		// Return.
 		return $atts;
-
 	}
 
 	/**
@@ -638,7 +634,6 @@ class Envira_Gallery_Shortcode {
 		}
 
 		return $tag;
-
 	}
 
 	/**
@@ -764,7 +759,6 @@ class Envira_Gallery_Shortcode {
 		}
 
 		return $data;
-
 	}
 
 	/**
@@ -798,7 +792,7 @@ class Envira_Gallery_Shortcode {
 
 			// Requires WordPress 4.4+.
 		if ( function_exists( 'wp_make_content_images_responsive' ) ) {
-			$description = wp_make_content_images_responsive( $description );
+			$description = wp_filter_content_tags( $description );
 		}
 
 			// Append the description to the gallery output.
@@ -1353,7 +1347,7 @@ class Envira_Gallery_Shortcode {
 									<?php do_action( 'envira_gallery_api_lightbox_image_attributes', $image, $image_id, $lightbox_images, $data ); ?>
 								});
 								<?php
-								$count++;
+								++$count;
 							}
 
 							// Open envirabox when an image is clicked, telling envirabox which images are available to it.
@@ -1410,7 +1404,6 @@ class Envira_Gallery_Shortcode {
 			?>
 		</script>
 		<?php
-
 	}
 
 	/**
@@ -1434,7 +1427,6 @@ class Envira_Gallery_Shortcode {
 			}
 			break;
 		}
-
 	}
 
 	/**
@@ -1459,7 +1451,6 @@ class Envira_Gallery_Shortcode {
 			}
 			break;
 		}
-
 	}
 
 	/**
@@ -1493,7 +1484,6 @@ class Envira_Gallery_Shortcode {
 		// Allow filtering of classes and then return what's left.
 		$classes = apply_filters( 'envira_gallery_output_classes', $classes, $data );
 		return trim( implode( ' ', array_map( 'trim', array_map( 'sanitize_html_class', array_unique( $classes ) ) ) ) );
-
 	}
 
 	/**
@@ -1522,7 +1512,6 @@ class Envira_Gallery_Shortcode {
 		// Allow filtering of classes and then return what's left.
 		$classes = apply_filters( 'envira_gallery_output_item_classes', $classes, $item, $i, $data );
 		return trim( implode( ' ', array_map( 'trim', array_map( 'sanitize_html_class', array_unique( $classes ) ) ) ) );
-
 	}
 
 	/**
@@ -1563,7 +1552,6 @@ class Envira_Gallery_Shortcode {
 
 		// Return.
 		return $item;
-
 	}
 
 	/**
@@ -1726,7 +1714,6 @@ class Envira_Gallery_Shortcode {
 		} else {
 			return apply_filters( 'envira_gallery_image_src', $resized_image, $id, $item, $data );
 		}
-
 	}
 
 	/**
@@ -1766,7 +1753,6 @@ class Envira_Gallery_Shortcode {
 			}
 		}
 		return '';
-
 	}
 
 	/**
@@ -1780,7 +1766,6 @@ class Envira_Gallery_Shortcode {
 	public function usort_callback( $a, $b ) {
 
 		return intval( $a['width'] ) - intval( $b['width'] );
-
 	}
 
 	/**
@@ -1867,7 +1852,6 @@ class Envira_Gallery_Shortcode {
 
 		// Return the template, filters applied and all.
 		return apply_filters( 'envira_gallery_toolbar', $template, $data );
-
 	}
 
 	/**
@@ -1911,7 +1895,6 @@ class Envira_Gallery_Shortcode {
 
 		// Return the template, filters applied.
 		return apply_filters( 'envira_gallery_lightbox_template', str_replace( "\n", '', $template ), $data );
-
 	}
 
 	/**
@@ -1926,7 +1909,6 @@ class Envira_Gallery_Shortcode {
 	public function get_config( $key, $data ) {
 
 		return isset( $data['config'][ $key ] ) ? $data['config'][ $key ] : $this->common->get_config_default( $key );
-
 	}
 
 	/**
@@ -1956,7 +1938,6 @@ class Envira_Gallery_Shortcode {
 		$clean = str_replace( [ "\r\n", "\r", "\t", "\n", '  ', '    ', '     ' ], '', $clean );
 
 		return apply_filters( 'envira_gallery_minified_string', $clean, $string );
-
 	}
 
 	/**
@@ -1976,7 +1957,6 @@ class Envira_Gallery_Shortcode {
 		if ( function_exists( 'is_plugin_active' ) && is_plugin_active( 'enable-media-replace/enable-media-replace.php' ) ) {
 			add_action( 'enable-media-replace-upload-done', [ $this, 'emr_clear_envira_cache' ], 10, 3 );
 		}
-
 	}
 
 	/**
@@ -1999,7 +1979,6 @@ class Envira_Gallery_Shortcode {
 			}
 
 		endif;
-
 	}
 
 	/**
@@ -2027,7 +2006,6 @@ class Envira_Gallery_Shortcode {
 		$gallery .= '</div>';
 
 		return apply_filters( 'envira_gallery_feed_output', $gallery, $data );
-
 	}
 
 	/**
@@ -2049,11 +2027,10 @@ class Envira_Gallery_Shortcode {
 
 		foreach ( (array) $this->index[ $id ] as $attach_id => $data ) {
 			$images .= '<img src="' . esc_url( $data['src'] ) . '" alt="' . esc_attr( $data['alt'] ) . '" />';
-			$i++;
+			++$i;
 		}
 
 		return apply_filters( 'envira_gallery_indexable_images', $images, $this->index, $id );
-
 	}
 
 	/**
@@ -2100,9 +2077,7 @@ class Envira_Gallery_Shortcode {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the shortcode class.

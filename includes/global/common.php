@@ -56,7 +56,29 @@ class Envira_Gallery_Common {
 
 		// Load the base class object.
 		$this->base = Envira_Gallery_Lite::get_instance();
+		$this->hooks();
+	}
 
+	/**
+	 * Class Hooks
+	 *
+	 * @since 1.8.7
+	 */
+	public function hooks() {
+		add_filter( 'wp_get_attachment_url', [ $this, 'fix_ssl_images' ], 10, 1 );
+		add_filter( 'envira_image_src', [ $this, 'fix_ssl_images' ], 10, 1 );
+		add_filter( 'envira_output_src', [ $this, 'fix_ssl_images' ], 10, 1 );
+	}
+
+	/**
+	 * The actual fix.
+	 *
+	 * @param string $url The url to fix.
+	 *
+	 * @return string
+	 */
+	public function fix_ssl_images( $url ) {
+		return function_exists( 'is_ssl' ) && is_ssl() ? str_replace( 'http://', 'https://', $url ) : $url;
 	}
 
 	/**
@@ -100,7 +122,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_columns', $columns );
-
 	}
 
 	/**
@@ -121,7 +142,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_gallery_themes', $themes );
-
 	}
 
 	/**
@@ -142,7 +162,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_justified_gallery_themes', $themes );
-
 	}
 
 	/**
@@ -170,7 +189,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_display_description_options', $descriptions );
-
 	}
 
 	/**
@@ -218,7 +236,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_sorting_options', $options );
-
 	}
 
 	/**
@@ -242,7 +259,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_sorting_directions', $directions );
-
 	}
 
 	/**
@@ -263,7 +279,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_lightbox_themes', $themes );
-
 	}
 
 	/**
@@ -327,7 +342,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_image_sizes', $sizes );
-
 	}
 
 	/**
@@ -363,7 +377,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_title_displays', $displays );
-
 	}
 
 	/**
@@ -387,7 +400,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_arrows_positions', $displays );
-
 	}
 
 	/**
@@ -415,7 +427,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_transition_effects', $effects );
-
 	}
 
 	/**
@@ -438,7 +449,6 @@ class Envira_Gallery_Common {
 
 		// Return.
 		return apply_filters( 'envira_gallery_transition_effects_values', $effect_values, $effects );
-
 	}
 
 	/**
@@ -463,7 +473,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_easing_transition_effects', $effects );
-
 	}
 
 	/**
@@ -487,7 +496,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_toolbar_positions', $positions );
-
 	}
 
 	/**
@@ -511,7 +519,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_thumbnail_positions', $positions );
-
 	}
 
 	/**
@@ -540,7 +547,6 @@ class Envira_Gallery_Common {
 
 		// Return the key specified.
 		return isset( $defaults[ $key ] ) ? $defaults[ $key ] : false;
-
 	}
 
 	/**
@@ -637,7 +643,6 @@ class Envira_Gallery_Common {
 		$defaults = apply_filters( 'envira_gallery_defaults', $defaults, $post_id );
 
 		return $defaults;
-
 	}
 
 	/**
@@ -687,7 +692,6 @@ class Envira_Gallery_Common {
 		$supported_file_types = apply_filters( 'envira_gallery_supported_file_types_mimes', $supported_file_types );
 
 		return $supported_file_types;
-
 	}
 
 	/**
@@ -711,7 +715,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_media_positions', $positions );
-
 	}
 
 	/**
@@ -735,7 +738,6 @@ class Envira_Gallery_Common {
 		];
 
 		return apply_filters( 'envira_gallery_media_delete_options', $options );
-
 	}
 
 	/**
@@ -868,7 +870,7 @@ class Envira_Gallery_Common {
 
 			// Print possible out of memory errors.
 			if ( is_wp_error( $saved ) ) {
-				unlink( $dest_file_name );
+				wp_delete_file( $dest_file_name );
 				return $saved;
 			}
 
@@ -898,7 +900,6 @@ class Envira_Gallery_Common {
 
 		// Return the resized image URL.
 		return apply_filters( 'envira_gallery_resize_image_resized_url', $resized_url );
-
 	}
 
 	/**
@@ -1012,7 +1013,6 @@ class Envira_Gallery_Common {
 		];
 
 		return $info;
-
 	}
 
 	/**
@@ -1036,7 +1036,6 @@ class Envira_Gallery_Common {
 
 		// Run a hook for Addons to access.
 		do_action( 'envira_gallery_flush_caches', $post_id, $slug );
-
 	}
 
 	/**
@@ -1048,7 +1047,6 @@ class Envira_Gallery_Common {
 
 		$time = ini_get( 'max_execution_time' );
 		return ! $time || empty( $time ) ? (int) 0 : $time;
-
 	}
 
 	/**
@@ -1070,7 +1068,6 @@ class Envira_Gallery_Common {
 
 		// Return.
 		return $default;
-
 	}
 
 	/**
@@ -1087,9 +1084,7 @@ class Envira_Gallery_Common {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the common class.

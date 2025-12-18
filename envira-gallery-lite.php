@@ -5,7 +5,7 @@
  * Description: Envira Gallery is the best responsive WordPress gallery plugin. This is the Lite version.
  * Author:      Envira Gallery Team
  * Author URI:  http://enviragallery.com
- * Version:     1.8.6.2
+ * Version:     1.8.7
  * Text Domain: envira-gallery-lite
  *
  * Envira Gallery is free software: you can redistribute it and/or modify
@@ -55,7 +55,7 @@ class Envira_Gallery_Lite {
 	 *
 	 * @var string
 	 */
-	public $version = '1.8.6.2';
+	public $version = '1.8.7';
 
 	/**
 	 * The name of the plugin.
@@ -85,39 +85,46 @@ class Envira_Gallery_Lite {
 	public $file = __FILE__;
 
 	/**
+	 * Notifications Object
+	 *
+	 * @var object
+	 */
+	public $notifications = null;
+
+	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
 	 */
 	public function __construct() {
 
-		if ( ! defined( 'ENVIRA_VERSION' ) ) {
+		if ( ! defined( 'ENVIRA_LITE_VERSION' ) ) {
 
-			define( 'ENVIRA_VERSION', $this->version );
-
-		}
-
-		if ( ! defined( 'ENVIRA_SLUG' ) ) {
-
-			define( 'ENVIRA_SLUG', $this->plugin_slug );
+			define( 'ENVIRA_LITE_VERSION', $this->version );
 
 		}
 
-		if ( ! defined( 'ENVIRA_FILE' ) ) {
+		if ( ! defined( 'ENVIRA_LITE_SLUG' ) ) {
 
-			define( 'ENVIRA_FILE', $this->file );
-
-		}
-
-		if ( ! defined( 'ENVIRA_DIR' ) ) {
-
-			define( 'ENVIRA_DIR', plugin_dir_path( __FILE__ ) );
+			define( 'ENVIRA_LITE_SLUG', $this->plugin_slug );
 
 		}
 
-		if ( ! defined( 'ENVIRA_URL' ) ) {
+		if ( ! defined( 'ENVIRA_LITE_FILE' ) ) {
 
-			define( 'ENVIRA_URL', plugin_dir_url( __FILE__ ) );
+			define( 'ENVIRA_LITE_FILE', $this->file );
+
+		}
+
+		if ( ! defined( 'ENVIRA_LITE_DIR' ) ) {
+
+			define( 'ENVIRA_LITE_DIR', plugin_dir_path( __FILE__ ) );
+
+		}
+
+		if ( ! defined( 'ENVIRA_LITE_URL' ) ) {
+
+			define( 'ENVIRA_LITE_URL', plugin_dir_url( __FILE__ ) );
 
 		}
 
@@ -129,7 +136,6 @@ class Envira_Gallery_Lite {
 
 		// Load the plugin formally.
 		add_action( 'init', [ $this, 'init' ], 0 );
-
 	}
 
 	/**
@@ -140,7 +146,6 @@ class Envira_Gallery_Lite {
 	public function load_plugin_textdomain() {
 
 		load_plugin_textdomain( 'envira-gallery-lite' );
-
 	}
 
 	/**
@@ -173,7 +178,6 @@ class Envira_Gallery_Lite {
 		// This hook is deliberately different from the Pro version, to prevent the entire site breaking
 		// if a user activates Lite with Pro Addons.
 		do_action( 'envira_gallery_lite_loaded' );
-
 	}
 
 	/**
@@ -182,7 +186,6 @@ class Envira_Gallery_Lite {
 	 * @since 1.0.0
 	 */
 	public function require_admin() {
-
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/addons.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/common.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/editor.php';
@@ -193,10 +196,17 @@ class Envira_Gallery_Lite {
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/posttype.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/table.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/review.php';
+		require plugin_dir_path( __FILE__ ) . 'includes/admin/settings.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/gutenberg.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/subscribe.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/welcome.php';
+		require plugin_dir_path( __FILE__ ) . 'includes/admin/Envira_Lite_Support.php';
+		require plugin_dir_path( __FILE__ ) . 'includes/admin/albums.php';
 
+		( new Envira_Albums_Preview() )->hooks();
+		( new Envira_Settings() )->hooks();
+		( new Envira_Welcome() )->hooks();
+		( new Envira_Lite_Support() )->hooks();
 	}
 
 	/**
@@ -218,7 +228,6 @@ class Envira_Gallery_Lite {
 		}
 
 		return false;
-
 	}
 
 	/**
@@ -233,7 +242,10 @@ class Envira_Gallery_Lite {
 		require plugin_dir_path( __FILE__ ) . 'includes/global/shortcode.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/global/rest.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/ajax.php';
+		require plugin_dir_path( __FILE__ ) . 'includes/admin/notifications.php';
 
+		$this->notifications = new Envira_Notifications();
+		$this->notifications->hooks();
 	}
 
 	/**
@@ -259,7 +271,6 @@ class Envira_Gallery_Lite {
 
 		// Return the gallery data.
 		return $gallery;
-
 	}
 
 	/**
@@ -284,7 +295,6 @@ class Envira_Gallery_Lite {
 		}
 
 		return $meta;
-
 	}
 
 	/**
@@ -299,7 +309,6 @@ class Envira_Gallery_Lite {
 
 		$gallery = $this->get_gallery( $id );
 		return isset( $gallery['gallery'] ) ? count( $gallery['gallery'] ) : 0;
-
 	}
 
 	/**
@@ -325,7 +334,6 @@ class Envira_Gallery_Lite {
 
 		// Return the gallery data.
 		return $gallery;
-
 	}
 
 	/**
@@ -374,7 +382,6 @@ class Envira_Gallery_Lite {
 
 		// No galleries found.
 		return false;
-
 	}
 
 	/**
@@ -405,7 +412,6 @@ class Envira_Gallery_Lite {
 
 		// Return the gallery data.
 		return $galleries;
-
 	}
 
 	/**
@@ -467,7 +473,6 @@ class Envira_Gallery_Lite {
 
 		// Return the gallery data.
 		return $ret;
-
 	}
 
 	/**
@@ -483,7 +488,6 @@ class Envira_Gallery_Lite {
 	public function get_license_key() {
 
 		return '';
-
 	}
 
 	/**
@@ -499,7 +503,6 @@ class Envira_Gallery_Lite {
 	public function get_license_key_type() {
 
 		return '';
-
 	}
 
 	/**
@@ -531,7 +534,6 @@ class Envira_Gallery_Lite {
 		}
 
 		return self::$instance;
-
 	}
 }
 
@@ -556,14 +558,13 @@ function envira_gallery_lite_activation_hook( $network_wide ) {
 
 	// Make sure Envira Pro plugin, if activated is deactivated.
 	deactivate_plugins( 'envira-gallery/envira-gallery.php' );
-
 }
 
 // Load the main plugin class.
 $envira_gallery_lite = Envira_Gallery_Lite::get_instance();
 
 
-if ( ! function_exists( 'envira_mobile_detect' ) ) {
+if ( ! function_exists( 'envira_lite_mobile_detect' ) ) {
 
 	/**
 	 * Holder for mobile detect.
@@ -571,7 +572,7 @@ if ( ! function_exists( 'envira_mobile_detect' ) ) {
 	 * @access public
 	 * @return object
 	 */
-	function envira_mobile_detect() {
+	function envira_lite_mobile_detect() {
 
 		// Check for mobile detect class before loading it again //prevents conflicts with themes.
 		if ( ! class_exists( 'Mobile_Detect' ) ) {
@@ -581,7 +582,6 @@ if ( ! function_exists( 'envira_mobile_detect' ) ) {
 		}
 
 		return new Mobile_Detect();
-
 	}
 }
 
@@ -644,6 +644,5 @@ if ( ! function_exists( 'envira_gallery' ) ) {
 		} else {
 			echo do_shortcode( $shortcode );
 		}
-
 	}
 }

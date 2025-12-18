@@ -99,7 +99,6 @@ class Envira_Gallery_Posttype {
 
 		// Change the names of items in the CPT menu.
 		add_filter( '_admin_menu', [ $this, 'custom_menu_order' ] );
-
 	}
 
 
@@ -139,9 +138,7 @@ class Envira_Gallery_Posttype {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the posttype class.

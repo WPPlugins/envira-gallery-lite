@@ -58,7 +58,6 @@ class Envira_Gallery_Media {
 		$this->base = Envira_Gallery_Lite::get_instance();
 
 		add_filter( 'wp_handle_upload', [ $this, 'fix_image_orientation' ] );
-
 	}
 
 	/**
@@ -168,7 +167,6 @@ class Envira_Gallery_Media {
 
 		// Finally, return the data that's expected.
 		return $file;
-
 	}
 
 	/**
@@ -281,7 +279,6 @@ class Envira_Gallery_Media {
 		}
 
 		return false;
-
 	}
 
 	/**
@@ -298,9 +295,7 @@ class Envira_Gallery_Media {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the media class.

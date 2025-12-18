@@ -38,7 +38,6 @@ function envira_gallery_ajax_change_type() {
 		]
 	);
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_change_preview', 'envira_gallery_ajax_change_preview' );
@@ -88,7 +87,6 @@ function envira_gallery_ajax_change_preview() {
 	// Send back the response.
 	echo wp_json_encode( $html );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_set_user_setting', 'envira_gallery_ajax_set_user_setting' );
@@ -112,7 +110,6 @@ function envira_gallery_ajax_set_user_setting() {
 	// Send back the response.
 	wp_send_json_success();
 	die();
-
 }
 
 add_action( 'wp_ajax_envira_gallery_load_image', 'envira_gallery_ajax_load_image' );
@@ -177,7 +174,6 @@ function envira_gallery_ajax_load_image() {
 
 	echo wp_json_encode( $html );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_insert_images', 'envira_gallery_ajax_insert_images' );
@@ -259,7 +255,6 @@ function envira_gallery_ajax_insert_images() {
 	// Output JSON and exit.
 	echo wp_json_encode( [ 'success' => $html ] );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_sort_images', 'envira_gallery_ajax_sort_images' );
@@ -297,7 +292,6 @@ function envira_gallery_ajax_sort_images() {
 
 	echo wp_json_encode( true );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_remove_image', 'envira_gallery_ajax_remove_image' );
@@ -343,7 +337,6 @@ function envira_gallery_ajax_remove_image() {
 
 	echo wp_json_encode( true );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_remove_images', 'envira_gallery_ajax_remove_images' );
@@ -395,7 +388,6 @@ function envira_gallery_ajax_remove_images() {
 
 	echo wp_json_encode( true );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_save_meta', 'envira_gallery_ajax_save_meta' );
@@ -480,7 +472,6 @@ function envira_gallery_ajax_save_meta() {
 	// Done.
 	wp_send_json_success();
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_save_bulk_meta', 'envira_gallery_ajax_save_bulk_meta' );
@@ -557,7 +548,6 @@ function envira_gallery_ajax_save_bulk_meta() {
 	// Done.
 	wp_send_json_success();
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_refresh', 'envira_gallery_ajax_refresh' );
@@ -591,7 +581,6 @@ function envira_gallery_ajax_refresh() {
 
 	echo wp_json_encode( [ 'success' => $gallery ] );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_load_gallery_data', 'envira_gallery_ajax_load_gallery_data' );
@@ -609,7 +598,6 @@ function envira_gallery_ajax_load_gallery_data() {
 	// Send back the gallery data.
 	echo wp_json_encode( $gallery_data );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_install_addon', 'envira_gallery_ajax_install_addon' );
@@ -630,16 +618,6 @@ function envira_gallery_ajax_install_addon() {
 
 		// Set the current screen to avoid undefined notices.
 		set_current_screen();
-
-		// Prepare variables.
-		$method = '';
-		$url    = add_query_arg(
-			[
-				'page' => 'envira-gallery-settings',
-			],
-			admin_url( 'admin.php' )
-		);
-		$url    = esc_url( $url );
 
 		// Start output bufferring to catch the filesystem form if credentials are needed.
 		ob_start();
@@ -680,7 +658,6 @@ function envira_gallery_ajax_install_addon() {
 	// Send back a response.
 	echo wp_json_encode( true );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_activate_addon', 'envira_gallery_ajax_activate_addon' );
@@ -706,7 +683,6 @@ function envira_gallery_ajax_activate_addon() {
 
 	echo wp_json_encode( true );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_gallery_deactivate_addon', 'envira_gallery_ajax_deactivate_addon' );
@@ -727,9 +703,7 @@ function envira_gallery_ajax_deactivate_addon() {
 
 	echo wp_json_encode( true );
 	die;
-
 }
-
 /**
  * Helper function to prepare the metadata for an image in a gallery.
  *
@@ -741,25 +715,25 @@ function envira_gallery_ajax_deactivate_addon() {
  * @return array $gallery_data Amended gallery data with updated image metadata.
  */
 function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = false ) {
-
 	// Get attachment.
-	$attachment = get_post( $id );
+	$attachment   = get_post( $id );
+	$url          = wp_get_attachment_image_src( $id, 'full' );
+	$url_from_src = isset( $url[0] ) ? esc_url( $url[0] ) : '';
 
 	// Depending on whether we're inserting from the Media Library or not, prepare the image array.
 	if ( ! $image ) {
-		$url       = wp_get_attachment_image_src( $id, 'full' );
 		$alt_text  = get_post_meta( $id, '_wp_attachment_image_alt', true );
 		$new_image = [
 			'status'  => 'active',
-			'src'     => isset( $url[0] ) ? esc_url( $url[0] ) : '',
+			'src'     => $url_from_src,
 			'title'   => get_the_title( $id ),
-			'link'    => ( isset( $url[0] ) ? esc_url( $url[0] ) : '' ),
+			'link'    => $url_from_src,
 			'alt'     => ! empty( $alt_text ) ? $alt_text : '',
 			'caption' => ! empty( $attachment->post_excerpt ) ? $attachment->post_excerpt : '',
 			'thumb'   => '',
 		];
 	} else {
-		$src       = isset( $image['src'] ) ? $image['src'] : $image['url'];
+		$src       = isset( $image['src'] ) ? $image['src'] : ( ! empty( $image['url'] ) ? $image['url'] : $url_from_src );
 		$link      = isset( $image['link'] ) && wp_http_validate_url( $image['link'] ) ? $image['link'] : $src;
 		$new_image = [
 			'status'  => 'active',
@@ -790,7 +764,6 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 	$gallery_data = apply_filters( 'envira_gallery_ajax_item_data', $gallery_data, $attachment, $id, $image );
 
 	return $gallery_data;
-
 }
 
 /**
@@ -819,7 +792,6 @@ function envira_gallery_ajax_dismiss_notice() {
 	// If here, an error occured.
 	echo wp_json_encode( false );
 	die;
-
 }
 add_action( 'wp_ajax_envira_gallery_ajax_dismiss_notice', 'envira_gallery_ajax_dismiss_notice' );
 
@@ -837,7 +809,6 @@ function envira_gallery_ajax_dismiss_topbar() {
 	update_option( 'envira_pro_upgrade_header_dismissed', true );
 
 	wp_send_json_success();
-
 }
 
 add_action( 'wp_ajax_envira_gallery_get_attachment_links', 'envira_gallery_get_attachment_links' );
@@ -862,7 +833,6 @@ function envira_gallery_get_attachment_links() {
 			'attachment_page' => get_attachment_link( $attachment_id ),
 		]
 	);
-
 }
 
 add_action( 'wp_ajax_envira_gallery_editor_get_galleries', 'envira_gallery_editor_get_galleries' );
@@ -960,7 +930,6 @@ function envira_gallery_editor_get_galleries() {
 
 	// Return galleries.
 	wp_send_json_success( $results );
-
 }
 
 add_action( 'wp_ajax_envira_gallery_move_media', 'envira_gallery_move_media' );
@@ -1015,7 +984,6 @@ function envira_gallery_move_media() {
 
 	// Return success.
 	wp_send_json_success();
-
 }
 add_action( 'wp_ajax_envira_activate_partner', 'envira_activate_partner' );
 
@@ -1042,7 +1010,6 @@ function envira_activate_partner() {
 
 	echo wp_json_encode( true );
 	die;
-
 }
 
 add_action( 'wp_ajax_envira_deactivate_partner', 'envira_deactivate_partner' );
@@ -1117,7 +1084,7 @@ function envira_install_partner() {
 
 		// We do not need any extra credentials if we have gotten this far, so let's install the plugin.
 		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-		require_once plugin_dir_path( ENVIRA_FILE ) . 'includes/global/Installer_Skin.php';
+		require_once plugin_dir_path( ENVIRA_LITE_FILE ) . 'includes/global/Installer_Skin.php';
 
 		// Create the plugin upgrader with our custom skin.
 		$skin      = new Envira_Lite_Installer_Skin();
@@ -1130,6 +1097,8 @@ function envira_install_partner() {
 		if ( $installer->plugin_info() ) {
 			$plugin_basename = $installer->plugin_info();
 
+			$active = activate_plugin( $plugin_basename, false, false, true );
+
 			wp_send_json_success( [ 'plugin' => $plugin_basename ] );
 
 			die();
@@ -1139,5 +1108,177 @@ function envira_install_partner() {
 	// Send back a response.
 	echo wp_json_encode( true );
 	die;
+}
 
+
+add_action( 'wp_ajax_envira_connect', 'envira_connect' );
+
+/**
+ * Connects To Envira Gallery Pro
+ *
+ * @since 1.8.7
+ *
+ * @return void
+ */
+function envira_connect() {
+	// Run a security check.
+	check_ajax_referer( 'envira_gallery_connect' );
+
+	if ( ! current_user_can( 'install_plugins' ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to install plugins.', 'envira-gallery-lite' ) ] );
+	}
+
+	$key = ! empty( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
+	if ( empty( $key ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Please enter your license key to connect.', 'envira-gallery-lite' ) ] );
+	}
+
+	$valid_key = envira_api_remote_request( 'verify-key', [ 'tgm-lite-key' => $key ] );
+
+	// If it returns false, send back a generic error message and return.
+	if ( ! $valid_key ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'There was an error connecting to the remote key API. Please try again later.', 'envira-gallery-lite' ) ] );
+	}
+
+	// If an error is returned, set the error and return.
+	if ( ! empty( $valid_key->error ) ) {
+		wp_send_json_error( [ 'message' => wp_kses_post( $valid_key->error ) ] );
+	}
+
+	$option                = get_option( 'envira_gallery' );
+	$option['key']         = $_POST['envira-license-key']; // @codingStandardsIgnoreLine
+	$option['type']        = isset( $valid_key->type ) ? $valid_key->type : $option['type'];
+	$option['is_expired']  = false;
+	$option['is_disabled'] = false;
+	$option['is_invalid']  = false;
+
+	update_option( 'envira_gallery', $option );
+
+	$pro_path = trailingslashit( WP_PLUGIN_DIR ) . '/envira-gallery/envira-gallery.php';
+
+	if ( file_exists( $pro_path ) ) {
+
+		$active = activate_plugin( 'envira-gallery/envira-gallery.php', false, false, true );
+
+		// Deactivate Lite.
+		$plugin = plugin_basename( ENVIRA_LITE_FILE );
+
+		deactivate_plugins( $plugin );
+
+		do_action( 'envira_lite_plugin_deactivated', $plugin );
+
+		wp_send_json_success(
+			[
+				'message' => esc_html__( 'Envira Gallery Pro is installed but not activated.', 'envira-gallery-lite' ),
+				'reload'  => true,
+			]
+		);
+	}
+
+	if ( ! isset( $valid_key->download_url ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'There was an error connecting to the remote key API. Please try again later.', 'envira-gallery-lite' ) ] );
+	}
+
+	$download_url = esc_url_raw( $valid_key->download_url );
+
+	// Start output bufferring to catch the filesystem form if credentials are needed.
+	ob_start();
+	$creds = request_filesystem_credentials( $url, $method, false, false, null );
+	if ( false === $creds ) {
+		$form = ob_get_clean();
+		echo wp_json_encode( [ 'form' => $form ] );
+		die;
+	}
+	// If we are not authenticated, make it happen now.
+	if ( ! WP_Filesystem( $creds ) ) {
+		ob_start();
+		request_filesystem_credentials( $url, $method, true, false, null );
+		$form = ob_get_clean();
+		echo wp_json_encode( [ 'form' => $form ] );
+		die;
+	}
+	// We do not need any extra credentials if we have gotten this far, so let's install the plugin.
+	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+	require_once plugin_dir_path( ENVIRA_LITE_FILE ) . 'includes/global/Installer_Skin.php';
+
+	// Create the plugin upgrader with our custom skin.
+	$skin      = new Envira_Lite_Installer_Skin();
+	$installer = new Plugin_Upgrader( $skin );
+	$installer->install( $download_url );
+
+	// Flush the cache and return the newly installed plugin basename.
+	wp_cache_flush();
+
+	if ( $installer->plugin_info() ) {
+
+		$plugin_basename = $installer->plugin_info();
+
+		$active = activate_plugin( $plugin_basename, false, false, true );
+
+		// Deactivate Lite.
+		$plugin = plugin_basename( ENVIRA_LITE_FILE );
+
+		deactivate_plugins( $plugin );
+
+		do_action( 'envira_lite_plugin_deactivated', $plugin );
+
+		wp_send_json_success(
+			[
+				'message' => esc_html__( 'Envira Gallery Pro is installed but not activated.', 'envira-gallery-lite' ),
+				'reload'  => true,
+			]
+		);
+	}
+}
+
+/**
+ * Queries the remote URL via wp_remote_post and returns a json decoded response.
+ *
+ * @since 1.8.7
+ *
+ * @param string $action        The name of the $_POST action var.
+ * @param array  $body           The content to retrieve from the remote URL.
+ * @param array  $headers        The headers to send to the remote URL.
+ * @param string $return_format The format for returning content from the remote URL.
+ * @return string|bool          Json decoded response on success, false on failure.
+ */
+function envira_api_remote_request( $action, $body = [], $headers = [], $return_format = 'json' ) {
+
+	// Build the body of the request.
+	$body = wp_parse_args(
+		$body,
+		[
+			'tgm-updater-action'     => $action,
+			'tgm-plugin-key'         => '',
+			'tgm-updater-wp-version' => get_bloginfo( 'version' ),
+			'tgm-updater-referer'    => site_url(),
+		]
+	);
+	$body = http_build_query( $body, '', '&' );
+	// Build the headers of the request.
+	$headers = wp_parse_args(
+		$headers,
+		[
+			'Content-Type'   => 'application/x-www-form-urlencoded',
+			'Content-Length' => strlen( $body ),
+		]
+	);
+	// Setup variable for wp_remote_post.
+	$post = [
+		'headers' => $headers,
+		'body'    => $body,
+	];
+	// Allow us to define the api url for development.
+	$api_url = defined( 'ENVIRA_API_URL' ) ? ENVIRA_API_URL : 'https://enviragallery.com';
+	// Perform the query and retrieve the response.
+	$response      = wp_remote_post( $api_url, $post );
+	$response_code = wp_remote_retrieve_response_code( $response ); /* log this for API issues */
+	$response_body = wp_remote_retrieve_body( $response );
+
+	// Bail out early if there are any errors.
+	if ( 200 !== $response_code || is_wp_error( $response_body ) ) {
+		return false;
+	}
+	// Return the json decoded content.
+	return json_decode( $response_body );
 }

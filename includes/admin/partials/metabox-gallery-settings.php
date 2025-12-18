@@ -26,7 +26,7 @@
 		</li>
 		<?php
 
-		$i++;
+		++$i;
 	}
 	?>
 </ul>
@@ -45,9 +45,9 @@
 
 		</div>
 		<?php
-		$i++;
+		++$i;
 	}
 	?>
 </div>
 
-<div class="envira-clear"></div>
+<div class="clear"></div>

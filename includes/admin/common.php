@@ -84,7 +84,132 @@ class Envira_Gallery_Common_Admin {
 		// Delete attachments, if setting enabled, when a gallery is permanently deleted.
 		add_action( 'before_delete_post', [ $this, 'delete_gallery' ] );
 
+		add_filter( 'admin_footer_text', [ $this, 'admin_footer' ], 1, 2 );
+		add_action( 'in_admin_footer', [ $this, 'footer_template' ] );
+		add_action( 'admin_footer', [ $this, 'notifications_template' ] );
+		add_action( 'admin_menu', [ $this, 'add_upgrade_menu_item' ], 99 );
+		add_action('admin_head', [ $this, 'admin_inline_styles' ] );
+		add_action( 'admin_footer', [ $this, 'admin_sidebar_target' ] );
+
 	}
+
+	/**
+	 * Add inline styles
+	 *
+	 * @since 1.8.7
+	 *
+	 * @return void
+	 */
+	public function admin_inline_styles() {
+		echo '<style>
+			.envira-sidebar-upgrade-pro {
+				background-color: #37993B;
+			}
+			.envira-sidebar-upgrade-pro a {
+				color: #fff !important;
+			}
+		</style>';
+	}
+
+	/**
+	 * Sidebar Target Blank
+	 *
+	 * @since 1.8.7
+	 *
+	 * @return void
+	 */
+	public function admin_sidebar_target() {
+		?>
+		<script type="text/javascript">
+		jQuery(document).ready(function($) {
+			$('li.envira-sidebar-upgrade-pro a').attr('target','_blank');
+		});
+		</script>
+		<?php
+	}
+
+	/**
+	 * Add lite-specific upgrade to pro menu item.
+	 *
+	 * @return void
+	 */
+	public function add_upgrade_menu_item() {
+		global $submenu;
+
+		add_submenu_page(
+			'edit.php?post_type=envira',
+			esc_html__( 'Upgrade to Pro', 'envira-gallery-lite' ),
+			esc_html__( 'Upgrade to Pro', 'envira-gallery-lite' ),
+			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
+			esc_url( $this->get_upgrade_link( 'http://enviragallery.com/lite/', 'adminsidebar', 'unlockprosidebar' ) )
+		);
+
+		$upgrade_link_position = key(
+			array_filter(
+				$submenu['edit.php?post_type=envira'],
+				static function ( $item ) {
+					return strpos( $item[2], 'http://enviragallery.com/lite/' ) !== false;
+				}
+			)
+		);
+
+		// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited
+		if ( isset( $submenu['edit.php?post_type=envira'][ $upgrade_link_position ][4] ) ) {
+			$submenu['edit.php?post_type=envira'][ $upgrade_link_position ][4] .= ' envira-sidebar-upgrade-pro';
+		} else {
+			$submenu['edit.php?post_type=envira'][ $upgrade_link_position ][] = 'envira-sidebar-upgrade-pro';
+		}
+		// phpcs:enable WordPress.WP.GlobalVariablesOverride.Prohibited
+
+	}
+
+	/**
+	 * Load footer template
+	 *
+	 * @since 1.8.7
+	 */
+	public function footer_template() {
+		global $current_screen;
+		if ( ! empty( $current_screen->id ) && strpos( $current_screen->id, 'envira' ) !== false ) {
+			// If here, we're on an Envira Gallery, so output the footer.
+			$this->base->load_admin_partial(
+				'footer'
+			);
+		}
+	}
+	/**
+	 * Helper Method to load footer template
+	 *
+	 * @since 1.8.7
+	 */
+	public function notifications_template() {
+		global $current_screen;
+		if ( ! empty( $current_screen->id ) && strpos( $current_screen->id, 'envira' ) !== false ) {
+			// If here, we're on an Envira Gallery, so output the footer.
+			$this->base->load_admin_partial(
+				'notifications'
+			);
+		}
+	}
+
+	/**
+	 * When user is on a Envira related admin page, display footer text
+	 * that graciously asks them to rate us.
+	 *
+	 * @since
+	 * @param string $text Footer text.
+	 * @return string
+	 */
+	public function admin_footer( $text ) {
+		global $current_screen;
+		if ( ! empty( $current_screen->id ) && strpos( $current_screen->id, 'envira' ) !== false ) {
+			$url = 'https://wordpress.org/support/plugin/envira-gallery-lite/reviews/?filter=5#new-post';
+			/* translators: %s: url */
+			$text = sprintf( __( 'Please rate <strong>Envira Gallery</strong> <a href="%1$s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href="%2$s" target="_blank">WordPress.org</a> to help us spread the word. Thank you from the Envira Gallery team!', 'envira-gallery-lite' ), $url, $url );
+		}
+		return $text;
+	}
+
 
 	/**
 	 * Handles any necessary DB upgrades for Envira.
@@ -223,7 +348,7 @@ class Envira_Gallery_Common_Admin {
 					update_post_meta( $post->ID, '_eg_gallery_id', $envira_gallery_id );
 
 					// Increment the counter.
-					$migrated_galleries++;
+					++$migrated_galleries;
 				}
 
 				// Display a one time admin notice so the user knows their in-page galleries were migrated.
@@ -252,7 +377,6 @@ class Envira_Gallery_Common_Admin {
 			<p><strong><?php esc_html_e( 'Envira Gallery', 'envira-gallery-lite' ); ?>:&nbsp;</strong><?php esc_html_e( 'Your existing in-page Galleries can now be found by clicking on Envira Gallery in the WordPress Admin menu.', 'envira-gallery-lite' ); ?></p>
 		</div>
 		<?php
-
 	}
 
 	/**
@@ -278,7 +402,6 @@ class Envira_Gallery_Common_Admin {
 
 		// Fire a hook to load in custom admin styles.
 		do_action( 'envira_gallery_admin_styles' );
-
 	}
 
 	/**
@@ -306,16 +429,25 @@ class Envira_Gallery_Common_Admin {
 			$this->base->plugin_slug . '-admin-script',
 			'envira_gallery_admin',
 			[
-				'ajax'                 => admin_url( 'admin-ajax.php' ),
-				'dismiss_notice_nonce' => wp_create_nonce( 'envira-gallery-dismiss-notice' ),
-				'dismiss_topbar_nonce' => wp_create_nonce( 'envira-gallery-dismiss-topbar' ),
-
+				'ajax'                       => admin_url( 'admin-ajax.php' ),
+				'dismiss_notification_nonce' => wp_create_nonce( 'envira_dismiss_notification' ),
+				'dismiss_notice_nonce'       => wp_create_nonce( 'envira-gallery-dismiss-notice' ),
+				'dismiss_topbar_nonce'       => wp_create_nonce( 'envira-gallery-dismiss-topbar' ),
+				'connect_nonce'              => wp_create_nonce( 'envira_gallery_connect' ),
+				'oops'                       => esc_html__( 'Oops!', 'envira-gallery-lite' ),
+				'ok'                         => esc_html__( 'OK', 'envira-gallery-lite' ),
+				'almost_done'                => esc_html__( 'Almost Done', 'envira-gallery-lite' ),
+				'server_error'               => esc_html__( 'Unfortunately there was a server connection error.', 'envira-gallery-lite' ),
+				'plugin_activate_btn'        => esc_html__( 'Activate', 'envira-gallery-lite' ),
+				'unlock_url'                 => esc_url( $this->get_upgrade_link( 'https://enviragallery.com/pricing', 'listgallery', 'unlock' ) ),
+				'unlock_title'               => esc_html__( 'Unlock All Features', 'envira-gallery-lite' ),
+				'unlock_text'                => esc_html__( 'Upgrade to Pro to get access to Albums, Protected Images,  Video Galleries, and more!', 'envira-gallery-lite' ),
+				'unlock_btn'				 => esc_html__( 'Unlock Gallery Features '),
 			]
 		);
 
 		// Fire a hook to load in custom admin scripts.
 		do_action( 'envira_gallery_admin_scripts' );
-
 	}
 
 	/**
@@ -356,7 +488,6 @@ class Envira_Gallery_Common_Admin {
 				Envira_Gallery_Common::get_instance()->flush_gallery_caches( $post_id, ( ! empty( $gallery_data['config']['slug'] ) ? $gallery_data['config']['slug'] : '' ) );
 			}
 		}
-
 	}
 
 	/**
@@ -397,7 +528,6 @@ class Envira_Gallery_Common_Admin {
 				@unlink( $file ); // @codingStandardsIgnoreLine
 			}
 		}
-
 	}
 
 	/**
@@ -432,7 +562,6 @@ class Envira_Gallery_Common_Admin {
 
 		// Allow other addons to run routines when a Gallery is trashed.
 		do_action( 'envira_gallery_trash', $id, $gallery_data );
-
 	}
 
 	/**
@@ -469,7 +598,6 @@ class Envira_Gallery_Common_Admin {
 
 		// Allow other addons to run routines when a Gallery is untrashed.
 		do_action( 'envira_gallery_untrash', $id, $gallery_data );
-
 	}
 
 	/**
@@ -512,7 +640,6 @@ class Envira_Gallery_Common_Admin {
 		foreach ( $media as $image ) {
 			wp_delete_attachment( $image->ID );
 		}
-
 	}
 
 	/**
@@ -570,7 +697,6 @@ class Envira_Gallery_Common_Admin {
 		// If here, we have a ShareASale ID
 		// Return ShareASale URL with redirect.
 		return 'http://www.shareasale.com/r.cfm?u=' . $shareasale_id . '&b=566240&m=51693&afftrack=&urllink=enviragallery%2Ecom%2Flite%2F';
-
 	}
 
 	/**
@@ -587,9 +713,7 @@ class Envira_Gallery_Common_Admin {
 		}
 
 		return self::$instance;
-
 	}
-
 }
 
 // Load the common admin class.

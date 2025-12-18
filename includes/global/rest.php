@@ -50,7 +50,6 @@ class Envira_Rest {
 		$this->common = Envira_Gallery_Common::get_instance();
 
 		add_action( 'rest_api_init', [ $this, 'register_post_meta' ] );
-
 	}
 
 	/**
@@ -70,7 +69,6 @@ class Envira_Rest {
 				'update_callback' => [ $this, 'update_gallery_data' ],
 			]
 		);
-
 	}
 
 	/**
@@ -133,7 +131,7 @@ class Envira_Rest {
 				$item['width']  = intval( $width );
 				$images[ $i ]   = $item;
 
-				$i++;
+				++$i;
 			}
 			$data['gallery'] = $images;
 
@@ -149,7 +147,6 @@ class Envira_Rest {
 		$data = apply_filters( 'envira_gallery_pre_data', $data, $object['id'] );
 
 		return $data;
-
 	}
 
 	/**
@@ -402,7 +399,6 @@ class Envira_Rest {
 		}
 		// return full image.
 		return apply_filters( 'envira_gallery_image_src', $image, $id, $item, $data );
-
 	}
 
 	/**
@@ -417,7 +413,6 @@ class Envira_Rest {
 	public function get_config( $key, $data ) {
 
 		return isset( $data['config'][ $key ] ) ? $data['config'][ $key ] : $this->common->get_config_default( $key );
-
 	}
 
 	/**
@@ -458,7 +453,6 @@ class Envira_Rest {
 			}
 		}
 		return '';
-
 	}
 
 	/**
@@ -479,7 +473,6 @@ class Envira_Rest {
 		}
 
 		return 0;
-
 	}
 	/**
 	 * Maybe sort the gallery images, if specified in the config
@@ -604,7 +597,6 @@ class Envira_Rest {
 		}
 
 		return $data;
-
 	}
 
 	/**
@@ -621,7 +613,6 @@ class Envira_Rest {
 		}
 
 		return self::$instance;
-
 	}
 }
 

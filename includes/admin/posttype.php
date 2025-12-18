@@ -75,7 +75,6 @@ class Envira_Gallery_Posttype_Admin {
 
 		// Add the Universal Header.
 		add_action( 'in_admin_header', [ $this, 'admin_header' ], 100 );
-
 	}
 
 	/**
@@ -98,7 +97,6 @@ class Envira_Gallery_Posttype_Admin {
 				'logo' => plugins_url( 'assets/images/envira-logo-color.svg', $this->base->file ),
 			]
 		);
-
 	}
 
 	/**
@@ -133,7 +131,6 @@ class Envira_Gallery_Posttype_Admin {
 		$messages['envira'] = apply_filters( 'envira_gallery_messages', $envira_messages );
 
 		return $messages;
-
 	}
 
 	/**
@@ -146,7 +143,6 @@ class Envira_Gallery_Posttype_Admin {
 		?>
 		<style type="text/css">#menu-posts-envira .wp-menu-image img { width: 16px; height: 16px; }</style>
 		<?php
-
 	}
 
 	/**
@@ -163,11 +159,7 @@ class Envira_Gallery_Posttype_Admin {
 		}
 
 		return self::$instance;
-
 	}
-
-
-
 }
 
 // Load the posttype admin class.

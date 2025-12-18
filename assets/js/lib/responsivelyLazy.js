@@ -113,8 +113,6 @@ window.responsivelyLazy = (function () {
             if (optionData[1] >= containerWidth) {
                 bestSelectedOption = optionData;
                 break;
-            } else {
-                //console.log( 'bestSelectedOption = optionData - DID NOT HAPPEN' );
             }
         }
 
@@ -241,10 +239,8 @@ window.responsivelyLazy = (function () {
             myVar = setTimeout(function () {
 
                 if ( jQuery( galleryClass + ' .envira-lazy > img').exists() ) {
-                    //console.log('exists');
                     update(document.querySelectorAll(galleryClass + ' .envira-lazy > img'), false);
                 } else if ( jQuery(  galleryClass + ' img.envira-lazy').exists() ) {
-                    //console.log('exists');
                     update(document.querySelectorAll(galleryClass + ' img.envira-lazy'), true);
                 }
 
@@ -319,7 +315,6 @@ window.responsivelyLazy = (function () {
 
                 var setChanged = function () {
                     hasChange = true;
-                    //console.log('setChanged');
                     runIfHasChange();
                 };
 
@@ -359,7 +354,6 @@ window.responsivelyLazy = (function () {
                     window.addEventListener('load', run);
                     updateIntersectionObservers();
                 } else {
-                    //console.log('*********attaching scrool and load listeners');
                     window.addEventListener('scroll', setChanged);
                     window.addEventListener('load', setChanged);
                     updateParentNodesScrollListeners();
@@ -379,10 +373,8 @@ window.responsivelyLazy = (function () {
             };
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', attachEvents);
-                //console.log('loading');
             } else {
                 attachEvents();
-                //console.log('attachEvents');
             }
         };
     }
