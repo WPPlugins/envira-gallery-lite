@@ -5,7 +5,7 @@
  * @since 1.0.0
  *
  * @package Envira_Gallery
- * @author  Thomas Griffin
+ * @author  Envira Gallery Team
  */
 
 add_action( 'wp_ajax_envira_gallery_change_type', 'envira_gallery_ajax_change_type' );
@@ -407,8 +407,41 @@ function envira_gallery_ajax_save_meta() {
     $meta         = $_POST['meta'];
     $gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
 
+	$wp_kses_allowed_html = array(
+		'a'      => array(
+			'href'                => array(),
+			'target'              => array(),
+			'class'               => array(),
+			'title'               => array(),
+			'data-status'         => array(),
+			'data-envira-tooltip' => array(),
+			'data-id'             => array(),
+		),
+		'br'     => array(),
+		'img'    => array(
+			'src'   => array(),
+			'class' => array(),
+			'alt'   => array(),
+		),
+		'div'    => array(
+			'class' => array(),
+		),
+		'li'     => array(
+			'id'                              => array(),
+			'class'                           => array(),
+			'data-envira-gallery-image'       => array(),
+			'data-envira-gallery-image-model' => array(),
+		),
+		'em'     => array(),
+		'span'   => array(
+			'class' => array(),
+		),
+		'strong' => array(),
+	);
+
+
     if ( isset( $meta['title'] ) ) {
-        $gallery_data['gallery'][ $attach_id ]['title'] = trim( $meta['title'] );
+        $gallery_data['gallery'][ $attach_id ]['title'] = trim( wp_kses( $meta['title'], $wp_kses_allowed_html ) );
     }
 
     if ( isset( $meta['alt'] ) ) {
@@ -421,10 +454,6 @@ function envira_gallery_ajax_save_meta() {
 
     if ( isset( $meta['link_new_window'] ) ) {
         $gallery_data['gallery'][ $attach_id ]['link_new_window'] = trim( $meta['link_new_window'] );
-    }
-
-    if ( isset( $meta['caption'] ) ) {
-        $gallery_data['gallery'][ $attach_id ]['caption'] = trim( $meta['caption'] );
     }
 
     // Allow filtering of meta before saving.
@@ -914,13 +943,13 @@ function envira_gallery_move_media() {
     $image_ids          = $_POST['image_ids'];
 
     if ( ! $from_gallery_id ) {
-        wp_send_json_error( __( 'The From Gallery ID has not been specified.', 'envira-gallery' ) );
+        wp_send_json_error( __( 'The From Gallery ID has not been specified.', 'envira-gallery-lite' ) );
     }
     if ( ! $to_gallery_id ) {
-        wp_send_json_error( __( 'The From Gallery ID has not been specified.', 'envira-gallery' ) );
+        wp_send_json_error( __( 'The From Gallery ID has not been specified.', 'envira-gallery-lite' ) );
     }
     if ( count( $image_ids ) == 0 ) {
-        wp_send_json_error( __( 'No images were selected to be moved between Galleries.', 'envira-gallery' ) );
+        wp_send_json_error( __( 'No images were selected to be moved between Galleries.', 'envira-gallery-lite' ) );
     }
 
     // Get from and to Galleries

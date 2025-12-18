@@ -5,7 +5,7 @@
  * @since 1.0.0
  *
  * @package Envira_Gallery
- * @author  Thomas Griffin
+ * @author  Envira Gallery Team
  */
 class Envira_Gallery_Posttype {
 
@@ -42,24 +42,24 @@ class Envira_Gallery_Posttype {
      * @since 1.0.0
      */
     public function __construct() {
-    
+
         // Load the base class object.
         $this->base = Envira_Gallery_Lite::get_instance();
 
         // Build the labels for the post type.
         $labels =  array(
-            'name'               => __( 'Envira Galleries', 'envira-gallery' ),
-            'singular_name'      => __( 'Envira Gallery', 'envira-gallery' ),
-            'add_new'            => __( 'Add New', 'envira-gallery' ),
-            'add_new_item'       => __( 'Add New Envira Gallery', 'envira-gallery' ),
-            'edit_item'          => __( 'Edit Envira Gallery', 'envira-gallery' ),
-            'new_item'           => __( 'New Envira Gallery', 'envira-gallery' ),
-            'view_item'          => __( 'View Envira Gallery', 'envira-gallery' ),
-            'search_items'       => __( 'Search Envira Galleries', 'envira-gallery' ),
-            'not_found'          => __( 'No Envira galleries found.', 'envira-gallery' ),
-            'not_found_in_trash' => __( 'No Envira galleries found in trash.', 'envira-gallery' ),
+            'name'               => __( 'Galleries', 'envira-gallery-lite' ),
+            'singular_name'      => __( 'Gallery', 'envira-gallery-lite' ),
+            'add_new'            => __( 'Add New', 'envira-gallery-lite' ),
+            'add_new_item'       => __( 'Add New Gallery', 'envira-gallery-lite' ),
+            'edit_item'          => __( 'Edit Gallery', 'envira-gallery-lite' ),
+            'new_item'           => __( 'New Gallery', 'envira-gallery-lite' ),
+            'view_item'          => __( 'View Gallery', 'envira-gallery-lite' ),
+            'search_items'       => __( 'Search Galleries', 'envira-gallery-lite' ),
+            'not_found'          => __( 'No galleries found.', 'envira-gallery-lite' ),
+            'not_found_in_trash' => __( 'No galleries found in trash.', 'envira-gallery-lite' ),
             'parent_item_colon'  => '',
-            'menu_name'          => __( 'Envira Gallery', 'envira-gallery' ),
+            'menu_name'          => __( 'Envira Gallery', 'envira-gallery-lite' ),
         );
         $labels = apply_filters( 'envira_gallery_post_type_labels', $labels );
 
@@ -67,12 +67,14 @@ class Envira_Gallery_Posttype {
         $args = array(
             'labels'              => $labels,
             'public'              => false,
-            'exclude_from_search' => false,
+            'exclude_from_search' => true,
             'show_ui'             => true,
             'show_in_menu'        => true,
             'show_in_admin_bar'   => true,
             'rewrite'             => false,
-            'query_var'           => false,
+			'query_var'           => false,
+			'show_in_rest'        => true,
+			'rest_base'           => 'envira-gallery',
             'menu_position'       => apply_filters( 'envira_gallery_post_type_menu_position', 247 ),
             'menu_icon'           => plugins_url( 'assets/css/images/menu-icon@2x.png', $this->base->file ),
             'supports'            => array( 'title' ),
@@ -84,7 +86,34 @@ class Envira_Gallery_Posttype {
         // Register the post type with WordPress.
         register_post_type( 'envira', $args );
 
+        // Change the names of items in the CPT menu.
+        add_filter( '_admin_menu', array( $this, 'custom_menu_order' ) );
+
     }
+
+
+    /**
+     * Allows us to rename 'Envira Galleries' to 'Galleries' without creating a submenu or fancy CSS tricks.
+     *
+     * @since 1.0.0
+     *
+     */
+	function custom_menu_order( ){
+
+        global $submenu;
+
+        foreach ( $submenu as $item => $item_submenu ) {
+            if ( 'edit.php?post_type=envira' !== $item ) {
+                continue;
+            }
+            foreach ( $item_submenu as $index => $item_submenu_info ) {
+                if ( $item_submenu_info[0] == 'Envira Galleries' || $item_submenu_info[0] == 'Envira Gallery' ) {
+                    $submenu[ $item][ $index ][0] = 'All Galleries';
+                }
+            }
+        }
+    }
+
 
     /**
      * Returns the singleton instance of the class.

@@ -7,10 +7,8 @@
 
 if ( typeof envira_lazy_load !== 'undefined' && envira_lazy_load == 'true' ) {
 
+window.responsivelyLazy = (function () {
 
-
-var responsivelyLazy = (function () {
-    
     var hasWebPSupport = false;
     var windowWidth = null;
     var windowHeight = null;
@@ -19,9 +17,6 @@ var responsivelyLazy = (function () {
     var hasIntersectionObserverSupport = typeof IntersectionObserver !== 'undefined';
 
     var isVisible = function (element) {
-
-        // //console.log ('windowWidth: ' + windowWidth);
-        // //console.log ('windowHeight: ' + windowHeight);
 
         if (windowWidth === null) {
 
@@ -33,34 +28,19 @@ var responsivelyLazy = (function () {
             }
         }
 
-        //console.log ('checking to see if element is isVisible');
-        // //console.log (element);
-
         var rect = element.getBoundingClientRect();
 
         var elementTop = rect.top;
         var elementLeft = rect.left;
         var elementWidth = rect.width;
         var elementHeight = rect.height;
-        // //console.log ('elementTop: ' + elementTop);
-        // //console.log ('elementLeft: ' + elementLeft);
-        // //console.log ('elementWidth: ' + elementWidth);
-        // //console.log ('elementHeight: ' + elementHeight);
         var test = elementTop < windowHeight && elementTop + elementHeight > 0 && elementLeft < windowWidth && elementLeft + elementWidth > 0;
-        // //console.log ('test');
-        // //console.log (test);
-        
-        if ( test === false ) { 
-            // //console.log (element);
-            // //console.log ('windowWidth: ' + windowWidth);
-            // //console.log ('windowHeight: ' + windowHeight);
-            // //console.log ('elementTop: ' + elementTop);
-            // //console.log ('elementLeft: ' + elementLeft);
-            // //console.log ('elementWidth: ' + elementWidth);
-            // //console.log ('elementHeight: ' + elementHeight);
+
+        if ( test === false ) {
+
         }
         return test;
-    
+
 
     };
 
@@ -68,7 +48,6 @@ var responsivelyLazy = (function () {
 
     var updateElement = function (container, element) {
         var options = element.getAttribute('data-envira-srcset');
-        // console.log ('options (what data-envira-srcset says): ' + options);
         if (options !== null) {
             options = options.trim();
             if (options.length > 0) {
@@ -132,7 +111,6 @@ var responsivelyLazy = (function () {
         for (var j = 0; j < optionsCount; j++) {
             var optionData = options[j];
             if (optionData[1] >= containerWidth) {
-                //console.log( 'bestSelectedOption = ' + optionData );
                 bestSelectedOption = optionData;
                 break;
             } else {
@@ -148,10 +126,6 @@ var responsivelyLazy = (function () {
             container.lastSetOption = ['', 0];
         }
         if (container.lastSetOption[1] < bestSelectedOption[1]) {
-            //console.log ('listing all bestSelectedOptions');
-            //console.log ( bestSelectedOption );
-            //console.log ('listing all container.lastSetOption');
-            //console.log ( container.lastSetOption );
             var fireEvent = container.lastSetOption[1] === 0;
             var url = bestSelectedOption[0];
             var image = new Image();
@@ -171,46 +145,49 @@ var responsivelyLazy = (function () {
 
             image.onload = function () {
 
-               
-               /* console.info("Image loaded !"); */
+				if ( container.getAttribute( 'class' ) == 'envira-lazy' && jQuery( container ).not( "img" ) ) {
+					// this is a legacy layout
+					var the_image     = container.firstElementChild;
+					var the_container = container;
+					var image_id      = the_image.id;
+					var image_src     = the_image.src;
+					var gallery_id    = jQuery( the_image ).data( 'envira-gallery-id' );
+					var item_id       = jQuery( container ).data( 'envira-item-id' );
+					var naturalWidth  = this.naturalWidth;
+					var naturalHeight = this.naturalHeight;
+				} else {
+					// we are going with the automatic
+					var the_image     = image;
+					var the_container = container;
+					var image_id      = container.id;
+					var image_src     = container.src;
+					var gallery_id    = jQuery( container ).data( 'envira-gallery-id' );
+					var item_id       = jQuery( container ).data( 'envira-item-id' );
+					var naturalWidth  = this.naturalWidth;
+					var naturalHeight = this.naturalHeight;
 
-                if ( container.getAttribute('class') == 'envira-lazy' ) {
-                    // this is a legacy layout
-                    var the_image = container.firstElementChild;
-                    var the_container = container;
-                    var image_id = the_image.id;
-                    var image_src = the_image.src;
-                    var gallery_id = jQuery(the_image).data('envira-gallery-id');
-                    var naturalWidth = this.naturalWidth;
-                    var naturalHeight = this.naturalHeight;
-                } else {
-                    // we are going with the automatic
-                    var the_image = image;
-                    var the_container = container;
-                    var image_id = container.id;
-                    var image_src = container.src;
-                    var gallery_id = jQuery(the_image).data('envira-gallery-id');
-                    var naturalWidth = this.naturalWidth;
-                    var naturalHeight = this.naturalHeight;
-                }
+				}
 
-                /* type check */
+				/* type check */
 
-                if ( gallery_id === undefined || gallery_id === null ) {
-                    gallery_id = 0;
-                }
+				if ( gallery_id === undefined || gallery_id === null ) {
+					gallery_id = 0;
+				}
 
-                jQuery( document ).trigger( {
-                    type:           'envira_image_lazy_load_complete',
-                    container:      the_container,
-                    image_src:      image_src,
-                    image_id:       image_id,
-                    gallery_id:     gallery_id,
-                    naturalWidth:   naturalWidth,
-                    naturalHeight:  naturalHeight,
-                } );
+				jQuery( document ).trigger(
+					{
+						type:           'envira_image_lazy_load_complete',
+						container:      the_container,
+						image_src:      image_src,
+						image_id:       image_id,
+						item_id:        item_id,
+						gallery_id:     gallery_id,
+						naturalWidth:   naturalWidth,
+						naturalHeight:  naturalHeight,
+					}
+				);
 
-            }
+			}
             image.onerror = function () {
                /* console.error("Cannot load image"); */
                //do something else...
@@ -228,13 +205,10 @@ var responsivelyLazy = (function () {
 
         windowWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
         windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-
-        //console.log('updateWindowSize');
     };
 
     var setGalleryClass = function ( theClass ) {
         galleryClass = theClass;
-        // alert ('setting - ' + galleryClass);
     }
 
     var run = function ( galleryClass ) {
@@ -244,22 +218,11 @@ var responsivelyLazy = (function () {
         }
 
         var update = function (elements, unknownHeight) {
-            // //console.log ('elements'); alert('elements');
-            // //console.log (elements);
-            // //console.log ('unknownHeight');
-            // //console.log (unknownHeight);
             var elementsCount = elements.length;
             for (var i = 0; i < elementsCount; i++) {
                 var element = elements[i];
                 var container = unknownHeight ? element : element.parentNode;
-                // //console.log( isVisible(container) );
-                // //console.log( (container) );
-                // //console.log( (elements[i]) );
                 if ( isVisible(container) === true ) {
-                    // console.log('updating element');
-                    // console.log(element);
-                    // console.log('container')
-                    // console.log(container
                     updateElement(container, element);
                 }
             }
@@ -269,9 +232,6 @@ var responsivelyLazy = (function () {
                 return;
             }
 
-            // console.log(envira_lazy_load_delay); 
-            // console.log(envira_lazy_load_initial); 
-
             if ( envira_lazy_load_delay === 'undefined' || envira_lazy_load_initial === false || envira_lazy_load_initial === 'undefined' ) {
                 /* if we can't locate these vars, at least define the delay - there is no delay, super fast */
                 envira_lazy_load_delay = 0;
@@ -279,8 +239,7 @@ var responsivelyLazy = (function () {
 
 
             myVar = setTimeout(function () {
-                // console.log('fired');
-                
+
                 if ( jQuery( galleryClass + ' .envira-lazy > img').exists() ) {
                     //console.log('exists');
                     update(document.querySelectorAll(galleryClass + ' .envira-lazy > img'), false);
@@ -292,9 +251,9 @@ var responsivelyLazy = (function () {
                 envira_lazy_load_initial == true; // ok, we did the initial load so now delay can happen
 
             }, envira_lazy_load_delay);
-            
 
-            
+
+
 
         }
         //update(document.querySelectorAll('img.envira-lazy'), true);
@@ -345,12 +304,10 @@ var responsivelyLazy = (function () {
 
                 var requestAnimationFrameFunction = window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || function (callback) {
                     window.setTimeout(callback, 1000 / 60);
-                    //console.log ('requestAnimationFrameFunction');
                 };
 
                 var hasChange = true;
                 var runIfHasChange = function () {
-                    // //console.log (justifiedReady);
                     if ( hasChange ) {
                         hasChange = false;
                         // run();
@@ -367,7 +324,6 @@ var responsivelyLazy = (function () {
                 };
 
                 var updateParentNodesScrollListeners = function () {
-                    //console.log('scroll listen');
                     var elements = document.querySelectorAll('.envira-lazy');
                     var elementsCount = elements.length;
                     for (var i = 0; i < elementsCount; i++) {
@@ -381,8 +337,6 @@ var responsivelyLazy = (function () {
                         }
                     }
                 };
-
-                //runIfHasChange();
 
             }
 

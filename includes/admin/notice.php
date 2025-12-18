@@ -8,7 +8,7 @@
  * @since 1.3.5
  *
  * @package Envira_Gallery
- * @author  Tim Carr
+ * @author  Envira Team
  */
 class Envira_Gallery_Notice_Admin {
 
@@ -164,7 +164,7 @@ class Envira_Gallery_Notice_Admin {
                 ?>
                 <button type="button" class="notice-dismiss">
                     <span class="screen-reader-text">
-                        <?php _e( 'Dismiss this notice', 'envira-gallery' ); ?>
+                        <?php _e( 'Dismiss this notice', 'envira-gallery-lite' ); ?>
                     </span>
                 </button>
                 <?php

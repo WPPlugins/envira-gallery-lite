@@ -24,9 +24,12 @@
           if ($imgCaption === null) {
 
             var caption = $image.data('envira-caption');
-            caption = caption.replace('<', '&lt;');
+            if ( caption !== undefined && typeof caption === 'string' ) {
+                caption = caption.replace('<', '&lt;');
+            }
 
             if (this.isValidCaption(caption)) { // Create only we found something
+              caption = $('<textarea />').html(caption).text();
               $imgCaption = $('<div class="caption">' + caption + '</div>');
               $entry.append($imgCaption);
               $entry.data('jg.createdCaption', true);

@@ -5,7 +5,7 @@
  * @since 1.0.0
  *
  * @package Envira_Gallery
- * @author  Thomas Griffin
+ * @author  Envira Gallery Team
  */
 class Envira_Gallery_Editor {
 
@@ -56,7 +56,7 @@ class Envira_Gallery_Editor {
         $this->base = Envira_Gallery_Lite::get_instance();
 
         // Add a custom media button to the editor.
-        add_filter( 'media_buttons_context', array( $this, 'media_button' ) );
+        add_filter( 'media_buttons', array( $this, 'media_button' ) );
         add_action( 'save_post', array( $this, 'save_gallery_ids' ), 9999 );
         add_action( 'before_delete_post', array( $this, 'remove_gallery_ids' ) );
 
@@ -83,21 +83,21 @@ class Envira_Gallery_Editor {
         wp_enqueue_script( $this->base->plugin_slug . '-gallery-select-script', plugins_url( 'assets/js/min/gallery-select-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
         wp_localize_script( $this->base->plugin_slug . '-gallery-select-script', 'envira_gallery_select', array(
             'get_galleries_nonce' => wp_create_nonce( 'envira-gallery-editor-get-galleries' ),
-            'modal_title'           => __( 'Insert', 'envira-gallery' ),
-            'insert_button_label'   => __( 'Insert', 'envira-gallery' ),
+            'modal_title'           => __( 'Insert', 'envira-gallery-lite' ),
+            'insert_button_label'   => __( 'Insert', 'envira-gallery-lite' ),
         ) );
 
         // Enqueue the script that will trigger the editor button.
         wp_enqueue_script( $this->base->plugin_slug . '-editor-script', plugins_url( 'assets/js/min/editor-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
         wp_localize_script( $this->base->plugin_slug . '-gallery-select-script', 'envira_gallery_editor', array(
-            'modal_title'           => __( 'Insert', 'envira-gallery' ),
-            'insert_button_label'   => __( 'Insert', 'envira-gallery' ),
+            'modal_title'           => __( 'Insert', 'envira-gallery-lite' ),
+            'insert_button_label'   => __( 'Insert', 'envira-gallery-lite' ),
         ) );
 
         // Create the media button.
-        $button = '<a id="envira-media-modal-button" href="#" class="button envira-gallery-choose-gallery" data-action="gallery" title="' . esc_attr__( 'Add Gallery', 'envira-gallery' ) . '" >
+        $button = '<a id="envira-media-modal-button" href="#" class="button envira-gallery-choose-gallery" data-action="gallery" title="' . esc_attr__( 'Add Gallery', 'envira-gallery-lite' ) . '" >
             <span class="envira-media-icon"></span> ' .
-             __( 'Add Gallery', 'envira-gallery' ) . 
+             __( 'Add Gallery', 'envira-gallery-lite' ) . 
         '</a>';
 
         // Filter the button.

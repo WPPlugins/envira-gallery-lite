@@ -1,7 +1,7 @@
 /**
-* You'll need to use CodeKit or similar, as this file is a placeholder to combine
-* the following JS files into min/metabox-min.js:
-*/
+ * You'll need to use CodeKit or similar, as this file is a placeholder to combine
+ * the following JS files into min/metabox-min.js:
+ */
 // @codekit-append "gallery-preview.js";
 // @codekit-append "gallery-types.js";
 // @codekit-append "gallery-help.js";
@@ -13,7 +13,4 @@
 // @codekit-append "media-move.js";
 // @codekit-append "media-upload.js";
 
-jQuery( document ).ready( function( $ ) {
-
-
-} );
+jQuery(document).ready(function ($) {});
