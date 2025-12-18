@@ -74,13 +74,13 @@ class Envira_Gallery_Addons {
 		$this->base = Envira_Gallery_Lite::get_instance();
 
 		// Add custom addons submenu.
-		add_action( 'admin_menu', array( $this, 'admin_menu' ), 12 );
+		add_action( 'admin_menu', [ $this, 'admin_menu' ], 12 );
 
 		// Add callbacks for addons tabs.
-		add_action( 'envira_gallery_addons_section', array( $this, 'addons_content' ) );
+		add_action( 'envira_gallery_addons_section', [ $this, 'addons_content' ] );
 
 		// Add the addons menu item to the Plugins table.
-		add_filter( 'plugin_action_links_' . plugin_basename( $this->base->file ), array( $this, 'addons_link' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( $this->base->file ), [ $this, 'addons_link' ] );
 
 	}
 
@@ -98,13 +98,13 @@ class Envira_Gallery_Addons {
 			'<span style="color:#7cc048"> ' . __( 'Addons', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			$this->base->plugin_slug . '-addons',
-			array( $this, 'addons_page' )
+			[ $this, 'addons_page' ]
 		);
 
 		// If successful, load admin assets only on that page and check for addons refresh.
 		if ( $this->hook ) {
-			add_action( 'load-' . $this->hook, array( $this, 'maybe_refresh_addons' ) );
-			add_action( 'load-' . $this->hook, array( $this, 'addons_page_assets' ) );
+			add_action( 'load-' . $this->hook, [ $this, 'maybe_refresh_addons' ] );
+			add_action( 'load-' . $this->hook, [ $this, 'addons_page_assets' ] );
 		}
 
 	}
@@ -114,7 +114,7 @@ class Envira_Gallery_Addons {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @return null Return early if not refreshing the addons.
+	 * @return void Return early if not refreshing the addons.
 	 */
 	public function maybe_refresh_addons() {
 
@@ -137,8 +137,8 @@ class Envira_Gallery_Addons {
 	 */
 	public function addons_page_assets() {
 
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_styles' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
+		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_styles' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_scripts' ] );
 
 	}
 
@@ -149,7 +149,7 @@ class Envira_Gallery_Addons {
 	 */
 	public function enqueue_admin_styles() {
 
-		wp_register_style( $this->base->plugin_slug . '-addons-style', plugins_url( 'assets/css/addons.css', $this->base->file ), array(), $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-addons-style', plugins_url( 'assets/css/addons.css', $this->base->file ), [], $this->base->version );
 		wp_enqueue_style( $this->base->plugin_slug . '-addons-style' );
 
 		// Run a hook to load in custom styles.
@@ -165,16 +165,16 @@ class Envira_Gallery_Addons {
 	public function enqueue_admin_scripts() {
 
 		// List.js.
-		wp_register_script( $this->base->plugin_slug . '-list-script', plugins_url( 'assets/js/min/list-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-list-script', plugins_url( 'assets/js/min/list-min.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_enqueue_script( $this->base->plugin_slug . '-list-script' );
 
 		// Addons.
-		wp_register_script( $this->base->plugin_slug . '-addons-script', plugins_url( 'assets/js/addons.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-addons-script', plugins_url( 'assets/js/addons.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_enqueue_script( $this->base->plugin_slug . '-addons-script' );
 		wp_localize_script(
 			$this->base->plugin_slug . '-addons-script',
 			'envira_gallery_addons',
-			array(
+			[
 				'activate_nonce'   => wp_create_nonce( 'envira-gallery-activate' ),
 				'active'           => __( 'Status: Active', 'envira-gallery-lite' ),
 				'activate'         => __( 'Activate', 'envira-gallery-lite' ),
@@ -189,7 +189,7 @@ class Envira_Gallery_Addons {
 				'install_nonce'    => wp_create_nonce( 'envira-gallery-install' ),
 				'installing'       => __( 'Installing...', 'envira-gallery-lite' ),
 				'proceed'          => __( 'Proceed', 'envira-gallery-lite' ),
-			)
+			]
 		);
 
 		// Run a hook to load in custom scripts.
@@ -280,7 +280,7 @@ class Envira_Gallery_Addons {
 			if ( count( $addons['licensed'] ) > 0 ) {
 
 				// sort by sort order (Popular) first by default.
-				usort( $addons['licensed'], array( $this, 'sort_data_by_sort_order' ) );
+				usort( $addons['licensed'], [ $this, 'sort_data_by_sort_order' ] );
 
 				?>
 				<div id="envira-addons-area-license" class="envira-addons-area licensed" class="envira-clear">
@@ -304,7 +304,7 @@ class Envira_Gallery_Addons {
 			if ( count( $addons['unlicensed'] ) > 0 ) {
 
 				// sort by sort order (Popular) first by default.
-				usort( $addons['unlicensed'], array( $this, 'sort_data_by_sort_order' ) );
+				usort( $addons['unlicensed'], [ $this, 'sort_data_by_sort_order' ] );
 
 				?>
 				<div id="envira-addons-area-unlicensed" class="envira-addons-area unlicensed" class="envira-clear">
@@ -333,8 +333,8 @@ class Envira_Gallery_Addons {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @param   array $a    First element.
-	 * @param   array $b    First element.
+	 * @param   object $a    First element.
+	 * @param   object $b    First element.
 	 */
 	public function sort_data_by_sort_order( $a, $b ) {
 		return $b->sort_order - $a->sort_order;
@@ -367,10 +367,10 @@ class Envira_Gallery_Addons {
 		// Iterate through Addons, to build two arrays:
 		// - Addons the user is licensed to use,
 		// - Addons the user isn't licensed to use.
-		$results = array(
-			'licensed'   => array(),
-			'unlicensed' => array(),
-		);
+		$results = [
+			'licensed'   => [],
+			'unlicensed' => [],
+		];
 		foreach ( (array) $addons as $i => $addon ) {
 
 			if ( empty( $addon->sort_order ) ) {
@@ -412,7 +412,7 @@ class Envira_Gallery_Addons {
 
 		// Get Addons
 		// If the key is valid, we'll get personalised upgrade URLs for each Addon (if necessary) and plugin update information.
-		$addons = $this->perform_remote_request( 'get-addons-data-v15', array( 'tgm-updater-key' => $key ) );
+		$addons = $this->perform_remote_request( 'get-addons-data-v15', [ 'tgm-updater-key' => $key ] );
 
 		// If there was an API error, set transient for only 10 minutes.
 		if ( ! $addons ) {
@@ -494,10 +494,10 @@ class Envira_Gallery_Addons {
 			'<a href="%s">%s</a>',
 			esc_url(
 				add_query_arg(
-					array(
+					[
 						'post_type' => 'envira',
 						'page'      => 'envira-gallery-lite-addons',
-					),
+					],
 					admin_url( 'edit.php' )
 				)
 			),
@@ -641,34 +641,34 @@ class Envira_Gallery_Addons {
 	 * @param string $return_format The format for returning content from the remote URL.
 	 * @return string|bool          Json decoded response on success, false on failure.
 	 */
-	public function perform_remote_request( $action, $body = array(), $headers = array(), $return_format = 'json' ) {
+	public function perform_remote_request( $action, $body = [], $headers = [], $return_format = 'json' ) {
 
 		// Build the body of the request.
 		$body = wp_parse_args(
 			$body,
-			array(
+			[
 				'tgm-updater-action'     => $action,
 				'tgm-updater-key'        => $this->key,
 				'tgm-updater-wp-version' => get_bloginfo( 'version' ),
 				'tgm-updater-referer'    => site_url(),
-			)
+			]
 		);
 		$body = http_build_query( $body, '', '&' );
 
 		// Build the headers of the request.
 		$headers = wp_parse_args(
 			$headers,
-			array(
+			[
 				'Content-Type'   => 'application/x-www-form-urlencoded',
 				'Content-Length' => strlen( $body ),
-			)
+			]
 		);
 
 		// Setup variable for wp_remote_post.
-		$post = array(
+		$post = [
 			'headers' => $headers,
 			'body'    => $body,
-		);
+		];
 
 		// Perform the query and retrieve the response.
 		$response      = wp_remote_post( 'https://enviragallery.com', $post );

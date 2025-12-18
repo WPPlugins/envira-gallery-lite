@@ -28,13 +28,13 @@ class Envira_Welcome {
 	 *
 	 * @var array
 	 */
-	public $pages = array(
+	public $pages = [
 		'envira-gallery-lite-get-started',
 		'envira-gallery-lite-welcome',
 		'envira-gallery-lite-partners',
 		'envira-gallery-lite-upgrade',
 		'envira-gallery-lite-litevspro',
-	);
+	];
 
 	/**
 	 * Holds the submenu pagehook.
@@ -66,19 +66,19 @@ class Envira_Welcome {
 		}
 
 		// Add custom addons submenu.
-		add_action( 'admin_menu', array( $this, 'admin_menu' ), 15 );
+		add_action( 'admin_menu', [ $this, 'admin_menu' ], 15 );
 
 		// Add custom CSS class to body.
-		add_filter( 'admin_body_class', array( $this, 'admin_welcome_css' ), 15 );
+		add_filter( 'admin_body_class', [ $this, 'admin_welcome_css' ], 15 );
 
 		// Add scripts and styles.
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_styles' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
+		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_styles' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_scripts' ] );
 
-		add_action( 'admin_head', array( $this, 'envira_menu_styles' ) );
+		add_action( 'admin_head', [ $this, 'envira_menu_styles' ] );
 
 		// Misc.
-		add_action( 'admin_print_scripts', array( $this, 'disable_admin_notices' ) );
+		add_action( 'admin_print_scripts', [ $this, 'disable_admin_notices' ] );
 
 	}
 
@@ -86,8 +86,8 @@ class Envira_Welcome {
 	 * Add custom CSS to admin body tag.
 	 *
 	 * @since 1.8.1
-	 * @param array $classes CSS Classes.
-	 * @return array
+	 * @param string $classes CSS Classes.
+	 * @return string
 	 */
 	public function admin_welcome_css( $classes ) {
 
@@ -109,12 +109,12 @@ class Envira_Welcome {
 	public function enqueue_admin_scripts() {
 		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'envira' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $this->pages ) ) { // @codingStandardsIgnoreLine
 
-			wp_register_script( ENVIRA_SLUG . '-welcome-script', plugins_url( 'assets/js/welcome.js', ENVIRA_FILE ), array( 'jquery' ), ENVIRA_VERSION, true );
+			wp_register_script( ENVIRA_SLUG . '-welcome-script', plugins_url( 'assets/js/welcome.js', ENVIRA_FILE ), [ 'jquery' ], ENVIRA_VERSION, true );
 			wp_enqueue_script( ENVIRA_SLUG . '-welcome-script' );
 			wp_localize_script(
 				ENVIRA_SLUG . '-welcome-script',
 				'envira_gallery_welcome',
-				array(
+				[
 					'activate_nonce'   => wp_create_nonce( 'envira-gallery-activate-partner' ),
 					'active'           => __( 'Status: Active', 'envira-gallery-lite' ),
 					'activate'         => __( 'Activate', 'envira-gallery-lite' ),
@@ -129,7 +129,7 @@ class Envira_Welcome {
 					'install_nonce'    => wp_create_nonce( 'envira-gallery-install-partner' ),
 					'installing'       => __( 'Installing...', 'envira-gallery-lite' ),
 					'proceed'          => __( 'Proceed', 'envira-gallery-lite' ),
-				)
+				]
 			);
 		}
 	}
@@ -143,7 +143,7 @@ class Envira_Welcome {
 
 		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'envira' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $this->pages ) ) { // @codingStandardsIgnoreLine
 
-			wp_register_style( ENVIRA_SLUG . '-welcome-style', plugins_url( 'assets/css/welcome.css', ENVIRA_FILE ), array(), ENVIRA_VERSION );
+			wp_register_style( ENVIRA_SLUG . '-welcome-style', plugins_url( 'assets/css/welcome.css', ENVIRA_FILE ), [], ENVIRA_VERSION );
 			wp_enqueue_style( ENVIRA_SLUG . '-welcome-style' );
 
 		}
@@ -217,53 +217,53 @@ class Envira_Welcome {
 	 */
 	public function get_partners() {
 
-		$partners = array(
-			'shortpixel'            => array(
+		$partners = [
+			'shortpixel'            => [
 				'name'        => 'ShortPixel Image Optimizer',
 				'description' => 'Speed up your website & boost your SEO by compressing old & new images and PDFs. AVIF & WebP convert and optimize support.',
 				'icon'        => plugins_url( 'assets/images/partners/shortpixel.png', ENVIRA_FILE ),
 				'url'         => 'https://downloads.wordpress.org/plugin/shortpixel-image-optimiser.zip',
 				'basename'    => 'shortpixel-image-optimiser/wp-shortpixel.php',
-			),
-			'soliloquy'             => array(
+			],
+			'soliloquy'             => [
 				'name'        => 'Slider by Soliloquy – Responsive Image Slider for WordPress',
 				'description' => 'The best WordPress slider plugin. Drag & Drop responsive slider builder that helps you create a beautiful image slideshows with just a few clicks.',
 				'icon'        => plugins_url( 'assets/images/partners/soliloquy.png', ENVIRA_FILE ),
 				'url'         => 'https://downloads.wordpress.org/plugin/soliloquy-lite.zip',
 				'basename'    => 'soliloquy-lite/soliloquy-lite.php',
-			),
-			'envira-gallery-lite'   => array(
+			],
+			'envira-gallery-lite'   => [
 				'name'        => 'PDF Embedder',
 				'description' => 'Embed PDF files directly into your posts and pages, with intelligent responsive resizing, and no third-party services or iframes.',
 				'icon'        => plugins_url( 'assets/images/partners/pdf-embedder.png', ENVIRA_FILE ),
 				'url'         => 'https://downloads.wordpress.org/plugin/pdf-embedder.zip',
 				'basename'    => 'pdf-embedder/pdf_embedder.php',
-			),
-			'google_drive_embedder' => array(
+			],
+			'google_drive_embedder' => [
 				'name'        => 'Google Drive Embedder',
 				'description' => 'Browse for Google Drive documents and embed directly in your posts/pages. This WordPress plugin extends the Google Apps Login plugin so no extra user …',
 				'icon'        => plugins_url( 'assets/images/partners/google-drive.png', ENVIRA_FILE ),
 				'url'         => 'https://downloads.wordpress.org/plugin/google-drive-embedder.zip',
 				'basename'    => 'google-drive-embedder/google_drive_embedder.php',
-			),
-			'google_apps_login'     => array(
+			],
+			'google_apps_login'     => [
 				'name'        => 'Google Apps Login',
 				'description' => 'Simple secure login and user management through your Google Workspace for WordPress (uses secure OAuth2, and MFA if enabled)',
 				'icon'        => plugins_url( 'assets/images/partners/google-apps.png', ENVIRA_FILE ),
 				'url'         => 'https://downloads.wordpress.org/plugin/google-apps-login.zip',
 				'basename'    => 'google-apps-login/google_apps_login.php',
 
-			),
-			'all_in_one'            => array(
+			],
+			'all_in_one'            => [
 				'name'        => 'All-In-One Intranet',
 				'description' => 'Instantly turn your WordPress installation into a private corporate intranet',
 				'icon'        => plugins_url( 'assets/images/partners/allinone.png', ENVIRA_FILE ),
 				'url'         => 'https://downloads.wordpress.org/plugin/all-in-one-intranet.zip',
 				'basename'    => 'all-in-one-intranet/basic_all_in_one_intranet.php',
 
-			),
+			],
 
-		);
+		];
 		return $partners;
 	}
 
@@ -281,7 +281,7 @@ class Envira_Welcome {
 			'<span style="color:#FFA500"> ' . __( 'Get Started', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			ENVIRA_SLUG . '-get-started',
-			array( $this, 'help_page' )
+			[ $this, 'help_page' ]
 		);
 
 		add_submenu_page(
@@ -290,7 +290,7 @@ class Envira_Welcome {
 			'<span style="color:#FFA500"> ' . __( 'Upgrade Envira Gallery', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			ENVIRA_SLUG . '-upgrade',
-			array( $this, 'upgrade_page' )
+			[ $this, 'upgrade_page' ]
 		);
 
 		add_submenu_page(
@@ -299,7 +299,7 @@ class Envira_Welcome {
 			'<span style="color:#FFA500"> ' . __( 'Lite vs Pro', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			ENVIRA_SLUG . '-litevspro',
-			array( $this, 'lite_vs_pro_page' )
+			[ $this, 'lite_vs_pro_page' ]
 		);
 
 		add_submenu_page(
@@ -308,7 +308,7 @@ class Envira_Welcome {
 			'<span style="color:#FFA500"> ' . __( 'Welcome', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			ENVIRA_SLUG . '-welcome',
-			array( $this, 'welcome_page' )
+			[ $this, 'welcome_page' ]
 		);
 
 		add_submenu_page(
@@ -317,7 +317,7 @@ class Envira_Welcome {
 			'<span style="color:#FFA500"> ' . __( 'Partners', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			ENVIRA_SLUG . '-partners',
-			array( $this, 'partners_page' )
+			[ $this, 'partners_page' ]
 		);
 
 	}
@@ -371,10 +371,10 @@ class Envira_Welcome {
 				echo esc_url(
 					admin_url(
 						add_query_arg(
-							array(
+							[
 								'post_type' => 'envira',
 								'page'      => 'envira-gallery-lite-welcome',
-							),
+							],
 							'edit.php'
 						)
 					)
@@ -392,10 +392,10 @@ class Envira_Welcome {
 				echo esc_url(
 					admin_url(
 						add_query_arg(
-							array(
+							[
 								'post_type' => 'envira',
 								'page'      => 'envira-gallery-lite-get-started',
-							),
+							],
 							'edit.php'
 						)
 					)
@@ -413,10 +413,10 @@ class Envira_Welcome {
 				echo esc_url(
 					admin_url(
 						add_query_arg(
-							array(
+							[
 								'post_type' => 'envira',
 								'page'      => 'envira-gallery-lite-litevspro',
-							),
+							],
 							'edit.php'
 						)
 					)
@@ -434,10 +434,10 @@ class Envira_Welcome {
 				echo esc_url(
 					admin_url(
 						add_query_arg(
-							array(
+							[
 								'post_type' => 'envira',
 								'page'      => 'envira-gallery-lite-upgrade',
-							),
+							],
 							'edit.php'
 						)
 					)
@@ -455,10 +455,10 @@ class Envira_Welcome {
 				echo esc_url(
 					admin_url(
 						add_query_arg(
-							array(
+							[
 								'post_type' => 'envira',
 								'page'      => 'envira-gallery-lite-partners',
-							),
+							],
 							'edit.php'
 						)
 					)
@@ -494,7 +494,7 @@ class Envira_Welcome {
 						?>
 					</h2>
 
-					<h4 class="headline-subtitle"><?php esc_html_e( 'Envira Gallery is the most beginner-friendly drag &amp; drop WordPress gallery plugin.', 'envira-gallery-lite' ); ?></h2>
+					<h4 class="headline-subtitle"><?php esc_html_e( 'Envira Gallery is the most beginner-friendly drag &amp; drop WordPress gallery plugin.', 'envira-gallery-lite' ); ?></h4>
 				</div>
 						<div class="wraps about-wsrap">
 
@@ -907,7 +907,7 @@ class Envira_Welcome {
 						<strong>Lite</strong> vs <strong>Pro</strong>
 					</h2>
 
-					<h4 class="headline-subtitle">Get the most out of Envira by upgrading to Pro and unlocking all of the powerful features.</h2>
+					<h4 class="headline-subtitle">Get the most out of Envira by upgrading to Pro and unlocking all the powerful features.</h4>
 				</div>
 
 				<div class="envira-admin-litevspro-section no-bottom envira-admin-litevspro-section-table">

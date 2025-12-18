@@ -59,41 +59,41 @@ class Envira_Gallery_Metaboxes {
 
 		// Output a notice if missing cropping extensions because Envira needs them.
 		if ( ! $this->has_gd_extension() && ! $this->has_imagick_extension() ) {
-			add_action( 'admin_notices', array( $this, 'notice_missing_extensions' ) );
+			add_action( 'admin_notices', [ $this, 'notice_missing_extensions' ] );
 		}
 
 		// Scripts and styles.
-		add_action( 'admin_enqueue_scripts', array( $this, 'styles' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'scripts' ) );
+		add_action( 'admin_enqueue_scripts', [ $this, 'styles' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'scripts' ] );
 
 		// Conflict resolvers and plugin busters.
-		add_action( 'admin_enqueue_scripts', array( $this, 'fix_plugin_js_conflicts' ), 100 );
-		add_action( 'wp_print_scripts', array( $this, 'fix_plugin_js_conflicts' ), 100 );
+		add_action( 'admin_enqueue_scripts', [ $this, 'fix_plugin_js_conflicts' ], 100 );
+		add_action( 'wp_print_scripts', [ $this, 'fix_plugin_js_conflicts' ], 100 );
 
 		// Metaboxes.
-		add_action( 'add_meta_boxes_envira', array( $this, 'add_meta_boxes' ), 1 );
+		add_action( 'add_meta_boxes_envira', [ $this, 'add_meta_boxes' ], 1 );
 
 		// Add the envira-gallery class to the form, so our styles can be applied.
-		add_action( 'post_edit_form_tag', array( $this, 'add_form_class' ) );
+		add_action( 'post_edit_form_tag', [ $this, 'add_form_class' ] );
 
 		// Modals.
-		add_filter( 'media_view_strings', array( $this, 'media_view_strings' ) );
+		add_filter( 'media_view_strings', [ $this, 'media_view_strings' ] );
 
 		// Load all tabs.
-		add_action( 'envira_gallery_tab_images', array( $this, 'images_tab' ) );
-		add_action( 'envira_gallery_tab_config', array( $this, 'config_tab' ) );
-		add_action( 'envira_gallery_tab_lightbox', array( $this, 'lightbox_tab' ) );
-		add_action( 'envira_gallery_tab_misc', array( $this, 'misc_tab' ) );
+		add_action( 'envira_gallery_tab_images', [ $this, 'images_tab' ] );
+		add_action( 'envira_gallery_tab_config', [ $this, 'config_tab' ] );
+		add_action( 'envira_gallery_tab_lightbox', [ $this, 'lightbox_tab' ] );
+		add_action( 'envira_gallery_tab_misc', [ $this, 'misc_tab' ] );
 
-		add_filter( 'envira_gallery_tab_nav', array( $this, 'lite_tabs' ) );
-		add_action( 'envira_gallery_tab_mobile', array( $this, 'lite_mobile_tab' ) );
-		add_action( 'envira_gallery_tab_videos', array( $this, 'lite_videos_tab' ) );
-		add_action( 'envira_gallery_tab_social', array( $this, 'lite_social_tab' ) );
-		add_action( 'envira_gallery_tab_tags', array( $this, 'lite_tags_tab' ) );
-		add_action( 'envira_gallery_tab_pagination', array( $this, 'lite_pagination_tab' ) );
+		add_filter( 'envira_gallery_tab_nav', [ $this, 'lite_tabs' ] );
+		add_action( 'envira_gallery_tab_mobile', [ $this, 'lite_mobile_tab' ] );
+		add_action( 'envira_gallery_tab_videos', [ $this, 'lite_videos_tab' ] );
+		add_action( 'envira_gallery_tab_social', [ $this, 'lite_social_tab' ] );
+		add_action( 'envira_gallery_tab_tags', [ $this, 'lite_tags_tab' ] );
+		add_action( 'envira_gallery_tab_pagination', [ $this, 'lite_pagination_tab' ] );
 
 		// Save Gallery.
-		add_action( 'save_post', array( $this, 'save_meta_boxes' ), 10, 2 );
+		add_action( 'save_post', [ $this, 'save_meta_boxes' ], 10, 2 );
 
 	}
 
@@ -200,7 +200,7 @@ class Envira_Gallery_Metaboxes {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @return null Return early if not on the proper screen.
+	 * @return void Return early if not on the proper screen.
 	 */
 	public function styles() {
 
@@ -218,7 +218,7 @@ class Envira_Gallery_Metaboxes {
 		}
 
 		// Load necessary metabox styles.
-		wp_register_style( $this->base->plugin_slug . '-metabox-style', plugins_url( 'assets/css/metabox.css', $this->base->file ), array(), $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-metabox-style', plugins_url( 'assets/css/metabox.css', $this->base->file ), [], $this->base->version );
 		wp_enqueue_style( $this->base->plugin_slug . '-metabox-style' );
 
 		// Fire a hook to load in custom metabox styles.
@@ -235,7 +235,7 @@ class Envira_Gallery_Metaboxes {
 	 * @global object $post The current post object.
 	 * @param string $hook  Screen hook.
 	 *
-	 * @return null         Return early if not on the proper screen.
+	 * @return void         Return early if not on the proper screen.
 	 */
 	public function scripts( $hook ) {
 
@@ -262,39 +262,39 @@ class Envira_Gallery_Metaboxes {
 
 		// Image Uploader.
 		wp_enqueue_media(
-			array(
+			[
 				'post' => $post_id,
-			)
+			]
 		);
-		add_filter( 'plupload_init', array( $this, 'plupload_init' ) );
+		add_filter( 'plupload_init', [ $this, 'plupload_init' ] );
 
 		// Tabs.
-		wp_register_script( $this->base->plugin_slug . '-tabs-script', plugins_url( 'assets/js/min/tabs-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-tabs-script', plugins_url( 'assets/js/min/tabs-min.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_enqueue_script( $this->base->plugin_slug . '-tabs-script' );
 
 		// Conditional Fields.
-		wp_register_script( $this->base->plugin_slug . '-conditional-fields-script', plugins_url( 'assets/js/min/conditional-fields-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-conditional-fields-script', plugins_url( 'assets/js/min/conditional-fields-min.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_enqueue_script( $this->base->plugin_slug . '-conditional-fields-script' );
 
 		// Gallery / Album Selection.
-		wp_enqueue_script( $this->base->plugin_slug . '-gallery-select-script', plugins_url( 'assets/js/gallery-select.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_enqueue_script( $this->base->plugin_slug . '-gallery-select-script', plugins_url( 'assets/js/gallery-select.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_localize_script(
 			$this->base->plugin_slug . '-gallery-select-script',
 			'envira_gallery_select',
-			array(
+			[
 				'get_galleries_nonce' => wp_create_nonce( 'envira-gallery-editor-get-galleries' ),
 				'modal_title'         => __( 'Insert', 'envira-gallery-lite' ),
 				'insert_button_label' => __( 'Insert', 'envira-gallery-lite' ),
-			)
+			]
 		);
 
 		// Metaboxes.
-		wp_register_script( $this->base->plugin_slug . '-metabox-script', plugins_url( 'assets/js/min/metabox-min.js', $this->base->file ), array( 'jquery', 'plupload-handlers', 'quicktags', 'jquery-ui-sortable' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-metabox-script', plugins_url( 'assets/js/min/metabox-min.js', $this->base->file ), [ 'jquery', 'plupload-handlers', 'quicktags', 'jquery-ui-sortable' ], $this->base->version, true );
 		wp_enqueue_script( $this->base->plugin_slug . '-metabox-script' );
 		wp_localize_script(
 			$this->base->plugin_slug . '-metabox-script',
 			'envira_gallery_metabox',
-			array(
+			[
 				'ajax'                           => admin_url( 'admin-ajax.php' ),
 				'change_nonce'                   => wp_create_nonce( 'envira-gallery-change-type' ),
 				'id'                             => $post_id,
@@ -318,14 +318,14 @@ class Envira_Gallery_Metaboxes {
 				'saved'                          => __( 'Saved!', 'envira-gallery-lite' ),
 				'sort'                           => wp_create_nonce( 'envira-gallery-sort' ),
 				'uploader_files_computer'        => __( 'Select Files from Your Computer', 'envira-gallery-lite' ),
-			)
+			]
 		);
 
 		// Link Search.
 		wp_enqueue_script( 'wp-link' );
 
 		// Add custom CSS for hiding specific things.
-		add_action( 'admin_head', array( $this, 'meta_box_css' ) );
+		add_action( 'admin_head', [ $this, 'meta_box_css' ] );
 
 		// Fire a hook to load custom metabox scripts.
 		do_action( 'envira_gallery_metabox_scripts' );
@@ -430,21 +430,21 @@ class Envira_Gallery_Metaboxes {
 		// Allows the user to upload images or choose an External Gallery Type.
 		// We don't display this if the Gallery is a Dynamic or Default Gallery, as these settings don't apply.
 		$type = $this->get_config( 'type', $this->get_config_default( 'type' ) );
-		if ( ! in_array( $type, array( 'defaults', 'dynamic' ), true ) ) {
-			add_meta_box( 'envira-gallery', __( 'Envira Gallery', 'envira-gallery-lite' ), array( $this, 'meta_box_gallery_callback' ), 'envira', 'normal', 'high' );
+		if ( ! in_array( $type, [ 'defaults', 'dynamic' ], true ) ) {
+			add_meta_box( 'envira-gallery', __( 'Envira Gallery', 'envira-gallery-lite' ), [ $this, 'meta_box_gallery_callback' ], 'envira', 'normal', 'high' );
 		}
 
 		// Settings Metabox.
-		add_meta_box( 'envira-gallery-settings', __( 'Envira Gallery Settings', 'envira-gallery-lite' ), array( $this, 'meta_box_callback' ), 'envira', 'normal', 'high' );
+		add_meta_box( 'envira-gallery-settings', __( 'Envira Gallery Settings', 'envira-gallery-lite' ), [ $this, 'meta_box_callback' ], 'envira', 'normal', 'high' );
 
 		// Display the Gallery Code metabox if we're editing an existing Gallery.
 		if ( 'auto-draft' !== $post->post_status ) {
-			add_meta_box( 'envira-gallery-code', __( 'Envira Gallery Code', 'envira-gallery-lite' ), array( $this, 'meta_box_gallery_code_callback' ), 'envira', 'side', 'default' );
+			add_meta_box( 'envira-gallery-code', __( 'Envira Gallery Code', 'envira-gallery-lite' ), [ $this, 'meta_box_gallery_code_callback' ], 'envira', 'side', 'default' );
 		}
 
 		// Output 'Select Files from Other Sources' button on the media uploader form.
-		add_action( 'post-plupload-upload-ui', array( $this, 'append_media_upload_form' ), 1 );
-		add_action( 'post-html-upload-ui', array( $this, 'append_media_upload_form' ), 1 );
+		add_action( 'post-plupload-upload-ui', [ $this, 'append_media_upload_form' ], 1 );
+		add_action( 'post-html-upload-ui', [ $this, 'append_media_upload_form' ], 1 );
 
 	}
 
@@ -464,15 +464,15 @@ class Envira_Gallery_Metaboxes {
 		$post_type = 'envira';
 
 		// These are the metabox IDs you want to pass over. They don't have to match exactly. preg_match will be run on them.
-		$pass_over_defaults = array( 'submitdiv', 'envira' );
+		$pass_over_defaults = [ 'submitdiv', 'envira' ];
 		$pass_over          = apply_filters( 'envira_gallery_metabox_ids', $pass_over_defaults );
 
 		// All the metabox contexts you want to check.
-		$contexts_defaults = array( 'normal', 'advanced', 'side' );
+		$contexts_defaults = [ 'normal', 'advanced', 'side' ];
 		$contexts          = apply_filters( 'envira_gallery_metabox_contexts', $contexts_defaults );
 
 		// All the priorities you want to check.
-		$priorities_defaults = array( 'high', 'core', 'default', 'low' );
+		$priorities_defaults = [ 'high', 'core', 'default', 'low' ];
 		$priorities          = apply_filters( 'envira_gallery_metabox_priorities', $priorities_defaults );
 
 		// Loop through and target each context.
@@ -534,11 +534,11 @@ class Envira_Gallery_Metaboxes {
 		// Load view.
 		$this->base->load_admin_partial(
 			'metabox-gallery-type',
-			array(
+			[
 				'post'     => $post,
 				'types'    => $this->get_envira_types( $post ),
 				'instance' => $this,
-			)
+			]
 		);
 
 	}
@@ -558,10 +558,10 @@ class Envira_Gallery_Metaboxes {
 		// Load view.
 		$this->base->load_admin_partial(
 			'metabox-gallery-settings',
-			array(
+			[
 				'post' => $post,
 				'tabs' => $this->get_envira_tab_nav(),
-			)
+			]
 		);
 
 	}
@@ -600,10 +600,10 @@ class Envira_Gallery_Metaboxes {
 		// Load view.
 		$this->base->load_admin_partial(
 			'metabox-gallery-code',
-			array(
+			[
 				'post'         => $post,
 				'gallery_data' => get_post_meta( $post->ID, '_eg_gallery_data', true ),
-			)
+			]
 		);
 
 	}
@@ -618,9 +618,9 @@ class Envira_Gallery_Metaboxes {
 	 */
 	public function get_envira_types( $post ) {
 
-		$types = array(
+		$types = [
 			'default' => __( 'Default', 'envira-gallery-lite' ),
-		);
+		];
 
 		return apply_filters( 'envira_gallery_types', $types, $post );
 
@@ -635,12 +635,12 @@ class Envira_Gallery_Metaboxes {
 	 */
 	public function get_envira_tab_nav() {
 
-		$tabs = array(
+		$tabs = [
 			'images'   => __( 'Gallery', 'envira-gallery-lite' ),
 			'config'   => __( 'Config', 'envira-gallery-lite' ),
 			'lightbox' => __( 'Lightbox', 'envira-gallery-lite' ),
 			'mobile'   => __( 'Mobile', 'envira-gallery-lite' ),
-		);
+		];
 
 		$tabs = apply_filters( 'envira_gallery_tab_nav', $tabs );
 
@@ -1200,7 +1200,7 @@ class Envira_Gallery_Metaboxes {
 						<td>
 							<?php
 
-							$classes        = $this->get_config( 'classes', $gallery_data );
+							$classes        = $this->get_config( 'classes', $this->get_config_default( 'classes' ) );
 							$classes_output = ( is_array( $classes ) ) ? ( implode( "\n", $classes ) ) : $classes;
 
 							?>
@@ -1549,7 +1549,7 @@ class Envira_Gallery_Metaboxes {
 		// Sanitize all user inputs.
 		$settings = get_post_meta( $post_id, '_eg_gallery_data', true );
 		if ( empty( $settings ) ) {
-			$settings = array();
+			$settings = [];
 		}
 
 		// Force slider ID to match Post ID. This is deliberate; if a gallery is duplicated (either using a duplication)
@@ -1607,39 +1607,39 @@ class Envira_Gallery_Metaboxes {
 
 		// If the thumbnails option is checked, crop images accordingly.
 		if ( isset( $settings['config']['thumbnails'] ) && $settings['config']['thumbnails'] ) {
-			$args = array(
+			$args = [
 				'position' => 'c',
 				'width'    => $this->get_config( 'thumbnails_width', $this->get_config_default( 'thumbnails_width' ) ),
 				'height'   => $this->get_config( 'thumbnails_height', $this->get_config_default( 'thumbnails_height' ) ),
 				'quality'  => 100,
 				'retina'   => false,
-			);
+			];
 			$args = apply_filters( 'envira_gallery_crop_image_args', $args );
 			$this->crop_thumbnails( $args, $post_id );
 		}
 
 		// If the crop option is checked, crop images accordingly.
 		if ( isset( $settings['config']['crop'] ) && $settings['config']['crop'] ) {
-			$args = array(
+			$args = [
 				'position' => 'c',
 				'width'    => $this->get_config( 'crop_width', $this->get_config_default( 'crop_width' ) ),
 				'height'   => $this->get_config( 'crop_height', $this->get_config_default( 'crop_height' ) ),
 				'quality'  => 100,
 				'retina'   => false,
-			);
+			];
 			$args = apply_filters( 'envira_gallery_crop_image_args', $args );
 			$this->crop_images( $args, $post_id );
 		}
 
 		// If the mobile option is checked, crop images accordingly.
 		if ( isset( $settings['config']['mobile'] ) && $settings['config']['mobile'] ) {
-			$args = array(
+			$args = [
 				'position' => 'c',
 				'width'    => $this->get_config( 'mobile_width', $this->get_config_default( 'mobile_width' ) ),
 				'height'   => $this->get_config( 'mobile_height', $this->get_config_default( 'mobile_height' ) ),
 				'quality'  => 100,
 				'retina'   => false,
-			);
+			];
 			$args = apply_filters( 'envira_gallery_crop_image_args', $args );
 			$this->crop_images( $args, $post_id );
 		}
@@ -1667,7 +1667,7 @@ class Envira_Gallery_Metaboxes {
 	public function get_gallery_item( $id, $item, $post_id = 0 ) {
 
 		// Get thumbnail.
-		$thumbnail = wp_get_attachment_image_src( $id, 'thumbnail' );
+		$thumbnail = wp_get_attachment_image_src( $id );
 
 		// Add id to $item for Backbone model.
 		$item['id'] = $id;
@@ -1675,7 +1675,8 @@ class Envira_Gallery_Metaboxes {
 		// Allow addons to populate the item's data - for example, tags which are stored against the attachment.
 		$item               = apply_filters( 'envira_gallery_get_gallery_item', $item, $id, $post_id );
 		$item['alt']        = str_replace( '&quot;', '\"', $item['alt'] );
-		$item['_thumbnail'] = $thumbnail[0]; // Never saved against the gallery item, just used for the thumbnail output in the Edit Gallery screen.
+		$item['_thumbnail'] = ( ! empty( $thumbnail[0] ) ) ? $thumbnail[0] : $item['src'];
+		// Never saved against the gallery item, just used for the thumbnail output in the Edit Gallery screen.
 
 		// JSON encode based on PHP version.
 		$json = version_compare( PHP_VERSION, '5.3.0' ) >= 0 ? wp_json_encode( $item, JSON_HEX_APOS ) : wp_json_encode( $item );
@@ -2136,7 +2137,7 @@ class Envira_Gallery_Metaboxes {
 	 */
 	public function get_skipped_posttypes() {
 
-		$skipped_posttypes = array( 'attachment', 'revision', 'nav_menu_item', 'soliloquy', 'soliloquyv2', 'envira_album' );
+		$skipped_posttypes = [ 'attachment', 'revision', 'nav_menu_item', 'soliloquy', 'soliloquyv2', 'envira_album' ];
 		return apply_filters( 'envira_gallery_skipped_posttypes', $skipped_posttypes );
 
 	}

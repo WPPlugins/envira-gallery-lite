@@ -69,7 +69,7 @@ class Envira_Gallery_Notice_Admin {
 		// Populate $notices.
 		$this->notices = get_option( 'envira_gallery_notices' );
 		if ( ! is_array( $this->notices ) ) {
-			$this->notices = array();
+			$this->notices = [];
 		}
 
 	}

@@ -262,6 +262,11 @@ var EnviraGalleryEditView = wp.Backbone.View.extend({
 	 * Saves the image metadata
 	 */
 	saveItem: function (event) {
+		var $error_element = jQuery('#envira-metabox-saving-error');
+		if (0 !== $error_element.length) {
+			$error_element.hide();
+		}
+
 		event.preventDefault();
 
 		// Tell the View we're loading
@@ -308,6 +313,15 @@ var EnviraGalleryEditView = wp.Backbone.View.extend({
 			error: function (error_message) {
 				// Tell wp.media we've finished, but there was an error
 				this.trigger('loaded loaded:error', error_message);
+				if (0 === $error_element.length) {
+					var saved = this.$el.find('.saved');
+					jQuery(saved).after(
+						`<span id='envira-metabox-saving-error' style='color: red'>${error_message}</span>`
+					);
+				} else {
+					$error_element.show();
+					$error_element.html(error_message);
+				}
 			}
 		});
 	},

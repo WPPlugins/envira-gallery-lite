@@ -32,10 +32,10 @@ function envira_gallery_ajax_change_type() {
 
 	// Send back the response.
 	echo wp_json_encode(
-		array(
+		[
 			'type' => $type,
 			'html' => $html,
-		)
+		]
 	);
 	die;
 
@@ -133,7 +133,7 @@ function envira_gallery_ajax_load_image() {
 	// Set post meta to show that this image is attached to one or more Envira galleries.
 	$has_gallery = get_post_meta( $id, '_eg_has_gallery', true );
 	if ( empty( $has_gallery ) ) {
-		$has_gallery = array();
+		$has_gallery = [];
 	}
 
 	$has_gallery[] = $post_id;
@@ -142,7 +142,7 @@ function envira_gallery_ajax_load_image() {
 	// Set post meta to show that this image is attached to a gallery on this page.
 	$in_gallery = get_post_meta( $post_id, '_eg_in_gallery', true );
 	if ( empty( $in_gallery ) ) {
-		$in_gallery = array();
+		$in_gallery = [];
 	}
 
 	$in_gallery[] = $id;
@@ -151,7 +151,7 @@ function envira_gallery_ajax_load_image() {
 	// Set data and order of image in gallery.
 	$gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
 	if ( empty( $gallery_data ) ) {
-		$gallery_data = array();
+		$gallery_data = [];
 	}
 
 	// If no gallery ID has been set, set it now.
@@ -192,7 +192,7 @@ function envira_gallery_ajax_insert_images() {
 	check_admin_referer( 'envira-gallery-insert-images', 'nonce' );
 
 	// Prepare variables.
-	$images = array();
+	$images = [];
 
 	if ( isset( $_POST['images'] ) ) {
 		$images = json_decode( sanitize_text_field( wp_unslash( $_POST['images'] ) ), true );
@@ -204,13 +204,13 @@ function envira_gallery_ajax_insert_images() {
 	// Grab and update any gallery data if necessary.
 	$in_gallery = get_post_meta( $post_id, '_eg_in_gallery', true );
 	if ( empty( $in_gallery ) ) {
-		$in_gallery = array();
+		$in_gallery = [];
 	}
 
 	// Set data and order of image in gallery.
 	$gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
 	if ( empty( $gallery_data ) ) {
-		$gallery_data = array();
+		$gallery_data = [];
 	}
 
 	// If no gallery ID has been set, set it now.
@@ -229,7 +229,7 @@ function envira_gallery_ajax_insert_images() {
 		// Update the attachment image post meta first.
 		$has_gallery = get_post_meta( $image['id'], '_eg_has_gallery', true );
 		if ( empty( $has_gallery ) ) {
-			$has_gallery = array();
+			$has_gallery = [];
 		}
 
 		$has_gallery[] = $post_id;
@@ -257,7 +257,7 @@ function envira_gallery_ajax_insert_images() {
 	}
 
 	// Output JSON and exit.
-	echo wp_json_encode( array( 'success' => $html ) );
+	echo wp_json_encode( [ 'success' => $html ] );
 	die;
 
 }
@@ -282,7 +282,7 @@ function envira_gallery_ajax_sort_images() {
 	// Stops config from getting lost when sorting + not clicking Publish/Update.
 	$new_order = $gallery_data;
 	unset( $new_order['gallery'] );
-	$new_order['gallery'] = array();
+	$new_order['gallery'] = [];
 
 	// Loop through the order and generate a new array based on order received.
 	foreach ( $order as $id ) {
@@ -359,7 +359,7 @@ function envira_gallery_ajax_remove_images() {
 
 	// Prepare variables.
 	$post_id      = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
-	$attach_ids   = isset( $_POST['attachment_ids'] ) ? (array) wp_unslash( $_POST['attachment_ids'] ) : array(); // @codingStandardsIgnoreLine
+	$attach_ids   = isset( $_POST['attachment_ids'] ) ? array_map( 'absint', wp_unslash( (array) $_POST['attachment_ids'] ) ) : [];
 	$gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
 	$in_gallery   = get_post_meta( $post_id, '_eg_in_gallery', true );
 
@@ -388,7 +388,7 @@ function envira_gallery_ajax_remove_images() {
 	update_post_meta( $post_id, '_eg_in_gallery', $in_gallery );
 
 	// Run hook before finishing the reponse.
-	do_action( 'envira_gallery_ajax_remove_images', $attach_id, $post_id );
+	do_action( 'envira_gallery_ajax_remove_images', $post_id );
 
 	// Flush the gallery cache.
 	Envira_Gallery_Common::get_instance()->flush_gallery_caches( $post_id );
@@ -407,45 +407,50 @@ add_action( 'wp_ajax_envira_gallery_save_meta', 'envira_gallery_ajax_save_meta' 
 function envira_gallery_ajax_save_meta() {
 
 	// Run a security check first.
-	check_admin_referer( 'envira-gallery-save-meta', 'nonce' );
+	check_ajax_referer( 'envira-gallery-save-meta', 'nonce' );
 
 	// Prepare variables.
 	$post_id      = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
 	$attach_id    = isset( $_POST['attach_id'] ) ? absint( wp_unslash( $_POST['attach_id'] ) ) : null;
-	$meta         = isset( $_POST['meta'] ) ? wp_unslash( $_POST['meta'] ) : array(); // @codingStandardsIgnoreLine
+	$meta         = isset( $_POST['meta'] ) ? array_map( 'sanitize_text_field', wp_unslash( (array) $_POST['meta'] ) ) : [];
 	$gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
 
-	$wp_kses_allowed_html = array(
-		'a'      => array(
-			'href'                => array(),
-			'target'              => array(),
-			'class'               => array(),
-			'title'               => array(),
-			'data-status'         => array(),
-			'data-envira-tooltip' => array(),
-			'data-id'             => array(),
-		),
-		'br'     => array(),
-		'img'    => array(
-			'src'   => array(),
-			'class' => array(),
-			'alt'   => array(),
-		),
-		'div'    => array(
-			'class' => array(),
-		),
-		'li'     => array(
-			'id'                              => array(),
-			'class'                           => array(),
-			'data-envira-gallery-image'       => array(),
-			'data-envira-gallery-image-model' => array(),
-		),
-		'em'     => array(),
-		'span'   => array(
-			'class' => array(),
-		),
-		'strong' => array(),
-	);
+	// Prevent invalid data from being saved.
+	if ( ! $post_id || ! $attach_id || empty( $meta['src'] ) ) {
+		wp_send_json_error( 'Unable to save' );
+	}
+
+	$wp_kses_allowed_html = [
+		'a'      => [
+			'href'                => [],
+			'target'              => [],
+			'class'               => [],
+			'title'               => [],
+			'data-status'         => [],
+			'data-envira-tooltip' => [],
+			'data-id'             => [],
+		],
+		'br'     => [],
+		'img'    => [
+			'src'   => [],
+			'class' => [],
+			'alt'   => [],
+		],
+		'div'    => [
+			'class' => [],
+		],
+		'li'     => [
+			'id'                              => [],
+			'class'                           => [],
+			'data-envira-gallery-image'       => [],
+			'data-envira-gallery-image-model' => [],
+		],
+		'em'     => [],
+		'span'   => [
+			'class' => [],
+		],
+		'strong' => [],
+	];
 
 	if ( isset( $meta['title'] ) ) {
 		$gallery_data['gallery'][ $attach_id ]['title'] = trim( wp_kses( $meta['title'], $wp_kses_allowed_html ) );
@@ -575,7 +580,7 @@ function envira_gallery_ajax_refresh() {
 
 	// If there are no gallery items, don't do anything.
 	if ( empty( $gallery_data ) || empty( $gallery_data['gallery'] ) ) {
-		echo wp_json_encode( array( 'error' => true ) );
+		echo wp_json_encode( [ 'error' => true ] );
 		die;
 	}
 
@@ -584,7 +589,7 @@ function envira_gallery_ajax_refresh() {
 		$gallery .= Envira_Gallery_Metaboxes::get_instance()->get_gallery_item( $id, $data, $post_id );
 	}
 
-	echo wp_json_encode( array( 'success' => $gallery ) );
+	echo wp_json_encode( [ 'success' => $gallery ] );
 	die;
 
 }
@@ -629,9 +634,9 @@ function envira_gallery_ajax_install_addon() {
 		// Prepare variables.
 		$method = '';
 		$url    = add_query_arg(
-			array(
+			[
 				'page' => 'envira-gallery-settings',
-			),
+			],
 			admin_url( 'admin.php' )
 		);
 		$url    = esc_url( $url );
@@ -641,7 +646,7 @@ function envira_gallery_ajax_install_addon() {
 		$creds = request_filesystem_credentials( $url, $method, false, false, null );
 		if ( false === $creds ) {
 			$form = ob_get_clean();
-			echo wp_json_encode( array( 'form' => $form ) );
+			echo wp_json_encode( [ 'form' => $form ] );
 			die;
 		}
 
@@ -650,7 +655,7 @@ function envira_gallery_ajax_install_addon() {
 			ob_start();
 			request_filesystem_credentials( $url, $method, true, false, null );
 			$form = ob_get_clean();
-			echo wp_json_encode( array( 'form' => $form ) );
+			echo wp_json_encode( [ 'form' => $form ] );
 			die;
 		}
 
@@ -667,7 +672,7 @@ function envira_gallery_ajax_install_addon() {
 		wp_cache_flush();
 		if ( $installer->plugin_info() ) {
 			$plugin_basename = $installer->plugin_info();
-			echo wp_json_encode( array( 'plugin' => $plugin_basename ) );
+			echo wp_json_encode( [ 'plugin' => $plugin_basename ] );
 			die;
 		}
 	}
@@ -694,7 +699,7 @@ function envira_gallery_ajax_activate_addon() {
 		$activate = activate_plugin( wp_unslash( $_POST['plugin'] ) );  // @codingStandardsIgnoreLine
 
 		if ( is_wp_error( $activate ) ) {
-			echo wp_json_encode( array( 'error' => $activate->get_error_message() ) );
+			echo wp_json_encode( [ 'error' => $activate->get_error_message() ] );
 			die;
 		}
 	}
@@ -744,7 +749,7 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 	if ( ! $image ) {
 		$url       = wp_get_attachment_image_src( $id, 'full' );
 		$alt_text  = get_post_meta( $id, '_wp_attachment_image_alt', true );
-		$new_image = array(
+		$new_image = [
 			'status'  => 'active',
 			'src'     => isset( $url[0] ) ? esc_url( $url[0] ) : '',
 			'title'   => get_the_title( $id ),
@@ -752,9 +757,9 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 			'alt'     => ! empty( $alt_text ) ? $alt_text : '',
 			'caption' => ! empty( $attachment->post_excerpt ) ? $attachment->post_excerpt : '',
 			'thumb'   => '',
-		);
+		];
 	} else {
-		$new_image = array(
+		$new_image = [
 			'status'  => 'active',
 			'src'     => ( isset( $image['src'] ) ? $image['src'] : $image['url'] ),
 			'title'   => $image['title'],
@@ -762,7 +767,7 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 			'alt'     => $image['alt'],
 			'caption' => $image['caption'],
 			'thumb'   => '',
-		);
+		];
 	}
 
 	// Allow Addons to possibly add metadata now.
@@ -770,7 +775,7 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 
 	// If gallery data is not an array (i.e. we have no images), just add the image to the array.
 	if ( ! isset( $gallery_data['gallery'] ) || ! is_array( $gallery_data['gallery'] ) ) {
-		$gallery_data['gallery']        = array();
+		$gallery_data['gallery']        = [];
 		$gallery_data['gallery'][ $id ] = $image;
 	} else {
 
@@ -803,7 +808,7 @@ function envira_gallery_ajax_dismiss_notice() {
 	if ( isset( $_POST['notice'] ) ) {
 		// Init the notice class and mark notice as deactivated.
 		$notice = Envira_Gallery_Notice_Admin::get_instance();
-		$notices->dismiss( wp_unslash( $_POST['notice'] ), intval( wp_unslash( $_POST['seconds'] ) ) );  // @codingStandardsIgnoreLine
+		$notice->dismiss( sanitize_text_field( wp_unslash( $_POST['notice'] ) ) );
 
 		echo wp_json_encode( true );
 		die;
@@ -850,10 +855,10 @@ function envira_gallery_get_attachment_links() {
 
 	// Return the attachment's links.
 	wp_send_json_success(
-		array(
+		[
 			'media_link'      => wp_get_attachment_url( $attachment_id ),
 			'attachment_page' => get_attachment_link( $attachment_id ),
-		)
+		]
 	);
 
 }
@@ -874,7 +879,7 @@ function envira_gallery_editor_get_galleries() {
 	$search       = isset( $_POST['search'] ) ? (bool) wp_unslash( $_POST['search'] ) : false; // @codingStandardsIgnoreLine
 	$search_terms = isset( $_POST['search_terms'] ) ? sanitize_text_field( wp_unslash( $_POST['search_terms'] ) ) : ''; // @codingStandardsIgnoreLine
 	$prepend_ids  = isset( $_POST['prepend_ids'] ) ? stripslashes_deep( wp_unslash( $_POST['prepend_ids'] ) ) : array(); // @codingStandardsIgnoreLine
-	$results      = array();
+	$results      = [];
 
 	// Get galleries.
 	$instance  = Envira_Gallery_Lite::get_instance();
@@ -908,19 +913,19 @@ function envira_gallery_editor_get_galleries() {
 		}
 
 		// Add gallery to results.
-		$results[] = array(
+		$results[] = [
 			'id'        => $gallery_id,
 			'slug'      => $gallery_config_slug,
 			'title'     => $gallery_title,
 			'thumbnail' => ( ( isset( $thumbnail ) && is_array( $thumbnail ) ) ? $thumbnail[0] : '' ),
 			'action'    => 'gallery', // Tells the editor modal whether this is a Gallery or Album for the shortcode output.
-		);
+		];
 	}
 
 	// If any prepended Gallery IDs were specified, get them now.
 	// These will typically be a Defaults Gallery, which wouldn't be included in the above get_galleries() call.
 	if ( is_array( $prepend_ids ) && count( $prepend_ids ) > 0 ) {
-		$prepend_results = array();
+		$prepend_results = [];
 
 		// Get each Gallery.
 		foreach ( $prepend_ids as $gallery_id ) {
@@ -936,13 +941,13 @@ function envira_gallery_editor_get_galleries() {
 			}
 
 			// Add gallery to results.
-			$prepend_results[] = array(
+			$prepend_results[] = [
 				'id'        => $gallery['id'],
 				'slug'      => $gallery['config']['slug'],
 				'title'     => $gallery['config']['title'],
 				'thumbnail' => ( ( isset( $thumbnail ) && is_array( $thumbnail ) ) ? $thumbnail[0] : '' ),
 				'action'    => 'gallery', // Tells the editor modal whether this is a Gallery or Album for the shortcode output.
-			);
+			];
 		}
 
 		// Add to results.
@@ -1028,7 +1033,7 @@ function envira_activate_partner() {
 		$activate = activate_plugin( wp_unslash( $_POST['basename'] ) );  // @codingStandardsIgnoreLine
 
 		if ( is_wp_error( $activate ) ) {
-			echo wp_json_encode( array( 'error' => $activate->get_error_message() ) );
+			echo wp_json_encode( [ 'error' => $activate->get_error_message() ] );
 			die;
 		}
 	}
@@ -1083,9 +1088,9 @@ function envira_install_partner() {
 		// Prepare variables.
 		$method = '';
 		$url    = add_query_arg(
-			array(
+			[
 				'page' => 'pdfemb_list_options',
-			),
+			],
 			admin_url( 'options-general.php' )
 		);
 		$url    = esc_url( $url );
@@ -1095,7 +1100,7 @@ function envira_install_partner() {
 		$creds = request_filesystem_credentials( $url, $method, false, false, null );
 		if ( false === $creds ) {
 			$form = ob_get_clean();
-			echo wp_json_encode( array( 'form' => $form ) );
+			echo wp_json_encode( [ 'form' => $form ] );
 			die;
 		}
 
@@ -1104,7 +1109,7 @@ function envira_install_partner() {
 			ob_start();
 			request_filesystem_credentials( $url, $method, true, false, null );
 			$form = ob_get_clean();
-			echo wp_json_encode( array( 'form' => $form ) );
+			echo wp_json_encode( [ 'form' => $form ] );
 			die;
 		}
 
@@ -1123,7 +1128,7 @@ function envira_install_partner() {
 		if ( $installer->plugin_info() ) {
 			$plugin_basename = $installer->plugin_info();
 
-			wp_send_json_success( array( 'plugin' => $plugin_basename ) );
+			wp_send_json_success( [ 'plugin' => $plugin_basename ] );
 
 			die();
 		}

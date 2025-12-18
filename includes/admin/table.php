@@ -70,12 +70,12 @@ class Envira_Gallery_Table_Admin {
 		$this->metabox = Envira_Gallery_Metaboxes::get_instance();
 
 		// Load CSS and JS.
-		add_action( 'admin_enqueue_scripts', array( $this, 'styles' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'scripts' ) );
+		add_action( 'admin_enqueue_scripts', [ $this, 'styles' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'scripts' ] );
 
 		// Append data to various admin columns.
-		add_filter( 'manage_edit-envira_columns', array( &$this, 'envira_columns' ) );
-		add_action( 'manage_envira_posts_custom_column', array( &$this, 'envira_custom_columns' ), 10, 2 );
+		add_filter( 'manage_edit-envira_columns', [ &$this, 'envira_columns' ] );
+		add_action( 'manage_envira_posts_custom_column', [ &$this, 'envira_custom_columns' ], 10, 2 );
 
 	}
 
@@ -84,7 +84,7 @@ class Envira_Gallery_Table_Admin {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @return null Return early if not on the proper screen.
+	 * @return void Return early if not on the proper screen.
 	 */
 	public function styles() {
 
@@ -102,7 +102,7 @@ class Envira_Gallery_Table_Admin {
 		}
 
 		// Load necessary admin styles.
-		wp_register_style( $this->base->plugin_slug . '-table-style', plugins_url( 'assets/css/table.css', $this->base->file ), array(), $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-table-style', plugins_url( 'assets/css/table.css', $this->base->file ), [], $this->base->version );
 		wp_enqueue_style( $this->base->plugin_slug . '-table-style' );
 
 		// Fire a hook to load in custom admin styles.
@@ -115,7 +115,7 @@ class Envira_Gallery_Table_Admin {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @return null Return early if not on the proper screen.
+	 * @return void Return early if not on the proper screen.
 	 */
 	public function scripts() {
 
@@ -134,18 +134,18 @@ class Envira_Gallery_Table_Admin {
 
 		// Gallery / Album Selection.
 		// Just register and localize the script; if a third party Addon wants to use this, they can use both functions.
-		wp_register_script( $this->base->plugin_slug . '-gallery-select-script', plugins_url( 'assets/js/gallery-select.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-gallery-select-script', plugins_url( 'assets/js/gallery-select.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_localize_script(
 			$this->base->plugin_slug . '-gallery-select-script',
 			'envira_gallery_select',
-			array(
+			[
 				'get_galleries_nonce' => wp_create_nonce( 'envira-gallery-editor-get-galleries' ),
 				'modal_title'         => __( 'Insert', 'envira-gallery-lite' ),
 				'insert_button_label' => __( 'Insert', 'envira-gallery-lite' ),
-			)
+			]
 		);
 
-		wp_register_script( $this->base->plugin_slug . '-table-script', plugins_url( 'assets/js/min/table-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-table-script', plugins_url( 'assets/js/min/table-min.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_enqueue_script( $this->base->plugin_slug . '-table-script' );
 
 		// Fire a hook to load in custom admin scripts.
@@ -164,7 +164,7 @@ class Envira_Gallery_Table_Admin {
 	public function envira_columns( $columns ) {
 
 		// Add additional columns we want to display.
-		$envira_columns = array(
+		$envira_columns = [
 			'cb'        => '<input type="checkbox" />',
 			'image'     => '',
 			'title'     => __( 'Title', 'envira-gallery-lite' ),
@@ -172,7 +172,7 @@ class Envira_Gallery_Table_Admin {
 			'posts'     => __( 'Posts', 'envira-gallery-lite' ),
 			'modified'  => __( 'Last Modified', 'envira-gallery-lite' ),
 			'date'      => __( 'Date', 'envira-gallery-lite' ),
-		);
+		];
 
 		// Allow filtering of columns.
 		$envira_columns = apply_filters( 'envira_gallery_table_columns', $envira_columns, $columns );
@@ -207,12 +207,16 @@ class Envira_Gallery_Table_Admin {
 				if ( ! empty( $gallery_data['gallery'] ) && is_array( $gallery_data['gallery'] ) ) {
 					// Display the first image.
 					$images = $gallery_data['gallery'];
-					reset( $images );
-					$key = key( $images );
+					$image  = reset( $images );
+					$key    = key( $images );
 					if ( is_numeric( $key ) ) {
-						$thumb = wp_get_attachment_image_src( $key, 'thumbnail' );
+						$thumb = wp_get_attachment_image_src( $key );
+						if ( false === $thumb ) {
+							// Image was deleted while this plugin was disabled.
+							$thumb = [ '' ];
+						}
 					} else {
-						$thumb = array( $image['src'] );
+						$thumb = [ $image['src'] ];
 					}
 
 					echo '<img src="' . esc_url( $thumb[0] ) . '" width="75" /><br />';
@@ -272,7 +276,7 @@ class Envira_Gallery_Table_Admin {
 	 *
 	 * @param string $column_name Column Name.
 	 * @param string $post_type Post Type.
-	 * @return HTML
+	 * @return void
 	 */
 	public function quick_edit_custom_box( $column_name, $post_type ) {
 
@@ -324,7 +328,7 @@ class Envira_Gallery_Table_Admin {
 	 *
 	 * @param string $column_name Column Name.
 	 * @param string $post_type Post Type.
-	 * @return HTML
+	 * @return void
 	 */
 	public function bulk_edit_custom_box( $column_name, $post_type ) {
 

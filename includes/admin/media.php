@@ -57,7 +57,7 @@ class Envira_Gallery_Media {
 		// Load the base class object.
 		$this->base = Envira_Gallery_Lite::get_instance();
 
-		add_filter( 'wp_handle_upload', array( $this, 'fix_image_orientation' ) );
+		add_filter( 'wp_handle_upload', [ $this, 'fix_image_orientation' ] );
 
 	}
 
@@ -106,7 +106,7 @@ class Envira_Gallery_Media {
 		}
 
 		// Check if the orientation flag matches one we're looking for.
-		$required_orientations = array( 8, 3, 6 );
+		$required_orientations = [ 8, 3, 6 ];
 		if ( ! in_array( $exif_data['orientation'], $required_orientations, true ) ) {
 			return $file;
 		}

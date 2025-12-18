@@ -67,9 +67,9 @@ class Envira_Gallery_Editor {
 		$this->base = Envira_Gallery_Lite::get_instance();
 
 		// Add a custom media button to the editor.
-		add_action( 'media_buttons', array( $this, 'media_button' ) );
-		add_action( 'save_post', array( $this, 'save_gallery_ids' ), 9999 );
-		add_action( 'before_delete_post', array( $this, 'remove_gallery_ids' ) );
+		add_action( 'media_buttons', [ $this, 'media_button' ] );
+		add_action( 'save_post', [ $this, 'save_gallery_ids' ], 9999 );
+		add_action( 'before_delete_post', [ $this, 'remove_gallery_ids' ] );
 
 	}
 
@@ -84,33 +84,33 @@ class Envira_Gallery_Editor {
 	public function media_button( $buttons ) {
 
 		// Enqueue styles.
-		wp_register_style( $this->base->plugin_slug . '-admin-style', plugins_url( 'assets/css/admin.css', $this->base->file ), array(), $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-admin-style', plugins_url( 'assets/css/admin.css', $this->base->file ), [], $this->base->version );
 		wp_enqueue_style( $this->base->plugin_slug . '-admin-style' );
 
-		wp_register_style( $this->base->plugin_slug . '-editor-style', plugins_url( 'assets/css/editor.css', $this->base->file ), array(), $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-editor-style', plugins_url( 'assets/css/editor.css', $this->base->file ), [], $this->base->version );
 		wp_enqueue_style( $this->base->plugin_slug . '-editor-style' );
 
 		// Enqueue the gallery / album selection script.
-		wp_enqueue_script( $this->base->plugin_slug . '-gallery-select-script', plugins_url( 'assets/js/min/gallery-select-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_enqueue_script( $this->base->plugin_slug . '-gallery-select-script', plugins_url( 'assets/js/min/gallery-select-min.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_localize_script(
 			$this->base->plugin_slug . '-gallery-select-script',
 			'envira_gallery_select',
-			array(
+			[
 				'get_galleries_nonce' => wp_create_nonce( 'envira-gallery-editor-get-galleries' ),
 				'modal_title'         => __( 'Insert', 'envira-gallery-lite' ),
 				'insert_button_label' => __( 'Insert', 'envira-gallery-lite' ),
-			)
+			]
 		);
 
 		// Enqueue the script that will trigger the editor button.
-		wp_enqueue_script( $this->base->plugin_slug . '-editor-script', plugins_url( 'assets/js/min/editor-min.js', $this->base->file ), array( 'jquery' ), $this->base->version, true );
+		wp_enqueue_script( $this->base->plugin_slug . '-editor-script', plugins_url( 'assets/js/min/editor-min.js', $this->base->file ), [ 'jquery' ], $this->base->version, true );
 		wp_localize_script(
 			$this->base->plugin_slug . '-gallery-select-script',
 			'envira_gallery_editor',
-			array(
+			[
 				'modal_title'         => __( 'Insert', 'envira-gallery-lite' ),
 				'insert_button_label' => __( 'Insert', 'envira-gallery-lite' ),
-			)
+			]
 		);
 
 		// Create the media button.
@@ -177,7 +177,7 @@ class Envira_Gallery_Editor {
 		}
 
 		// Don't do anything if we are saving a Gallery or Album.
-		if ( in_array( $post->post_type, array( 'envira', 'envira_album' ), true ) ) {
+		if ( in_array( $post->post_type, [ 'envira', 'envira_album' ], true ) ) {
 			return;
 		}
 
@@ -202,7 +202,7 @@ class Envira_Gallery_Editor {
 		}
 
 		// Iterate through shortcode matches, extracting the gallery ID and storing it in the meta.
-		$gallery_ids = array();
+		$gallery_ids = [];
 		foreach ( $matches[3] as $shortcode ) {
 			// Grab ID.
 			$gallery_ids[] = preg_replace( '/[^0-9]/', '', $shortcode );
@@ -218,7 +218,7 @@ class Envira_Gallery_Editor {
 			// Get Post IDs this Gallery is included in.
 			$post_ids = get_post_meta( $gallery_id, '_eg_in_posts', true );
 			if ( ! is_array( $post_ids ) ) {
-				$post_ids = array();
+				$post_ids = [];
 			}
 
 			if ( $remove ) {

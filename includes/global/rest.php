@@ -49,7 +49,7 @@ class Envira_Rest {
 		$this->base   = Envira_Gallery_Lite::get_instance();
 		$this->common = Envira_Gallery_Common::get_instance();
 
-		add_action( 'rest_api_init', array( $this, 'register_post_meta' ) );
+		add_action( 'rest_api_init', [ $this, 'register_post_meta' ] );
 
 	}
 
@@ -65,10 +65,10 @@ class Envira_Rest {
 		register_rest_field(
 			'envira',
 			'gallery_data',
-			array(
-				'get_callback'    => array( $this, 'get_gallery_data' ),
-				'update_callback' => array( $this, 'update_gallery_data' ),
-			)
+			[
+				'get_callback'    => [ $this, 'get_gallery_data' ],
+				'update_callback' => [ $this, 'update_gallery_data' ],
+			]
 		);
 
 	}
@@ -86,11 +86,11 @@ class Envira_Rest {
 		$data = get_post_meta( $object['id'], '_eg_gallery_data', true );
 
 		if ( ! is_array( $data ) ) {
-			$data = array();
+			$data = [];
 		}
 
 		$i      = 0;
-		$images = array();
+		$images = [];
 		$url    = false;
 
 		if ( isset( $data['gallery'] ) && is_array( $data['gallery'] ) ) {
@@ -140,7 +140,7 @@ class Envira_Rest {
 		}
 
 		if ( ! isset( $data['config'] ) || ! is_array( $data['config'] ) ) {
-			$data['config'] = array();
+			$data['config'] = [];
 		}
 
 		$data['config']['title'] = wp_strip_all_tags( get_the_title( $object['id'] ) );
@@ -168,7 +168,7 @@ class Envira_Rest {
 
 		// If Gallery Data is emptyy prepare it.
 		if ( ! is_array( $gallery_data ) ) {
-			$gallery_data = array();
+			$gallery_data = [];
 		}
 
 		if ( ! is_array( $gallery_data['config'] ) ) {
@@ -342,13 +342,13 @@ class Envira_Rest {
 			// we may need to resize the image now.
 			// This is safe to call every time, as resize_image() will check if the image already exists, preventing thumbnails.
 			// from being generated every single time.
-			$args = array(
+			$args = [
 				'position' => $this->get_config( 'crop_position', $data ),
 				'width'    => $this->get_config( $type . '_width', $data ),
 				'height'   => $this->get_config( $type . '_height', $data ),
 				'quality'  => 100,
 				'retina'   => $retina,
-			);
+			];
 
 			// If we're requesting a retina image, and the gallery uses a registered WordPress image size,
 			// we need use the width and height of that registered WordPress image size - not the gallery's
@@ -434,10 +434,10 @@ class Envira_Rest {
 		$height      = $this->get_config( 'crop_height', $data );
 		$match       = false;
 
-		usort( $image_sizes, array( $this, 'usort_callback' ) );
+		usort( $image_sizes, [ $this, 'usort_callback' ] );
 
 		foreach ( $image_sizes as $num ) {
-			if ( isset( $num['width'] ) && isset( $num['width'] ) ) {
+			if ( isset( $num['width'] ) && isset( $num['height'] ) ) {
 				$num['width']  = (int) $num['width'];
 				$num['height'] = (int) $num['height'];
 
@@ -509,7 +509,7 @@ class Envira_Rest {
 				shuffle( $keys );
 
 				// Rebuild array in new order.
-				$new = array();
+				$new = [];
 				foreach ( $keys as $key ) {
 					$new[ $key ] = $data['gallery'][ $key ];
 				}
@@ -527,7 +527,7 @@ class Envira_Rest {
 			case 'alt':
 			case 'link':
 				// Get metadata.
-				$keys = array();
+				$keys = [];
 				foreach ( $data['gallery'] as $id => $item ) {
 					$keys[ $id ] = wp_strip_all_tags( $item[ $sorting_method ] );
 				}
@@ -540,7 +540,7 @@ class Envira_Rest {
 				}
 
 				// Iterate through sorted items, rebuilding gallery.
-				$new = array();
+				$new = [];
 				foreach ( $keys as $key => $title ) {
 					$new[ $key ] = $data['gallery'][ $key ];
 				}
@@ -554,7 +554,7 @@ class Envira_Rest {
 			*/
 			case 'date':
 				// Get published date for each.
-				$keys = array();
+				$keys = [];
 				foreach ( $data['gallery'] as $id => $item ) {
 					// If the attachment isn't in the Media Library, we can't get a post date - assume now.
 					$attachment = get_post( $id );
@@ -573,7 +573,7 @@ class Envira_Rest {
 				}
 
 				// Iterate through sorted items, rebuilding gallery.
-				$new = array();
+				$new = [];
 				foreach ( $keys as $key => $title ) {
 					$new[ $key ] = $data['gallery'][ $key ];
 				}

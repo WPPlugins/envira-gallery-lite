@@ -29,8 +29,8 @@ class Envira_Subscribe {
 	 */
 	public function __construct() {
 
-		add_action( 'admin_notices', array( $this, 'subscribe' ) );
-		add_action( 'wp_ajax_envira_dismiss_subscribe', array( $this, 'dismiss' ) );
+		add_action( 'admin_notices', [ $this, 'subscribe' ] );
+		add_action( 'wp_ajax_envira_dismiss_subscribe', [ $this, 'dismiss' ] );
 	}
 
 	/**

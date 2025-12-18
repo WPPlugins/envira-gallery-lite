@@ -58,8 +58,8 @@ class Envira_Gallery_Media_View {
 		$this->base = Envira_Gallery_Lite::get_instance();
 
 		// Modals.
-		add_filter( 'envira_gallery_media_view_strings', array( $this, 'media_view_strings' ) );
-		add_action( 'print_media_templates', array( $this, 'print_media_templates' ) );
+		add_filter( 'envira_gallery_media_view_strings', [ $this, 'media_view_strings' ] );
+		add_action( 'print_media_templates', [ $this, 'print_media_templates' ] );
 
 	}
 
@@ -359,16 +359,16 @@ class Envira_Gallery_Media_View {
 								wp_editor(
 									'',
 									'caption',
-									array(
+									[
 										'media_buttons' => false,
 										'wpautop'       => false,
 										'tinymce'       => false,
 										'textarea_name' => 'caption',
-										'quicktags'     => array(
+										'quicktags'     => [
 											'buttons' => 'strong,em,link,ul,ol,li,close',
-										),
+										],
 										'editor_height' => 100,
-									)
+									]
 								);
 								?>
 								<div class="description">

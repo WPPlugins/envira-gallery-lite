@@ -70,9 +70,9 @@ class Envira_Lite_Review {
 
 		$this->base = Envira_Gallery_Lite::get_instance();
 
-		add_action( 'admin_notices', array( $this, 'review' ) );
-		add_action( 'wp_ajax_envira_dismiss_review', array( $this, 'dismiss_review' ) );
-		add_filter( 'admin_footer_text', array( $this, 'admin_footer' ), 1, 2 );
+		add_action( 'admin_notices', [ $this, 'review' ] );
+		add_action( 'wp_ajax_envira_dismiss_review', [ $this, 'dismiss_review' ] );
+		add_filter( 'admin_footer_text', [ $this, 'admin_footer' ], 1, 2 );
 
 	}
 
@@ -107,10 +107,10 @@ class Envira_Lite_Review {
 		$load   = false;
 
 		if ( ! $review ) {
-			$review = array(
+			$review = [
 				'time'      => $time,
 				'dismissed' => false,
-			);
+			];
 			$load   = true;
 		} else {
 			// Check if it has been dismissed or not.
@@ -194,7 +194,7 @@ class Envira_Lite_Review {
 
 		$review = get_option( 'envira_gallery_review' );
 		if ( ! $review ) {
-			$review = array();
+			$review = [];
 		}
 
 		$review['time']      = time();

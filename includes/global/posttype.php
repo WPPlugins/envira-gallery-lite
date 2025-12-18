@@ -58,7 +58,7 @@ class Envira_Gallery_Posttype {
 		$this->base = Envira_Gallery_Lite::get_instance();
 
 		// Build the labels for the post type.
-		$labels = array(
+		$labels = [
 			'name'               => __( 'Galleries', 'envira-gallery-lite' ),
 			'singular_name'      => __( 'Gallery', 'envira-gallery-lite' ),
 			'add_new'            => __( 'Add New', 'envira-gallery-lite' ),
@@ -71,11 +71,11 @@ class Envira_Gallery_Posttype {
 			'not_found_in_trash' => __( 'No galleries found in trash.', 'envira-gallery-lite' ),
 			'parent_item_colon'  => '',
 			'menu_name'          => __( 'Envira Gallery', 'envira-gallery-lite' ),
-		);
+		];
 		$labels = apply_filters( 'envira_gallery_post_type_labels', $labels );
 
 		// Build out the post type arguments.
-		$args = array(
+		$args = [
 			'labels'              => $labels,
 			'public'              => false,
 			'exclude_from_search' => true,
@@ -88,8 +88,8 @@ class Envira_Gallery_Posttype {
 			'rest_base'           => 'envira-gallery',
 			'menu_position'       => apply_filters( 'envira_gallery_post_type_menu_position', 247 ),
 			'menu_icon'           => plugins_url( 'assets/css/images/menu-icon@2x.png', $this->base->file ),
-			'supports'            => array( 'title' ),
-		);
+			'supports'            => [ 'title' ],
+		];
 
 		// Filter arguments.
 		$args = apply_filters( 'envira_gallery_post_type_args', $args );
@@ -98,7 +98,7 @@ class Envira_Gallery_Posttype {
 		register_post_type( 'envira', $args );
 
 		// Change the names of items in the CPT menu.
-		add_filter( '_admin_menu', array( $this, 'custom_menu_order' ) );
+		add_filter( '_admin_menu', [ $this, 'custom_menu_order' ] );
 
 	}
 

@@ -68,36 +68,36 @@ class Envira_Gallery_Common {
 	 */
 	public function get_columns() {
 
-		$columns = array(
-			array(
+		$columns = [
+			[
 				'value' => '0',
 				'name'  => __( 'Automatic', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => '1',
 				'name'  => __( 'One Column (1)', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => '2',
 				'name'  => __( 'Two Columns (2)', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => '3',
 				'name'  => __( 'Three Columns (3)', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => '4',
 				'name'  => __( 'Four Columns (4)', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => '5',
 				'name'  => __( 'Five Columns (5)', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => '6',
 				'name'  => __( 'Six Columns (6)', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_columns', $columns );
 
@@ -112,13 +112,13 @@ class Envira_Gallery_Common {
 	 */
 	public function get_gallery_themes() {
 
-		$themes = array(
-			array(
+		$themes = [
+			[
 				'value' => 'base',
 				'name'  => __( 'Base', 'envira-gallery-lite' ),
 				'file'  => $this->base->file,
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_gallery_themes', $themes );
 
@@ -133,13 +133,13 @@ class Envira_Gallery_Common {
 	 */
 	public function get_justified_gallery_themes() {
 
-		$themes = array(
-			array(
+		$themes = [
+			[
 				'value' => 'normal',
 				'name'  => __( 'Normal', 'envira-gallery-lite' ),
 				'file'  => $this->base->file,
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_justified_gallery_themes', $themes );
 
@@ -154,20 +154,20 @@ class Envira_Gallery_Common {
 	 */
 	public function get_display_description_options() {
 
-		$descriptions = array(
-			array(
+		$descriptions = [
+			[
 				'name'  => __( 'Do not display', 'envira-gallery-lite' ),
 				'value' => 0,
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Display above galleries', 'envira-gallery-lite' ),
 				'value' => 'above',
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Display below galleries', 'envira-gallery-lite' ),
 				'value' => 'below',
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_display_description_options', $descriptions );
 
@@ -182,40 +182,40 @@ class Envira_Gallery_Common {
 	 */
 	public function get_sorting_options() {
 
-		$options = array(
-			array(
+		$options = [
+			[
 				'name'  => __( 'No Sorting', 'envira-gallery-lite' ),
 				'value' => 0,
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Random', 'envira-gallery-lite' ),
 				'value' => 1, // Deliberate, as we map the 'random' config key which was a true/false.
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Published Date', 'envira-gallery-lite' ),
 				'value' => 'date',
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Filename', 'envira-gallery-lite' ),
 				'value' => 'src',
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Title', 'envira-gallery-lite' ),
 				'value' => 'title',
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Caption', 'envira-gallery-lite' ),
 				'value' => 'caption',
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Alt', 'envira-gallery-lite' ),
 				'value' => 'alt',
-			),
-			array(
+			],
+			[
 				'name'  => __( 'URL', 'envira-gallery-lite' ),
 				'value' => 'link',
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_sorting_options', $options );
 
@@ -230,16 +230,16 @@ class Envira_Gallery_Common {
 	 */
 	public function get_sorting_directions() {
 
-		$directions = array(
-			array(
+		$directions = [
+			[
 				'name'  => __( 'Ascending (A-Z)', 'envira-gallery-lite' ),
 				'value' => 'ASC',
-			),
-			array(
+			],
+			[
 				'name'  => __( 'Descending (Z-A)', 'envira-gallery-lite' ),
 				'value' => 'DESC',
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_sorting_directions', $directions );
 
@@ -254,13 +254,13 @@ class Envira_Gallery_Common {
 	 */
 	public function get_lightbox_themes() {
 
-		$themes = array(
-			array(
+		$themes = [
+			[
 				'value' => 'base',
 				'name'  => __( 'Legacy', 'envira-gallery-lite' ),
 				'file'  => $this->base->file,
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_lightbox_themes', $themes );
 
@@ -279,17 +279,17 @@ class Envira_Gallery_Common {
 	public function get_image_sizes( $wordpress_only = false ) {
 
 		if ( ! $wordpress_only ) {
-			$sizes = array(
-				array(
+			$sizes = [
+				[
 					'value' => 'default',
 					'name'  => __( 'Default', 'envira-gallery-lite' ),
-				),
-			);
+				],
+			];
 		}
 
 		global $_wp_additional_image_sizes;
 		$wp_sizes = get_intermediate_image_sizes();
-		foreach ( (array) $wp_sizes as $size ) {
+		foreach ( $wp_sizes as $size ) {
 			if ( isset( $_wp_additional_image_sizes[ $size ] ) ) {
 				$width  = absint( $_wp_additional_image_sizes[ $size ]['width'] );
 				$height = absint( $_wp_additional_image_sizes[ $size ]['height'] );
@@ -299,32 +299,32 @@ class Envira_Gallery_Common {
 			}
 
 			if ( ! $width && ! $height ) {
-				$sizes[] = array(
+				$sizes[] = [
 					'value' => $size,
-					'name'  => ucwords( str_replace( array( '-', '_' ), ' ', $size ) ),
-				);
+					'name'  => ucwords( str_replace( [ '-', '_' ], ' ', $size ) ),
+				];
 			} else {
-				$sizes[] = array(
+				$sizes[] = [
 					'value'  => $size,
-					'name'   => ucwords( str_replace( array( '-', '_' ), ' ', $size ) ) . ' (' . $width . ' &#215; ' . $height . ')',
+					'name'   => ucwords( str_replace( [ '-', '_' ], ' ', $size ) ) . ' (' . $width . ' &#215; ' . $height . ')',
 					'width'  => $width,
 					'height' => $height,
-				);
+				];
 			}
 		}
 
 		// Add Random option.
 		if ( ! $wordpress_only ) {
-			$sizes[] = array(
+			$sizes[] = [
 				'value' => 'envira_gallery_random',
 				'name'  => __( 'Random', 'envira-gallery-lite' ),
-			);
+			];
 		}
 
-		$sizes[] = array(
+		$sizes[] = [
 			'value' => 'full',
 			'name'  => __( 'Original Image', 'envira-gallery' ),
-		);
+		];
 
 		return apply_filters( 'envira_gallery_image_sizes', $sizes );
 
@@ -339,28 +339,28 @@ class Envira_Gallery_Common {
 	 */
 	public function get_title_displays() {
 
-		$displays = array(
-			array(
+		$displays = [
+			[
 				'value' => 'float',
 				'name'  => __( 'Float', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'float_wrap',
 				'name'  => __( 'Float (Wrapped)', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'inside',
 				'name'  => __( 'Inside', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'outside',
 				'name'  => __( 'Outside', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'over',
 				'name'  => __( 'Over', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_title_displays', $displays );
 
@@ -375,16 +375,16 @@ class Envira_Gallery_Common {
 	 */
 	public function get_arrows_positions() {
 
-		$displays = array(
-			array(
+		$displays = [
+			[
 				'value' => 'inside',
 				'name'  => __( 'Inside', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'outside',
 				'name'  => __( 'Outside', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_arrows_positions', $displays );
 
@@ -399,20 +399,20 @@ class Envira_Gallery_Common {
 	 */
 	public function get_transition_effects() {
 
-		$effects = array(
-			array(
+		$effects = [
+			[
 				'value' => 'none',
 				'name'  => __( 'No Effect', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'fade',
 				'name'  => __( 'Fade', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'elastic',
 				'name'  => __( 'Elastic', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_transition_effects', $effects );
 
@@ -431,7 +431,7 @@ class Envira_Gallery_Common {
 		$effects = $this->get_transition_effects();
 
 		// Build array.
-		$effect_values = array();
+		$effect_values = [];
 		foreach ( $effects as $effect ) {
 			$effect_values[] = $effect['value'];
 		}
@@ -455,12 +455,12 @@ class Envira_Gallery_Common {
 	 */
 	public function get_easing_transition_effects() {
 
-		$effects = array(
-			array(
+		$effects = [
+			[
 				'value' => 'Swing',
 				'name'  => __( 'Swing', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_easing_transition_effects', $effects );
 
@@ -475,16 +475,16 @@ class Envira_Gallery_Common {
 	 */
 	public function get_toolbar_positions() {
 
-		$positions = array(
-			array(
+		$positions = [
+			[
 				'value' => 'top',
 				'name'  => __( 'Top', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'bottom',
 				'name'  => __( 'Bottom', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_toolbar_positions', $positions );
 
@@ -499,16 +499,16 @@ class Envira_Gallery_Common {
 	 */
 	public function get_thumbnail_positions() {
 
-		$positions = array(
-			array(
+		$positions = [
+			[
 				'value' => 'top',
 				'name'  => __( 'Top', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'bottom',
 				'name'  => __( 'Bottom', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_thumbnail_positions', $positions );
 
@@ -554,7 +554,7 @@ class Envira_Gallery_Common {
 	public function get_config_defaults( $post_id ) {
 
 		// Prepare default values.
-		$defaults = array(
+		$defaults = [
 			// Images Tab.
 			'type'                       => 'default',
 
@@ -571,7 +571,7 @@ class Envira_Gallery_Common {
 			'random'                     => 0,
 			'sorting_direction'          => 'ASC',
 			'image_size'                 => 'default', // Default = uses the below crop_width and crop_height.
-			'image_sizes_random'         => array(),
+			'image_sizes_random'         => [],
 			'crop_width'                 => 640,
 			'crop_height'                => 480,
 			'crop'                       => 0,
@@ -622,9 +622,9 @@ class Envira_Gallery_Common {
 			// Misc.
 			'title'                      => '',
 			'slug'                       => '',
-			'classes'                    => array(),
+			'classes'                    => [],
 			'rtl'                        => 0,
-		);
+		];
 
 		// For Lite, change some defaults.
 		$defaults['toolbar']           = 0;
@@ -649,12 +649,12 @@ class Envira_Gallery_Common {
 	 */
 	public function get_supported_filetypes() {
 
-		$supported_file_types = array(
-			array(
+		$supported_file_types = [
+			[
 				'title'      => __( 'Image Files', 'envira-gallery-lite' ),
 				'extensions' => 'jpg,jpeg,jpe,gif,png,bmp,tif,tiff,JPG,JPEG,JPE,GIF,PNG,BMP,TIF,TIFF,webp,WEBP',
-			),
-		);
+			],
+		];
 
 		// Allow Developers and Addons to filter the supported file types.
 		$supported_file_types = apply_filters( 'envira_gallery_supported_file_types', $supported_file_types );
@@ -671,7 +671,7 @@ class Envira_Gallery_Common {
 	 */
 	public function get_supported_filetypes_mimes() {
 
-		$supported_file_types = array(
+		$supported_file_types = [
 			'image/jpg',
 			'image/jpeg',
 			'image/jpe',
@@ -681,7 +681,7 @@ class Envira_Gallery_Common {
 			'image/tif',
 			'image/tiff',
 			'image/webp',
-		);
+		];
 
 		// Allow Developers and Addons to filter the supported file types.
 		$supported_file_types = apply_filters( 'envira_gallery_supported_file_types_mimes', $supported_file_types );
@@ -699,16 +699,16 @@ class Envira_Gallery_Common {
 	 */
 	public function get_media_positions() {
 
-		$positions = array(
-			array(
+		$positions = [
+			[
 				'value' => 'before',
 				'name'  => __( 'Before Existing Images', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => 'after',
 				'name'  => __( 'After Existing Images', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_media_positions', $positions );
 
@@ -723,16 +723,16 @@ class Envira_Gallery_Common {
 	 */
 	public function get_media_delete_options() {
 
-		$options = array(
-			array(
+		$options = [
+			[
 				'value' => '',
 				'name'  => __( 'No', 'envira-gallery-lite' ),
-			),
-			array(
+			],
+			[
 				'value' => '1',
 				'name'  => __( 'Yes', 'envira-gallery-lite' ),
-			),
-		);
+			],
+		];
 
 		return apply_filters( 'envira_gallery_media_delete_options', $options );
 
@@ -757,12 +757,12 @@ class Envira_Gallery_Common {
 	 *
 	 * @return WP_Error|string Return WP_Error on error, URL of resized image on success.
 	 */
-	public function resize_image( $url, $width = null, $height = null, $crop = true, $align = 'c', $quality = 100, $retina = false, $data = array(), $force_overwrite = false ) {
+	public function resize_image( $url, $width = null, $height = null, $crop = true, $align = 'c', $quality = 100, $retina = false, $data = [], $force_overwrite = false ) {
 
 		global $wpdb;
 
 		// Get common vars.
-		$args = array( $url, $width, $height, $crop, $align, $quality, $retina, $data );
+		$args = [ $url, $width, $height, $crop, $align, $quality, $retina, $data ];
 
 		// Filter args.
 		$args = apply_filters( 'envira_gallery_resize_image_args', $args );
@@ -881,7 +881,7 @@ class Envira_Gallery_Common {
 					$md = $saved['width'] . 'x' . $saved['height'];
 
 					if ( $crop ) {
-						$md .= $align ? "_${align}" : '_c';
+						$md .= $align ? "_$align" : '_c';
 					}
 
 					$metadata['image_meta']['resized_images'][] = $md;
@@ -986,18 +986,18 @@ class Envira_Gallery_Common {
 		$name = wp_basename( $file_path, ".$ext" );
 
 		// Suffix applied to filename.
-		$suffix = "${dest_width}x${dest_height}";
+		$suffix = "{$dest_width}x{$dest_height}";
 
 		// Set alignment information on the file.
 		if ( $crop ) {
-			$suffix .= ( $align ) ? "_${align}" : '_c';
+			$suffix .= ( $align ) ? "_$align" : '_c';
 		}
 
 		// Get the destination file name.
-		$dest_file_name = "${dir}/${name}-${suffix}.${ext}";
+		$dest_file_name = "{$dir}/{$name}-{$suffix}.{$ext}";
 
 		// Return the info.
-		$info = array(
+		$info = [
 			'dir'            => $dir,
 			'name'           => $name,
 			'ext'            => $ext,
@@ -1009,7 +1009,7 @@ class Envira_Gallery_Common {
 			'dest_height'    => $dest_height,
 			'file_path'      => $file_path,
 			'dest_file_name' => $dest_file_name,
-		);
+		];
 
 		return $info;
 

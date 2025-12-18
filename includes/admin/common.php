@@ -67,22 +67,22 @@ class Envira_Gallery_Common_Admin {
 		$this->base = Envira_Gallery_Lite::get_instance();
 
 		// Handle any necessary DB upgrades.
-		add_action( 'admin_init', array( $this, 'db_upgrade' ) );
+		add_action( 'admin_init', [ $this, 'db_upgrade' ] );
 
 		// Load admin assets.
-		add_action( 'admin_enqueue_scripts', array( $this, 'admin_styles' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
+		add_action( 'admin_enqueue_scripts', [ $this, 'admin_styles' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'admin_scripts' ] );
 
 		// Delete any gallery association on attachment deletion. Also delete any extra cropped images.
-		add_action( 'delete_attachment', array( $this, 'delete_gallery_association' ) );
-		add_action( 'delete_attachment', array( $this, 'delete_cropped_image' ) );
+		add_action( 'delete_attachment', [ $this, 'delete_gallery_association' ] );
+		add_action( 'delete_attachment', [ $this, 'delete_cropped_image' ] );
 
 		// Ensure gallery display is correct when trashing/untrashing galleries.
-		add_action( 'wp_trash_post', array( $this, 'trash_gallery' ) );
-		add_action( 'untrash_post', array( $this, 'untrash_gallery' ) );
+		add_action( 'wp_trash_post', [ $this, 'trash_gallery' ] );
+		add_action( 'untrash_post', [ $this, 'untrash_gallery' ] );
 
 		// Delete attachments, if setting enabled, when a gallery is permanently deleted.
-		add_action( 'before_delete_post', array( $this, 'delete_gallery' ) );
+		add_action( 'before_delete_post', [ $this, 'delete_gallery' ] );
 
 	}
 
@@ -116,11 +116,11 @@ class Envira_Gallery_Common_Admin {
 			// Get Post Types, excluding our own
 			// We don't use post_status => 'any', as this doesn't include CPTs where exclude_from_search = true.
 			$post_types         = get_post_types(
-				array(
+				[
 					'public' => true,
-				)
+				]
 			);
-			$excluded_posttypes = array( 'envira', 'envira_album', 'attachment' );
+			$excluded_posttypes = [ 'envira', 'envira_album', 'attachment' ];
 			foreach ( $post_types as $key => $post_type ) {
 				if ( in_array( $post_type, $excluded_posttypes, true ) ) {
 					unset( $post_types[ $key ] );
@@ -129,17 +129,17 @@ class Envira_Gallery_Common_Admin {
 
 			// Get all Posts that have _eg_gallery_data set.
 			$in_post_galleries = new WP_Query(
-				array(
+				[
 					'post_type'      => $post_types,
 					'post_status'    => 'any',
 					'posts_per_page' => -1,
 					'meta_query'     => array( // @codingStandardsIgnoreLine - Possible slow query
-						array(
+						[
 							'key'     => '_eg_gallery_data',
 							'compare' => 'EXISTS',
-						),
+						],
 					),
-				)
+				]
 			);
 
 			// Check if any Posts with galleries exist.
@@ -166,12 +166,12 @@ class Envira_Gallery_Common_Admin {
 					}
 
 					// If here, we need to create a new Envira CPT.
-					$cpt_args = array(
+					$cpt_args = [
 						'post_title'  => ( ! empty( $data['config']['title'] ) ? $data['config']['title'] : $post->post_title ),
 						'post_status' => $post->post_status,
 						'post_type'   => 'envira',
 						'post_author' => $post->post_author,
-					);
+					];
 					if ( ! empty( $data['config']['slug'] ) ) {
 						$cpt_args['post_name'] = $data['config']['slug'];
 					}
@@ -228,7 +228,7 @@ class Envira_Gallery_Common_Admin {
 
 				// Display a one time admin notice so the user knows their in-page galleries were migrated.
 				if ( $migrated_galleries > 0 ) {
-					add_action( 'admin_notices', array( $this, 'notice_galleries_migrated' ) );
+					add_action( 'admin_notices', [ $this, 'notice_galleries_migrated' ] );
 				}
 			}
 
@@ -260,7 +260,7 @@ class Envira_Gallery_Common_Admin {
 	 *
 	 * @since 1.3.1
 	 *
-	 * @return null Return early if not on the proper screen.
+	 * @return void Return early if not on the proper screen.
 	 */
 	public function admin_styles() {
 
@@ -273,7 +273,7 @@ class Envira_Gallery_Common_Admin {
 		}
 
 		// Load necessary admin styles.
-		wp_register_style( $this->base->plugin_slug . '-admin-style', plugins_url( 'assets/css/admin.css', $this->base->file ), array(), $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-admin-style', plugins_url( 'assets/css/admin.css', $this->base->file ), [], $this->base->version );
 		wp_enqueue_style( $this->base->plugin_slug . '-admin-style' );
 
 		// Fire a hook to load in custom admin styles.
@@ -286,7 +286,7 @@ class Envira_Gallery_Common_Admin {
 	 *
 	 * @since 1.3.5
 	 *
-	 * @return null Return early if not on the proper screen.
+	 * @return void Return early if not on the proper screen.
 	 */
 	public function admin_scripts() {
 
@@ -300,17 +300,17 @@ class Envira_Gallery_Common_Admin {
 
 		wp_enqueue_script( 'clipboard' );
 		// Load necessary admin scripts.
-		wp_register_script( $this->base->plugin_slug . '-admin-script', plugins_url( 'assets/js/min/admin-min.js', $this->base->file ), array( 'jquery', 'clipboard' ), $this->base->version, false );
+		wp_register_script( $this->base->plugin_slug . '-admin-script', plugins_url( 'assets/js/min/admin-min.js', $this->base->file ), [ 'jquery', 'clipboard' ], $this->base->version, false );
 		wp_enqueue_script( $this->base->plugin_slug . '-admin-script' );
 		wp_localize_script(
 			$this->base->plugin_slug . '-admin-script',
 			'envira_gallery_admin',
-			array(
+			[
 				'ajax'                 => admin_url( 'admin-ajax.php' ),
 				'dismiss_notice_nonce' => wp_create_nonce( 'envira-gallery-dismiss-notice' ),
 				'dismiss_topbar_nonce' => wp_create_nonce( 'envira-gallery-dismiss-topbar' ),
 
-			)
+			]
 		);
 
 		// Fire a hook to load in custom admin scripts.
@@ -365,7 +365,7 @@ class Envira_Gallery_Common_Admin {
 	 * @since 1.0.0
 	 *
 	 * @param int $post_id The post ID.
-	 * @return null        Return early if the appropriate metadata cannot be retrieved.
+	 * @return void        Return early if the appropriate metadata cannot be retrieved.
 	 */
 	public function delete_cropped_image( $post_id ) {
 
@@ -406,7 +406,7 @@ class Envira_Gallery_Common_Admin {
 	 * @since 1.0.0
 	 *
 	 * @param boolean $id   The post ID being trashed.
-	 * @return null Return early if no gallery is found.
+	 * @return void Return early if no gallery is found.
 	 */
 	public function trash_gallery( $id ) {
 
@@ -441,7 +441,7 @@ class Envira_Gallery_Common_Admin {
 	 * @since 1.0.0
 	 *
 	 * @param boolean $id   The post ID being untrashed.
-	 * @return null Return early if no gallery is found.
+	 * @return void Return early if no gallery is found.
 	 */
 	public function untrash_gallery( $id ) {
 
@@ -481,7 +481,7 @@ class Envira_Gallery_Common_Admin {
 	 * @since 1.3.6.1
 	 *
 	 * @param boolean $id Post ID.
-	 * @return null
+	 * @return void
 	 */
 	public function delete_gallery( $id ) {
 

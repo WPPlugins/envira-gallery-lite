@@ -5,7 +5,7 @@
  * Description: Envira Gallery is the best responsive WordPress gallery plugin. This is the Lite version.
  * Author:      Envira Gallery Team
  * Author URI:  http://enviragallery.com
- * Version:     1.8.5.3
+ * Version:     1.8.6
  * Text Domain: envira-gallery-lite
  *
  * Envira Gallery is free software: you can redistribute it and/or modify
@@ -55,7 +55,7 @@ class Envira_Gallery_Lite {
 	 *
 	 * @var string
 	 */
-	public $version = '1.8.5.3';
+	public $version = '1.8.6';
 
 	/**
 	 * The name of the plugin.
@@ -125,10 +125,10 @@ class Envira_Gallery_Lite {
 		do_action( 'envira_gallery_pre_init' );
 
 		// Load the plugin textdomain.
-		add_action( 'plugins_loaded', array( $this, 'load_plugin_textdomain' ) );
+		add_action( 'plugins_loaded', [ $this, 'load_plugin_textdomain' ] );
 
 		// Load the plugin formally.
-		add_action( 'init', array( $this, 'init' ), 0 );
+		add_action( 'init', [ $this, 'init' ], 0 );
 
 	}
 
@@ -208,7 +208,7 @@ class Envira_Gallery_Lite {
 	 * @param      array  $data          Any data to pass to the view.
 	 * @return     boolean
 	 */
-	public function load_admin_partial( $template, $data = array() ) {
+	public function load_admin_partial( $template, $data = [] ) {
 
 		$dir = trailingslashit( plugin_dir_path( __FILE__ ) . 'includes/admin/partials' );
 
@@ -340,12 +340,12 @@ class Envira_Gallery_Lite {
 
 		// Get Envira CPT by slug.
 		$galleries = new WP_Query(
-			array(
+			[
 				'post_type'      => 'envira',
 				'name'           => $slug,
 				'fields'         => 'ids',
 				'posts_per_page' => 1,
-			)
+			]
 		);
 		if ( $galleries->posts ) {
 			return get_post_meta( $galleries->posts[0], '_eg_gallery_data', true );
@@ -354,19 +354,19 @@ class Envira_Gallery_Lite {
 		// If nothing found, get Envira CPT by _eg_gallery_old_slug.
 		// This covers Galleries migrated from Pages/Posts --> Envira CPTs.
 		$galleries = new WP_Query(
-			array(
+			[
 				'post_type'      => 'envira',
 				'no_found_rows'  => true,
 				'cache_results'  => false,
 				'fields'         => 'ids',
 				'meta_query'     => array( // @codingStandardsIgnoreLine - Possible slow query
-					array(
+					[
 						'key'   => '_eg_gallery_old_slug',
 						'value' => $slug,
-					),
+					],
 				),
 				'posts_per_page' => 1,
-			)
+			]
 		);
 		if ( $galleries->posts ) {
 			return get_post_meta( $galleries->posts[0], '_eg_gallery_data', true );
@@ -420,19 +420,19 @@ class Envira_Gallery_Lite {
 	public function _get_galleries( $skip_empty = true, $search_terms = '' ) { // @codingStandardsIgnoreLine !!!TODO refactor to remove this
 
 		// Build WP_Query arguments.
-		$args = array(
+		$args = [
 			'post_type'      => 'envira',
 			'post_status'    => 'publish',
 			'posts_per_page' => 99,
 			'no_found_rows'  => true,
 			'fields'         => 'ids',
 			'meta_query'     => array( // @codingStandardsIgnoreLine - Possible slow query
-				array(
+				[
 					'key'     => '_eg_gallery_data',
 					'compare' => 'EXISTS',
-				),
+				],
 			),
-		);
+		];
 
 		// If search terms exist, add a search parameter to the arguments.
 		if ( ! empty( $search_terms ) ) {
@@ -446,7 +446,7 @@ class Envira_Gallery_Lite {
 		}
 
 		// Now loop through all the galleries found and only use galleries that have images in them.
-		$ret = array();
+		$ret = [];
 		foreach ( $galleries->posts as $id ) {
 			$data = get_post_meta( $id, '_eg_gallery_data', true );
 
@@ -551,7 +551,7 @@ function envira_gallery_lite_activation_hook( $network_wide ) {
 	if ( version_compare( $wp_version, '5.0', '<' ) && ! defined( 'ENVIRA_FORCE_ACTIVATION' ) ) {
 		deactivate_plugins( plugin_basename( __FILE__ ) );
 		/* translators: %s: url */
-		wp_die( sprintf( wp_kses_post( __( 'Sorry, but your version of WordPress does not meet Envira Gallery\'s required version of <strong>5.0</strong> to run properly. The plugin has been deactivated. <a href="%s">Click here to return to the Dashboard</a>.', 'envira-gallery-lite' ), esc_url( get_admin_url() ) ) ) );
+		wp_die( sprintf( wp_kses_post( __( 'Sorry, but your version of WordPress does not meet Envira Gallery\'s required version of <strong>5.0</strong> to run properly. The plugin has been deactivated. <a href="%s">Click here to return to the Dashboard</a>.', 'envira-gallery-lite' ) ), esc_url( get_admin_url() ) ) );
 	}
 
 	// Make sure Envira Pro plugin, if activated is deactivated.
@@ -625,7 +625,7 @@ if ( ! function_exists( 'envira_gallery' ) ) {
 	 * @param array  $args        Associative array of args to be passed.
 	 * @param bool   $return    Flag to echo or return the gallery HTML.
 	 */
-	function envira_gallery( $id, $type = 'id', $args = array(), $return = false ) {
+	function envira_gallery( $id, $type = 'id', $args = [], $return = false ) {
 
 		// If we have args, build them into a shortcode format.
 		$args_string = '';

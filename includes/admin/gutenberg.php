@@ -57,7 +57,7 @@ class Envira_Gutenberg {
 	 *
 	 * @var array
 	 */
-	public $galleries = array();
+	public $galleries = [];
 
 	/**
 	 * Primary class constructor.
@@ -68,9 +68,9 @@ class Envira_Gutenberg {
 
 		$this->base   = Envira_Gallery_Lite::get_instance();
 		$this->common = Envira_Gallery_Common::get_instance();
-		add_action( 'enqueue_block_assets', array( $this, 'block_assets' ), 10 );
-		add_action( 'enqueue_block_editor_assets', array( $this, 'editor_assets' ), 10 );
-		add_action( 'current_screen', array( $this, 'get_galleries' ) );
+		add_action( 'enqueue_block_assets', [ $this, 'block_assets' ], 10 );
+		add_action( 'enqueue_block_editor_assets', [ $this, 'editor_assets' ], 10 );
+		add_action( 'current_screen', [ $this, 'get_galleries' ] );
 	}
 
 	/**
@@ -85,7 +85,7 @@ class Envira_Gutenberg {
 		wp_enqueue_style(
 			'envira_gutenberg-style-css', // Handle.
 			plugins_url( 'assets/css/blocks.style.build.css', $this->base->file ), // Block style CSS.
-			array( 'wp-blocks' ), // Dependency to include the CSS after it.
+			[ 'wp-blocks' ], // Dependency to include the CSS after it.
 			$this->base->version
 		);
 
@@ -100,7 +100,7 @@ class Envira_Gutenberg {
 		$current_screen = get_current_screen();
 		if ( ! is_null( $current_screen ) && method_exists( $current_screen, 'is_block_editor' ) && $current_screen->is_block_editor() ) {
 			$request = new WP_REST_Request( 'GET', '/wp/v2/envira-gallery' );
-			$request->set_query_params( array( 'per_page' => 10 ) );
+			$request->set_query_params( [ 'per_page' => 10 ] );
 			$response        = rest_do_request( $request );
 			$server          = rest_get_server();
 			$this->galleries = $server->response_to_data( $response, false );
@@ -121,50 +121,50 @@ class Envira_Gutenberg {
 		wp_enqueue_script(
 			'envira_gutenberg-block-js',
 			plugins_url( 'assets/js/envira-gutenberg.js', $this->base->file ), // Block.build.js: we register the block here and built with Webpack.
-			array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components', 'wp-editor' ), // dependencies, defined above.
+			[ 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components', 'wp-editor' ], // dependencies, defined above.
 			$this->base->version,
 			true // Enqueue the script in the footer.
 		);
 
 		$columns = $this->common->get_columns();
 
-		$new_columns = array();
+		$new_columns = [];
 		foreach ( $columns as $options ) {
-			$new_columns[] = array(
+			$new_columns[] = [
 				'label' => $options['name'],
 				'value' => $options['value'],
-			);
+			];
 		}
 		$lightbox_options = $this->common->get_lightbox_themes();
 
-		$new_lightbox = array();
+		$new_lightbox = [];
 		foreach ( $lightbox_options as $options ) {
-			$new_lightbox[] = array(
+			$new_lightbox[] = [
 				'label' => $options['name'],
 				'value' => $options['value'],
-			);
+			];
 		}
 
 		$image_option = $this->common->get_image_sizes();
 
-		$new_sizes = array();
+		$new_sizes = [];
 		foreach ( $image_option as $options ) {
-			$new_sizes[] = array(
+			$new_sizes[] = [
 				'label' => $options['name'],
 				'value' => $options['value'],
-			);
+			];
 		}
-		$options    = array(
+		$options    = [
 			'columns'         => $new_columns,
 			'lightbox_themes' => $new_lightbox,
 			'image_sizes'     => $new_sizes,
 			'sorting_options' => $this->common->get_sorting_options(),
-			'galleries'       => is_array( $this->galleries ) ? $this->galleries : array(),
-		);
-		$args_array = array(
+			'galleries'       => is_array( $this->galleries ) ? $this->galleries : [],
+		];
+		$args_array = [
 			'options'   => $options,
 			'admin_url' => admin_url(),
-		);
+		];
 		wp_localize_script(
 			'envira_gutenberg-block-js',
 			'envira_args',

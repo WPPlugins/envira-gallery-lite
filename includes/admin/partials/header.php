@@ -4,6 +4,8 @@
  *
  * @since   1.5.0
  *
+ * @var array $data Array of data to pass to the view.
+ *
  * @package Envira_Gallery
  * @author     David Bisset, Envira Team
  */

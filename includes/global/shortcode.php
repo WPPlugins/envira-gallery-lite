@@ -63,7 +63,7 @@ class Envira_Gallery_Shortcode {
 	 *
 	 * @var array
 	 */
-	public $done = array();
+	public $done = [];
 
 	/**
 	 * Iterator for galleries on the page.
@@ -81,14 +81,14 @@ class Envira_Gallery_Shortcode {
 	 *
 	 * @var array
 	 */
-	public $index = array();
+	public $index = [];
 
 	/**
 	 * Helper for gallery data
 	 *
 	 * @var array
 	 */
-	public $gallery_data = array();
+	public $gallery_data = [];
 
 	/**
 	 * Holds Common Class
@@ -109,37 +109,37 @@ class Envira_Gallery_Shortcode {
 	 *
 	 * @var array
 	 */
-	public $wp_kses_allowed_html = array(
-		'a'      => array(
-			'href'                => array(),
-			'target'              => array(),
-			'class'               => array(),
-			'title'               => array(),
-			'data-status'         => array(),
-			'data-envira-tooltip' => array(),
-			'data-id'             => array(),
-		),
-		'br'     => array(),
-		'img'    => array(
-			'src'   => array(),
-			'class' => array(),
-			'alt'   => array(),
-		),
-		'div'    => array(
-			'class' => array(),
-		),
-		'li'     => array(
-			'id'                              => array(),
-			'class'                           => array(),
-			'data-envira-gallery-image'       => array(),
-			'data-envira-gallery-image-model' => array(),
-		),
-		'em'     => array(),
-		'span'   => array(
-			'class' => array(),
-		),
-		'strong' => array(),
-	);
+	public $wp_kses_allowed_html = [
+		'a'      => [
+			'href'                => [],
+			'target'              => [],
+			'class'               => [],
+			'title'               => [],
+			'data-status'         => [],
+			'data-envira-tooltip' => [],
+			'data-id'             => [],
+		],
+		'br'     => [],
+		'img'    => [
+			'src'   => [],
+			'class' => [],
+			'alt'   => [],
+		],
+		'div'    => [
+			'class' => [],
+		],
+		'li'     => [
+			'id'                              => [],
+			'class'                           => [],
+			'data-envira-gallery-image'       => [],
+			'data-envira-gallery-image-model' => [],
+		],
+		'em'     => [],
+		'span'   => [
+			'class' => [],
+		],
+		'strong' => [],
+	];
 
 	/**
 	 * Primary class constructor.
@@ -154,19 +154,19 @@ class Envira_Gallery_Shortcode {
 		$this->is_mobile = envira_mobile_detect()->isMobile();
 
 		// Register main gallery style.
-		wp_register_style( $this->base->plugin_slug . '-style', plugins_url( 'assets/css/envira.css', $this->base->file ), array(), $this->base->version );
-		wp_register_style( $this->base->plugin_slug . '-fancybox', plugins_url( 'assets/css/fancybox.css', $this->base->file ), array(), $this->base->version );
-		wp_register_style( $this->base->plugin_slug . '-lazyload', plugins_url( 'assets/css/responsivelyLazy.css', $this->base->file ), array(), $this->base->version );
-		wp_register_style( $this->base->plugin_slug . '-jgallery', plugins_url( 'assets/css/justifiedGallery.css', $this->base->file ), array(), $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-style', plugins_url( 'assets/css/envira.css', $this->base->file ), [], $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-fancybox', plugins_url( 'assets/css/fancybox.css', $this->base->file ), [], $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-lazyload', plugins_url( 'assets/css/responsivelyLazy.css', $this->base->file ), [], $this->base->version );
+		wp_register_style( $this->base->plugin_slug . '-jgallery', plugins_url( 'assets/css/justifiedGallery.css', $this->base->file ), [], $this->base->version );
 
 		// Register main gallery script.
-		wp_register_script( $this->base->plugin_slug . '-script', plugins_url( 'assets/js/min/envira-min.js', $this->base->file ), array( 'jquery', 'jquery-masonry' ), $this->base->version, true );
+		wp_register_script( $this->base->plugin_slug . '-script', plugins_url( 'assets/js/min/envira-min.js', $this->base->file ), [ 'jquery', 'jquery-masonry' ], $this->base->version, true );
 
 		// Load hooks and filters.
-		add_shortcode( 'envira-gallery', array( $this, 'shortcode' ) );
+		add_shortcode( 'envira-gallery', [ $this, 'shortcode' ] );
 		add_filter( 'widget_text', 'do_shortcode' );
 
-		add_filter( 'style_loader_tag', array( $this, 'add_stylesheet_property_attribute' ) );
+		add_filter( 'style_loader_tag', [ $this, 'add_stylesheet_property_attribute' ] );
 
 	}
 
@@ -230,7 +230,7 @@ class Envira_Gallery_Shortcode {
 
 		// Prepare variables.
 		$this->data[ $data['id'] ]  = $this->gallery_data;
-		$this->index[ $data['id'] ] = array();
+		$this->index[ $data['id'] ] = [];
 		$gallery                    = '';
 		$i                          = 1;
 
@@ -250,9 +250,9 @@ class Envira_Gallery_Shortcode {
 		wp_enqueue_script( $this->base->plugin_slug . '-script' );
 		// If lazy load is active, load the lazy load script.
 		if ( $this->get_config( 'lazy_loading', $data ) === 1 ) {
-			wp_localize_script( $this->base->plugin_slug . '-script', 'envira_lazy_load', array( 'true' ) );
-			wp_localize_script( $this->base->plugin_slug . '-script', 'envira_lazy_load_initial', array( 'false' ) );
-			wp_localize_script( $this->base->plugin_slug . '-script', 'envira_lazy_load_delay', array( (string) $lazy_loading_delay ) );
+			wp_localize_script( $this->base->plugin_slug . '-script', 'envira_lazy_load', [ 'true' ] );
+			wp_localize_script( $this->base->plugin_slug . '-script', 'envira_lazy_load_initial', [ 'false' ] );
+			wp_localize_script( $this->base->plugin_slug . '-script', 'envira_lazy_load_delay', [ (string) $lazy_loading_delay ] );
 		}
 
 		// Load custom gallery themes if necessary.
@@ -267,7 +267,7 @@ class Envira_Gallery_Shortcode {
 		}
 
 		// Load gallery init code in the footer.
-		add_action( 'wp_footer', array( $this, 'gallery_init' ), 1000 );
+		add_action( 'wp_footer', [ $this, 'gallery_init' ], 1000 );
 
 		// Run a hook before the gallery output begins but after scripts and inits have been set.
 		do_action( 'envira_gallery_before_output', $this->gallery_data );
@@ -330,7 +330,7 @@ class Envira_Gallery_Shortcode {
 
 		// Remove any contextual filters so they don't affect other galleries on the page.
 		if ( $this->get_config( 'mobile', $this->gallery_data ) ) {
-			remove_filter( 'envira_gallery_output_image_attr', array( $this, 'mobile_image' ), 999, 4 );
+			remove_filter( 'envira_gallery_output_image_attr', [ $this, 'mobile_image' ], 999, 4 );
 		}
 
 		// Add no JS fallback support.
@@ -617,7 +617,7 @@ class Envira_Gallery_Shortcode {
 
 		// Add the srcset and sizes based on $max_size.
 		$atts .= ' srcset="' . wp_get_attachment_image_srcset( $id, $max_size ) . '"';
-		$atts .= ' sizes="' . wp_calculate_image_sizes( array( $this->get_config( 'crop_width', $data ), $this->get_config( 'crop_height', $data ) ), $item['src'] ) . '"';
+		$atts .= ' sizes="' . wp_calculate_image_sizes( [ $this->get_config( 'crop_width', $data ), $this->get_config( 'crop_height', $data ) ], $item['src'] ) . '"';
 
 		// Return.
 		return $atts;
@@ -673,7 +673,7 @@ class Envira_Gallery_Shortcode {
 				shuffle( $keys );
 
 				// Rebuild array in new order.
-				$new = array();
+				$new = [];
 				foreach ( $keys as $key ) {
 					$new[ $key ] = $data['gallery'][ $key ];
 				}
@@ -691,7 +691,7 @@ class Envira_Gallery_Shortcode {
 			case 'alt':
 			case 'link':
 				// Get metadata.
-				$keys = array();
+				$keys = [];
 				foreach ( $data['gallery'] as $id => $item ) {
 					$keys[ $id ] = wp_strip_all_tags( $item[ $sorting_method ] );
 				}
@@ -704,7 +704,7 @@ class Envira_Gallery_Shortcode {
 				}
 
 				// Iterate through sorted items, rebuilding gallery.
-				$new = array();
+				$new = [];
 				foreach ( $keys as $key => $title ) {
 					$new[ $key ] = $data['gallery'][ $key ];
 				}
@@ -718,7 +718,7 @@ class Envira_Gallery_Shortcode {
 			*/
 			case 'date':
 				// Get published date for each.
-				$keys = array();
+				$keys = [];
 				foreach ( $data['gallery'] as $id => $item ) {
 					// If the attachment isn't in the Media Library, we can't get a post date - assume now.
 					$attachment = get_post( $id );
@@ -737,7 +737,7 @@ class Envira_Gallery_Shortcode {
 				}
 
 				// Iterate through sorted items, rebuilding gallery.
-				$new = array();
+				$new = [];
 				foreach ( $keys as $key => $title ) {
 					$new[ $key ] = $data['gallery'][ $key ];
 				}
@@ -774,7 +774,7 @@ class Envira_Gallery_Shortcode {
 	 *
 	 * @param string $gallery Gallery HTML.
 	 * @param array  $data Data.
-	 * @return HTML
+	 * @return string Gallery HTML.
 	 */
 	public function description( $gallery, $data ) {
 
@@ -1051,7 +1051,7 @@ class Envira_Gallery_Shortcode {
 						?>
 						envira_gallery_options = {
 							// All of these options are for Envira Lite with Fancybox 1 to try and match Fancybox 2.
-							padding: <?php echo in_array( $this->get_config( 'lightbox_theme', $data ), array( 'base_dark' ), true ) ? '4' : '15'; ?>,
+							padding: <?php echo in_array( $this->get_config( 'lightbox_theme', $data ), [ 'base_dark' ], true ) ? '4' : '15'; ?>,
 							cyclic: true,
 							titlePosition: '<?php echo esc_js( $title_fb1 ); ?>',
 							// End options for Envira Lite with Fancybox 1.
@@ -1062,7 +1062,7 @@ class Envira_Gallery_Shortcode {
 							keys: 0,
 							<?php endif; ?>
 							margin: <?php echo intval( apply_filters( 'envirabox_margin', 60, $data ) ); ?>,
-							arrows: <?php echo in_array( $this->get_config( 'lightbox_theme', $data ), array( 'base_dark' ), true ) ? 'true' : esc_attr( $this->get_config( 'arrows', $data ) ); ?>,
+							arrows: <?php echo in_array( $this->get_config( 'lightbox_theme', $data ), [ 'base_dark' ], true ) ? 'true' : esc_attr( $this->get_config( 'arrows', $data ) ); ?>,
 							aspectRatio: <?php echo esc_js( apply_filters( 'envirabox_aspect', $this->get_config( 'aspect', $data ), $data ) ); ?>,
 							loop: <?php echo esc_js( apply_filters( 'envirabox_loop', $this->get_config( 'loop', $data ), $data ) ); ?>,
 							mouseWheel: <?php echo esc_js( apply_filters( 'mousewheel', $this->get_config( 'mousewheel', $data ), $data ) ); ?>,
@@ -1146,19 +1146,19 @@ class Envira_Gallery_Shortcode {
 											return $(current.element).data('thumbnail');
 										}
 									},
-									<?php if ( in_array( $this->get_config( 'lightbox_theme', $data ), array( 'base_dark' ), true ) ) : ?>
+									<?php if ( in_array( $this->get_config( 'lightbox_theme', $data ), [ 'base_dark' ], true ) ) : ?>
 									dynamicMargin: true,
 									<?php endif; ?>
 									position: '
 									<?php
-									echo in_array( $this->get_config( 'lightbox_theme', $data ), array( 'base_dark' ), true )
+									echo in_array( $this->get_config( 'lightbox_theme', $data ), [ 'base_dark' ], true )
 													? 'bottom'
 													: esc_attr( $this->get_config( 'thumbnails_position', $data ) );
 									?>
 													'
 								},
 								<?php endif; ?>
-								<?php if ( $this->get_config( 'toolbar', $data ) && ! in_array( $this->get_config( 'lightbox_theme', $data ), array( 'base_dark' ), true ) ) : ?>
+								<?php if ( $this->get_config( 'toolbar', $data ) && ! in_array( $this->get_config( 'lightbox_theme', $data ), [ 'base_dark' ], true ) ) : ?>
 								buttons: {
 									tpl: '<?php echo $this->get_toolbar_template( $data ); // @codingStandardsIgnoreLine ?>',
 									position: '<?php echo esc_attr( $this->get_config( 'toolbar_position', $data ) ); ?>',
@@ -1428,9 +1428,9 @@ class Envira_Gallery_Shortcode {
 				continue;
 			}
 			if ( file_exists( plugin_dir_path( $data['file'] ) . 'themes/' . $theme . '/style.css' ) ) {
-				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/style.css', $data['file'] ), array( $this->base->plugin_slug . '-style' ), $this->base->version );
+				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/style.css', $data['file'] ), [ $this->base->plugin_slug . '-style' ], $this->base->version );
 			} else {
-				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/css/style.css', $data['file'] ), array( $this->base->plugin_slug . '-style' ), $this->base->version );
+				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/css/style.css', $data['file'] ), [ $this->base->plugin_slug . '-style' ], $this->base->version );
 			}
 			break;
 		}
@@ -1453,9 +1453,9 @@ class Envira_Gallery_Shortcode {
 			}
 
 			if ( file_exists( plugin_dir_path( $data['file'] ) . 'themes/' . $theme . '/style.css' ) ) {
-				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/style.css', $data['file'] ), array( $this->base->plugin_slug . '-style' ), $this->base->version );
+				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/style.css', $data['file'] ), [ $this->base->plugin_slug . '-style' ], $this->base->version );
 			} else {
-				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/css/style.css', $data['file'] ), array( $this->base->plugin_slug . '-style' ), $this->base->version );
+				wp_enqueue_style( $this->base->plugin_slug . $theme . '-theme', plugins_url( 'themes/' . $theme . '/css/style.css', $data['file'] ), [ $this->base->plugin_slug . '-style' ], $this->base->version );
 			}
 			break;
 		}
@@ -1473,7 +1473,7 @@ class Envira_Gallery_Shortcode {
 	public function get_gallery_classes( $data ) {
 
 		// Set default class.
-		$classes   = array();
+		$classes   = [];
 		$classes[] = 'envira-gallery-wrap';
 
 		// Add custom class based on data provided.
@@ -1509,7 +1509,7 @@ class Envira_Gallery_Shortcode {
 	public function get_gallery_item_classes( $item, $i, $data ) {
 
 		// Set default class.
-		$classes   = array();
+		$classes   = [];
 		$classes[] = 'envira-gallery-item';
 		$classes[] = 'enviratope-item';
 		$classes[] = 'envira-gallery-item-' . $i;
@@ -1654,10 +1654,10 @@ class Envira_Gallery_Shortcode {
 
 		// Prep our indexable images.
 		if ( $image && ! $this->is_mobile ) {
-			$this->index[ $data['id'] ][ $id ] = array(
+			$this->index[ $data['id'] ][ $id ] = [
 				'src' => $image,
 				'alt' => ! empty( $item['alt'] ) ? $item['alt'] : '',
-			);
+			];
 		}
 
 		// If the current layout is justified/automatic.
@@ -1671,13 +1671,13 @@ class Envira_Gallery_Shortcode {
 		// This is safe to call every time, as resize_image() will check if the image already exists, preventing thumbnails
 		// from being generated every single time.
 		$type = $this->is_mobile ? 'mobile' : 'crop'; // 'crop' is misleading here - it's the key that stores the thumbnail width + height
-		$args = array(
+		$args = [
 			'position' => 'c',
 			'width'    => $this->get_config( $type . '_width', $data ),
 			'height'   => $this->get_config( $type . '_height', $data ),
 			'quality'  => 100,
 			'retina'   => $retina,
-		);
+		];
 
 		// If we're requesting a retina image, and the gallery uses a registered WordPress image size,
 		// we need use the width and height of that registered WordPress image size - not the gallery's
@@ -1743,7 +1743,7 @@ class Envira_Gallery_Shortcode {
 		$height      = $this->get_config( 'crop_height', $data );
 		$match       = false;
 
-		usort( $image_sizes, array( $this, 'usort_callback' ) );
+		usort( $image_sizes, [ $this, 'usort_callback' ] );
 
 		foreach ( $image_sizes as $num ) {
 
@@ -1793,10 +1793,10 @@ class Envira_Gallery_Shortcode {
 
 		global $_wp_additional_image_sizes;
 
-		$sizes = array();
+		$sizes = [];
 		foreach ( get_intermediate_image_sizes() as $_size ) {
 
-			if ( in_array( $_size, array( 'thumbnail', 'medium', 'medium_large', 'large' ), true ) ) {
+			if ( in_array( $_size, [ 'thumbnail', 'medium', 'medium_large', 'large' ], true ) ) {
 
 				if ( (bool) get_option( "{$_size}_crop" ) === true ) {
 
@@ -1816,12 +1816,12 @@ class Envira_Gallery_Shortcode {
 
 				}
 
-				$sizes[ $_size ] = array(
+				$sizes[ $_size ] = [
 					'name'   => $_size,
 					'width'  => $_wp_additional_image_sizes[ $_size ]['width'],
 					'height' => $_wp_additional_image_sizes[ $_size ]['height'],
 					'crop'   => $_wp_additional_image_sizes[ $_size ]['crop'],
-				);
+				];
 			}
 		}
 		return $sizes;
@@ -1953,7 +1953,7 @@ class Envira_Gallery_Shortcode {
 			$clean = preg_replace( '/\n\s*\n/', "\n", $clean );
 		}
 
-		$clean = str_replace( array( "\r\n", "\r", "\t", "\n", '  ', '    ', '     ' ), '', $clean );
+		$clean = str_replace( [ "\r\n", "\r", "\t", "\n", '  ', '    ', '     ' ], '', $clean );
 
 		return apply_filters( 'envira_gallery_minified_string', $clean, $string );
 
@@ -1970,11 +1970,11 @@ class Envira_Gallery_Shortcode {
 	public function plugin_humility() {
 
 		if ( class_exists( 'fooboxV2' ) ) {
-			remove_action( 'wp_footer', array( $GLOBALS['foobox'], 'disable_other_lightboxes' ), 200 );
+			remove_action( 'wp_footer', [ $GLOBALS['foobox'], 'disable_other_lightboxes' ], 200 );
 		}
 
 		if ( function_exists( 'is_plugin_active' ) && is_plugin_active( 'enable-media-replace/enable-media-replace.php' ) ) {
-			add_action( 'enable-media-replace-upload-done', array( $this, 'emr_clear_envira_cache' ), 10, 3 );
+			add_action( 'enable-media-replace-upload-done', [ $this, 'emr_clear_envira_cache' ], 10, 3 );
 		}
 
 	}
@@ -2075,7 +2075,7 @@ class Envira_Gallery_Shortcode {
 
 		$extension = strtolower( trim( substr( $url, $p ) ) );
 
-		$img_extensions = array( '.gif', '.jpg', '.jpeg', '.png', '.tiff', '.tif', '.webp' );
+		$img_extensions = [ '.gif', '.jpg', '.jpeg', '.png', '.tiff', '.tif', '.webp' ];
 
 		if ( in_array( $extension, $img_extensions, true ) ) {
 

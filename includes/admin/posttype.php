@@ -43,9 +43,18 @@ class Envira_Gallery_Posttype_Admin {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @var object
+	 * @var Envira_Gallery_Lite
 	 */
 	public $base;
+
+	/**
+	 * Holds the metabox class object.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @var Envira_Gallery_Metaboxes
+	 */
+	public $metabox;
 
 	/**
 	 * Primary class constructor.
@@ -59,13 +68,13 @@ class Envira_Gallery_Posttype_Admin {
 		$this->metabox = Envira_Gallery_Metaboxes::get_instance();
 
 		// Update post type messages.
-		add_filter( 'post_updated_messages', array( $this, 'messages' ) );
+		add_filter( 'post_updated_messages', [ $this, 'messages' ] );
 
 		// Force the menu icon to be scaled to proper size (for Retina displays).
-		add_action( 'admin_head', array( $this, 'menu_icon' ) );
+		add_action( 'admin_head', [ $this, 'menu_icon' ] );
 
 		// Add the Universal Header.
-		add_action( 'in_admin_header', array( $this, 'admin_header' ), 100 );
+		add_action( 'in_admin_header', [ $this, 'admin_header' ], 100 );
 
 	}
 
@@ -85,9 +94,9 @@ class Envira_Gallery_Posttype_Admin {
 		// If here, we're on an Envira Gallery or Album screen, so output the header.
 		$this->base->load_admin_partial(
 			'header',
-			array(
+			[
 				'logo' => plugins_url( 'assets/images/envira-logo-color.svg', $this->base->file ),
-			)
+			]
 		);
 
 	}
@@ -106,7 +115,7 @@ class Envira_Gallery_Posttype_Admin {
 		global $post;
 
 		// Contextualize the messages.
-		$envira_messages    = array(
+		$envira_messages    = [
 			0  => '',
 			1  => __( 'Envira gallery updated.', 'envira-gallery-lite' ),
 			2  => __( 'Envira gallery custom field updated.', 'envira-gallery-lite' ),
@@ -120,7 +129,7 @@ class Envira_Gallery_Posttype_Admin {
 			/* translators: %s: scheduled date */
 			9  => sprintf( __( 'Envira gallery scheduled for: <strong>%1$s</strong>.', 'envira-gallery-lite' ), date_i18n( __( 'M j, Y @ G:i' ), strtotime( $post->post_date ) ) ),
 			10 => __( 'Envira gallery draft updated.', 'envira-gallery-lite' ),
-		);
+		];
 		$messages['envira'] = apply_filters( 'envira_gallery_messages', $envira_messages );
 
 		return $messages;
