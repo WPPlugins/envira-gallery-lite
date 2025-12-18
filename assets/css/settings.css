@@ -200,6 +200,16 @@
 		color: #fff;
 	}
 }
+#envira-settings-permissions-default input[type="checkbox"]:checked + .envira-switch {
+	background: #3871ac;
+}
+#envira-settings-permissions-default input[type="checkbox"]:checked + .envira-switch:before {
+	left: 15px;
+}
+#envira-settings-permissions-default input[type="checkbox"] {
+	position: absolute;
+	visibility: hidden;
+}
 @media only screen and (max-width: 770px) {
 	#envira-gallery-settings #envira-gallery-settings-submit {
 		margin: 40px 0 0 0;

@@ -1344,6 +1344,21 @@ form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav l
 	background-image: url(images/icons/misc.svg);
 	background-size: 16px 16px;
 }
+form#post.envira-gallery
+	#poststuff
+	#envira-gallery-settings
+	ul#envira-tabs-nav
+	li.envira-animations
+	a,
+form#post.envira-gallery
+	#poststuff
+	#envira-albums-settings
+	ul#envira-tabs-nav
+	li.envira-animations
+	a {
+	background-image: url(images/icons/animations.svg);
+	background-size: 16px 16px;
+}
 form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs,
 form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs {
 	margin: 0 0 0 160px;

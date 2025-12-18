@@ -1261,3 +1261,69 @@ div.addon-tag:after {
 .envira-green {
 	color: #37993b;
 }
+.dialog-container,
+.dialog-overlay {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+.dialog-container {
+	z-index: 2;
+	display: flex;
+}
+.dialog-container[aria-hidden="true"] {
+	display: none;
+}
+.dialog-overlay {
+	background-color: rgba(43, 46, 56, 0.9);
+	animation: fade-in 200ms both;
+	opacity: 0.5;
+}
+.dialog-content {
+	margin: auto;
+	z-index: 2;
+	position: relative;
+	background-color: #fff;
+	animation:
+		fade-in 400ms 200ms both,
+		slide-up 400ms 200ms both;
+	padding: 2em;
+	max-width: 90%;
+	width: 600px;
+	border-radius: 5px;
+	border-top: #7cc048 5px solid;
+	font-size: 1rem;
+	text-align: center;
+}
+.dialog-content p {
+	font-size: 1.2rem;
+	margin: 0 0 16px;
+}
+.dialog-content h3 {
+	font-size: 1.4rem;
+}
+.dialog-content .envira-dialog-btn.primary {
+	background-color: #7cc048;
+	color: #fff;
+	border: 0;
+	border-radius: 5px;
+	cursor: pointer;
+	font-weight: 600;
+	line-height: 20px;
+	outline: none;
+	padding: 11px 17px;
+}
+.dialog-content .envira-dialog-btn {
+	background-color: #777;
+	color: #fff;
+	border: 0;
+	border-radius: 5px;
+	cursor: pointer;
+	margin-left: 10px;
+	font-weight: 600;
+	line-height: 20px;
+	outline: none;
+	padding: 11px 17px;
+}
