@@ -5,7 +5,7 @@
  * Description: Envira Gallery is the best responsive WordPress gallery plugin. This is the Lite version.
  * Author:      Envira Gallery Team
  * Author URI:  http://enviragallery.com
- * Version:     1.8.3.3
+ * Version:     1.8.5
  * Text Domain: envira-gallery-lite
  *
  * Envira Gallery is free software: you can redistribute it and/or modify
@@ -20,6 +20,8 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with Envira Gallery. If not, see <http://www.gnu.org/licenses/>.
+ *
+ * @package envira gallery lite.
  */
 
 // Exit if accessed directly.
@@ -53,7 +55,7 @@ class Envira_Gallery_Lite {
 	 *
 	 * @var string
 	 */
-	public $version = '1.8.3.3';
+	public $version = '1.8.5';
 
 	/**
 	 * The name of the plugin.
@@ -89,15 +91,6 @@ class Envira_Gallery_Lite {
 	 */
 	public function __construct() {
 
-		// Fire a hook before the class is setup.
-		do_action( 'envira_gallery_pre_init' );
-
-		// Load the plugin textdomain.
-		add_action( 'plugins_loaded', array( $this, 'load_plugin_textdomain' ) );
-
-		// Load the plugin.
-		add_action( 'init', array( $this, 'init' ), 0 );
-
 		if ( ! defined( 'ENVIRA_VERSION' ) ) {
 
 			define( 'ENVIRA_VERSION', $this->version );
@@ -128,6 +121,15 @@ class Envira_Gallery_Lite {
 
 		}
 
+		// Fire a hook before the class is setup.
+		do_action( 'envira_gallery_pre_init' );
+
+		// Load the plugin textdomain.
+		add_action( 'plugins_loaded', array( $this, 'load_plugin_textdomain' ) );
+
+		// Load the plugin formally.
+		add_action( 'init', array( $this, 'init' ), 0 );
+
 	}
 
 	/**
@@ -150,22 +152,22 @@ class Envira_Gallery_Lite {
 
 		// Don't load Lite if Envira Gallery is already active.
 		// Envira Gallery will display a notice telling the user to deactivate Lite.
-        if ( class_exists( 'Envira_Gallery' ) ) {
-            return;
-        }
+		if ( class_exists( 'Envira_Gallery' ) ) {
+			return;
+		}
 
-        // Run hook once Envira has been initialized.
-        // This hook is deliberately different from the Pro version, to prevent the entire site breaking
+		// Run hook once Envira has been initialized.
+		// This hook is deliberately different from the Pro version, to prevent the entire site breaking
 		// if a user activates Lite with Pro Addons.
-        do_action( 'envira_gallery_lite_init' );
+		do_action( 'envira_gallery_lite_init' );
 
 		// Load global components.
 		$this->require_global();
 
-        // Load admin only components.
-        if ( is_admin() ) {
-            $this->require_admin();
-        }
+		// Load admin only components.
+		if ( is_admin() ) {
+			$this->require_admin();
+		}
 
 		// Add hook for when Envira has loaded.
 		// This hook is deliberately different from the Pro version, to prevent the entire site breaking
@@ -193,7 +195,6 @@ class Envira_Gallery_Lite {
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/review.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/gutenberg.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/subscribe.php';
-		require plugin_dir_path( __FILE__ ) . 'includes/admin/promotion.php';
 		require plugin_dir_path( __FILE__ ) . 'includes/admin/welcome.php';
 
 	}
@@ -203,16 +204,16 @@ class Envira_Gallery_Lite {
 	 *
 	 * @since 1.5.0
 	 *
-	 * @param      string    $template      PHP file at includes/admin/partials, excluding file extension
-	 * @param      array     $data          Any data to pass to the view
-	 * @return     void
+	 * @param      string $template      PHP file at includes/admin/partials, excluding file extension.
+	 * @param      array  $data          Any data to pass to the view.
+	 * @return     boolean
 	 */
-	public function load_admin_partial( $template, $data = array() ){
+	public function load_admin_partial( $template, $data = array() ) {
 
 		$dir = trailingslashit( plugin_dir_path( __FILE__ ) . 'includes/admin/partials' );
 
 		if ( file_exists( $dir . $template . '.php' ) ) {
-			require_once(  $dir . $template . '.php' );
+			require_once $dir . $template . '.php';
 			return true;
 		}
 
@@ -245,8 +246,10 @@ class Envira_Gallery_Lite {
 	 */
 	public function get_gallery( $id ) {
 
+		$gallery = get_transient( '_eg_cache_' . $id );
+
 		// Attempt to return the transient first, otherwise generate the new query to retrieve the data.
-		if ( false === ( $gallery = get_transient( '_eg_cache_' . $id ) ) ) {
+		if ( false === $gallery ) {
 			$gallery = $this->_get_gallery( $id );
 			if ( $gallery ) {
 				$expiration = Envira_Gallery_Common::get_instance()->get_transient_expiration_time();
@@ -267,7 +270,7 @@ class Envira_Gallery_Lite {
 	 * @param int $id     The gallery ID used to retrieve a gallery.
 	 * @return array|bool Array of gallery data or false if none found.
 	 */
-	public function _get_gallery( $id ) {
+	public function _get_gallery( $id ) { // @codingStandardsIgnoreLine !!!TODO refactor to remove this
 
 		$meta = get_post_meta( $id, '_eg_gallery_data', true );
 
@@ -277,7 +280,7 @@ class Envira_Gallery_Lite {
 		*/
 		if ( empty( $meta ) ) {
 			$gallery_id = get_post_meta( $id, '_eg_gallery_id', true );
-			$meta = get_post_meta( $gallery_id, '_eg_gallery_data', true );
+			$meta       = get_post_meta( $gallery_id, '_eg_gallery_data', true );
 		}
 
 		return $meta;
@@ -295,7 +298,7 @@ class Envira_Gallery_Lite {
 	public function get_gallery_image_count( $id ) {
 
 		$gallery = $this->get_gallery( $id );
-	    return isset( $gallery['gallery'] ) ? count( $gallery['gallery'] ) : 0;
+		return isset( $gallery['gallery'] ) ? count( $gallery['gallery'] ) : 0;
 
 	}
 
@@ -309,8 +312,10 @@ class Envira_Gallery_Lite {
 	 */
 	public function get_gallery_by_slug( $slug ) {
 
+		$gallery = get_transient( '_eg_cache_' . $slug );
+
 		// Attempt to return the transient first, otherwise generate the new query to retrieve the data.
-		if ( false === ( $gallery = get_transient( '_eg_cache_' . $slug ) ) ) {
+		if ( false === $gallery ) {
 			$gallery = $this->_get_gallery_by_slug( $slug );
 			if ( $gallery ) {
 				$expiration = Envira_Gallery_Common::get_instance()->get_transient_expiration_time();
@@ -331,34 +336,38 @@ class Envira_Gallery_Lite {
 	 * @param string $slug The gallery slug used to retrieve a gallery.
 	 * @return array|bool  Array of gallery data or false if none found.
 	 */
-	public function _get_gallery_by_slug( $slug ) {
+	public function _get_gallery_by_slug( $slug ) { // @codingStandardsIgnoreLine !!!TODO refactor to remove this
 
 		// Get Envira CPT by slug.
-		$galleries = new WP_Query( array(
-			'post_type'    => 'envira',
-			'name'              => $slug,
-			'fields'        => 'ids',
-			'posts_per_page' => 1,
-		) );
+		$galleries = new WP_Query(
+			array(
+				'post_type'      => 'envira',
+				'name'           => $slug,
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+			)
+		);
 		if ( $galleries->posts ) {
 			return get_post_meta( $galleries->posts[0], '_eg_gallery_data', true );
 		}
 
 		// If nothing found, get Envira CPT by _eg_gallery_old_slug.
 		// This covers Galleries migrated from Pages/Posts --> Envira CPTs.
-		$galleries = new WP_Query( array(
-			'post_type'     => 'envira',
-			'no_found_rows' => true,
-			'cache_results' => false,
-			'fields'        => 'ids',
-			'meta_query'    => array(
-				array(
-					'key'     => '_eg_gallery_old_slug',
-					'value'   => $slug,
+		$galleries = new WP_Query(
+			array(
+				'post_type'      => 'envira',
+				'no_found_rows'  => true,
+				'cache_results'  => false,
+				'fields'         => 'ids',
+				'meta_query'     => array( // @codingStandardsIgnoreLine - Possible slow query
+					array(
+						'key'   => '_eg_gallery_old_slug',
+						'value' => $slug,
+					),
 				),
-			),
-			'posts_per_page' => 1,
-		) );
+				'posts_per_page' => 1,
+			)
+		);
 		if ( $galleries->posts ) {
 			return get_post_meta( $galleries->posts[0], '_eg_gallery_data', true );
 		}
@@ -373,19 +382,21 @@ class Envira_Gallery_Lite {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param bool           $skip_empty         Skip empty sliders.
-	 * @param bool           $ignore_cache       Ignore Transient cache.
-	 * @param string    $search_terms       Search for specified Galleries by Title
+	 * @param bool   $skip_empty         Skip empty sliders.
+	 * @param bool   $ignore_cache       Ignore Transient cache.
+	 * @param string $search_terms       Search for specified Galleries by Title.
 	 *
 	 * @return array|bool                        Array of gallery data or false if none found.
 	 */
 	public function get_galleries( $skip_empty = true, $ignore_cache = false, $search_terms = '' ) {
 
+		$galleries = get_transient( '_eg_cache_all' );
+
 		// Attempt to return the transient first, otherwise generate the new query to retrieve the data.
-		if ( $ignore_cache || ! empty( $search_terms ) || false === ( $galleries = get_transient( '_eg_cache_all' ) ) ) {
+		if ( $ignore_cache || ! empty( $search_terms ) || false === $galleries ) {
 			$galleries = $this->_get_galleries( $skip_empty, $search_terms );
 
-			// Cache the results if we're not performing a search and we have some results
+			// Cache the results if we're not performing a search and we have some results.
 			if ( $galleries && empty( $search_terms ) ) {
 				$expiration = Envira_Gallery_Common::get_instance()->get_transient_expiration_time();
 				set_transient( '_eg_cache_all', $galleries, $expiration );
@@ -402,22 +413,22 @@ class Envira_Gallery_Lite {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param bool           $skip_empty    Skip Empty Galleries.
-	 * @param string    $search_terms  Search for specified Galleries by Title
+	 * @param bool   $skip_empty    Skip Empty Galleries.
+	 * @param string $search_terms  Search for specified Galleries by Title.
 	 * @return mixed                        Array of gallery data or false if none found.
 	 */
-	public function _get_galleries( $skip_empty = true, $search_terms = '' ) {
+	public function _get_galleries( $skip_empty = true, $search_terms = '' ) { // @codingStandardsIgnoreLine !!!TODO refactor to remove this
 
 		// Build WP_Query arguments.
 		$args = array(
-			'post_type'     => 'envira',
-			'post_status'   => 'publish',
-			'posts_per_page'=> 99,
-			'no_found_rows' => true,
-			'fields'        => 'ids',
-			'meta_query'    => array(
+			'post_type'      => 'envira',
+			'post_status'    => 'publish',
+			'posts_per_page' => 99,
+			'no_found_rows'  => true,
+			'fields'         => 'ids',
+			'meta_query'     => array( // @codingStandardsIgnoreLine - Possible slow query
 				array(
-					'key'   => '_eg_gallery_data',
+					'key'     => '_eg_gallery_data',
 					'compare' => 'EXISTS',
 				),
 			),
@@ -537,12 +548,13 @@ register_activation_hook( __FILE__, 'envira_gallery_lite_activation_hook' );
 function envira_gallery_lite_activation_hook( $network_wide ) {
 
 	global $wp_version;
-	if ( version_compare( $wp_version, '4.0', '<' ) && ! defined( 'ENVIRA_FORCE_ACTIVATION' ) ) {
+	if ( version_compare( $wp_version, '5.0', '<' ) && ! defined( 'ENVIRA_FORCE_ACTIVATION' ) ) {
 		deactivate_plugins( plugin_basename( __FILE__ ) );
-		wp_die( sprintf( __( 'Sorry, but your version of WordPress does not meet Envira Gallery\'s required version of <strong>4.0</strong> to run properly. The plugin has been deactivated. <a href="%s">Click here to return to the Dashboard</a>.', 'envira-gallery-lite' ), get_admin_url() ) );
+		/* translators: %s: url */
+		wp_die( sprintf( wp_kses_post( __( 'Sorry, but your version of WordPress does not meet Envira Gallery\'s required version of <strong>5.0</strong> to run properly. The plugin has been deactivated. <a href="%s">Click here to return to the Dashboard</a>.', 'envira-gallery-lite' ), esc_url( get_admin_url() ) ) ) );
 	}
 
-	// Make sure Envira Pro plugin, if activated is deactivated
+	// Make sure Envira Pro plugin, if activated is deactivated.
 	deactivate_plugins( 'envira-gallery/envira-gallery.php' );
 
 }
@@ -557,21 +569,20 @@ if ( ! function_exists( 'envira_mobile_detect' ) ) {
 	 * Holder for mobile detect.
 	 *
 	 * @access public
-	 * @return void
+	 * @return object
 	 */
-	function envira_mobile_detect(){
+	function envira_mobile_detect() {
 
-		//Check for mobile detect class before loading it again //prevents conflicts with themes
+		// Check for mobile detect class before loading it again //prevents conflicts with themes.
 		if ( ! class_exists( 'Mobile_Detect' ) ) {
 
 			require_once trailingslashit( plugin_dir_path( __FILE__ ) ) . 'includes/global/Mobile_Detect.php';
 
 		}
 
-		return new Mobile_Detect;
+		return new Mobile_Detect();
 
 	}
-
 }
 
 // Conditionally load the upgrade function.
@@ -580,19 +591,20 @@ if ( ! function_exists( 'envira_wp_upe_upgrade_completed' ) ) {
 	/**
 	 * This function runs when WordPress completes its upgrade process
 	 * It iterates through each plugin updated to see if Envira is included
-	 * @param $upgrader_object Array
-	 * @param $options Array
+	 *
+	 * @param object $upgrader_object Upgrader Object.
+	 * @param array  $options Options.
 	 */
 	function envira_wp_upe_upgrade_completed( $upgrader_object, $options ) {
-		// The path to our plugin's main file
+		// The path to our plugin's main file.
 		$our_plugin = plugin_basename( __FILE__ );
-		// If an update has taken place and the updated type is plugins and the plugins element exists
-		if( $options['action'] == 'update' && $options['type'] == 'plugin' && isset( $options['plugins'] ) ) {
-			// Iterate through the plugins being updated and check if ours is there
-			foreach( $options['plugins'] as $plugin ) {
-				if( $plugin == $our_plugin ) {
-					// Set a transient to record that our plugin has just been updated
-					set_transient( 'envira_lite_updated', 1, 60 ); // one minute
+		// If an update has taken place and the updated type is plugins and the plugins element exists.
+		if ( 'update' === $options['action'] && 'plugin' === $options['type'] && isset( $options['plugins'] ) ) {
+			// Iterate through the plugins being updated and check if ours is there.
+			foreach ( $options['plugins'] as $plugin ) {
+				if ( $plugin === $our_plugin ) {
+					// Set a transient to record that our plugin has just been updated.
+					set_transient( 'envira_lite_updated', 1, 60 ); // one minute.
 				}
 			}
 		}

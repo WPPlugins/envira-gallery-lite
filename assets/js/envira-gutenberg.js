@@ -1,978 +1,601 @@
-(window.wp = window.wp || {}),
-	(window.wp.enviraGutenberg = (function (e) {
-		var t = {};
-		function n(r) {
-			if (t[r]) return t[r].exports;
-			var o = (t[r] = {i: r, l: !1, exports: {}});
-			return e[r].call(o.exports, o, o.exports, n), (o.l = !0), o.exports;
-		}
-		return (
-			(n.m = e),
-			(n.c = t),
-			(n.d = function (e, t, r) {
-				n.o(e, t) || Object.defineProperty(e, t, {enumerable: !0, get: r});
-			}),
-			(n.r = function (e) {
-				'undefined' != typeof Symbol &&
-					Symbol.toStringTag &&
-					Object.defineProperty(e, Symbol.toStringTag, {value: 'Module'}),
-					Object.defineProperty(e, '__esModule', {value: !0});
-			}),
-			(n.t = function (e, t) {
-				if ((1 & t && (e = n(e)), 8 & t)) return e;
-				if (4 & t && 'object' == typeof e && e && e.__esModule) return e;
-				var r = Object.create(null);
-				if (
-					(n.r(r),
-					Object.defineProperty(r, 'default', {enumerable: !0, value: e}),
-					2 & t && 'string' != typeof e)
-				)
-					for (var o in e)
-						n.d(
-							r,
-							o,
-							function (t) {
-								return e[t];
-							}.bind(null, o)
-						);
-				return r;
-			}),
-			(n.n = function (e) {
-				var t =
-					e && e.__esModule
-						? function () {
-								return e.default;
-							}
-						: function () {
-								return e;
-							};
-				return n.d(t, 'a', t), t;
-			}),
-			(n.o = function (e, t) {
-				return Object.prototype.hasOwnProperty.call(e, t);
-			}),
-			(n.p = ''),
-			n((n.s = 32))
-		);
-	})([
-		function (e, t) {
-			e.exports = window.React;
-		},
-		function (e, t, n) {
-			e.exports = n(23)();
-		},
-		function (e, t) {
-			e.exports = window.wp.i18n;
-		},
-		function (e, t) {
-			e.exports = window.wp.element;
-		},
-		function (e, t) {
-			e.exports = window.wp.components;
-		},
-		function (e, t) {
-			e.exports = window.wp.data;
-		},
-		function (e, t) {
-			e.exports = window.wp.compose;
-		},
-		function (e, t) {
-			e.exports = window.wp.blockEditor;
-		},
-		function (e, t) {
-			e.exports = window.wp.apiFetch;
-		},
-		function (e, t) {
-			e.exports = window.ReactDOM;
-		},
-		function (e, t, n) {
-			var r;
-			/*!
-	  Copyright (c) 2017 Jed Watson.
-	  Licensed under the MIT License (MIT), see
-	  http://jedwatson.github.io/classnames
-	*/ !(function () {
-				'use strict';
-				var n = {}.hasOwnProperty;
-				function o() {
-					for (var e = [], t = 0; t < arguments.length; t++) {
-						var r = arguments[t];
-						if (r) {
-							var i = typeof r;
-							if ('string' === i || 'number' === i) e.push(r);
-							else if (Array.isArray(r) && r.length) {
-								var a = o.apply(null, r);
-								a && e.push(a);
-							} else if ('object' === i) for (var u in r) n.call(r, u) && r[u] && e.push(u);
-						}
-					}
-					return e.join(' ');
-				}
-				e.exports
-					? ((o.default = o), (e.exports = o))
-					: void 0 ===
-							(r = function () {
-								return o;
-							}.apply(t, [])) || (e.exports = r);
-			})();
-		},
-		function (e, t, n) {
-			'use strict';
-			e.exports = function (e) {
-				var t = [];
-				return (
-					(t.toString = function () {
-						return this.map(function (t) {
-							var n = (function (e, t) {
-								var n = e[1] || '',
-									r = e[3];
-								if (!r) return n;
-								if (t && 'function' == typeof btoa) {
-									var o =
-											((a = r),
-											(u = btoa(unescape(encodeURIComponent(JSON.stringify(a))))),
-											(s = 'sourceMappingURL=data:application/json;charset=utf-8;base64,'.concat(
-												u
-											)),
-											'/*# '.concat(s, ' */')),
-										i = r.sources.map(function (e) {
-											return '/*# sourceURL='.concat(r.sourceRoot).concat(e, ' */');
-										});
-									return [n].concat(i).concat([o]).join('\n');
-								}
-								var a, u, s;
-								return [n].join('\n');
-							})(t, e);
-							return t[2] ? '@media '.concat(t[2], '{').concat(n, '}') : n;
-						}).join('');
-					}),
-					(t.i = function (e, n) {
-						'string' == typeof e && (e = [[null, e, '']]);
-						for (var r = {}, o = 0; o < this.length; o++) {
-							var i = this[o][0];
-							null != i && (r[i] = !0);
-						}
-						for (var a = 0; a < e.length; a++) {
-							var u = e[a];
-							(null != u[0] && r[u[0]]) ||
-								(n && !u[2] ? (u[2] = n) : n && (u[2] = '('.concat(u[2], ') and (').concat(n, ')')),
-								t.push(u));
-						}
-					}),
-					t
-				);
-			};
-		},
-		function (e, t, n) {
-			'use strict';
-			var r,
-				o = {},
-				i = function () {
-					return (
-						void 0 === r && (r = Boolean(window && document && document.all && !window.atob)), r
-					);
-				},
-				a = (function () {
-					var e = {};
-					return function (t) {
-						if (void 0 === e[t]) {
-							var n = document.querySelector(t);
-							if (window.HTMLIFrameElement && n instanceof window.HTMLIFrameElement)
-								try {
-									n = n.contentDocument.head;
-								} catch (e) {
-									n = null;
-								}
-							e[t] = n;
-						}
-						return e[t];
-					};
-				})();
-			function u(e, t) {
-				for (var n = [], r = {}, o = 0; o < e.length; o++) {
-					var i = e[o],
-						a = t.base ? i[0] + t.base : i[0],
-						u = {css: i[1], media: i[2], sourceMap: i[3]};
-					r[a] ? r[a].parts.push(u) : n.push((r[a] = {id: a, parts: [u]}));
-				}
-				return n;
-			}
-			function s(e, t) {
-				for (var n = 0; n < e.length; n++) {
-					var r = e[n],
-						i = o[r.id],
-						a = 0;
-					if (i) {
-						for (i.refs++; a < i.parts.length; a++) i.parts[a](r.parts[a]);
-						for (; a < r.parts.length; a++) i.parts.push(g(r.parts[a], t));
-					} else {
-						for (var u = []; a < r.parts.length; a++) u.push(g(r.parts[a], t));
-						o[r.id] = {id: r.id, refs: 1, parts: u};
-					}
-				}
-			}
-			function l(e) {
-				var t = document.createElement('style');
-				if (void 0 === e.attributes.nonce) {
-					var r = n.nc;
-					r && (e.attributes.nonce = r);
-				}
-				if (
-					(Object.keys(e.attributes).forEach(function (n) {
-						t.setAttribute(n, e.attributes[n]);
-					}),
-					'function' == typeof e.insert)
-				)
-					e.insert(t);
-				else {
-					var o = a(e.insert || 'head');
-					if (!o)
-						throw new Error(
-							"Couldn't find a style target. This probably means that the value for the 'insert' parameter is invalid."
-						);
-					o.appendChild(t);
-				}
-				return t;
-			}
-			var c,
-				p =
-					((c = []),
-					function (e, t) {
-						return (c[e] = t), c.filter(Boolean).join('\n');
-					});
-			function f(e, t, n, r) {
-				var o = n ? '' : r.css;
-				if (e.styleSheet) e.styleSheet.cssText = p(t, o);
-				else {
-					var i = document.createTextNode(o),
-						a = e.childNodes;
-					a[t] && e.removeChild(a[t]), a.length ? e.insertBefore(i, a[t]) : e.appendChild(i);
-				}
-			}
-			function d(e, t, n) {
-				var r = n.css,
-					o = n.media,
-					i = n.sourceMap;
-				if (
-					(o && e.setAttribute('media', o),
-					i &&
-						btoa &&
-						(r += '\n/*# sourceMappingURL=data:application/json;base64,'.concat(
-							btoa(unescape(encodeURIComponent(JSON.stringify(i)))),
-							' */'
-						)),
-					e.styleSheet)
-				)
-					e.styleSheet.cssText = r;
-				else {
-					for (; e.firstChild; ) e.removeChild(e.firstChild);
-					e.appendChild(document.createTextNode(r));
-				}
-			}
-			var h = null,
-				m = 0;
-			function g(e, t) {
-				var n, r, o;
-				if (t.singleton) {
-					var i = m++;
-					(n = h || (h = l(t))), (r = f.bind(null, n, i, !1)), (o = f.bind(null, n, i, !0));
-				} else
-					(n = l(t)),
-						(r = d.bind(null, n, t)),
-						(o = function () {
-							!(function (e) {
-								if (null === e.parentNode) return !1;
-								e.parentNode.removeChild(e);
-							})(n);
-						});
-				return (
-					r(e),
-					function (t) {
-						if (t) {
-							if (t.css === e.css && t.media === e.media && t.sourceMap === e.sourceMap) return;
-							r((e = t));
-						} else o();
-					}
-				);
-			}
-			e.exports = function (e, t) {
-				((t = t || {}).attributes = 'object' == typeof t.attributes ? t.attributes : {}),
-					t.singleton || 'boolean' == typeof t.singleton || (t.singleton = i());
-				var n = u(e, t);
-				return (
-					s(n, t),
-					function (e) {
-						for (var r = [], i = 0; i < n.length; i++) {
-							var a = n[i],
-								l = o[a.id];
-							l && (l.refs--, r.push(l));
-						}
-						e && s(u(e, t), t);
-						for (var c = 0; c < r.length; c++) {
-							var p = r[c];
-							if (0 === p.refs) {
-								for (var f = 0; f < p.parts.length; f++) p.parts[f]();
-								delete o[p.id];
-							}
-						}
-					}
-				);
-			};
-		},
-		function (e, t, n) {
-			'use strict';
-			Object.defineProperty(t, '__esModule', {value: !0});
-			var r =
-					Object.assign ||
-					function (e) {
-						for (var t = 1; t < arguments.length; t++) {
+/*! For license information please see envira-gutenberg.js.LICENSE.txt */
+(() => {
+	var e = {
+			184: (e, t) => {
+				var n;
+				!(function () {
+					'use strict';
+					var r = {}.hasOwnProperty;
+					function o() {
+						for (var e = [], t = 0; t < arguments.length; t++) {
 							var n = arguments[t];
-							for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
-						}
-						return e;
-					},
-				o = (function () {
-					function e(e, t) {
-						for (var n = 0; n < t.length; n++) {
-							var r = t[n];
-							(r.enumerable = r.enumerable || !1),
-								(r.configurable = !0),
-								'value' in r && (r.writable = !0),
-								Object.defineProperty(e, r.key, r);
-						}
-					}
-					return function (t, n, r) {
-						return n && e(t.prototype, n), r && e(t, r), t;
-					};
-				})(),
-				i = n(0),
-				a = s(i),
-				u = s(n(1));
-			function s(e) {
-				return e && e.__esModule ? e : {default: e};
-			}
-			var l = {
-					position: 'absolute',
-					top: 0,
-					left: 0,
-					visibility: 'hidden',
-					height: 0,
-					overflow: 'scroll',
-					whiteSpace: 'pre'
-				},
-				c = [
-					'extraWidth',
-					'injectStyles',
-					'inputClassName',
-					'inputRef',
-					'inputStyle',
-					'minWidth',
-					'onAutosize',
-					'placeholderIsMinWidth'
-				],
-				p = function (e, t) {
-					(t.style.fontSize = e.fontSize),
-						(t.style.fontFamily = e.fontFamily),
-						(t.style.fontWeight = e.fontWeight),
-						(t.style.fontStyle = e.fontStyle),
-						(t.style.letterSpacing = e.letterSpacing),
-						(t.style.textTransform = e.textTransform);
-				},
-				f =
-					!('undefined' == typeof window || !window.navigator) &&
-					/MSIE |Trident\/|Edge\//.test(window.navigator.userAgent),
-				d = function () {
-					return f ? '_' + Math.random().toString(36).substr(2, 12) : void 0;
-				},
-				h = (function (e) {
-					function t(e) {
-						!(function (e, t) {
-							if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-						})(this, t);
-						var n = (function (e, t) {
-							if (!e)
-								throw new ReferenceError(
-									"this hasn't been initialised - super() hasn't been called"
-								);
-							return !t || ('object' != typeof t && 'function' != typeof t) ? e : t;
-						})(this, (t.__proto__ || Object.getPrototypeOf(t)).call(this, e));
-						return (
-							(n.inputRef = function (e) {
-								(n.input = e), 'function' == typeof n.props.inputRef && n.props.inputRef(e);
-							}),
-							(n.placeHolderSizerRef = function (e) {
-								n.placeHolderSizer = e;
-							}),
-							(n.sizerRef = function (e) {
-								n.sizer = e;
-							}),
-							(n.state = {inputWidth: e.minWidth, inputId: e.id || d()}),
-							n
-						);
-					}
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError(
-									'Super expression must either be null or a function, not ' + typeof t
-								);
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, enumerable: !1, writable: !0, configurable: !0}
-							})),
-								t && (Object.setPrototypeOf ? Object.setPrototypeOf(e, t) : (e.__proto__ = t));
-						})(t, e),
-						o(t, [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									(this.mounted = !0), this.copyInputStyles(), this.updateInputWidth();
-								}
-							},
-							{
-								key: 'UNSAFE_componentWillReceiveProps',
-								value: function (e) {
-									var t = e.id;
-									t !== this.props.id && this.setState({inputId: t || d()});
-								}
-							},
-							{
-								key: 'componentDidUpdate',
-								value: function (e, t) {
-									t.inputWidth !== this.state.inputWidth &&
-										'function' == typeof this.props.onAutosize &&
-										this.props.onAutosize(this.state.inputWidth),
-										this.updateInputWidth();
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									this.mounted = !1;
-								}
-							},
-							{
-								key: 'copyInputStyles',
-								value: function () {
-									if (this.mounted && window.getComputedStyle) {
-										var e = this.input && window.getComputedStyle(this.input);
-										e && (p(e, this.sizer), this.placeHolderSizer && p(e, this.placeHolderSizer));
+							if (n) {
+								var i = typeof n;
+								if ('string' === i || 'number' === i) e.push(n);
+								else if (Array.isArray(n)) {
+									if (n.length) {
+										var a = o.apply(null, n);
+										a && e.push(a);
 									}
-								}
-							},
-							{
-								key: 'updateInputWidth',
-								value: function () {
-									if (this.mounted && this.sizer && void 0 !== this.sizer.scrollWidth) {
-										var e = void 0;
-										(e =
-											this.props.placeholder &&
-											(!this.props.value || (this.props.value && this.props.placeholderIsMinWidth))
-												? Math.max(this.sizer.scrollWidth, this.placeHolderSizer.scrollWidth) + 2
-												: this.sizer.scrollWidth + 2),
-											(e +=
-												'number' === this.props.type && void 0 === this.props.extraWidth
-													? 16
-													: parseInt(this.props.extraWidth) || 0) < this.props.minWidth &&
-												(e = this.props.minWidth),
-											e !== this.state.inputWidth && this.setState({inputWidth: e});
-									}
-								}
-							},
-							{
-								key: 'getInput',
-								value: function () {
-									return this.input;
-								}
-							},
-							{
-								key: 'focus',
-								value: function () {
-									this.input.focus();
-								}
-							},
-							{
-								key: 'blur',
-								value: function () {
-									this.input.blur();
-								}
-							},
-							{
-								key: 'select',
-								value: function () {
-									this.input.select();
-								}
-							},
-							{
-								key: 'renderStyles',
-								value: function () {
-									var e = this.props.injectStyles;
-									return f && e
-										? a.default.createElement('style', {
-												dangerouslySetInnerHTML: {
-													__html: 'input#' + this.state.inputId + '::-ms-clear {display: none;}'
-												}
-											})
-										: null;
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									var e = [this.props.defaultValue, this.props.value, ''].reduce(function (e, t) {
-											return null != e ? e : t;
-										}),
-										t = r({}, this.props.style);
-									t.display || (t.display = 'inline-block');
-									var n = r(
-											{boxSizing: 'content-box', width: this.state.inputWidth + 'px'},
-											this.props.inputStyle
-										),
-										o = (function (e, t) {
-											var n = {};
-											for (var r in e)
-												t.indexOf(r) >= 0 ||
-													(Object.prototype.hasOwnProperty.call(e, r) && (n[r] = e[r]));
-											return n;
-										})(this.props, []);
-									return (
-										(function (e) {
-											c.forEach(function (t) {
-												return delete e[t];
-											});
-										})(o),
-										(o.className = this.props.inputClassName),
-										(o.id = this.state.inputId),
-										(o.style = n),
-										a.default.createElement(
-											'div',
-											{className: this.props.className, style: t},
-											this.renderStyles(),
-											a.default.createElement('input', r({}, o, {ref: this.inputRef})),
-											a.default.createElement('div', {ref: this.sizerRef, style: l}, e),
-											this.props.placeholder
-												? a.default.createElement(
-														'div',
-														{ref: this.placeHolderSizerRef, style: l},
-														this.props.placeholder
-													)
-												: null
-										)
-									);
-								}
+								} else if ('object' === i)
+									if (n.toString === Object.prototype.toString)
+										for (var s in n) r.call(n, s) && n[s] && e.push(s);
+									else e.push(n.toString());
 							}
-						]),
+						}
+						return e.join(' ');
+					}
+					e.exports
+						? ((o.default = o), (e.exports = o))
+						: void 0 ===
+								(n = function () {
+									return o;
+								}.apply(t, [])) || (e.exports = n);
+				})();
+			},
+			90: (e, t, n) => {
+				'use strict';
+				n.d(t, {Z: () => s});
+				var r = n(81),
+					o = n.n(r),
+					i = n(645),
+					a = n.n(i)()(o());
+				a.push([
+					e.id,
+					'.envira-uploader{width:100%;display:flex;align-items:center;justify-content:center;background-color:#f7f7f7;min-height:100px}.envira-uploader .envira-media__button{border-radius:0;border:none;box-shadow:none !important;display:flex;flex-direction:column;justify-content:center;min-height:80px;width:95px;padding:0 !important;margin-right:20px}.envira-uploader .envira-media__button .dashicons-plus{margin-top:5px;margin-bottom:5px}.envira-uploader .envira-media__button .dashicons-format-gallery{margin-bottom:10px}.envira-uploader .envira-media__button:hover,.envira-uploader .envira-media__button:focus{border:1px solid #c8c8c8}.envira-uploader .components-button.has-icon.has-text .dashicon{margin-right:0}',
+					''
+				]);
+				const s = a;
+			},
+			225: (e, t, n) => {
+				'use strict';
+				n.d(t, {Z: () => s});
+				var r = n(81),
+					o = n.n(r),
+					i = n(645),
+					a = n.n(i)()(o());
+				a.push([
+					e.id,
+					'.envira-isLoading{width:100%;height:100%;display:flex;justify-content:center;align-items:center;position:relative}.envira-loading{display:inline-block;position:relative;width:64px;height:64px}.envira-loading.grey{background:#7cc048}.envira-loading div{position:absolute;top:27px;width:11px;height:11px;border-radius:50%;background:#7cc048 !important;animation-timing-function:cubic-bezier(0, 1, 1, 0)}.envira-loading div:nth-child(1){left:6px;animation:enviraLoading1 .6s infinite}.envira-loading div:nth-child(2){left:6px;animation:enviraLoading2 .6s infinite}.envira-loading div:nth-child(3){left:26px;animation:enviraLoading2 .6s infinite}.envira-loading div:nth-child(4){left:45px;animation:enviraLoading3 .6s infinite}@keyframes enviraLoading1{0%{transform:scale(0)}100%{transform:scale(1)}}@keyframes enviraLoading3{0%{transform:scale(1)}100%{transform:scale(0)}}@keyframes enviraLoading2{0%{transform:translate(0, 0)}100%{transform:translate(19px, 0)}}',
+					''
+				]);
+				const s = a;
+			},
+			106: (e, t, n) => {
+				'use strict';
+				n.d(t, {Z: () => s});
+				var r = n(81),
+					o = n.n(r),
+					i = n(645),
+					a = n.n(i)()(o());
+				a.push([
+					e.id,
+					'.envira-block-select{width:100%;padding:20px 0}.EnviraClear{width:100%}.envira-inspector-panelbody .envira-heading{margin-top:20px;margin-bottom:10px}.envira-inspector-panelbody .components-button.envira-button{margin-top:20px;color:#323232;border-color:#c8c8c8}.envira-inspector-panelbody .components-button.envira-button:hover{color:#505050;border-color:#c8c8c8}#envira-pro-control{padding:10px 0;font-size:16px}.envira-block-instructions p{font-size:16px !important}.envira-gallery-item.isSelected{border:5px solid #007eb1}.block-editor__container .envira-gallery-justified img,.block-editor__container .react-photo-gallery--gallery img{height:none !important;height:min-intrinsic !important;object-fit:contain}.envira-gallery-isotope img{width:100%}.envira-gallery-wrap{width:100%;margin:0 auto 20px auto;line-height:0 !important}.envira-gallery-wrap>.envira-gallery-public{width:100%;margin:0 auto 20px auto;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}.envira-gallery-wrap>.envira-gallery-public.envira-clear{clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-clear:after{clear:both;content:".";display:block;height:0;line-height:0;overflow:auto;visibility:hidden;zoom:1}.envira-gallery-wrap>.envira-gallery-public .envira-gallery-item-inner{position:relative}.envira-gallery-wrap>.envira-gallery-public .envira-gallery-item{float:left}.envira-gallery-wrap>.envira-gallery-public .envira-gallery-item img{float:none;display:block;margin:0 auto;padding:0;width:100%;max-width:100%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-1-columns .envira-gallery-item{clear:both;width:100%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-2-columns .envira-gallery-item{width:50%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-2-columns .envira-gallery-item:nth-child(2n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-3-columns .envira-gallery-item{width:33.33%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-3-columns .envira-gallery-item:nth-child(3n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-4-columns .envira-gallery-item{width:25%;margin:0;padding:0;box-sizing:border-box}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-4-columns .envira-gallery-item:nth-child(4n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-5-columns .envira-gallery-item{width:20%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-5-columns .envira-gallery-item:nth-child(5n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-6-columns .envira-gallery-item{width:16.66%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-6-columns .envira-gallery-item:nth-child(6n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.enviratope .envira-gallery-item{clear:none !important}',
+					''
+				]);
+				const s = a;
+			},
+			591: (e, t, n) => {
+				'use strict';
+				n.d(t, {Z: () => s});
+				var r = n(81),
+					o = n.n(r),
+					i = n(645),
+					a = n.n(i)()(o());
+				a.push([
+					e.id,
+					'.react-sweet-progress{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;width:100%}.react-sweet-progress-symbol{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:start;justify-content:flex-start;width:35px;height:20px;padding-left:10px;color:rgba(0,0,0,.7);font-weight:200}.react-sweet-progress-symbol-absolute{display:-ms-flexbox;display:flex;position:absolute;top:50%;left:50%;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;transform:translate3d(-50%, -50%, 0)}.react-sweet-progress-symbol-absolute .react-sweet-progress-symbol{padding:0;width:100%}.react-sweet-progress-circle-outer{position:relative;display:inline-block;vertical-align:middle}.react-sweet-progress-line{width:100%;border-radius:100px;background-color:#efefef;vertical-align:middle}.react-sweet-progress-line-inner{position:relative;min-height:10px;border-radius:100px;transition:width .3s ease}.react-sweet-progress-line-inner-status-active:before{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:10px;background:#fff;animation:active-anim 2s cubic-bezier(0.25, 1, 0.6, 1) infinite;content:"";opacity:0}@keyframes active-anim{0%{width:0;opacity:.1}20%{width:0;opacity:.5}to{width:100%;opacity:0}}.react-sweet-progress-circle path{stroke-linecap:round}',
+					''
+				]);
+				const s = a;
+			},
+			645: e => {
+				'use strict';
+				e.exports = function (e) {
+					var t = [];
+					return (
+						(t.toString = function () {
+							return this.map(function (t) {
+								var n = '',
+									r = void 0 !== t[5];
+								return (
+									t[4] && (n += '@supports ('.concat(t[4], ') {')),
+									t[2] && (n += '@media '.concat(t[2], ' {')),
+									r && (n += '@layer'.concat(t[5].length > 0 ? ' '.concat(t[5]) : '', ' {')),
+									(n += e(t)),
+									r && (n += '}'),
+									t[2] && (n += '}'),
+									t[4] && (n += '}'),
+									n
+								);
+							}).join('');
+						}),
+						(t.i = function (e, n, r, o, i) {
+							'string' == typeof e && (e = [[null, e, void 0]]);
+							var a = {};
+							if (r)
+								for (var s = 0; s < this.length; s++) {
+									var l = this[s][0];
+									null != l && (a[l] = !0);
+								}
+							for (var c = 0; c < e.length; c++) {
+								var u = [].concat(e[c]);
+								(r && a[u[0]]) ||
+									(void 0 !== i &&
+										(void 0 === u[5] ||
+											(u[1] = '@layer'
+												.concat(u[5].length > 0 ? ' '.concat(u[5]) : '', ' {')
+												.concat(u[1], '}')),
+										(u[5] = i)),
+									n &&
+										(u[2]
+											? ((u[1] = '@media '.concat(u[2], ' {').concat(u[1], '}')), (u[2] = n))
+											: (u[2] = n)),
+									o &&
+										(u[4]
+											? ((u[1] = '@supports ('.concat(u[4], ') {').concat(u[1], '}')), (u[4] = o))
+											: (u[4] = ''.concat(o))),
+									t.push(u));
+							}
+						}),
 						t
 					);
-				})(i.Component);
-			(h.propTypes = {
-				className: u.default.string,
-				defaultValue: u.default.any,
-				extraWidth: u.default.oneOfType([u.default.number, u.default.string]),
-				id: u.default.string,
-				injectStyles: u.default.bool,
-				inputClassName: u.default.string,
-				inputRef: u.default.func,
-				inputStyle: u.default.object,
-				minWidth: u.default.oneOfType([u.default.number, u.default.string]),
-				onAutosize: u.default.func,
-				onChange: u.default.func,
-				placeholder: u.default.string,
-				placeholderIsMinWidth: u.default.bool,
-				style: u.default.object,
-				value: u.default.any
-			}),
-				(h.defaultProps = {minWidth: 1, injectStyles: !0}),
-				(t.default = h);
-		},
-		function (e, t) {
-			e.exports = window.lodash;
-		},
-		function (e, t) {
-			e.exports = window.wp.blob;
-		},
-		function (e, t) {
-			e.exports = window.wp.blocks;
-		},
-		function (e, t) {
-			e.exports = window.wp.editor;
-		},
-		function (e, t, n) {
-			var r;
-			e.exports =
-				((r = n(0)),
-				(function (e) {
-					function t(r) {
-						if (n[r]) return n[r].exports;
-						var o = (n[r] = {i: r, l: !1, exports: {}});
-						return e[r].call(o.exports, o, o.exports, t), (o.l = !0), o.exports;
-					}
-					var n = {};
-					return (
-						(t.m = e),
-						(t.c = n),
-						(t.i = function (e) {
-							return e;
-						}),
-						(t.d = function (e, n, r) {
-							t.o(e, n) || Object.defineProperty(e, n, {configurable: !1, enumerable: !0, get: r});
-						}),
-						(t.n = function (e) {
-							var n =
-								e && e.__esModule
-									? function () {
-											return e.default;
-										}
-									: function () {
-											return e;
-										};
-							return t.d(n, 'a', n), n;
-						}),
-						(t.o = function (e, t) {
-							return Object.prototype.hasOwnProperty.call(e, t);
-						}),
-						(t.p = ''),
-						t((t.s = 11))
-					);
-				})([
-					function (e, t, n) {
-						var r;
-						!(function () {
-							'use strict';
-							function n() {
-								for (var e = [], t = 0; t < arguments.length; t++) {
-									var r = arguments[t];
-									if (r) {
-										var i = typeof r;
-										if ('string' === i || 'number' === i) e.push(r);
-										else if (Array.isArray(r) && r.length) {
-											var a = n.apply(null, r);
-											a && e.push(a);
-										} else if ('object' === i) for (var u in r) o.call(r, u) && r[u] && e.push(u);
-									}
-								}
-								return e.join(' ');
+				};
+			},
+			81: e => {
+				'use strict';
+				e.exports = function (e) {
+					return e[1];
+				};
+			},
+			679: (e, t, n) => {
+				'use strict';
+				var r = n(864),
+					o = {
+						childContextTypes: !0,
+						contextType: !0,
+						contextTypes: !0,
+						defaultProps: !0,
+						displayName: !0,
+						getDefaultProps: !0,
+						getDerivedStateFromError: !0,
+						getDerivedStateFromProps: !0,
+						mixins: !0,
+						propTypes: !0,
+						type: !0
+					},
+					i = {
+						name: !0,
+						length: !0,
+						prototype: !0,
+						caller: !0,
+						callee: !0,
+						arguments: !0,
+						arity: !0
+					},
+					a = {
+						$$typeof: !0,
+						compare: !0,
+						defaultProps: !0,
+						displayName: !0,
+						propTypes: !0,
+						type: !0
+					},
+					s = {};
+				function l(e) {
+					return r.isMemo(e) ? a : s[e.$$typeof] || o;
+				}
+				(s[r.ForwardRef] = {
+					$$typeof: !0,
+					render: !0,
+					defaultProps: !0,
+					displayName: !0,
+					propTypes: !0
+				}),
+					(s[r.Memo] = a);
+				var c = Object.defineProperty,
+					u = Object.getOwnPropertyNames,
+					p = Object.getOwnPropertySymbols,
+					f = Object.getOwnPropertyDescriptor,
+					d = Object.getPrototypeOf,
+					h = Object.prototype;
+				e.exports = function e(t, n, r) {
+					if ('string' != typeof n) {
+						if (h) {
+							var o = d(n);
+							o && o !== h && e(t, o, r);
+						}
+						var a = u(n);
+						p && (a = a.concat(p(n)));
+						for (var s = l(t), m = l(n), g = 0; g < a.length; ++g) {
+							var v = a[g];
+							if (!(i[v] || (r && r[v]) || (m && m[v]) || (s && s[v]))) {
+								var b = f(n, v);
+								try {
+									c(t, v, b);
+								} catch (e) {}
 							}
-							var o = {}.hasOwnProperty;
-							void 0 !== e && e.exports
-								? ((n.default = n), (e.exports = n))
-								: void 0 !==
-										(r = function () {
-											return n;
-										}.apply(t, [])) && (e.exports = r);
-						})();
-					},
-					function (e, t) {
-						e.exports = r;
-					},
-					function (e, t, n) {
-						'use strict';
-						Object.defineProperty(t, '__esModule', {value: !0}), (t.Progress = void 0);
-						var r = (function (e) {
-							return e && e.__esModule ? e : {default: e};
-						})(n(8));
-						t.Progress = r.default;
-					},
-					function (e, t, n) {
-						'use strict';
-						function r(e, t, n) {
-							return (
-								t in e
-									? Object.defineProperty(e, t, {
-											value: n,
-											enumerable: !0,
-											configurable: !0,
-											writable: !0
-										})
-									: (e[t] = n),
-								e
-							);
 						}
-						Object.defineProperty(t, '__esModule', {value: !0});
-						var o,
-							i =
-								((t.prefixClass = 'react-sweet-progress'),
-								(t.DEFAULT_TRAIL_COLOR = '#efefef'),
-								(t.STATUSES = {
-									ACTIVE: 'active',
-									SUCCESS: 'success',
-									ERROR: 'error',
-									DEFAULT: 'default'
-								}));
-						t.COLOR_MAP =
-							(r((o = {}), i.ACTIVE, '#138ce4'),
-							r(o, i.SUCCESS, '#049e51'),
-							r(o, i.ERROR, '#e23f33'),
-							o);
-					},
-					function (e, t) {
-						e.exports = {
-							'react-sweet-progress-line': 'react-sweet-progress-line',
-							'react-sweet-progress-line-inner': 'react-sweet-progress-line-inner',
-							'react-sweet-progress-line-inner-status-active':
-								'react-sweet-progress-line-inner-status-active',
-							'active-anim': 'active-anim'
-						};
-					},
-					function (e, t, n) {
-						'use strict';
-						function r(e) {
-							return e && e.__esModule ? e : {default: e};
-						}
-						Object.defineProperty(t, '__esModule', {value: !0});
-						var o =
-								Object.assign ||
-								function (e) {
-									for (var t = 1; t < arguments.length; t++) {
-										var n = arguments[t];
-										for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
-									}
-									return e;
-								},
-							i = (function () {
-								var e =
-									('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
-									60103;
-								return function (t, n, r, o) {
-									var i = t && t.defaultProps,
-										a = arguments.length - 3;
-									if ((n || 0 === a || (n = {}), n && i))
-										for (var u in i) void 0 === n[u] && (n[u] = i[u]);
-									else n || (n = i || {});
-									if (1 === a) n.children = o;
-									else if (a > 1) {
-										for (var s = Array(a), l = 0; l < a; l++) s[l] = arguments[l + 3];
-										n.children = s;
-									}
-									return {
-										$$typeof: e,
-										type: t,
-										key: void 0 === r ? null : '' + r,
-										ref: null,
-										props: n,
-										_owner: null
-									};
-								};
-							})(),
-							a = (function () {
-								function e(e, t) {
-									for (var n = 0; n < t.length; n++) {
-										var r = t[n];
-										(r.enumerable = r.enumerable || !1),
-											(r.configurable = !0),
-											'value' in r && (r.writable = !0),
-											Object.defineProperty(e, r.key, r);
-									}
-								}
-								return function (t, n, r) {
-									return n && e(t.prototype, n), r && e(t, r), t;
-								};
-							})(),
-							u = n(1),
-							s = r(u),
-							l = r(n(0)),
-							c = r(n(9)),
-							p = (function (e) {
-								function t() {
-									return (
-										(function (e, t) {
-											if (!(e instanceof t))
-												throw new TypeError('Cannot call a class as a function');
-										})(this, t),
-										(function (e, t) {
-											if (!e)
-												throw new ReferenceError(
-													"this hasn't been initialised - super() hasn't been called"
-												);
-											return !t || ('object' != typeof t && 'function' != typeof t) ? e : t;
-										})(this, (t.__proto__ || Object.getPrototypeOf(t)).apply(this, arguments))
-									);
-								}
-								return (
-									(function (e, t) {
-										if ('function' != typeof t && null !== t)
-											throw new TypeError(
-												'Super expression must either be null or a function, not ' + typeof t
-											);
-										(e.prototype = Object.create(t && t.prototype, {
-											constructor: {value: e, enumerable: !1, writable: !0, configurable: !0}
-										})),
-											t &&
-												(Object.setPrototypeOf ? Object.setPrototypeOf(e, t) : (e.__proto__ = t));
-									})(t, e),
-									a(t, [
-										{
-											key: 'getPathStyles',
-											value: function () {
-												var e = this.props,
-													t = (e.prefixClass, e.percent),
-													n = e.strokeWidth,
-													r = e.gapDegree,
-													o = void 0 === r ? 0 : r,
-													i = (e.gapPosition, 50 - n / 2),
-													a = -2 * i,
-													u =
-														'M 50,50 m 0,' +
-														-i +
-														'\n     a ' +
-														i +
-														',' +
-														i +
-														' 0 1 1 0,' +
-														-a +
-														'\n     a ' +
-														i +
-														',' +
-														i +
-														' 0 1 1 ' +
-														-0 +
-														',' +
-														a,
-													s = 2 * Math.PI * i;
-												return {
-													pathString: u,
-													trailPathStyle: {
-														strokeDasharray: s - o + 'px ' + s + 'px',
-														strokeDashoffset: '-' + o / 2 + 'px',
-														transition:
-															'stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, stroke .3s'
-													},
-													strokePathStyle: {
-														strokeDasharray: (t / 100) * (s - o) + 'px ' + s + 'px',
-														strokeDashoffset: '-' + o / 2 + 'px',
-														transition:
-															'stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, stroke .3s'
-													}
-												};
-											}
-										},
-										{
-											key: 'render',
-											value: function () {
-												var e = this,
-													t = this.props,
-													n = t.prefixClass,
-													r = t.strokeWidth,
-													a = t.strokeColor,
-													u = t.trailColor,
-													p = t.style,
-													f = t.className,
-													d = (function (e, t) {
-														var n = {};
-														for (var r in e)
-															t.indexOf(r) >= 0 ||
-																(Object.prototype.hasOwnProperty.call(e, r) && (n[r] = e[r]));
-														return n;
-													})(t, [
-														'prefixClass',
-														'strokeWidth',
-														'strokeColor',
-														'trailColor',
-														'style',
-														'className'
-													]),
-													h = (0, l.default)(c.default[n + '-circle'], f),
-													m = this.getPathStyles(),
-													g = m.pathString,
-													b = m.trailPathStyle,
-													v = m.strokePathStyle;
-												return (
-													delete d.percent,
-													delete d.gapDegree,
-													delete d.gapPosition,
-													s.default.createElement(
-														'svg',
-														o({className: h, viewBox: '0 0 100 100', style: p}, d),
-														i('path', {
-															d: g,
-															stroke: u,
-															strokeWidth: r,
-															fillOpacity: '0',
-															style: b
-														}),
-														s.default.createElement('path', {
-															d: g,
-															stroke: a,
-															strokeWidth: r,
-															fillOpacity: '0',
-															ref: function (t) {
-																e.path = t;
-															},
-															style: v
-														})
-													)
-												);
-											}
-										}
-									]),
-									t
+					}
+					return t;
+				};
+			},
+			703: (e, t, n) => {
+				'use strict';
+				var r = n(414);
+				function o() {}
+				function i() {}
+				(i.resetWarningCache = o),
+					(e.exports = function () {
+						function e(e, t, n, o, i, a) {
+							if (a !== r) {
+								var s = new Error(
+									'Calling PropTypes validators directly is not supported by the `prop-types` package. Use PropTypes.checkPropTypes() to call them. Read more at http://fb.me/use-check-prop-types'
 								);
-							})(u.Component);
-						t.default = p;
-					},
-					function (e, t, n) {
-						'use strict';
-						function r(e) {
-							return e && e.__esModule ? e : {default: e};
+								throw ((s.name = 'Invariant Violation'), s);
+							}
 						}
-						Object.defineProperty(t, '__esModule', {value: !0});
-						var o = (function () {
-								var e =
-									('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
-									60103;
-								return function (t, n, r, o) {
-									var i = t && t.defaultProps,
-										a = arguments.length - 3;
-									if ((n || 0 === a || (n = {}), n && i))
-										for (var u in i) void 0 === n[u] && (n[u] = i[u]);
-									else n || (n = i || {});
-									if (1 === a) n.children = o;
-									else if (a > 1) {
-										for (var s = Array(a), l = 0; l < a; l++) s[l] = arguments[l + 3];
-										n.children = s;
-									}
-									return {
-										$$typeof: e,
-										type: t,
-										key: void 0 === r ? null : '' + r,
-										ref: null,
-										props: n,
-										_owner: null
-									};
-								};
-							})(),
-							i = (function () {
-								function e(e, t) {
-									for (var n = 0; n < t.length; n++) {
-										var r = t[n];
-										(r.enumerable = r.enumerable || !1),
-											(r.configurable = !0),
-											'value' in r && (r.writable = !0),
-											Object.defineProperty(e, r.key, r);
-									}
+						function t() {
+							return e;
+						}
+						e.isRequired = e;
+						var n = {
+							array: e,
+							bigint: e,
+							bool: e,
+							func: e,
+							number: e,
+							object: e,
+							string: e,
+							symbol: e,
+							any: e,
+							arrayOf: t,
+							element: e,
+							elementType: e,
+							instanceOf: t,
+							node: e,
+							objectOf: t,
+							oneOf: t,
+							oneOfType: t,
+							shape: t,
+							exact: t,
+							checkPropTypes: i,
+							resetWarningCache: o
+						};
+						return (n.PropTypes = n), n;
+					});
+			},
+			697: (e, t, n) => {
+				e.exports = n(703)();
+			},
+			414: e => {
+				'use strict';
+				e.exports = 'SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED';
+			},
+			921: (e, t) => {
+				'use strict';
+				var n = 'function' == typeof Symbol && Symbol.for,
+					r = n ? Symbol.for('react.element') : 60103,
+					o = n ? Symbol.for('react.portal') : 60106,
+					i = n ? Symbol.for('react.fragment') : 60107,
+					a = n ? Symbol.for('react.strict_mode') : 60108,
+					s = n ? Symbol.for('react.profiler') : 60114,
+					l = n ? Symbol.for('react.provider') : 60109,
+					c = n ? Symbol.for('react.context') : 60110,
+					u = n ? Symbol.for('react.async_mode') : 60111,
+					p = n ? Symbol.for('react.concurrent_mode') : 60111,
+					f = n ? Symbol.for('react.forward_ref') : 60112,
+					d = n ? Symbol.for('react.suspense') : 60113,
+					h = n ? Symbol.for('react.suspense_list') : 60120,
+					m = n ? Symbol.for('react.memo') : 60115,
+					g = n ? Symbol.for('react.lazy') : 60116,
+					v = n ? Symbol.for('react.block') : 60121,
+					b = n ? Symbol.for('react.fundamental') : 60117,
+					y = n ? Symbol.for('react.responder') : 60118,
+					w = n ? Symbol.for('react.scope') : 60119;
+				function O(e) {
+					if ('object' == typeof e && null !== e) {
+						var t = e.$$typeof;
+						switch (t) {
+							case r:
+								switch ((e = e.type)) {
+									case u:
+									case p:
+									case i:
+									case s:
+									case a:
+									case d:
+										return e;
+									default:
+										switch ((e = e && e.$$typeof)) {
+											case c:
+											case f:
+											case g:
+											case m:
+											case l:
+												return e;
+											default:
+												return t;
+										}
 								}
-								return function (t, n, r) {
-									return n && e(t.prototype, n), r && e(t, r), t;
-								};
-							})(),
-							a = n(1),
-							u = (r(a), n(0)),
-							s = (r(u), n(4)),
-							l =
-								(r(s),
-								(function (e) {
+							case o:
+								return t;
+						}
+					}
+				}
+				function _(e) {
+					return O(e) === p;
+				}
+				(t.AsyncMode = u),
+					(t.ConcurrentMode = p),
+					(t.ContextConsumer = c),
+					(t.ContextProvider = l),
+					(t.Element = r),
+					(t.ForwardRef = f),
+					(t.Fragment = i),
+					(t.Lazy = g),
+					(t.Memo = m),
+					(t.Portal = o),
+					(t.Profiler = s),
+					(t.StrictMode = a),
+					(t.Suspense = d),
+					(t.isAsyncMode = function (e) {
+						return _(e) || O(e) === u;
+					}),
+					(t.isConcurrentMode = _),
+					(t.isContextConsumer = function (e) {
+						return O(e) === c;
+					}),
+					(t.isContextProvider = function (e) {
+						return O(e) === l;
+					}),
+					(t.isElement = function (e) {
+						return 'object' == typeof e && null !== e && e.$$typeof === r;
+					}),
+					(t.isForwardRef = function (e) {
+						return O(e) === f;
+					}),
+					(t.isFragment = function (e) {
+						return O(e) === i;
+					}),
+					(t.isLazy = function (e) {
+						return O(e) === g;
+					}),
+					(t.isMemo = function (e) {
+						return O(e) === m;
+					}),
+					(t.isPortal = function (e) {
+						return O(e) === o;
+					}),
+					(t.isProfiler = function (e) {
+						return O(e) === s;
+					}),
+					(t.isStrictMode = function (e) {
+						return O(e) === a;
+					}),
+					(t.isSuspense = function (e) {
+						return O(e) === d;
+					}),
+					(t.isValidElementType = function (e) {
+						return (
+							'string' == typeof e ||
+							'function' == typeof e ||
+							e === i ||
+							e === p ||
+							e === s ||
+							e === a ||
+							e === d ||
+							e === h ||
+							('object' == typeof e &&
+								null !== e &&
+								(e.$$typeof === g ||
+									e.$$typeof === m ||
+									e.$$typeof === l ||
+									e.$$typeof === c ||
+									e.$$typeof === f ||
+									e.$$typeof === b ||
+									e.$$typeof === y ||
+									e.$$typeof === w ||
+									e.$$typeof === v))
+						);
+					}),
+					(t.typeOf = O);
+			},
+			864: (e, t, n) => {
+				'use strict';
+				e.exports = n(921);
+			},
+			305: function (e, t, n) {
+				var r;
+				e.exports =
+					((r = n(196)),
+					(function (e) {
+						function t(r) {
+							if (n[r]) return n[r].exports;
+							var o = (n[r] = {i: r, l: !1, exports: {}});
+							return e[r].call(o.exports, o, o.exports, t), (o.l = !0), o.exports;
+						}
+						var n = {};
+						return (
+							(t.m = e),
+							(t.c = n),
+							(t.i = function (e) {
+								return e;
+							}),
+							(t.d = function (e, n, r) {
+								t.o(e, n) ||
+									Object.defineProperty(e, n, {configurable: !1, enumerable: !0, get: r});
+							}),
+							(t.n = function (e) {
+								var n =
+									e && e.__esModule
+										? function () {
+												return e.default;
+											}
+										: function () {
+												return e;
+											};
+								return t.d(n, 'a', n), n;
+							}),
+							(t.o = function (e, t) {
+								return Object.prototype.hasOwnProperty.call(e, t);
+							}),
+							(t.p = ''),
+							t((t.s = 11))
+						);
+					})([
+						function (e, t, n) {
+							var r;
+							!(function () {
+								'use strict';
+								function n() {
+									for (var e = [], t = 0; t < arguments.length; t++) {
+										var r = arguments[t];
+										if (r) {
+											var i = typeof r;
+											if ('string' === i || 'number' === i) e.push(r);
+											else if (Array.isArray(r) && r.length) {
+												var a = n.apply(null, r);
+												a && e.push(a);
+											} else if ('object' === i) for (var s in r) o.call(r, s) && r[s] && e.push(s);
+										}
+									}
+									return e.join(' ');
+								}
+								var o = {}.hasOwnProperty;
+								void 0 !== e && e.exports
+									? ((n.default = n), (e.exports = n))
+									: void 0 !==
+											(r = function () {
+												return n;
+											}.apply(t, [])) && (e.exports = r);
+							})();
+						},
+						function (e, t) {
+							e.exports = r;
+						},
+						function (e, t, n) {
+							'use strict';
+							Object.defineProperty(t, '__esModule', {value: !0}), (t.Progress = void 0);
+							var r = (function (e) {
+								return e && e.__esModule ? e : {default: e};
+							})(n(8));
+							t.Progress = r.default;
+						},
+						function (e, t, n) {
+							'use strict';
+							function r(e, t, n) {
+								return (
+									t in e
+										? Object.defineProperty(e, t, {
+												value: n,
+												enumerable: !0,
+												configurable: !0,
+												writable: !0
+											})
+										: (e[t] = n),
+									e
+								);
+							}
+							Object.defineProperty(t, '__esModule', {value: !0});
+							var o,
+								i =
+									((t.prefixClass = 'react-sweet-progress'),
+									(t.DEFAULT_TRAIL_COLOR = '#efefef'),
+									(t.STATUSES = {
+										ACTIVE: 'active',
+										SUCCESS: 'success',
+										ERROR: 'error',
+										DEFAULT: 'default'
+									}));
+							t.COLOR_MAP =
+								(r((o = {}), i.ACTIVE, '#138ce4'),
+								r(o, i.SUCCESS, '#049e51'),
+								r(o, i.ERROR, '#e23f33'),
+								o);
+						},
+						function (e, t) {
+							e.exports = {
+								'react-sweet-progress-line': 'react-sweet-progress-line',
+								'react-sweet-progress-line-inner': 'react-sweet-progress-line-inner',
+								'react-sweet-progress-line-inner-status-active':
+									'react-sweet-progress-line-inner-status-active',
+								'active-anim': 'active-anim'
+							};
+						},
+						function (e, t, n) {
+							'use strict';
+							function r(e) {
+								return e && e.__esModule ? e : {default: e};
+							}
+							function o(e, t) {
+								if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+							}
+							function i(e, t) {
+								if (!e)
+									throw new ReferenceError(
+										"this hasn't been initialised - super() hasn't been called"
+									);
+								return !t || ('object' != typeof t && 'function' != typeof t) ? e : t;
+							}
+							Object.defineProperty(t, '__esModule', {value: !0});
+							var a =
+									Object.assign ||
+									function (e) {
+										for (var t = 1; t < arguments.length; t++) {
+											var n = arguments[t];
+											for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
+										}
+										return e;
+									},
+								s = (function () {
+									var e =
+										('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
+										60103;
+									return function (t, n, r, o) {
+										var i = t && t.defaultProps,
+											a = arguments.length - 3;
+										if ((n || 0 === a || (n = {}), n && i))
+											for (var s in i) void 0 === n[s] && (n[s] = i[s]);
+										else n || (n = i || {});
+										if (1 === a) n.children = o;
+										else if (a > 1) {
+											for (var l = Array(a), c = 0; c < a; c++) l[c] = arguments[c + 3];
+											n.children = l;
+										}
+										return {
+											$$typeof: e,
+											type: t,
+											key: void 0 === r ? null : '' + r,
+											ref: null,
+											props: n,
+											_owner: null
+										};
+									};
+								})(),
+								l = (function () {
+									function e(e, t) {
+										for (var n = 0; n < t.length; n++) {
+											var r = t[n];
+											(r.enumerable = r.enumerable || !1),
+												(r.configurable = !0),
+												'value' in r && (r.writable = !0),
+												Object.defineProperty(e, r.key, r);
+										}
+									}
+									return function (t, n, r) {
+										return n && e(t.prototype, n), r && e(t, r), t;
+									};
+								})(),
+								c = n(1),
+								u = r(c),
+								p = r(n(0)),
+								f = r(n(9)),
+								d = (function (e) {
 									function t() {
 										return (
-											(function (e, t) {
-												if (!(e instanceof t))
-													throw new TypeError('Cannot call a class as a function');
-											})(this, t),
-											(function (e, t) {
-												if (!e)
-													throw new ReferenceError(
-														"this hasn't been initialised - super() hasn't been called"
-													);
-												return !t || ('object' != typeof t && 'function' != typeof t) ? e : t;
-											})(this, (t.__proto__ || Object.getPrototypeOf(t)).apply(this, arguments))
+											o(this, t),
+											i(this, (t.__proto__ || Object.getPrototypeOf(t)).apply(this, arguments))
 										);
 									}
 									return (
@@ -987,886 +610,746 @@
 												t &&
 													(Object.setPrototypeOf ? Object.setPrototypeOf(e, t) : (e.__proto__ = t));
 										})(t, e),
-										i(t, [
+										l(t, [
+											{
+												key: 'getPathStyles',
+												value: function () {
+													var e = this.props,
+														t = (e.prefixClass, e.percent),
+														n = e.strokeWidth,
+														r = e.gapDegree,
+														o = void 0 === r ? 0 : r,
+														i = (e.gapPosition, 50 - n / 2),
+														a = -2 * i,
+														s =
+															'M 50,50 m 0,' +
+															-i +
+															'\n     a ' +
+															i +
+															',' +
+															i +
+															' 0 1 1 0,' +
+															-a +
+															'\n     a ' +
+															i +
+															',' +
+															i +
+															' 0 1 1 0,' +
+															a,
+														l = 2 * Math.PI * i;
+													return {
+														pathString: s,
+														trailPathStyle: {
+															strokeDasharray: l - o + 'px ' + l + 'px',
+															strokeDashoffset: '-' + o / 2 + 'px',
+															transition:
+																'stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, stroke .3s'
+														},
+														strokePathStyle: {
+															strokeDasharray: (t / 100) * (l - o) + 'px ' + l + 'px',
+															strokeDashoffset: '-' + o / 2 + 'px',
+															transition:
+																'stroke-dashoffset .3s ease 0s, stroke-dasharray .3s ease 0s, stroke .3s'
+														}
+													};
+												}
+											},
 											{
 												key: 'render',
 												value: function () {
-													var e = this.props.size
-														? {width: this.props.size, height: this.props.size}
-														: {width: '20px', height: '20px'};
-													switch (this.props.name) {
-														case 'success':
-															return o(
-																'svg',
-																{version: '1.1', viewBox: '0 0 512 512', style: e},
-																void 0,
-																o('path', {
-																	fill: '#049e51',
-																	d: 'M489,255.9c0-0.2,0-0.5,0-0.7c0-1.6,0-3.2-0.1-4.7c0-0.9-0.1-1.8-0.1-2.8c0-0.9-0.1-1.8-0.1-2.7  c-0.1-1.1-0.1-2.2-0.2-3.3c0-0.7-0.1-1.4-0.1-2.1c-0.1-1.2-0.2-2.4-0.3-3.6c0-0.5-0.1-1.1-0.1-1.6c-0.1-1.3-0.3-2.6-0.4-4  c0-0.3-0.1-0.7-0.1-1C474.3,113.2,375.7,22.9,256,22.9S37.7,113.2,24.5,229.5c0,0.3-0.1,0.7-0.1,1c-0.1,1.3-0.3,2.6-0.4,4  c-0.1,0.5-0.1,1.1-0.1,1.6c-0.1,1.2-0.2,2.4-0.3,3.6c0,0.7-0.1,1.4-0.1,2.1c-0.1,1.1-0.1,2.2-0.2,3.3c0,0.9-0.1,1.8-0.1,2.7  c0,0.9-0.1,1.8-0.1,2.8c0,1.6-0.1,3.2-0.1,4.7c0,0.2,0,0.5,0,0.7c0,0,0,0,0,0.1s0,0,0,0.1c0,0.2,0,0.5,0,0.7c0,1.6,0,3.2,0.1,4.7  c0,0.9,0.1,1.8,0.1,2.8c0,0.9,0.1,1.8,0.1,2.7c0.1,1.1,0.1,2.2,0.2,3.3c0,0.7,0.1,1.4,0.1,2.1c0.1,1.2,0.2,2.4,0.3,3.6  c0,0.5,0.1,1.1,0.1,1.6c0.1,1.3,0.3,2.6,0.4,4c0,0.3,0.1,0.7,0.1,1C37.7,398.8,136.3,489.1,256,489.1s218.3-90.3,231.5-206.5  c0-0.3,0.1-0.7,0.1-1c0.1-1.3,0.3-2.6,0.4-4c0.1-0.5,0.1-1.1,0.1-1.6c0.1-1.2,0.2-2.4,0.3-3.6c0-0.7,0.1-1.4,0.1-2.1  c0.1-1.1,0.1-2.2,0.2-3.3c0-0.9,0.1-1.8,0.1-2.7c0-0.9,0.1-1.8,0.1-2.8c0-1.6,0.1-3.2,0.1-4.7c0-0.2,0-0.5,0-0.7  C489,256,489,256,489,255.9C489,256,489,256,489,255.9z',
-																	id: 'XMLID_3_'
-																}),
-																o(
-																	'g',
-																	{
-																		fill: 'none',
-																		stroke: '#FFFFFF',
-																		strokeWidth: 30,
-																		strokeMiterlimit: 10
-																	},
-																	void 0,
-																	o('line', {x1: '213.6', x2: '369.7', y1: '344.2', y2: '188.2'}),
-																	o('line', {x1: '233.8', x2: '154.7', y1: '345.2', y2: '266.1'})
-																)
-															);
-														case 'error':
-															return o(
-																'svg',
-																{version: '1.1', viewBox: '0 0 50 50', style: e},
-																void 0,
-																o('circle', {fill: '#e23f33', cx: '25', cy: '25', r: '25'}),
-																o('polyline', {
-																	fill: 'none',
-																	stroke: '#FFFFFF',
-																	strokeWidth: 3,
-																	strokeLinecap: 'round',
-																	strokeMiterlimit: 10,
-																	points: '16,34 25,25 34,16'
-																}),
-																o('polyline', {
-																	fill: 'none',
-																	stroke: '#FFFFFF',
-																	strokeWidth: 3,
-																	strokeLinecap: 'round',
-																	strokeMiterlimit: 10,
-																	points: '16,16 25,25 34,34'
-																})
-															);
-														default:
-															return null;
-													}
+													var e = this,
+														t = this.props,
+														n = t.prefixClass,
+														r = t.strokeWidth,
+														o = t.strokeColor,
+														i = t.trailColor,
+														l = t.style,
+														c = t.className,
+														d = (function (e, t) {
+															var n = {};
+															for (var r in e)
+																t.indexOf(r) >= 0 ||
+																	(Object.prototype.hasOwnProperty.call(e, r) && (n[r] = e[r]));
+															return n;
+														})(t, [
+															'prefixClass',
+															'strokeWidth',
+															'strokeColor',
+															'trailColor',
+															'style',
+															'className'
+														]),
+														h = (0, p.default)(f.default[n + '-circle'], c),
+														m = this.getPathStyles(),
+														g = m.pathString,
+														v = m.trailPathStyle,
+														b = m.strokePathStyle;
+													return (
+														delete d.percent,
+														delete d.gapDegree,
+														delete d.gapPosition,
+														u.default.createElement(
+															'svg',
+															a({className: h, viewBox: '0 0 100 100', style: l}, d),
+															s('path', {
+																d: g,
+																stroke: i,
+																strokeWidth: r,
+																fillOpacity: '0',
+																style: v
+															}),
+															u.default.createElement('path', {
+																d: g,
+																stroke: o,
+																strokeWidth: r,
+																fillOpacity: '0',
+																ref: function (t) {
+																	e.path = t;
+																},
+																style: b
+															})
+														)
+													);
 												}
 											}
 										]),
 										t
 									);
-								})(a.Component));
-						t.default = l;
-					},
-					function (e, t, n) {
-						'use strict';
-						function r(e) {
-							return e && e.__esModule ? e : {default: e};
-						}
-						Object.defineProperty(t, '__esModule', {value: !0});
-						var o = (function () {
-								var e =
-									('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
-									60103;
-								return function (t, n, r, o) {
-									var i = t && t.defaultProps,
-										a = arguments.length - 3;
-									if ((n || 0 === a || (n = {}), n && i))
-										for (var u in i) void 0 === n[u] && (n[u] = i[u]);
-									else n || (n = i || {});
-									if (1 === a) n.children = o;
-									else if (a > 1) {
-										for (var s = Array(a), l = 0; l < a; l++) s[l] = arguments[l + 3];
-										n.children = s;
-									}
-									return {
-										$$typeof: e,
-										type: t,
-										key: void 0 === r ? null : '' + r,
-										ref: null,
-										props: n,
-										_owner: null
+								})(c.Component);
+							t.default = d;
+						},
+						function (e, t, n) {
+							'use strict';
+							function r(e) {
+								return e && e.__esModule ? e : {default: e};
+							}
+							function o(e, t) {
+								if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+							}
+							function i(e, t) {
+								if (!e)
+									throw new ReferenceError(
+										"this hasn't been initialised - super() hasn't been called"
+									);
+								return !t || ('object' != typeof t && 'function' != typeof t) ? e : t;
+							}
+							Object.defineProperty(t, '__esModule', {value: !0});
+							var a = (function () {
+									var e =
+										('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
+										60103;
+									return function (t, n, r, o) {
+										var i = t && t.defaultProps,
+											a = arguments.length - 3;
+										if ((n || 0 === a || (n = {}), n && i))
+											for (var s in i) void 0 === n[s] && (n[s] = i[s]);
+										else n || (n = i || {});
+										if (1 === a) n.children = o;
+										else if (a > 1) {
+											for (var l = Array(a), c = 0; c < a; c++) l[c] = arguments[c + 3];
+											n.children = l;
+										}
+										return {
+											$$typeof: e,
+											type: t,
+											key: void 0 === r ? null : '' + r,
+											ref: null,
+											props: n,
+											_owner: null
+										};
 									};
-								};
-							})(),
-							i = (r(n(1)), n(0)),
-							a = r(i),
-							u = r((n(3), n(4)));
-						t.default = function (e) {
-							var t = e.prefixClass,
-								n = e.percent,
-								r = e.className,
-								i = e.status,
-								s = e.background,
-								l = e.trailColor,
-								c = (0, a.default)(u.default[t + '-line'], r),
-								p = (0, a.default)(
-									u.default[t + '-line-inner'],
-									(function (e, t, n) {
+								})(),
+								s = (function () {
+									function e(e, t) {
+										for (var n = 0; n < t.length; n++) {
+											var r = t[n];
+											(r.enumerable = r.enumerable || !1),
+												(r.configurable = !0),
+												'value' in r && (r.writable = !0),
+												Object.defineProperty(e, r.key, r);
+										}
+									}
+									return function (t, n, r) {
+										return n && e(t.prototype, n), r && e(t, r), t;
+									};
+								})(),
+								l = n(1),
+								c = (r(l), n(0)),
+								u = (r(c), n(4)),
+								p =
+									(r(u),
+									(function (e) {
+										function t() {
+											return (
+												o(this, t),
+												i(this, (t.__proto__ || Object.getPrototypeOf(t)).apply(this, arguments))
+											);
+										}
 										return (
-											t in e
-												? Object.defineProperty(e, t, {
-														value: n,
-														enumerable: !0,
-														configurable: !0,
-														writable: !0
-													})
-												: (e[t] = n),
-											e
-										);
-									})({}, u.default[t + '-line-inner-status-' + i], !!i)
-								);
-							return o(
-								'div',
-								{className: c, style: {backgroundColor: l}},
-								void 0,
-								o('div', {className: p, style: {width: n + '%', backgroundColor: s}})
-							);
-						};
-					},
-					function (e, t, n) {
-						'use strict';
-						function r(e) {
-							return e && e.__esModule ? e : {default: e};
-						}
-						Object.defineProperty(t, '__esModule', {value: !0});
-						var o =
-								Object.assign ||
-								function (e) {
-									for (var t = 1; t < arguments.length; t++) {
-										var n = arguments[t];
-										for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
-									}
-									return e;
-								},
-							i = (function () {
-								var e =
-									('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
-									60103;
-								return function (t, n, r, o) {
-									var i = t && t.defaultProps,
-										a = arguments.length - 3;
-									if ((n || 0 === a || (n = {}), n && i))
-										for (var u in i) void 0 === n[u] && (n[u] = i[u]);
-									else n || (n = i || {});
-									if (1 === a) n.children = o;
-									else if (a > 1) {
-										for (var s = Array(a), l = 0; l < a; l++) s[l] = arguments[l + 3];
-										n.children = s;
-									}
-									return {
-										$$typeof: e,
-										type: t,
-										key: void 0 === r ? null : '' + r,
-										ref: null,
-										props: n,
-										_owner: null
-									};
-								};
-							})(),
-							a = (function () {
-								function e(e, t) {
-									for (var n = 0; n < t.length; n++) {
-										var r = t[n];
-										(r.enumerable = r.enumerable || !1),
-											(r.configurable = !0),
-											'value' in r && (r.writable = !0),
-											Object.defineProperty(e, r.key, r);
-									}
-								}
-								return function (t, n, r) {
-									return n && e(t.prototype, n), r && e(t, r), t;
-								};
-							})(),
-							u = n(1),
-							s = (r(u), n(0)),
-							l = r(s),
-							c = n(3),
-							p = r(n(10)),
-							f = r(n(7)),
-							d = r(n(5)),
-							h = r(n(6)),
-							m = (function (e) {
-								function t(e) {
-									!(function (e, t) {
-										if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-									})(this, t);
-									var n = (function (e, t) {
-										if (!e)
-											throw new ReferenceError(
-												"this hasn't been initialised - super() hasn't been called"
-											);
-										return !t || ('object' != typeof t && 'function' != typeof t) ? e : t;
-									})(this, (t.__proto__ || Object.getPrototypeOf(t)).call(this, e));
-									return (n.state = {status: e.status || c.STATUSES.ACTIVE}), n;
-								}
-								return (
-									(function (e, t) {
-										if ('function' != typeof t && null !== t)
-											throw new TypeError(
-												'Super expression must either be null or a function, not ' + typeof t
-											);
-										(e.prototype = Object.create(t && t.prototype, {
-											constructor: {value: e, enumerable: !1, writable: !0, configurable: !0}
-										})),
-											t &&
-												(Object.setPrototypeOf ? Object.setPrototypeOf(e, t) : (e.__proto__ = t));
-									})(t, e),
-									a(t, [
-										{
-											key: 'getSymbolByStatus',
-											value: function (e, t) {
-												switch (e) {
-													case c.STATUSES.SUCCESS:
-														return i(h.default, {name: 'success', size: t});
-													case c.STATUSES.ERROR:
-														return i(h.default, {name: 'error', size: t});
-													default:
-														return this.props.percent + '%';
+											(function (e, t) {
+												if ('function' != typeof t && null !== t)
+													throw new TypeError(
+														'Super expression must either be null or a function, not ' + typeof t
+													);
+												(e.prototype = Object.create(t && t.prototype, {
+													constructor: {value: e, enumerable: !1, writable: !0, configurable: !0}
+												})),
+													t &&
+														(Object.setPrototypeOf
+															? Object.setPrototypeOf(e, t)
+															: (e.__proto__ = t));
+											})(t, e),
+											s(t, [
+												{
+													key: 'render',
+													value: function () {
+														var e = this.props.size
+															? {width: this.props.size, height: this.props.size}
+															: {width: '20px', height: '20px'};
+														switch (this.props.name) {
+															case 'success':
+																return a(
+																	'svg',
+																	{version: '1.1', viewBox: '0 0 512 512', style: e},
+																	void 0,
+																	a('path', {
+																		fill: '#049e51',
+																		d: 'M489,255.9c0-0.2,0-0.5,0-0.7c0-1.6,0-3.2-0.1-4.7c0-0.9-0.1-1.8-0.1-2.8c0-0.9-0.1-1.8-0.1-2.7  c-0.1-1.1-0.1-2.2-0.2-3.3c0-0.7-0.1-1.4-0.1-2.1c-0.1-1.2-0.2-2.4-0.3-3.6c0-0.5-0.1-1.1-0.1-1.6c-0.1-1.3-0.3-2.6-0.4-4  c0-0.3-0.1-0.7-0.1-1C474.3,113.2,375.7,22.9,256,22.9S37.7,113.2,24.5,229.5c0,0.3-0.1,0.7-0.1,1c-0.1,1.3-0.3,2.6-0.4,4  c-0.1,0.5-0.1,1.1-0.1,1.6c-0.1,1.2-0.2,2.4-0.3,3.6c0,0.7-0.1,1.4-0.1,2.1c-0.1,1.1-0.1,2.2-0.2,3.3c0,0.9-0.1,1.8-0.1,2.7  c0,0.9-0.1,1.8-0.1,2.8c0,1.6-0.1,3.2-0.1,4.7c0,0.2,0,0.5,0,0.7c0,0,0,0,0,0.1s0,0,0,0.1c0,0.2,0,0.5,0,0.7c0,1.6,0,3.2,0.1,4.7  c0,0.9,0.1,1.8,0.1,2.8c0,0.9,0.1,1.8,0.1,2.7c0.1,1.1,0.1,2.2,0.2,3.3c0,0.7,0.1,1.4,0.1,2.1c0.1,1.2,0.2,2.4,0.3,3.6  c0,0.5,0.1,1.1,0.1,1.6c0.1,1.3,0.3,2.6,0.4,4c0,0.3,0.1,0.7,0.1,1C37.7,398.8,136.3,489.1,256,489.1s218.3-90.3,231.5-206.5  c0-0.3,0.1-0.7,0.1-1c0.1-1.3,0.3-2.6,0.4-4c0.1-0.5,0.1-1.1,0.1-1.6c0.1-1.2,0.2-2.4,0.3-3.6c0-0.7,0.1-1.4,0.1-2.1  c0.1-1.1,0.1-2.2,0.2-3.3c0-0.9,0.1-1.8,0.1-2.7c0-0.9,0.1-1.8,0.1-2.8c0-1.6,0.1-3.2,0.1-4.7c0-0.2,0-0.5,0-0.7  C489,256,489,256,489,255.9C489,256,489,256,489,255.9z',
+																		id: 'XMLID_3_'
+																	}),
+																	a(
+																		'g',
+																		{
+																			fill: 'none',
+																			stroke: '#FFFFFF',
+																			strokeWidth: 30,
+																			strokeMiterlimit: 10
+																		},
+																		void 0,
+																		a('line', {x1: '213.6', x2: '369.7', y1: '344.2', y2: '188.2'}),
+																		a('line', {x1: '233.8', x2: '154.7', y1: '345.2', y2: '266.1'})
+																	)
+																);
+															case 'error':
+																return a(
+																	'svg',
+																	{version: '1.1', viewBox: '0 0 50 50', style: e},
+																	void 0,
+																	a('circle', {fill: '#e23f33', cx: '25', cy: '25', r: '25'}),
+																	a('polyline', {
+																		fill: 'none',
+																		stroke: '#FFFFFF',
+																		strokeWidth: 3,
+																		strokeLinecap: 'round',
+																		strokeMiterlimit: 10,
+																		points: '16,34 25,25 34,16'
+																	}),
+																	a('polyline', {
+																		fill: 'none',
+																		stroke: '#FFFFFF',
+																		strokeWidth: 3,
+																		strokeLinecap: 'round',
+																		strokeMiterlimit: 10,
+																		points: '16,16 25,25 34,34'
+																	})
+																);
+															default:
+																return null;
+														}
+													}
 												}
-											}
-										},
-										{
-											key: 'render',
-											value: function () {
-												var e,
-													t = this.props,
-													n = t.percent,
-													r = t.status,
-													a = t.theme,
-													u = t.style,
-													s = t.className,
-													h = t.symbolClassName,
-													m = t.type,
-													g = t.width,
-													b = t.strokeWidth;
-												e =
-													0 === n
-														? c.STATUSES.DEFAULT
-														: n >= 100 && !r
-															? c.STATUSES.SUCCESS
-															: r || c.STATUSES.ACTIVE;
-												var v = a && a[e],
-													y = v ? v.color : c.COLOR_MAP[e],
-													w = v ? v.trailColor : c.DEFAULT_TRAIL_COLOR;
-												if ('circle' === m) {
-													var E = g || 132,
-														O = 0.16 * E + 6,
-														_ = 1.25 * O,
-														C = (v && v.symbol) || this.getSymbolByStatus(e, _),
-														S = o({width: E, height: E, fontSize: O}, u),
-														x = b || 6;
+											]),
+											t
+										);
+									})(l.Component));
+							t.default = p;
+						},
+						function (e, t, n) {
+							'use strict';
+							function r(e) {
+								return e && e.__esModule ? e : {default: e};
+							}
+							Object.defineProperty(t, '__esModule', {value: !0});
+							var o = (function () {
+									var e =
+										('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
+										60103;
+									return function (t, n, r, o) {
+										var i = t && t.defaultProps,
+											a = arguments.length - 3;
+										if ((n || 0 === a || (n = {}), n && i))
+											for (var s in i) void 0 === n[s] && (n[s] = i[s]);
+										else n || (n = i || {});
+										if (1 === a) n.children = o;
+										else if (a > 1) {
+											for (var l = Array(a), c = 0; c < a; c++) l[c] = arguments[c + 3];
+											n.children = l;
+										}
+										return {
+											$$typeof: e,
+											type: t,
+											key: void 0 === r ? null : '' + r,
+											ref: null,
+											props: n,
+											_owner: null
+										};
+									};
+								})(),
+								i = (r(n(1)), n(0)),
+								a = r(i),
+								s = r((n(3), n(4)));
+							t.default = function (e) {
+								var t = e.prefixClass,
+									n = e.percent,
+									r = e.className,
+									i = e.status,
+									l = e.background,
+									c = e.trailColor,
+									u = (0, a.default)(s.default[t + '-line'], r),
+									p = (0, a.default)(
+										s.default[t + '-line-inner'],
+										(function (e, t, n) {
+											return (
+												t in e
+													? Object.defineProperty(e, t, {
+															value: n,
+															enumerable: !0,
+															configurable: !0,
+															writable: !0
+														})
+													: (e[t] = n),
+												e
+											);
+										})({}, s.default[t + '-line-inner-status-' + i], !!i)
+									);
+								return o(
+									'div',
+									{className: u, style: {backgroundColor: c}},
+									void 0,
+									o('div', {className: p, style: {width: n + '%', backgroundColor: l}})
+								);
+							};
+						},
+						function (e, t, n) {
+							'use strict';
+							function r(e) {
+								return e && e.__esModule ? e : {default: e};
+							}
+							Object.defineProperty(t, '__esModule', {value: !0});
+							var o =
+									Object.assign ||
+									function (e) {
+										for (var t = 1; t < arguments.length; t++) {
+											var n = arguments[t];
+											for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
+										}
+										return e;
+									},
+								i = (function () {
+									var e =
+										('function' == typeof Symbol && Symbol.for && Symbol.for('react.element')) ||
+										60103;
+									return function (t, n, r, o) {
+										var i = t && t.defaultProps,
+											a = arguments.length - 3;
+										if ((n || 0 === a || (n = {}), n && i))
+											for (var s in i) void 0 === n[s] && (n[s] = i[s]);
+										else n || (n = i || {});
+										if (1 === a) n.children = o;
+										else if (a > 1) {
+											for (var l = Array(a), c = 0; c < a; c++) l[c] = arguments[c + 3];
+											n.children = l;
+										}
+										return {
+											$$typeof: e,
+											type: t,
+											key: void 0 === r ? null : '' + r,
+											ref: null,
+											props: n,
+											_owner: null
+										};
+									};
+								})(),
+								a = (function () {
+									function e(e, t) {
+										for (var n = 0; n < t.length; n++) {
+											var r = t[n];
+											(r.enumerable = r.enumerable || !1),
+												(r.configurable = !0),
+												'value' in r && (r.writable = !0),
+												Object.defineProperty(e, r.key, r);
+										}
+									}
+									return function (t, n, r) {
+										return n && e(t.prototype, n), r && e(t, r), t;
+									};
+								})(),
+								s = n(1),
+								l = (r(s), n(0)),
+								c = r(l),
+								u = n(3),
+								p = r(n(10)),
+								f = r(n(7)),
+								d = r(n(5)),
+								h = r(n(6)),
+								m = (function (e) {
+									function t(e) {
+										!(function (e, t) {
+											if (!(e instanceof t))
+												throw new TypeError('Cannot call a class as a function');
+										})(this, t);
+										var n = (function (e, t) {
+											if (!e)
+												throw new ReferenceError(
+													"this hasn't been initialised - super() hasn't been called"
+												);
+											return !t || ('object' != typeof t && 'function' != typeof t) ? e : t;
+										})(this, (t.__proto__ || Object.getPrototypeOf(t)).call(this, e));
+										return (n.state = {status: e.status || u.STATUSES.ACTIVE}), n;
+									}
+									return (
+										(function (e, t) {
+											if ('function' != typeof t && null !== t)
+												throw new TypeError(
+													'Super expression must either be null or a function, not ' + typeof t
+												);
+											(e.prototype = Object.create(t && t.prototype, {
+												constructor: {value: e, enumerable: !1, writable: !0, configurable: !0}
+											})),
+												t &&
+													(Object.setPrototypeOf ? Object.setPrototypeOf(e, t) : (e.__proto__ = t));
+										})(t, e),
+										a(t, [
+											{
+												key: 'getSymbolByStatus',
+												value: function (e, t) {
+													switch (e) {
+														case u.STATUSES.SUCCESS:
+															return i(h.default, {name: 'success', size: t});
+														case u.STATUSES.ERROR:
+															return i(h.default, {name: 'error', size: t});
+														default:
+															return this.props.percent + '%';
+													}
+												}
+											},
+											{
+												key: 'render',
+												value: function () {
+													var e,
+														t = this.props,
+														n = t.percent,
+														r = t.status,
+														a = t.theme,
+														s = t.style,
+														l = t.className,
+														h = t.symbolClassName,
+														m = t.type,
+														g = t.width,
+														v = t.strokeWidth;
+													e =
+														0 === n
+															? u.STATUSES.DEFAULT
+															: n >= 100 && !r
+																? u.STATUSES.SUCCESS
+																: r || u.STATUSES.ACTIVE;
+													var b = a && a[e],
+														y = b ? b.color : u.COLOR_MAP[e],
+														w = b ? b.trailColor : u.DEFAULT_TRAIL_COLOR;
+													if ('circle' === m) {
+														var O = g || 132,
+															_ = 0.16 * O + 6,
+															S = 1.25 * _,
+															x = (b && b.symbol) || this.getSymbolByStatus(e, S),
+															E = o({width: O, height: O, fontSize: _}, s),
+															k = v || 6;
+														return i(
+															'div',
+															{className: u.prefixClass + '-circle-outer', style: E},
+															void 0,
+															i(d.default, {
+																percent: n,
+																strokeWidth: k,
+																strokeColor: y,
+																trailColor: w,
+																prefixClass: u.prefixClass,
+																gapDegree: 0,
+																gapPosition: 'top'
+															}),
+															i(
+																'div',
+																{className: p.default[u.prefixClass + '-symbol-absolute']},
+																void 0,
+																i(
+																	'div',
+																	{
+																		className: (0, c.default)(
+																			p.default[u.prefixClass + '-symbol'],
+																			h
+																		)
+																	},
+																	void 0,
+																	x
+																)
+															)
+														);
+													}
+													var C = (b && b.symbol) || this.getSymbolByStatus(e);
 													return i(
 														'div',
-														{className: c.prefixClass + '-circle-outer', style: S},
+														{className: (0, c.default)(p.default['' + u.prefixClass], l), style: s},
 														void 0,
-														i(d.default, {
+														i(f.default, {
+															prefixClass: u.prefixClass,
 															percent: n,
-															strokeWidth: x,
-															strokeColor: y,
-															trailColor: w,
-															prefixClass: c.prefixClass,
-															gapDegree: 0,
-															gapPosition: 'top'
+															status: e,
+															background: y,
+															trailColor: w
 														}),
 														i(
 															'div',
-															{className: p.default[c.prefixClass + '-symbol-absolute']},
+															{className: (0, c.default)(p.default[u.prefixClass + '-symbol'], h)},
 															void 0,
-															i(
-																'div',
-																{
-																	className: (0, l.default)(p.default[c.prefixClass + '-symbol'], h)
-																},
-																void 0,
-																C
-															)
+															C
 														)
 													);
 												}
-												var k = (v && v.symbol) || this.getSymbolByStatus(e);
-												return i(
-													'div',
-													{className: (0, l.default)(p.default['' + c.prefixClass], s), style: u},
-													void 0,
-													i(f.default, {
-														prefixClass: c.prefixClass,
-														percent: n,
-														status: e,
-														background: y,
-														trailColor: w
-													}),
-													i(
-														'div',
-														{className: (0, l.default)(p.default[c.prefixClass + '-symbol'], h)},
-														void 0,
-														k
-													)
-												);
 											}
-										}
-									]),
-									t
-								);
-							})(u.Component);
-						(m.defaultProps = {percent: 0}), (t.default = m);
-					},
-					function (e, t) {
-						e.exports = {'react-sweet-progress-circle': 'react-sweet-progress-circle'};
-					},
-					function (e, t) {
-						e.exports = {
-							'react-sweet-progress': 'react-sweet-progress',
-							'react-sweet-progress-symbol': 'react-sweet-progress-symbol',
-							'react-sweet-progress-symbol-absolute': 'react-sweet-progress-symbol-absolute',
-							'react-sweet-progress-circle-outer': 'react-sweet-progress-circle-outer'
-						};
-					},
-					function (e, t, n) {
-						n(2), (e.exports = n(2));
-					}
-				]));
-		},
-		function (e, t) {
-			e.exports = function (e, t) {
-				(e.prototype = Object.create(t.prototype)),
-					(e.prototype.constructor = e),
-					(e.__proto__ = t);
-			};
-		},
-		function (e, t, n) {
-			'use strict';
-			(function (e) {
-				var n = (function () {
-						if ('undefined' != typeof Map) return Map;
-						function e(e, t) {
-							var n = -1;
-							return (
-								e.some(function (e, r) {
-									return e[0] === t && ((n = r), !0);
-								}),
-								n
-							);
-						}
-						return (function () {
-							function t() {
-								this.__entries__ = [];
-							}
-							return (
-								Object.defineProperty(t.prototype, 'size', {
-									get: function () {
-										return this.__entries__.length;
-									},
-									enumerable: !0,
-									configurable: !0
-								}),
-								(t.prototype.get = function (t) {
-									var n = e(this.__entries__, t),
-										r = this.__entries__[n];
-									return r && r[1];
-								}),
-								(t.prototype.set = function (t, n) {
-									var r = e(this.__entries__, t);
-									~r ? (this.__entries__[r][1] = n) : this.__entries__.push([t, n]);
-								}),
-								(t.prototype.delete = function (t) {
-									var n = this.__entries__,
-										r = e(n, t);
-									~r && n.splice(r, 1);
-								}),
-								(t.prototype.has = function (t) {
-									return !!~e(this.__entries__, t);
-								}),
-								(t.prototype.clear = function () {
-									this.__entries__.splice(0);
-								}),
-								(t.prototype.forEach = function (e, t) {
-									void 0 === t && (t = null);
-									for (var n = 0, r = this.__entries__; n < r.length; n++) {
-										var o = r[n];
-										e.call(t, o[1], o[0]);
-									}
-								}),
-								t
-							);
-						})();
-					})(),
-					r =
-						'undefined' != typeof window &&
-						'undefined' != typeof document &&
-						window.document === document,
-					o =
-						void 0 !== e && e.Math === Math
-							? e
-							: 'undefined' != typeof self && self.Math === Math
-								? self
-								: 'undefined' != typeof window && window.Math === Math
-									? window
-									: Function('return this')(),
-					i =
-						'function' == typeof requestAnimationFrame
-							? requestAnimationFrame.bind(o)
-							: function (e) {
-									return setTimeout(function () {
-										return e(Date.now());
-									}, 1e3 / 60);
-								},
-					a = 2;
-				var u = 20,
-					s = ['top', 'right', 'bottom', 'left', 'width', 'height', 'size', 'weight'],
-					l = 'undefined' != typeof MutationObserver,
-					c = (function () {
-						function e() {
-							(this.connected_ = !1),
-								(this.mutationEventsAdded_ = !1),
-								(this.mutationsObserver_ = null),
-								(this.observers_ = []),
-								(this.onTransitionEnd_ = this.onTransitionEnd_.bind(this)),
-								(this.refresh = (function (e, t) {
-									var n = !1,
-										r = !1,
-										o = 0;
-									function u() {
-										n && ((n = !1), e()), r && l();
-									}
-									function s() {
-										i(u);
-									}
-									function l() {
-										var e = Date.now();
-										if (n) {
-											if (e - o < a) return;
-											r = !0;
-										} else (n = !0), (r = !1), setTimeout(s, t);
-										o = e;
-									}
-									return l;
-								})(this.refresh.bind(this), u));
-						}
-						return (
-							(e.prototype.addObserver = function (e) {
-								~this.observers_.indexOf(e) || this.observers_.push(e),
-									this.connected_ || this.connect_();
-							}),
-							(e.prototype.removeObserver = function (e) {
-								var t = this.observers_,
-									n = t.indexOf(e);
-								~n && t.splice(n, 1), !t.length && this.connected_ && this.disconnect_();
-							}),
-							(e.prototype.refresh = function () {
-								this.updateObservers_() && this.refresh();
-							}),
-							(e.prototype.updateObservers_ = function () {
-								var e = this.observers_.filter(function (e) {
-									return e.gatherActive(), e.hasActive();
-								});
-								return (
-									e.forEach(function (e) {
-										return e.broadcastActive();
-									}),
-									e.length > 0
-								);
-							}),
-							(e.prototype.connect_ = function () {
-								r &&
-									!this.connected_ &&
-									(document.addEventListener('transitionend', this.onTransitionEnd_),
-									window.addEventListener('resize', this.refresh),
-									l
-										? ((this.mutationsObserver_ = new MutationObserver(this.refresh)),
-											this.mutationsObserver_.observe(document, {
-												attributes: !0,
-												childList: !0,
-												characterData: !0,
-												subtree: !0
-											}))
-										: (document.addEventListener('DOMSubtreeModified', this.refresh),
-											(this.mutationEventsAdded_ = !0)),
-									(this.connected_ = !0));
-							}),
-							(e.prototype.disconnect_ = function () {
-								r &&
-									this.connected_ &&
-									(document.removeEventListener('transitionend', this.onTransitionEnd_),
-									window.removeEventListener('resize', this.refresh),
-									this.mutationsObserver_ && this.mutationsObserver_.disconnect(),
-									this.mutationEventsAdded_ &&
-										document.removeEventListener('DOMSubtreeModified', this.refresh),
-									(this.mutationsObserver_ = null),
-									(this.mutationEventsAdded_ = !1),
-									(this.connected_ = !1));
-							}),
-							(e.prototype.onTransitionEnd_ = function (e) {
-								var t = e.propertyName,
-									n = void 0 === t ? '' : t;
-								s.some(function (e) {
-									return !!~n.indexOf(e);
-								}) && this.refresh();
-							}),
-							(e.getInstance = function () {
-								return this.instance_ || (this.instance_ = new e()), this.instance_;
-							}),
-							(e.instance_ = null),
-							e
-						);
-					})(),
-					p = function (e, t) {
-						for (var n = 0, r = Object.keys(t); n < r.length; n++) {
-							var o = r[n];
-							Object.defineProperty(e, o, {
-								value: t[o],
-								enumerable: !1,
-								writable: !1,
-								configurable: !0
-							});
-						}
-						return e;
-					},
-					f = function (e) {
-						return (e && e.ownerDocument && e.ownerDocument.defaultView) || o;
-					},
-					d = y(0, 0, 0, 0);
-				function h(e) {
-					return parseFloat(e) || 0;
-				}
-				function m(e) {
-					for (var t = [], n = 1; n < arguments.length; n++) t[n - 1] = arguments[n];
-					return t.reduce(function (t, n) {
-						return t + h(e['border-' + n + '-width']);
-					}, 0);
-				}
-				function g(e) {
-					var t = e.clientWidth,
-						n = e.clientHeight;
-					if (!t && !n) return d;
-					var r = f(e).getComputedStyle(e),
-						o = (function (e) {
-							for (var t = {}, n = 0, r = ['top', 'right', 'bottom', 'left']; n < r.length; n++) {
-								var o = r[n],
-									i = e['padding-' + o];
-								t[o] = h(i);
-							}
-							return t;
-						})(r),
-						i = o.left + o.right,
-						a = o.top + o.bottom,
-						u = h(r.width),
-						s = h(r.height);
-					if (
-						('border-box' === r.boxSizing &&
-							(Math.round(u + i) !== t && (u -= m(r, 'left', 'right') + i),
-							Math.round(s + a) !== n && (s -= m(r, 'top', 'bottom') + a)),
-						!(function (e) {
-							return e === f(e).document.documentElement;
-						})(e))
-					) {
-						var l = Math.round(u + i) - t,
-							c = Math.round(s + a) - n;
-						1 !== Math.abs(l) && (u -= l), 1 !== Math.abs(c) && (s -= c);
-					}
-					return y(o.left, o.top, u, s);
-				}
-				var b =
-					'undefined' != typeof SVGGraphicsElement
-						? function (e) {
-								return e instanceof f(e).SVGGraphicsElement;
-							}
-						: function (e) {
-								return e instanceof f(e).SVGElement && 'function' == typeof e.getBBox;
+										]),
+										t
+									);
+								})(s.Component);
+							(m.defaultProps = {percent: 0}), (t.default = m);
+						},
+						function (e, t) {
+							e.exports = {'react-sweet-progress-circle': 'react-sweet-progress-circle'};
+						},
+						function (e, t) {
+							e.exports = {
+								'react-sweet-progress': 'react-sweet-progress',
+								'react-sweet-progress-symbol': 'react-sweet-progress-symbol',
+								'react-sweet-progress-symbol-absolute': 'react-sweet-progress-symbol-absolute',
+								'react-sweet-progress-circle-outer': 'react-sweet-progress-circle-outer'
 							};
-				function v(e) {
-					return r
-						? b(e)
-							? (function (e) {
-									var t = e.getBBox();
-									return y(0, 0, t.width, t.height);
-								})(e)
-							: g(e)
-						: d;
+						},
+						function (e, t, n) {
+							n(2), (e.exports = n(2));
+						}
+					]));
+			},
+			379: e => {
+				'use strict';
+				var t = [];
+				function n(e) {
+					for (var n = -1, r = 0; r < t.length; r++)
+						if (t[r].identifier === e) {
+							n = r;
+							break;
+						}
+					return n;
 				}
-				function y(e, t, n, r) {
-					return {x: e, y: t, width: n, height: r};
+				function r(e, r) {
+					for (var i = {}, a = [], s = 0; s < e.length; s++) {
+						var l = e[s],
+							c = r.base ? l[0] + r.base : l[0],
+							u = i[c] || 0,
+							p = ''.concat(c, ' ').concat(u);
+						i[c] = u + 1;
+						var f = n(p),
+							d = {css: l[1], media: l[2], sourceMap: l[3], supports: l[4], layer: l[5]};
+						if (-1 !== f) t[f].references++, t[f].updater(d);
+						else {
+							var h = o(d, r);
+							(r.byIndex = s), t.splice(s, 0, {identifier: p, updater: h, references: 1});
+						}
+						a.push(p);
+					}
+					return a;
 				}
-				var w = (function () {
-						function e(e) {
-							(this.broadcastWidth = 0),
-								(this.broadcastHeight = 0),
-								(this.contentRect_ = y(0, 0, 0, 0)),
-								(this.target = e);
+				function o(e, t) {
+					var n = t.domAPI(t);
+					return (
+						n.update(e),
+						function (t) {
+							if (t) {
+								if (
+									t.css === e.css &&
+									t.media === e.media &&
+									t.sourceMap === e.sourceMap &&
+									t.supports === e.supports &&
+									t.layer === e.layer
+								)
+									return;
+								n.update((e = t));
+							} else n.remove();
 						}
-						return (
-							(e.prototype.isActive = function () {
-								var e = v(this.target);
-								return (
-									(this.contentRect_ = e),
-									e.width !== this.broadcastWidth || e.height !== this.broadcastHeight
-								);
-							}),
-							(e.prototype.broadcastRect = function () {
-								var e = this.contentRect_;
-								return (this.broadcastWidth = e.width), (this.broadcastHeight = e.height), e;
-							}),
-							e
+					);
+				}
+				e.exports = function (e, o) {
+					var i = r((e = e || []), (o = o || {}));
+					return function (e) {
+						e = e || [];
+						for (var a = 0; a < i.length; a++) {
+							var s = n(i[a]);
+							t[s].references--;
+						}
+						for (var l = r(e, o), c = 0; c < i.length; c++) {
+							var u = n(i[c]);
+							0 === t[u].references && (t[u].updater(), t.splice(u, 1));
+						}
+						i = l;
+					};
+				};
+			},
+			569: e => {
+				'use strict';
+				var t = {};
+				e.exports = function (e, n) {
+					var r = (function (e) {
+						if (void 0 === t[e]) {
+							var n = document.querySelector(e);
+							if (window.HTMLIFrameElement && n instanceof window.HTMLIFrameElement)
+								try {
+									n = n.contentDocument.head;
+								} catch (e) {
+									n = null;
+								}
+							t[e] = n;
+						}
+						return t[e];
+					})(e);
+					if (!r)
+						throw new Error(
+							"Couldn't find a style target. This probably means that the value for the 'insert' parameter is invalid."
 						);
-					})(),
-					E = function (e, t) {
-						var n,
-							r,
-							o,
-							i,
-							a,
-							u,
-							s,
-							l =
-								((r = (n = t).x),
-								(o = n.y),
-								(i = n.width),
-								(a = n.height),
-								(u = 'undefined' != typeof DOMRectReadOnly ? DOMRectReadOnly : Object),
-								(s = Object.create(u.prototype)),
-								p(s, {
-									x: r,
-									y: o,
-									width: i,
-									height: a,
-									top: o,
-									right: r + i,
-									bottom: a + o,
-									left: r
-								}),
-								s);
-						p(this, {target: e, contentRect: l});
-					},
-					O = (function () {
-						function e(e, t, r) {
-							if (
-								((this.activeObservations_ = []),
-								(this.observations_ = new n()),
-								'function' != typeof e)
-							)
-								throw new TypeError('The callback provided as parameter 1 is not a function.');
-							(this.callback_ = e), (this.controller_ = t), (this.callbackCtx_ = r);
+					r.appendChild(n);
+				};
+			},
+			216: e => {
+				'use strict';
+				e.exports = function (e) {
+					var t = document.createElement('style');
+					return e.setAttributes(t, e.attributes), e.insert(t, e.options), t;
+				};
+			},
+			565: (e, t, n) => {
+				'use strict';
+				e.exports = function (e) {
+					var t = n.nc;
+					t && e.setAttribute('nonce', t);
+				};
+			},
+			795: e => {
+				'use strict';
+				e.exports = function (e) {
+					var t = e.insertStyleElement(e);
+					return {
+						update: function (n) {
+							!(function (e, t, n) {
+								var r = '';
+								n.supports && (r += '@supports ('.concat(n.supports, ') {')),
+									n.media && (r += '@media '.concat(n.media, ' {'));
+								var o = void 0 !== n.layer;
+								o && (r += '@layer'.concat(n.layer.length > 0 ? ' '.concat(n.layer) : '', ' {')),
+									(r += n.css),
+									o && (r += '}'),
+									n.media && (r += '}'),
+									n.supports && (r += '}');
+								var i = n.sourceMap;
+								i &&
+									'undefined' != typeof btoa &&
+									(r += '\n/*# sourceMappingURL=data:application/json;base64,'.concat(
+										btoa(unescape(encodeURIComponent(JSON.stringify(i)))),
+										' */'
+									)),
+									t.styleTagTransform(r, e, t.options);
+							})(t, e, n);
+						},
+						remove: function () {
+							!(function (e) {
+								if (null === e.parentNode) return !1;
+								e.parentNode.removeChild(e);
+							})(t);
 						}
-						return (
-							(e.prototype.observe = function (e) {
-								if (!arguments.length)
-									throw new TypeError('1 argument required, but only 0 present.');
-								if ('undefined' != typeof Element && Element instanceof Object) {
-									if (!(e instanceof f(e).Element))
-										throw new TypeError('parameter 1 is not of type "Element".');
-									var t = this.observations_;
-									t.has(e) ||
-										(t.set(e, new w(e)),
-										this.controller_.addObserver(this),
-										this.controller_.refresh());
-								}
-							}),
-							(e.prototype.unobserve = function (e) {
-								if (!arguments.length)
-									throw new TypeError('1 argument required, but only 0 present.');
-								if ('undefined' != typeof Element && Element instanceof Object) {
-									if (!(e instanceof f(e).Element))
-										throw new TypeError('parameter 1 is not of type "Element".');
-									var t = this.observations_;
-									t.has(e) && (t.delete(e), t.size || this.controller_.removeObserver(this));
-								}
-							}),
-							(e.prototype.disconnect = function () {
-								this.clearActive(),
-									this.observations_.clear(),
-									this.controller_.removeObserver(this);
-							}),
-							(e.prototype.gatherActive = function () {
-								var e = this;
-								this.clearActive(),
-									this.observations_.forEach(function (t) {
-										t.isActive() && e.activeObservations_.push(t);
-									});
-							}),
-							(e.prototype.broadcastActive = function () {
-								if (this.hasActive()) {
-									var e = this.callbackCtx_,
-										t = this.activeObservations_.map(function (e) {
-											return new E(e.target, e.broadcastRect());
-										});
-									this.callback_.call(e, t, e), this.clearActive();
-								}
-							}),
-							(e.prototype.clearActive = function () {
-								this.activeObservations_.splice(0);
-							}),
-							(e.prototype.hasActive = function () {
-								return this.activeObservations_.length > 0;
-							}),
-							e
-						);
-					})(),
-					_ = 'undefined' != typeof WeakMap ? new WeakMap() : new n(),
-					C = function e(t) {
-						if (!(this instanceof e)) throw new TypeError('Cannot call a class as a function.');
-						if (!arguments.length) throw new TypeError('1 argument required, but only 0 present.');
-						var n = c.getInstance(),
-							r = new O(t, n, this);
-						_.set(this, r);
 					};
-				['observe', 'unobserve', 'disconnect'].forEach(function (e) {
-					C.prototype[e] = function () {
-						var t;
-						return (t = _.get(this))[e].apply(t, arguments);
-					};
-				});
-				var S = void 0 !== o.ResizeObserver ? o.ResizeObserver : C;
-				t.a = S;
-			}).call(this, n(25));
-		},
-		function (e, t, n) {
-			var r = n(22);
-			'string' == typeof r && (r = [[e.i, r, '']]);
-			var o = {insert: 'head', singleton: !1};
-			n(12)(r, o);
-			r.locals && (e.exports = r.locals);
-		},
-		function (e, t, n) {
-			(e.exports = n(11)(!1)).push([
-				e.i,
-				'.react-sweet-progress{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;width:100%}.react-sweet-progress-symbol{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:start;justify-content:flex-start;width:35px;height:20px;padding-left:10px;color:rgba(0,0,0,0.7);font-weight:200}.react-sweet-progress-symbol-absolute{display:-ms-flexbox;display:flex;position:absolute;top:50%;left:50%;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center;transform:translate3d(-50%, -50%, 0)}.react-sweet-progress-symbol-absolute .react-sweet-progress-symbol{padding:0;width:100%}.react-sweet-progress-circle-outer{position:relative;display:inline-block;vertical-align:middle}.react-sweet-progress-line{width:100%;border-radius:100px;background-color:#efefef;vertical-align:middle}.react-sweet-progress-line-inner{position:relative;min-height:10px;border-radius:100px;transition:width 0.3s ease}.react-sweet-progress-line-inner-status-active:before{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:10px;background:#fff;animation:active-anim 2s cubic-bezier(0.25, 1, 0.6, 1) infinite;content:"";opacity:0}@keyframes active-anim{0%{width:0;opacity:.1}20%{width:0;opacity:.5}to{width:100%;opacity:0}}.react-sweet-progress-circle path{stroke-linecap:round}\n',
-				''
-			]);
-		},
-		function (e, t, n) {
-			'use strict';
-			var r = n(24);
-			function o() {}
-			function i() {}
-			(i.resetWarningCache = o),
-				(e.exports = function () {
-					function e(e, t, n, o, i, a) {
-						if (a !== r) {
-							var u = new Error(
-								'Calling PropTypes validators directly is not supported by the `prop-types` package. Use PropTypes.checkPropTypes() to call them. Read more at http://fb.me/use-check-prop-types'
-							);
-							throw ((u.name = 'Invariant Violation'), u);
-						}
+				};
+			},
+			589: e => {
+				'use strict';
+				e.exports = function (e, t) {
+					if (t.styleSheet) t.styleSheet.cssText = e;
+					else {
+						for (; t.firstChild; ) t.removeChild(t.firstChild);
+						t.appendChild(document.createTextNode(e));
 					}
-					function t() {
-						return e;
-					}
-					e.isRequired = e;
-					var n = {
-						array: e,
-						bool: e,
-						func: e,
-						number: e,
-						object: e,
-						string: e,
-						symbol: e,
-						any: e,
-						arrayOf: t,
-						element: e,
-						elementType: e,
-						instanceOf: t,
-						node: e,
-						objectOf: t,
-						oneOf: t,
-						oneOfType: t,
-						shape: t,
-						exact: t,
-						checkPropTypes: i,
-						resetWarningCache: o
-					};
-					return (n.PropTypes = n), n;
-				});
+				};
+			},
+			196: e => {
+				'use strict';
+				e.exports = window.React;
+			}
 		},
-		function (e, t, n) {
-			'use strict';
-			e.exports = 'SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED';
-		},
-		function (e, t) {
-			var n;
-			n = (function () {
-				return this;
-			})();
+		t = {};
+	function n(r) {
+		var o = t[r];
+		if (void 0 !== o) return o.exports;
+		var i = (t[r] = {id: r, exports: {}});
+		return e[r].call(i.exports, i, i.exports, n), i.exports;
+	}
+	(n.n = e => {
+		var t = e && e.__esModule ? () => e.default : () => e;
+		return n.d(t, {a: t}), t;
+	}),
+		(n.d = (e, t) => {
+			for (var r in t)
+				n.o(t, r) && !n.o(e, r) && Object.defineProperty(e, r, {enumerable: !0, get: t[r]});
+		}),
+		(n.g = (function () {
+			if ('object' == typeof globalThis) return globalThis;
 			try {
-				n = n || new Function('return this')();
+				return this || new Function('return this')();
 			} catch (e) {
-				'object' == typeof window && (n = window);
+				if ('object' == typeof window) return window;
 			}
-			e.exports = n;
-		},
-		function (e, t, n) {
-			var r = n(27);
-			'string' == typeof r && (r = [[e.i, r, '']]);
-			var o = {insert: 'head', singleton: !1};
-			n(12)(r, o);
-			r.locals && (e.exports = r.locals);
-		},
-		function (e, t, n) {
-			(e.exports = n(11)(!1)).push([
-				e.i,
-				'.envira-isLoading{width:100%;height:100%;display:flex;justify-content:center;align-items:center;position:relative}.envira-loading{display:inline-block;position:relative;width:64px;height:64px}.envira-loading.grey{background:#7cc048}.envira-loading div{position:absolute;top:27px;width:11px;height:11px;border-radius:50%;background:#7cc048 !important;animation-timing-function:cubic-bezier(0, 1, 1, 0)}.envira-loading div:nth-child(1){left:6px;animation:enviraLoading1 0.6s infinite}.envira-loading div:nth-child(2){left:6px;animation:enviraLoading2 0.6s infinite}.envira-loading div:nth-child(3){left:26px;animation:enviraLoading2 0.6s infinite}.envira-loading div:nth-child(4){left:45px;animation:enviraLoading3 0.6s infinite}@keyframes enviraLoading1{0%{transform:scale(0)}100%{transform:scale(1)}}@keyframes enviraLoading3{0%{transform:scale(1)}100%{transform:scale(0)}}@keyframes enviraLoading2{0%{transform:translate(0, 0)}100%{transform:translate(19px, 0)}}\n',
-				''
-			]);
-		},
-		function (e, t, n) {
-			var r = n(29);
-			'string' == typeof r && (r = [[e.i, r, '']]);
-			var o = {insert: 'head', singleton: !1};
-			n(12)(r, o);
-			r.locals && (e.exports = r.locals);
-		},
-		function (e, t, n) {
-			(e.exports = n(11)(!1)).push([
-				e.i,
-				'.envira-uploader{width:100%;display:flex;align-items:center;justify-content:center;background-color:#f7f7f7;min-height:100px}.envira-uploader .envira-media__button{border-radius:0;border:none;box-shadow:none !important;display:flex;flex-direction:column;justify-content:center;min-height:80px;width:95px;padding:0 !important;margin-right:20px}.envira-uploader .envira-media__button .dashicons-plus{margin-top:10px}.envira-uploader .envira-media__button .dashicons-format-gallery{margin-bottom:10px}.envira-uploader .envira-media__button:hover,.envira-uploader .envira-media__button:focus{border:1px solid #c8c8c8}\n',
-				''
-			]);
-		},
-		function (e, t, n) {
-			var r = n(31);
-			'string' == typeof r && (r = [[e.i, r, '']]);
-			var o = {insert: 'head', singleton: !1};
-			n(12)(r, o);
-			r.locals && (e.exports = r.locals);
-		},
-		function (e, t, n) {
-			(e.exports = n(11)(!1)).push([
-				e.i,
-				".envira-block-select{width:100%;padding:20px 0}.EnviraClear{width:100%}.envira-inspector-panelbody .envira-heading{margin-top:20px;margin-bottom:10px}.envira-inspector-panelbody .components-button.envira-button{margin-top:20px;color:#323232;border-color:#c8c8c8}.envira-inspector-panelbody .components-button.envira-button:hover{color:#505050;border-color:#c8c8c8}#envira-pro-control{padding:10px 0;font-size:16px}.envira-block-instructions p{font-size:16px !important}.envira-gallery-item.isSelected{border:5px solid #007eb1}.block-editor__container .envira-gallery-justified img,.block-editor__container .react-photo-gallery--gallery img{height:none !important;height:min-intrinsic !important;object-fit:contain}.envira-gallery-isotope img{width:100%}.envira-gallery-wrap{width:100%;margin:0 auto 20px auto;line-height:0 !important}.envira-gallery-wrap>.envira-gallery-public{width:100%;margin:0 auto 20px auto;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}.envira-gallery-wrap>.envira-gallery-public.envira-clear{clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-clear:after{clear:both;content:'.';display:block;height:0;line-height:0;overflow:auto;visibility:hidden;zoom:1}.envira-gallery-wrap>.envira-gallery-public .envira-gallery-item-inner{position:relative}.envira-gallery-wrap>.envira-gallery-public .envira-gallery-item{float:left}.envira-gallery-wrap>.envira-gallery-public .envira-gallery-item img{float:none;display:block;margin:0 auto;padding:0;width:100%;max-width:100%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-1-columns .envira-gallery-item{clear:both;width:100%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-2-columns .envira-gallery-item{width:50%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-2-columns .envira-gallery-item:nth-child(2n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-3-columns .envira-gallery-item{width:33.33%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-3-columns .envira-gallery-item:nth-child(3n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-4-columns .envira-gallery-item{width:25%;margin:0;padding:0;box-sizing:border-box}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-4-columns .envira-gallery-item:nth-child(4n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-5-columns .envira-gallery-item{width:20%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-5-columns .envira-gallery-item:nth-child(5n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-6-columns .envira-gallery-item{width:16.66%}.envira-gallery-wrap>.envira-gallery-public.envira-gallery-6-columns .envira-gallery-item:nth-child(6n+1){clear:both}.envira-gallery-wrap>.envira-gallery-public.enviratope .envira-gallery-item{clear:none !important}\n",
-				''
-			]);
-		},
-		function (e, t, n) {
-			'use strict';
-			n.r(t);
-			var r = n(16),
-				o = n(3),
-				i = n(8),
-				a = n.n(i),
-				u = n(5),
-				s = n(2),
-				l = n(6),
-				c = n(17),
-				p = n(15),
-				f = n(18);
-			n(21);
-			function d(e, t) {
-				if (null == e) return {};
-				var n,
-					r,
-					o = (function (e, t) {
-						if (null == e) return {};
-						var n,
-							r,
-							o = {},
-							i = Object.keys(e);
-						for (r = 0; r < i.length; r++) (n = i[r]), t.indexOf(n) >= 0 || (o[n] = e[n]);
-						return o;
-					})(e, t);
-				if (Object.getOwnPropertySymbols) {
-					var i = Object.getOwnPropertySymbols(e);
-					for (r = 0; r < i.length; r++)
-						(n = i[r]),
-							t.indexOf(n) >= 0 ||
-								(Object.prototype.propertyIsEnumerable.call(e, n) && (o[n] = e[n]));
-				}
-				return o;
-			}
-			function h() {
-				return (h =
+		})()),
+		(n.o = (e, t) => Object.prototype.hasOwnProperty.call(e, t)),
+		(n.r = e => {
+			'undefined' != typeof Symbol &&
+				Symbol.toStringTag &&
+				Object.defineProperty(e, Symbol.toStringTag, {value: 'Module'}),
+				Object.defineProperty(e, '__esModule', {value: !0});
+		});
+	var r = {};
+	(() => {
+		'use strict';
+		n.r(r);
+		const e = window.wp.blocks,
+			t = window.wp.element,
+			o = window.wp.apiFetch;
+		var i = n.n(o);
+		const a = window.wp.data,
+			s = window.wp.i18n,
+			l = window.wp.compose,
+			c = window.wp.editor,
+			u = window.wp.blob;
+		var p = n(305),
+			f = n(379),
+			d = n.n(f),
+			h = n(795),
+			m = n.n(h),
+			g = n(569),
+			v = n.n(g),
+			b = n(565),
+			y = n.n(b),
+			w = n(216),
+			O = n.n(w),
+			_ = n(589),
+			S = n.n(_),
+			x = n(591),
+			E = {};
+		function k() {
+			return (
+				(k =
 					Object.assign ||
 					function (e) {
 						for (var t = 1; t < arguments.length; t++) {
@@ -1874,74 +1357,1101 @@
 							for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
 						}
 						return e;
-					}).apply(this, arguments);
-			}
-			function m(e) {
+					}),
+				k.apply(this, arguments)
+			);
+		}
+		(E.styleTagTransform = S()),
+			(E.setAttributes = y()),
+			(E.insert = v().bind(null, 'head')),
+			(E.domAPI = m()),
+			(E.insertStyleElement = O()),
+			d()(x.Z, E),
+			x.Z && x.Z.locals && x.Z.locals;
+		var C = n(196),
+			P = n.n(C),
+			I = (function () {
+				function e(e) {
+					var t = this;
+					(this._insertTag = function (e) {
+						var n;
+						(n =
+							0 === t.tags.length
+								? t.insertionPoint
+									? t.insertionPoint.nextSibling
+									: t.prepend
+										? t.container.firstChild
+										: t.before
+								: t.tags[t.tags.length - 1].nextSibling),
+							t.container.insertBefore(e, n),
+							t.tags.push(e);
+					}),
+						(this.isSpeedy = void 0 === e.speedy || e.speedy),
+						(this.tags = []),
+						(this.ctr = 0),
+						(this.nonce = e.nonce),
+						(this.key = e.key),
+						(this.container = e.container),
+						(this.prepend = e.prepend),
+						(this.insertionPoint = e.insertionPoint),
+						(this.before = null);
+				}
+				var t = e.prototype;
 				return (
-					(function (e) {
-						if (Array.isArray(e)) {
-							for (var t = 0, n = new Array(e.length); t < e.length; t++) n[t] = e[t];
-							return n;
-						}
-					})(e) ||
-					(function (e) {
-						if (
-							Symbol.iterator in Object(e) ||
-							'[object Arguments]' === Object.prototype.toString.call(e)
-						)
-							return Array.from(e);
-					})(e) ||
-					(function () {
-						throw new TypeError('Invalid attempt to spread non-iterable instance');
-					})()
-				);
-			}
-			function g(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
+					(t.hydrate = function (e) {
+						e.forEach(this._insertTag);
+					}),
+					(t.insert = function (e) {
+						this.ctr % (this.isSpeedy ? 65e3 : 1) == 0 &&
+							this._insertTag(
+								(function (e) {
+									var t = document.createElement('style');
+									return (
+										t.setAttribute('data-emotion', e.key),
+										void 0 !== e.nonce && t.setAttribute('nonce', e.nonce),
+										t.appendChild(document.createTextNode('')),
+										t.setAttribute('data-s', ''),
+										t
+									);
+								})(this)
+							);
+						var t = this.tags[this.tags.length - 1];
+						if (this.isSpeedy) {
+							var n = (function (e) {
+								if (e.sheet) return e.sheet;
+								for (var t = 0; t < document.styleSheets.length; t++)
+									if (document.styleSheets[t].ownerNode === e) return document.styleSheets[t];
+							})(t);
+							try {
+								n.insertRule(e, n.cssRules.length);
+							} catch (e) {}
+						} else t.appendChild(document.createTextNode(e));
+						this.ctr++;
+					}),
+					(t.flush = function () {
+						this.tags.forEach(function (e) {
+							return e.parentNode && e.parentNode.removeChild(e);
+						}),
+							(this.tags = []),
+							(this.ctr = 0);
+					}),
 					e
 				);
+			})(),
+			j = Math.abs,
+			M = String.fromCharCode,
+			R = Object.assign;
+		function T(e) {
+			return e.trim();
+		}
+		function A(e, t, n) {
+			return e.replace(t, n);
+		}
+		function L(e, t) {
+			return e.indexOf(t);
+		}
+		function D(e, t) {
+			return 0 | e.charCodeAt(t);
+		}
+		function F(e, t, n) {
+			return e.slice(t, n);
+		}
+		function V(e) {
+			return e.length;
+		}
+		function N(e) {
+			return e.length;
+		}
+		function U(e, t) {
+			return t.push(e), e;
+		}
+		var B = 1,
+			z = 1,
+			H = 0,
+			$ = 0,
+			G = 0,
+			W = '';
+		function Z(e, t, n, r, o, i, a) {
+			return {
+				value: e,
+				root: t,
+				parent: n,
+				type: r,
+				props: o,
+				children: i,
+				line: B,
+				column: z,
+				length: a,
+				return: ''
+			};
+		}
+		function q(e, t) {
+			return R(Z('', null, null, '', null, null, 0), e, {length: -e.length}, t);
+		}
+		function Y() {
+			return (G = $ > 0 ? D(W, --$) : 0), z--, 10 === G && ((z = 1), B--), G;
+		}
+		function X() {
+			return (G = $ < H ? D(W, $++) : 0), z++, 10 === G && ((z = 1), B++), G;
+		}
+		function K() {
+			return D(W, $);
+		}
+		function J() {
+			return $;
+		}
+		function Q(e, t) {
+			return F(W, e, t);
+		}
+		function ee(e) {
+			switch (e) {
+				case 0:
+				case 9:
+				case 10:
+				case 13:
+				case 32:
+					return 5;
+				case 33:
+				case 43:
+				case 44:
+				case 47:
+				case 62:
+				case 64:
+				case 126:
+				case 59:
+				case 123:
+				case 125:
+					return 4;
+				case 58:
+					return 3;
+				case 34:
+				case 39:
+				case 40:
+				case 91:
+					return 2;
+				case 41:
+				case 93:
+					return 1;
 			}
-			function b(e) {
-				for (var t = 1; t < arguments.length; t++) {
-					var n = null != arguments[t] ? arguments[t] : {},
-						r = Object.keys(n);
-					'function' == typeof Object.getOwnPropertySymbols &&
-						(r = r.concat(
-							Object.getOwnPropertySymbols(n).filter(function (e) {
-								return Object.getOwnPropertyDescriptor(n, e).enumerable;
-							})
-						)),
-						r.forEach(function (t) {
-							g(e, t, n[t]);
-						});
+			return 0;
+		}
+		function te(e) {
+			return (B = z = 1), (H = V((W = e))), ($ = 0), [];
+		}
+		function ne(e) {
+			return (W = ''), e;
+		}
+		function re(e) {
+			return T(Q($ - 1, ae(91 === e ? e + 2 : 40 === e ? e + 1 : e)));
+		}
+		function oe(e) {
+			for (; (G = K()) && G < 33; ) X();
+			return ee(e) > 2 || ee(G) > 3 ? '' : ' ';
+		}
+		function ie(e, t) {
+			for (; --t && X() && !(G < 48 || G > 102 || (G > 57 && G < 65) || (G > 70 && G < 97)); );
+			return Q(e, J() + (t < 6 && 32 == K() && 32 == X()));
+		}
+		function ae(e) {
+			for (; X(); )
+				switch (G) {
+					case e:
+						return $;
+					case 34:
+					case 39:
+						34 !== e && 39 !== e && ae(G);
+						break;
+					case 40:
+						41 === e && ae(e);
+						break;
+					case 92:
+						X();
 				}
-				return e;
+			return $;
+		}
+		function se(e, t) {
+			for (; X() && e + G !== 57 && (e + G !== 84 || 47 !== K()); );
+			return '/*' + Q(t, $ - 1) + '*' + M(47 === e ? e : X());
+		}
+		function le(e) {
+			for (; !ee(K()); ) X();
+			return Q(e, $);
+		}
+		var ce = '-ms-',
+			ue = '-moz-',
+			pe = '-webkit-',
+			fe = 'comm',
+			de = 'rule',
+			he = 'decl',
+			me = '@keyframes';
+		function ge(e, t) {
+			for (var n = '', r = N(e), o = 0; o < r; o++) n += t(e[o], o, e, t) || '';
+			return n;
+		}
+		function ve(e, t, n, r) {
+			switch (e.type) {
+				case '@import':
+				case he:
+					return (e.return = e.return || e.value);
+				case fe:
+					return '';
+				case me:
+					return (e.return = e.value + '{' + ge(e.children, r) + '}');
+				case de:
+					e.value = e.props.join(',');
 			}
-			function v(e, t) {
-				if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+			return V((n = ge(e.children, r))) ? (e.return = e.value + '{' + n + '}') : '';
+		}
+		function be(e, t) {
+			switch (
+				(function (e, t) {
+					return (((((((t << 2) ^ D(e, 0)) << 2) ^ D(e, 1)) << 2) ^ D(e, 2)) << 2) ^ D(e, 3);
+				})(e, t)
+			) {
+				case 5103:
+					return pe + 'print-' + e + e;
+				case 5737:
+				case 4201:
+				case 3177:
+				case 3433:
+				case 1641:
+				case 4457:
+				case 2921:
+				case 5572:
+				case 6356:
+				case 5844:
+				case 3191:
+				case 6645:
+				case 3005:
+				case 6391:
+				case 5879:
+				case 5623:
+				case 6135:
+				case 4599:
+				case 4855:
+				case 4215:
+				case 6389:
+				case 5109:
+				case 5365:
+				case 5621:
+				case 3829:
+					return pe + e + e;
+				case 5349:
+				case 4246:
+				case 4810:
+				case 6968:
+				case 2756:
+					return pe + e + ue + e + ce + e + e;
+				case 6828:
+				case 4268:
+					return pe + e + ce + e + e;
+				case 6165:
+					return pe + e + ce + 'flex-' + e + e;
+				case 5187:
+					return pe + e + A(e, /(\w+).+(:[^]+)/, '-webkit-box-$1$2-ms-flex-$1$2') + e;
+				case 5443:
+					return pe + e + ce + 'flex-item-' + A(e, /flex-|-self/, '') + e;
+				case 4675:
+					return pe + e + ce + 'flex-line-pack' + A(e, /align-content|flex-|-self/, '') + e;
+				case 5548:
+					return pe + e + ce + A(e, 'shrink', 'negative') + e;
+				case 5292:
+					return pe + e + ce + A(e, 'basis', 'preferred-size') + e;
+				case 6060:
+					return pe + 'box-' + A(e, '-grow', '') + pe + e + ce + A(e, 'grow', 'positive') + e;
+				case 4554:
+					return pe + A(e, /([^-])(transform)/g, '$1-webkit-$2') + e;
+				case 6187:
+					return A(A(A(e, /(zoom-|grab)/, pe + '$1'), /(image-set)/, pe + '$1'), e, '') + e;
+				case 5495:
+				case 3959:
+					return A(e, /(image-set\([^]*)/, pe + '$1$`$1');
+				case 4968:
+					return (
+						A(
+							A(e, /(.+:)(flex-)?(.*)/, '-webkit-box-pack:$3-ms-flex-pack:$3'),
+							/s.+-b[^;]+/,
+							'justify'
+						) +
+						pe +
+						e +
+						e
+					);
+				case 4095:
+				case 3583:
+				case 4068:
+				case 2532:
+					return A(e, /(.+)-inline(.+)/, pe + '$1$2') + e;
+				case 8116:
+				case 7059:
+				case 5753:
+				case 5535:
+				case 5445:
+				case 5701:
+				case 4933:
+				case 4677:
+				case 5533:
+				case 5789:
+				case 5021:
+				case 4765:
+					if (V(e) - 1 - t > 6)
+						switch (D(e, t + 1)) {
+							case 109:
+								if (45 !== D(e, t + 4)) break;
+							case 102:
+								return (
+									A(
+										e,
+										/(.+:)(.+)-([^]+)/,
+										'$1-webkit-$2-$3$1' + ue + (108 == D(e, t + 3) ? '$3' : '$2-$3')
+									) + e
+								);
+							case 115:
+								return ~L(e, 'stretch') ? be(A(e, 'stretch', 'fill-available'), t) + e : e;
+						}
+					break;
+				case 4949:
+					if (115 !== D(e, t + 1)) break;
+				case 6444:
+					switch (D(e, V(e) - 3 - (~L(e, '!important') && 10))) {
+						case 107:
+							return A(e, ':', ':' + pe) + e;
+						case 101:
+							return (
+								A(
+									e,
+									/(.+:)([^;!]+)(;|!.+)?/,
+									'$1' +
+										pe +
+										(45 === D(e, 14) ? 'inline-' : '') +
+										'box$3$1' +
+										pe +
+										'$2$3$1' +
+										ce +
+										'$2box$3'
+								) + e
+							);
+					}
+					break;
+				case 5936:
+					switch (D(e, t + 11)) {
+						case 114:
+							return pe + e + ce + A(e, /[svh]\w+-[tblr]{2}/, 'tb') + e;
+						case 108:
+							return pe + e + ce + A(e, /[svh]\w+-[tblr]{2}/, 'tb-rl') + e;
+						case 45:
+							return pe + e + ce + A(e, /[svh]\w+-[tblr]{2}/, 'lr') + e;
+					}
+					return pe + e + ce + e + e;
 			}
-			function y(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
+			return e;
+		}
+		function ye(e) {
+			return ne(we('', null, null, null, [''], (e = te(e)), 0, [0], e));
+		}
+		function we(e, t, n, r, o, i, a, s, l) {
+			for (
+				var c = 0,
+					u = 0,
+					p = a,
+					f = 0,
+					d = 0,
+					h = 0,
+					m = 1,
+					g = 1,
+					v = 1,
+					b = 0,
+					y = '',
+					w = o,
+					O = i,
+					_ = r,
+					S = y;
+				g;
+			)
+				switch (((h = b), (b = X()))) {
+					case 40:
+						if (108 != h && 58 == S.charCodeAt(p - 1)) {
+							-1 != L((S += A(re(b), '&', '&\f')), '&\f') && (v = -1);
+							break;
+						}
+					case 34:
+					case 39:
+					case 91:
+						S += re(b);
+						break;
+					case 9:
+					case 10:
+					case 13:
+					case 32:
+						S += oe(h);
+						break;
+					case 92:
+						S += ie(J() - 1, 7);
+						continue;
+					case 47:
+						switch (K()) {
+							case 42:
+							case 47:
+								U(_e(se(X(), J()), t, n), l);
+								break;
+							default:
+								S += '/';
+						}
+						break;
+					case 123 * m:
+						s[c++] = V(S) * v;
+					case 125 * m:
+					case 59:
+					case 0:
+						switch (b) {
+							case 0:
+							case 125:
+								g = 0;
+							case 59 + u:
+								d > 0 &&
+									V(S) - p &&
+									U(d > 32 ? Se(S + ';', r, n, p - 1) : Se(A(S, ' ', '') + ';', r, n, p - 2), l);
+								break;
+							case 59:
+								S += ';';
+							default:
+								if ((U((_ = Oe(S, t, n, c, u, o, s, y, (w = []), (O = []), p)), i), 123 === b))
+									if (0 === u) we(S, t, _, _, w, i, p, s, O);
+									else
+										switch (f) {
+											case 100:
+											case 109:
+											case 115:
+												we(
+													e,
+													_,
+													_,
+													r && U(Oe(e, _, _, 0, 0, o, s, y, o, (w = []), p), O),
+													o,
+													O,
+													p,
+													s,
+													r ? w : O
+												);
+												break;
+											default:
+												we(S, _, _, _, [''], O, 0, s, O);
+										}
+						}
+						(c = u = d = 0), (m = v = 1), (y = S = ''), (p = a);
+						break;
+					case 58:
+						(p = 1 + V(S)), (d = h);
+					default:
+						if (m < 1)
+							if (123 == b) --m;
+							else if (125 == b && 0 == m++ && 125 == Y()) continue;
+						switch (((S += M(b)), b * m)) {
+							case 38:
+								v = u > 0 ? 1 : ((S += '\f'), -1);
+								break;
+							case 44:
+								(s[c++] = (V(S) - 1) * v), (v = 1);
+								break;
+							case 64:
+								45 === K() && (S += re(X())), (f = K()), (u = p = V((y = S += le(J())))), b++;
+								break;
+							case 45:
+								45 === h && 2 == V(S) && (m = 0);
+						}
+				}
+			return i;
+		}
+		function Oe(e, t, n, r, o, i, a, s, l, c, u) {
+			for (var p = o - 1, f = 0 === o ? i : [''], d = N(f), h = 0, m = 0, g = 0; h < r; ++h)
+				for (var v = 0, b = F(e, p + 1, (p = j((m = a[h])))), y = e; v < d; ++v)
+					(y = T(m > 0 ? f[v] + ' ' + b : A(b, /&\f/g, f[v]))) && (l[g++] = y);
+			return Z(e, t, n, 0 === o ? de : s, l, c, u);
+		}
+		function _e(e, t, n) {
+			return Z(e, t, n, fe, M(G), F(e, 2, -2), 0);
+		}
+		function Se(e, t, n, r) {
+			return Z(e, t, n, he, F(e, 0, r), F(e, r + 1, -1), r);
+		}
+		var xe = function (e, t, n) {
+				for (var r = 0, o = 0; (r = o), (o = K()), 38 === r && 12 === o && (t[n] = 1), !ee(o); )
+					X();
+				return Q(e, $);
+			},
+			Ee = new WeakMap(),
+			ke = function (e) {
+				if ('rule' === e.type && e.parent && !(e.length < 1)) {
+					for (
+						var t = e.value, n = e.parent, r = e.column === n.column && e.line === n.line;
+						'rule' !== n.type;
+					)
+						if (!(n = n.parent)) return;
+					if ((1 !== e.props.length || 58 === t.charCodeAt(0) || Ee.get(n)) && !r) {
+						Ee.set(e, !0);
+						for (
+							var o = [],
+								i = (function (e, t) {
+									return ne(
+										(function (e, t) {
+											var n = -1,
+												r = 44;
+											do {
+												switch (ee(r)) {
+													case 0:
+														38 === r && 12 === K() && (t[n] = 1), (e[n] += xe($ - 1, t, n));
+														break;
+													case 2:
+														e[n] += re(r);
+														break;
+													case 4:
+														if (44 === r) {
+															(e[++n] = 58 === K() ? '&\f' : ''), (t[n] = e[n].length);
+															break;
+														}
+													default:
+														e[n] += M(r);
+												}
+											} while ((r = X()));
+											return e;
+										})(te(e), t)
+									);
+								})(t, o),
+								a = n.props,
+								s = 0,
+								l = 0;
+							s < i.length;
+							s++
+						)
+							for (var c = 0; c < a.length; c++, l++)
+								e.props[l] = o[s] ? i[s].replace(/&\f/g, a[c]) : a[c] + ' ' + i[s];
+					}
+				}
+			},
+			Ce = function (e) {
+				if ('decl' === e.type) {
+					var t = e.value;
+					108 === t.charCodeAt(0) && 98 === t.charCodeAt(2) && ((e.return = ''), (e.value = ''));
+				}
+			},
+			Pe = [
+				function (e, t, n, r) {
+					if (e.length > -1 && !e.return)
+						switch (e.type) {
+							case he:
+								e.return = be(e.value, e.length);
+								break;
+							case me:
+								return ge([q(e, {value: A(e.value, '@', '@' + pe)})], r);
+							case de:
+								if (e.length)
+									return (function (e, t) {
+										return e.map(t).join('');
+									})(e.props, function (t) {
+										switch (
+											(function (e, t) {
+												return (e = /(::plac\w+|:read-\w+)/.exec(e)) ? e[0] : e;
+											})(t)
+										) {
+											case ':read-only':
+											case ':read-write':
+												return ge([q(e, {props: [A(t, /:(read-\w+)/, ':-moz-$1')]})], r);
+											case '::placeholder':
+												return ge(
+													[
+														q(e, {props: [A(t, /:(plac\w+)/, ':-webkit-input-$1')]}),
+														q(e, {props: [A(t, /:(plac\w+)/, ':-moz-$1')]}),
+														q(e, {props: [A(t, /:(plac\w+)/, ce + 'input-$1')]})
+													],
+													r
+												);
+										}
+										return '';
+									});
+						}
+				}
+			];
+		const Ie = function (e) {
+			var t = e.key;
+			if ('css' === t) {
+				var n = document.querySelectorAll('style[data-emotion]:not([data-s])');
+				Array.prototype.forEach.call(n, function (e) {
+					-1 !== e.getAttribute('data-emotion').indexOf(' ') &&
+						(document.head.appendChild(e), e.setAttribute('data-s', ''));
+				});
+			}
+			var r,
+				o,
+				i = e.stylisPlugins || Pe,
+				a = {},
+				s = [];
+			(r = e.container || document.head),
+				Array.prototype.forEach.call(
+					document.querySelectorAll('style[data-emotion^="' + t + ' "]'),
+					function (e) {
+						for (var t = e.getAttribute('data-emotion').split(' '), n = 1; n < t.length; n++)
+							a[t[n]] = !0;
+						s.push(e);
+					}
+				);
+			var l,
+				c,
+				u,
+				p,
+				f = [
+					ve,
+					((p = function (e) {
+						l.insert(e);
+					}),
+					function (e) {
+						e.root || ((e = e.return) && p(e));
+					})
+				],
+				d =
+					((c = [ke, Ce].concat(i, f)),
+					(u = N(c)),
+					function (e, t, n, r) {
+						for (var o = '', i = 0; i < u; i++) o += c[i](e, t, n, r) || '';
+						return o;
+					});
+			o = function (e, t, n, r) {
+				(l = n), ge(ye(e ? e + '{' + t.styles + '}' : t.styles), d), r && (h.inserted[t.name] = !0);
+			};
+			var h = {
+				key: t,
+				sheet: new I({
+					key: t,
+					container: r,
+					nonce: e.nonce,
+					speedy: e.speedy,
+					prepend: e.prepend,
+					insertionPoint: e.insertionPoint
+				}),
+				nonce: e.nonce,
+				inserted: a,
+				registered: {},
+				insert: o
+			};
+			return h.sheet.hydrate(s), h;
+		};
+		function je(e, t, n) {
+			var r = '';
+			return (
+				n.split(' ').forEach(function (n) {
+					void 0 !== e[n] ? t.push(e[n] + ';') : (r += n + ' ');
+				}),
+				r
+			);
+		}
+		var Me = function (e, t, n) {
+				var r = e.key + '-' + t.name;
+				!1 === n && void 0 === e.registered[r] && (e.registered[r] = t.styles);
+			},
+			Re = function (e, t, n) {
+				Me(e, t, n);
+				var r = e.key + '-' + t.name;
+				if (void 0 === e.inserted[t.name]) {
+					var o = t;
+					do {
+						e.insert(t === o ? '.' + r : '', o, e.sheet, !0), (o = o.next);
+					} while (void 0 !== o);
+				}
+			};
+		const Te = function (e) {
+				for (var t, n = 0, r = 0, o = e.length; o >= 4; ++r, o -= 4)
+					(t =
+						1540483477 *
+							(65535 &
+								(t =
+									(255 & e.charCodeAt(r)) |
+									((255 & e.charCodeAt(++r)) << 8) |
+									((255 & e.charCodeAt(++r)) << 16) |
+									((255 & e.charCodeAt(++r)) << 24))) +
+						((59797 * (t >>> 16)) << 16)),
+						(n =
+							(1540483477 * (65535 & (t ^= t >>> 24)) + ((59797 * (t >>> 16)) << 16)) ^
+							(1540483477 * (65535 & n) + ((59797 * (n >>> 16)) << 16)));
+				switch (o) {
+					case 3:
+						n ^= (255 & e.charCodeAt(r + 2)) << 16;
+					case 2:
+						n ^= (255 & e.charCodeAt(r + 1)) << 8;
+					case 1:
+						n = 1540483477 * (65535 & (n ^= 255 & e.charCodeAt(r))) + ((59797 * (n >>> 16)) << 16);
+				}
+				return (
+					((n = 1540483477 * (65535 & (n ^= n >>> 13)) + ((59797 * (n >>> 16)) << 16)) ^
+						(n >>> 15)) >>>
+					0
+				).toString(36);
+			},
+			Ae = {
+				animationIterationCount: 1,
+				borderImageOutset: 1,
+				borderImageSlice: 1,
+				borderImageWidth: 1,
+				boxFlex: 1,
+				boxFlexGroup: 1,
+				boxOrdinalGroup: 1,
+				columnCount: 1,
+				columns: 1,
+				flex: 1,
+				flexGrow: 1,
+				flexPositive: 1,
+				flexShrink: 1,
+				flexNegative: 1,
+				flexOrder: 1,
+				gridRow: 1,
+				gridRowEnd: 1,
+				gridRowSpan: 1,
+				gridRowStart: 1,
+				gridColumn: 1,
+				gridColumnEnd: 1,
+				gridColumnSpan: 1,
+				gridColumnStart: 1,
+				msGridRow: 1,
+				msGridRowSpan: 1,
+				msGridColumn: 1,
+				msGridColumnSpan: 1,
+				fontWeight: 1,
+				lineHeight: 1,
+				opacity: 1,
+				order: 1,
+				orphans: 1,
+				tabSize: 1,
+				widows: 1,
+				zIndex: 1,
+				zoom: 1,
+				WebkitLineClamp: 1,
+				fillOpacity: 1,
+				floodOpacity: 1,
+				stopOpacity: 1,
+				strokeDasharray: 1,
+				strokeDashoffset: 1,
+				strokeMiterlimit: 1,
+				strokeOpacity: 1,
+				strokeWidth: 1
+			};
+		var Le = /[A-Z]|^ms/g,
+			De = /_EMO_([^_]+?)_([^]*?)_EMO_/g,
+			Fe = function (e) {
+				return 45 === e.charCodeAt(1);
+			},
+			Ve = function (e) {
+				return null != e && 'boolean' != typeof e;
+			},
+			Ne = (function (e) {
+				var t = Object.create(null);
+				return function (e) {
+					return (
+						void 0 === t[e] && (t[e] = Fe((n = e)) ? n : n.replace(Le, '-$&').toLowerCase()), t[e]
+					);
+					var n;
+				};
+			})(),
+			Ue = function (e, t) {
+				switch (e) {
+					case 'animation':
+					case 'animationName':
+						if ('string' == typeof t)
+							return t.replace(De, function (e, t, n) {
+								return (ze = {name: t, styles: n, next: ze}), t;
+							});
+				}
+				return 1 === Ae[e] || Fe(e) || 'number' != typeof t || 0 === t ? t : t + 'px';
+			};
+		function Be(e, t, n) {
+			if (null == n) return '';
+			if (void 0 !== n.__emotion_styles) return n;
+			switch (typeof n) {
+				case 'boolean':
+					return '';
+				case 'object':
+					if (1 === n.anim) return (ze = {name: n.name, styles: n.styles, next: ze}), n.name;
+					if (void 0 !== n.styles) {
+						var r = n.next;
+						if (void 0 !== r)
+							for (; void 0 !== r; )
+								(ze = {name: r.name, styles: r.styles, next: ze}), (r = r.next);
+						return n.styles + ';';
+					}
+					return (function (e, t, n) {
+						var r = '';
+						if (Array.isArray(n)) for (var o = 0; o < n.length; o++) r += Be(e, t, n[o]) + ';';
+						else
+							for (var i in n) {
+								var a = n[i];
+								if ('object' != typeof a)
+									null != t && void 0 !== t[a]
+										? (r += i + '{' + t[a] + '}')
+										: Ve(a) && (r += Ne(i) + ':' + Ue(i, a) + ';');
+								else if (
+									!Array.isArray(a) ||
+									'string' != typeof a[0] ||
+									(null != t && void 0 !== t[a[0]])
+								) {
+									var s = Be(e, t, a);
+									switch (i) {
+										case 'animation':
+										case 'animationName':
+											r += Ne(i) + ':' + s + ';';
+											break;
+										default:
+											r += i + '{' + s + '}';
+									}
+								} else
+									for (var l = 0; l < a.length; l++)
+										Ve(a[l]) && (r += Ne(i) + ':' + Ue(i, a[l]) + ';');
+							}
+						return r;
+					})(e, t, n);
+				case 'function':
+					if (void 0 !== e) {
+						var o = ze,
+							i = n(e);
+						return (ze = o), Be(e, t, i);
+					}
+			}
+			if (null == t) return n;
+			var a = t[n];
+			return void 0 !== a ? a : n;
+		}
+		var ze,
+			He = /label:\s*([^\s;\n{]+)\s*(;|$)/g,
+			$e = function (e, t, n) {
+				if (1 === e.length && 'object' == typeof e[0] && null !== e[0] && void 0 !== e[0].styles)
+					return e[0];
+				var r = !0,
+					o = '';
+				ze = void 0;
+				var i = e[0];
+				null == i || void 0 === i.raw ? ((r = !1), (o += Be(n, t, i))) : (o += i[0]);
+				for (var a = 1; a < e.length; a++) (o += Be(n, t, e[a])), r && (o += i[a]);
+				He.lastIndex = 0;
+				for (var s, l = ''; null !== (s = He.exec(o)); ) l += '-' + s[1];
+				return {name: Te(o) + l, styles: o, next: ze};
+			},
+			Ge = {}.hasOwnProperty,
+			We = (0, C.createContext)('undefined' != typeof HTMLElement ? Ie({key: 'css'}) : null),
+			Ze =
+				(We.Provider,
+				function (e) {
+					return (0, C.forwardRef)(function (t, n) {
+						var r = (0, C.useContext)(We);
+						return e(t, r, n);
+					});
+				}),
+			qe = (0, C.createContext)({}),
+			Ye = C.useInsertionEffect
+				? C.useInsertionEffect
+				: function (e) {
+						e();
+					};
+		function Xe(e) {
+			Ye(e);
+		}
+		var Ke = '__EMOTION_TYPE_PLEASE_DO_NOT_USE__',
+			Je = function (e, t) {
+				var n = {};
+				for (var r in t) Ge.call(t, r) && (n[r] = t[r]);
+				return (n[Ke] = e), n;
+			},
+			Qe = function (e) {
+				var t = e.cache,
+					n = e.serialized,
+					r = e.isStringTag;
+				return (
+					Me(t, n, r),
+					Xe(function () {
+						return Re(t, n, r);
+					}),
+					null
+				);
+			},
+			et = Ze(function (e, t, n) {
+				var r = e.css;
+				'string' == typeof r && void 0 !== t.registered[r] && (r = t.registered[r]);
+				var o = e[Ke],
+					i = [r],
+					a = '';
+				'string' == typeof e.className
+					? (a = je(t.registered, i, e.className))
+					: null != e.className && (a = e.className + ' ');
+				var s = $e(i, void 0, (0, C.useContext)(qe));
+				a += t.key + '-' + s.name;
+				var l = {};
+				for (var c in e) Ge.call(e, c) && 'css' !== c && c !== Ke && (l[c] = e[c]);
+				return (
+					(l.ref = n),
+					(l.className = a),
+					(0, C.createElement)(
+						C.Fragment,
+						null,
+						(0, C.createElement)(Qe, {cache: t, serialized: s, isStringTag: 'string' == typeof o}),
+						(0, C.createElement)(o, l)
+					)
+				);
+			});
+		n(679);
+		var tt = function (e, t) {
+			var n = arguments;
+			if (null == t || !Ge.call(t, 'css')) return C.createElement.apply(void 0, n);
+			var r = n.length,
+				o = new Array(r);
+			(o[0] = et), (o[1] = Je(e, t));
+			for (var i = 2; i < r; i++) o[i] = n[i];
+			return C.createElement.apply(null, o);
+		};
+		function nt() {
+			for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+			return $e(t);
+		}
+		C.useInsertionEffect ? C.useInsertionEffect : C.useLayoutEffect;
+		var rt = function e(t) {
+			for (var n = t.length, r = 0, o = ''; r < n; r++) {
+				var i = t[r];
+				if (null != i) {
+					var a = void 0;
+					switch (typeof i) {
+						case 'boolean':
+							break;
+						case 'object':
+							if (Array.isArray(i)) a = e(i);
+							else for (var s in ((a = ''), i)) i[s] && s && (a && (a += ' '), (a += s));
+							break;
+						default:
+							a = i;
+					}
+					a && (o && (o += ' '), (o += a));
 				}
 			}
-			function w(e, t, n) {
-				return t && y(e.prototype, t), n && y(e, n), e;
+			return o;
+		};
+		function ot(e, t, n) {
+			var r = [],
+				o = je(e, r, n);
+			return r.length < 2 ? n : o + t(r);
+		}
+		var it = function (e) {
+				var t = e.cache,
+					n = e.serializedArr;
+				return (
+					Xe(function () {
+						for (var e = 0; e < n.length; e++) Re(t, n[e], !1);
+					}),
+					null
+				);
+			},
+			at = Ze(function (e, t) {
+				var n = [],
+					r = function () {
+						for (var e = arguments.length, r = new Array(e), o = 0; o < e; o++) r[o] = arguments[o];
+						var i = $e(r, t.registered);
+						return n.push(i), Me(t, i, !1), t.key + '-' + i.name;
+					},
+					o = {
+						css: r,
+						cx: function () {
+							for (var e = arguments.length, n = new Array(e), o = 0; o < e; o++)
+								n[o] = arguments[o];
+							return ot(t.registered, r, rt(n));
+						},
+						theme: (0, C.useContext)(qe)
+					},
+					i = e.children(o);
+				return (0, C.createElement)(
+					C.Fragment,
+					null,
+					(0, C.createElement)(it, {cache: t, serializedArr: n}),
+					i
+				);
+			});
+		function st(e, t) {
+			if (null == e) return {};
+			var n,
+				r,
+				o = (function (e, t) {
+					if (null == e) return {};
+					var n,
+						r,
+						o = {},
+						i = Object.keys(e);
+					for (r = 0; r < i.length; r++) (n = i[r]), t.indexOf(n) >= 0 || (o[n] = e[n]);
+					return o;
+				})(e, t);
+			if (Object.getOwnPropertySymbols) {
+				var i = Object.getOwnPropertySymbols(e);
+				for (r = 0; r < i.length; r++)
+					(n = i[r]),
+						t.indexOf(n) >= 0 ||
+							(Object.prototype.propertyIsEnumerable.call(e, n) && (o[n] = e[n]));
 			}
-			function E(e) {
-				return (E =
+			return o;
+		}
+		function lt(e, t) {
+			(null == t || t > e.length) && (t = e.length);
+			for (var n = 0, r = new Array(t); n < t; n++) r[n] = e[n];
+			return r;
+		}
+		function ct(e, t) {
+			if (e) {
+				if ('string' == typeof e) return lt(e, t);
+				var n = Object.prototype.toString.call(e).slice(8, -1);
+				return (
+					'Object' === n && e.constructor && (n = e.constructor.name),
+					'Map' === n || 'Set' === n
+						? Array.from(e)
+						: 'Arguments' === n || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)
+							? lt(e, t)
+							: void 0
+				);
+			}
+		}
+		function ut(e, t) {
+			return (
+				(function (e) {
+					if (Array.isArray(e)) return e;
+				})(e) ||
+				(function (e, t) {
+					var n =
+						null == e
+							? null
+							: ('undefined' != typeof Symbol && e[Symbol.iterator]) || e['@@iterator'];
+					if (null != n) {
+						var r,
+							o,
+							i = [],
+							a = !0,
+							s = !1;
+						try {
+							for (
+								n = n.call(e);
+								!(a = (r = n.next()).done) && (i.push(r.value), !t || i.length !== t);
+								a = !0
+							);
+						} catch (e) {
+							(s = !0), (o = e);
+						} finally {
+							try {
+								a || null == n.return || n.return();
+							} finally {
+								if (s) throw o;
+							}
+						}
+						return i;
+					}
+				})(e, t) ||
+				ct(e, t) ||
+				(function () {
+					throw new TypeError(
+						'Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.'
+					);
+				})()
+			);
+		}
+		function pt(e) {
+			return (
+				(pt =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -1953,1351 +2463,462 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
+							}),
+				pt(e)
+			);
+		}
+		function ft(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function dt(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function O(e) {
-				return (O =
-					'function' == typeof Symbol && 'symbol' === E(Symbol.iterator)
-						? function (e) {
-								return E(e);
-							}
-						: function (e) {
-								return e &&
-									'function' == typeof Symbol &&
-									e.constructor === Symbol &&
-									e !== Symbol.prototype
-									? 'symbol'
-									: E(e);
-							})(e);
-			}
-			function _(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function C(e, t) {
-				return !t || ('object' !== O(t) && 'function' != typeof t) ? _(e) : t;
-			}
-			function S(e) {
-				return (S = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function x(e, t) {
-				return (x =
+		}
+		function ht(e, t, n) {
+			return (
+				t && dt(e.prototype, t),
+				n && dt(e, n),
+				Object.defineProperty(e, 'prototype', {writable: !1}),
+				e
+			);
+		}
+		function mt(e, t) {
+			return (
+				(mt =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function k(e, t) {
-				if ('function' != typeof t && null !== t)
-					throw new TypeError('Super expression must either be null or a function');
-				(e.prototype = Object.create(t && t.prototype, {
-					constructor: {value: e, writable: !0, configurable: !0}
-				})),
-					t && x(e, t);
-			}
-			var A = n(0),
-				I = n.n(A);
-			function F(e, t) {
-				if (e.length !== t.length) return !1;
-				for (var n = 0; n < e.length; n++) if (e[n] !== t[n]) return !1;
-				return !0;
-			}
-			var P = function (e, t) {
-					var n;
-					void 0 === t && (t = F);
-					var r,
-						o = [],
-						i = !1;
-					return function () {
-						for (var a = [], u = 0; u < arguments.length; u++) a[u] = arguments[u];
-						return i && n === this && t(a, o)
-							? r
-							: ((r = e.apply(this, a)), (i = !0), (n = this), (o = a), r);
-					};
-				},
-				j = n(19),
-				D = n.n(j);
-			var M = (function () {
-				function e(e) {
-					(this.isSpeedy = void 0 === e.speedy || e.speedy),
-						(this.tags = []),
-						(this.ctr = 0),
-						(this.nonce = e.nonce),
-						(this.key = e.key),
-						(this.container = e.container),
-						(this.before = null);
-				}
-				var t = e.prototype;
-				return (
-					(t.insert = function (e) {
-						if (this.ctr % (this.isSpeedy ? 65e3 : 1) == 0) {
-							var t,
-								n = (function (e) {
-									var t = document.createElement('style');
-									return (
-										t.setAttribute('data-emotion', e.key),
-										void 0 !== e.nonce && t.setAttribute('nonce', e.nonce),
-										t.appendChild(document.createTextNode('')),
-										t
-									);
-								})(this);
-							(t =
-								0 === this.tags.length ? this.before : this.tags[this.tags.length - 1].nextSibling),
-								this.container.insertBefore(n, t),
-								this.tags.push(n);
-						}
-						var r = this.tags[this.tags.length - 1];
-						if (this.isSpeedy) {
-							var o = (function (e) {
-								if (e.sheet) return e.sheet;
-								for (var t = 0; t < document.styleSheets.length; t++)
-									if (document.styleSheets[t].ownerNode === e) return document.styleSheets[t];
-							})(r);
-							try {
-								var i = 105 === e.charCodeAt(1) && 64 === e.charCodeAt(0);
-								o.insertRule(e, i ? 0 : o.cssRules.length);
-							} catch (e) {
-								0;
-							}
-						} else r.appendChild(document.createTextNode(e));
-						this.ctr++;
 					}),
-					(t.flush = function () {
-						this.tags.forEach(function (e) {
-							return e.parentNode.removeChild(e);
+				mt(e, t)
+			);
+		}
+		function gt(e, t) {
+			if ('function' != typeof t && null !== t)
+				throw new TypeError('Super expression must either be null or a function');
+			(e.prototype = Object.create(t && t.prototype, {
+				constructor: {value: e, writable: !0, configurable: !0}
+			})),
+				Object.defineProperty(e, 'prototype', {writable: !1}),
+				t && mt(e, t);
+		}
+		function vt(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		const bt = window.ReactDOM;
+		function yt(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		function wt(e, t) {
+			var n = Object.keys(e);
+			if (Object.getOwnPropertySymbols) {
+				var r = Object.getOwnPropertySymbols(e);
+				t &&
+					(r = r.filter(function (t) {
+						return Object.getOwnPropertyDescriptor(e, t).enumerable;
+					})),
+					n.push.apply(n, r);
+			}
+			return n;
+		}
+		function Ot(e) {
+			for (var t = 1; t < arguments.length; t++) {
+				var n = null != arguments[t] ? arguments[t] : {};
+				t % 2
+					? wt(Object(n), !0).forEach(function (t) {
+							yt(e, t, n[t]);
+						})
+					: Object.getOwnPropertyDescriptors
+						? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n))
+						: wt(Object(n)).forEach(function (t) {
+								Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
+							});
+			}
+			return e;
+		}
+		function _t(e) {
+			return (
+				(_t = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
 						}),
-							(this.tags = []),
-							(this.ctr = 0);
-					}),
-					e
-				);
-			})();
-			var T = function (e) {
-				function t(e, t, r) {
-					var o = t.trim().split(h);
-					t = o;
-					var i = o.length,
-						a = e.length;
-					switch (a) {
-						case 0:
-						case 1:
-							var u = 0;
-							for (e = 0 === a ? '' : e[0] + ' '; u < i; ++u) t[u] = n(e, t[u], r).trim();
-							break;
-						default:
-							var s = (u = 0);
-							for (t = []; u < i; ++u)
-								for (var l = 0; l < a; ++l) t[s++] = n(e[l] + ' ', o[u], r).trim();
-					}
-					return t;
-				}
-				function n(e, t, n) {
-					var r = t.charCodeAt(0);
-					switch ((33 > r && (r = (t = t.trim()).charCodeAt(0)), r)) {
-						case 38:
-							return t.replace(m, '$1' + e.trim());
-						case 58:
-							return e.trim() + t.replace(m, '$1' + e.trim());
-						default:
-							if (0 < 1 * n && 0 < t.indexOf('\f'))
-								return t.replace(m, (58 === e.charCodeAt(0) ? '' : '$1') + e.trim());
-					}
-					return e + t;
-				}
-				function r(e, t, n, i) {
-					var a = e + ';',
-						u = 2 * t + 3 * n + 4 * i;
-					if (944 === u) {
-						e = a.indexOf(':', 9) + 1;
-						var s = a.substring(e, a.length - 1).trim();
-						return (
-							(s = a.substring(0, e).trim() + s + ';'),
-							1 === I || (2 === I && o(s, 1)) ? '-webkit-' + s + s : s
-						);
-					}
-					if (0 === I || (2 === I && !o(a, 1))) return a;
-					switch (u) {
-						case 1015:
-							return 97 === a.charCodeAt(10) ? '-webkit-' + a + a : a;
-						case 951:
-							return 116 === a.charCodeAt(3) ? '-webkit-' + a + a : a;
-						case 963:
-							return 110 === a.charCodeAt(5) ? '-webkit-' + a + a : a;
-						case 1009:
-							if (100 !== a.charCodeAt(4)) break;
-						case 969:
-						case 942:
-							return '-webkit-' + a + a;
-						case 978:
-							return '-webkit-' + a + '-moz-' + a + a;
-						case 1019:
-						case 983:
-							return '-webkit-' + a + '-moz-' + a + '-ms-' + a + a;
-						case 883:
-							if (45 === a.charCodeAt(8)) return '-webkit-' + a + a;
-							if (0 < a.indexOf('image-set(', 11)) return a.replace(S, '$1-webkit-$2') + a;
-							break;
-						case 932:
-							if (45 === a.charCodeAt(4))
-								switch (a.charCodeAt(5)) {
-									case 103:
-										return (
-											'-webkit-box-' +
-											a.replace('-grow', '') +
-											'-webkit-' +
-											a +
-											'-ms-' +
-											a.replace('grow', 'positive') +
-											a
-										);
-									case 115:
-										return '-webkit-' + a + '-ms-' + a.replace('shrink', 'negative') + a;
-									case 98:
-										return '-webkit-' + a + '-ms-' + a.replace('basis', 'preferred-size') + a;
-								}
-							return '-webkit-' + a + '-ms-' + a + a;
-						case 964:
-							return '-webkit-' + a + '-ms-flex-' + a + a;
-						case 1023:
-							if (99 !== a.charCodeAt(8)) break;
-							return (
-								'-webkit-box-pack' +
-								(s = a
-									.substring(a.indexOf(':', 15))
-									.replace('flex-', '')
-									.replace('space-between', 'justify')) +
-								'-webkit-' +
-								a +
-								'-ms-flex-pack' +
-								s +
-								a
-							);
-						case 1005:
-							return f.test(a) ? a.replace(p, ':-webkit-') + a.replace(p, ':-moz-') + a : a;
-						case 1e3:
-							switch (
-								((t = (s = a.substring(13).trim()).indexOf('-') + 1),
-								s.charCodeAt(0) + s.charCodeAt(t))
-							) {
-								case 226:
-									s = a.replace(y, 'tb');
-									break;
-								case 232:
-									s = a.replace(y, 'tb-rl');
-									break;
-								case 220:
-									s = a.replace(y, 'lr');
-									break;
-								default:
-									return a;
-							}
-							return '-webkit-' + a + '-ms-' + s + a;
-						case 1017:
-							if (-1 === a.indexOf('sticky', 9)) break;
-						case 975:
-							switch (
-								((t = (a = e).length - 10),
-								(u =
-									(s = (33 === a.charCodeAt(t) ? a.substring(0, t) : a)
-										.substring(e.indexOf(':', 7) + 1)
-										.trim()).charCodeAt(0) +
-									(0 | s.charCodeAt(7))))
-							) {
-								case 203:
-									if (111 > s.charCodeAt(8)) break;
-								case 115:
-									a = a.replace(s, '-webkit-' + s) + ';' + a;
-									break;
-								case 207:
-								case 102:
-									a =
-										a.replace(s, '-webkit-' + (102 < u ? 'inline-' : '') + 'box') +
-										';' +
-										a.replace(s, '-webkit-' + s) +
-										';' +
-										a.replace(s, '-ms-' + s + 'box') +
-										';' +
-										a;
-							}
-							return a + ';';
-						case 938:
-							if (45 === a.charCodeAt(5))
-								switch (a.charCodeAt(6)) {
-									case 105:
-										return (
-											(s = a.replace('-items', '')),
-											'-webkit-' + a + '-webkit-box-' + s + '-ms-flex-' + s + a
-										);
-									case 115:
-										return '-webkit-' + a + '-ms-flex-item-' + a.replace(O, '') + a;
-									default:
-										return (
-											'-webkit-' +
-											a +
-											'-ms-flex-line-pack' +
-											a.replace('align-content', '').replace(O, '') +
-											a
-										);
-								}
-							break;
-						case 973:
-						case 989:
-							if (45 !== a.charCodeAt(3) || 122 === a.charCodeAt(4)) break;
-						case 931:
-						case 953:
-							if (!0 === C.test(e))
-								return 115 === (s = e.substring(e.indexOf(':') + 1)).charCodeAt(0)
-									? r(e.replace('stretch', 'fill-available'), t, n, i).replace(
-											':fill-available',
-											':stretch'
-										)
-									: a.replace(s, '-webkit-' + s) +
-											a.replace(s, '-moz-' + s.replace('fill-', '')) +
-											a;
-							break;
-						case 962:
-							if (
-								((a = '-webkit-' + a + (102 === a.charCodeAt(5) ? '-ms-' + a : '') + a),
-								211 === n + i && 105 === a.charCodeAt(13) && 0 < a.indexOf('transform', 10))
-							)
-								return a.substring(0, a.indexOf(';', 27) + 1).replace(d, '$1-webkit-$2') + a;
-					}
-					return a;
-				}
-				function o(e, t) {
-					var n = e.indexOf(1 === t ? ':' : '{'),
-						r = e.substring(0, 3 !== t ? n : 10);
-					return (n = e.substring(n + 1, e.length - 1)), D(2 !== t ? r : r.replace(_, '$1'), n, t);
-				}
-				function i(e, t) {
-					var n = r(t, t.charCodeAt(0), t.charCodeAt(1), t.charCodeAt(2));
-					return n !== t + ';' ? n.replace(E, ' or ($1)').substring(4) : '(' + t + ')';
-				}
-				function a(e, t, n, r, o, i, a, u, l, c) {
-					for (var p, f = 0, d = t; f < j; ++f)
-						switch ((p = P[f].call(s, e, d, n, r, o, i, a, u, l, c))) {
-							case void 0:
-							case !1:
-							case !0:
-							case null:
-								break;
-							default:
-								d = p;
-						}
-					if (d !== t) return d;
-				}
-				function u(e) {
-					return (
-						void 0 !== (e = e.prefix) &&
-							((D = null), e ? ('function' != typeof e ? (I = 1) : ((I = 2), (D = e))) : (I = 0)),
-						u
-					);
-				}
-				function s(e, n) {
-					var u = e;
-					if ((33 > u.charCodeAt(0) && (u = u.trim()), (u = [u]), 0 < j)) {
-						var s = a(-1, n, u, u, k, x, 0, 0, 0, 0);
-						void 0 !== s && 'string' == typeof s && (n = s);
-					}
-					var p = (function e(n, u, s, p, f) {
-						for (
-							var d,
-								h,
-								m,
-								y,
-								E,
-								O = 0,
-								_ = 0,
-								C = 0,
-								S = 0,
-								P = 0,
-								D = 0,
-								T = (m = d = 0),
-								L = 0,
-								R = 0,
-								B = 0,
-								V = 0,
-								N = s.length,
-								U = N - 1,
-								z = '',
-								H = '',
-								W = '',
-								G = '';
-							L < N;
-						) {
-							if (
-								((h = s.charCodeAt(L)),
-								L === U &&
-									0 !== _ + S + C + O &&
-									(0 !== _ && (h = 47 === _ ? 10 : 47), (S = C = O = 0), N++, U++),
-								0 === _ + S + C + O)
-							) {
-								if (L === U && (0 < R && (z = z.replace(c, '')), 0 < z.trim().length)) {
-									switch (h) {
-										case 32:
-										case 9:
-										case 59:
-										case 13:
-										case 10:
-											break;
-										default:
-											z += s.charAt(L);
-									}
-									h = 59;
-								}
-								switch (h) {
-									case 123:
-										for (d = (z = z.trim()).charCodeAt(0), m = 1, V = ++L; L < N; ) {
-											switch ((h = s.charCodeAt(L))) {
-												case 123:
-													m++;
-													break;
-												case 125:
-													m--;
-													break;
-												case 47:
-													switch ((h = s.charCodeAt(L + 1))) {
-														case 42:
-														case 47:
-															e: {
-																for (T = L + 1; T < U; ++T)
-																	switch (s.charCodeAt(T)) {
-																		case 47:
-																			if (42 === h && 42 === s.charCodeAt(T - 1) && L + 2 !== T) {
-																				L = T + 1;
-																				break e;
-																			}
-																			break;
-																		case 10:
-																			if (47 === h) {
-																				L = T + 1;
-																				break e;
-																			}
-																	}
-																L = T;
-															}
-													}
-													break;
-												case 91:
-													h++;
-												case 40:
-													h++;
-												case 34:
-												case 39:
-													for (; L++ < U && s.charCodeAt(L) !== h; );
-											}
-											if (0 === m) break;
-											L++;
-										}
-										switch (
-											((m = s.substring(V, L)),
-											0 === d && (d = (z = z.replace(l, '').trim()).charCodeAt(0)),
-											d)
-										) {
-											case 64:
-												switch ((0 < R && (z = z.replace(c, '')), (h = z.charCodeAt(1)))) {
-													case 100:
-													case 109:
-													case 115:
-													case 45:
-														R = u;
-														break;
-													default:
-														R = F;
-												}
-												if (
-													((V = (m = e(u, R, m, h, f + 1)).length),
-													0 < j &&
-														((E = a(3, m, (R = t(F, z, B)), u, k, x, V, h, f, p)),
-														(z = R.join('')),
-														void 0 !== E &&
-															0 === (V = (m = E.trim()).length) &&
-															((h = 0), (m = ''))),
-													0 < V)
-												)
-													switch (h) {
-														case 115:
-															z = z.replace(w, i);
-														case 100:
-														case 109:
-														case 45:
-															m = z + '{' + m + '}';
-															break;
-														case 107:
-															(m = (z = z.replace(g, '$1 $2')) + '{' + m + '}'),
-																(m =
-																	1 === I || (2 === I && o('@' + m, 3))
-																		? '@-webkit-' + m + '@' + m
-																		: '@' + m);
-															break;
-														default:
-															(m = z + m), 112 === p && ((H += m), (m = ''));
-													}
-												else m = '';
-												break;
-											default:
-												m = e(u, t(u, z, B), m, p, f + 1);
-										}
-										(W += m), (m = B = R = T = d = 0), (z = ''), (h = s.charCodeAt(++L));
-										break;
-									case 125:
-									case 59:
-										if (1 < (V = (z = (0 < R ? z.replace(c, '') : z).trim()).length))
-											switch (
-												(0 === T &&
-													((d = z.charCodeAt(0)), 45 === d || (96 < d && 123 > d)) &&
-													(V = (z = z.replace(' ', ':')).length),
-												0 < j &&
-													void 0 !== (E = a(1, z, u, n, k, x, H.length, p, f, p)) &&
-													0 === (V = (z = E.trim()).length) &&
-													(z = '\0\0'),
-												(d = z.charCodeAt(0)),
-												(h = z.charCodeAt(1)),
-												d)
-											) {
-												case 0:
-													break;
-												case 64:
-													if (105 === h || 99 === h) {
-														G += z + s.charAt(L);
-														break;
-													}
-												default:
-													58 !== z.charCodeAt(V - 1) && (H += r(z, d, h, z.charCodeAt(2)));
-											}
-										(B = R = T = d = 0), (z = ''), (h = s.charCodeAt(++L));
-								}
-							}
-							switch (h) {
-								case 13:
-								case 10:
-									47 === _
-										? (_ = 0)
-										: 0 === 1 + d && 107 !== p && 0 < z.length && ((R = 1), (z += '\0')),
-										0 < j * M && a(0, z, u, n, k, x, H.length, p, f, p),
-										(x = 1),
-										k++;
-									break;
-								case 59:
-								case 125:
-									if (0 === _ + S + C + O) {
-										x++;
-										break;
-									}
-								default:
-									switch ((x++, (y = s.charAt(L)), h)) {
-										case 9:
-										case 32:
-											if (0 === S + O + _)
-												switch (P) {
-													case 44:
-													case 58:
-													case 9:
-													case 32:
-														y = '';
-														break;
-													default:
-														32 !== h && (y = ' ');
-												}
-											break;
-										case 0:
-											y = '\\0';
-											break;
-										case 12:
-											y = '\\f';
-											break;
-										case 11:
-											y = '\\v';
-											break;
-										case 38:
-											0 === S + _ + O && ((R = B = 1), (y = '\f' + y));
-											break;
-										case 108:
-											if (0 === S + _ + O + A && 0 < T)
-												switch (L - T) {
-													case 2:
-														112 === P && 58 === s.charCodeAt(L - 3) && (A = P);
-													case 8:
-														111 === D && (A = D);
-												}
-											break;
-										case 58:
-											0 === S + _ + O && (T = L);
-											break;
-										case 44:
-											0 === _ + C + S + O && ((R = 1), (y += '\r'));
-											break;
-										case 34:
-										case 39:
-											0 === _ && (S = S === h ? 0 : 0 === S ? h : S);
-											break;
-										case 91:
-											0 === S + _ + C && O++;
-											break;
-										case 93:
-											0 === S + _ + C && O--;
-											break;
-										case 41:
-											0 === S + _ + O && C--;
-											break;
-										case 40:
-											if (0 === S + _ + O) {
-												if (0 === d)
-													switch (2 * P + 3 * D) {
-														case 533:
-															break;
-														default:
-															d = 1;
-													}
-												C++;
-											}
-											break;
-										case 64:
-											0 === _ + C + S + O + T + m && (m = 1);
-											break;
-										case 42:
-										case 47:
-											if (!(0 < S + O + C))
-												switch (_) {
-													case 0:
-														switch (2 * h + 3 * s.charCodeAt(L + 1)) {
-															case 235:
-																_ = 47;
-																break;
-															case 220:
-																(V = L), (_ = 42);
-														}
-														break;
-													case 42:
-														47 === h &&
-															42 === P &&
-															V + 2 !== L &&
-															(33 === s.charCodeAt(V + 2) && (H += s.substring(V, L + 1)),
-															(y = ''),
-															(_ = 0));
-												}
-									}
-									0 === _ && (z += y);
-							}
-							(D = P), (P = h), L++;
-						}
-						if (0 < (V = H.length)) {
-							if (
-								((R = u),
-								0 < j && void 0 !== (E = a(2, H, R, n, k, x, V, p, f, p)) && 0 === (H = E).length)
-							)
-								return G + H + W;
-							if (((H = R.join(',') + '{' + H + '}'), 0 != I * A)) {
-								switch ((2 !== I || o(H, 2) || (A = 0), A)) {
-									case 111:
-										H = H.replace(v, ':-moz-$1') + H;
-										break;
-									case 112:
-										H =
-											H.replace(b, '::-webkit-input-$1') +
-											H.replace(b, '::-moz-$1') +
-											H.replace(b, ':-ms-input-$1') +
-											H;
-								}
-								A = 0;
-							}
-						}
-						return G + H + W;
-					})(F, u, n, 0, 0);
-					return (
-						0 < j && void 0 !== (s = a(-2, p, u, u, k, x, p.length, 0, 0, 0)) && (p = s),
-						'',
-						(A = 0),
-						(x = k = 1),
-						p
-					);
-				}
-				var l = /^\0+/g,
-					c = /[\0\r\f]/g,
-					p = /: */g,
-					f = /zoo|gra/,
-					d = /([,: ])(transform)/g,
-					h = /,\r+?/g,
-					m = /([\t\r\n ])*\f?&/g,
-					g = /@(k\w+)\s*(\S*)\s*/,
-					b = /::(place)/g,
-					v = /:(read-only)/g,
-					y = /[svh]\w+-[tblr]{2}/,
-					w = /\(\s*(.*)\s*\)/g,
-					E = /([\s\S]*?);/g,
-					O = /-self|flex-/g,
-					_ = /[^]*?(:[rp][el]a[\w-]+)[^]*/,
-					C = /stretch|:\s*\w+\-(?:conte|avail)/,
-					S = /([^-])(image-set\()/,
-					x = 1,
-					k = 1,
-					A = 0,
-					I = 1,
-					F = [],
-					P = [],
-					j = 0,
-					D = null,
-					M = 0;
-				return (
-					(s.use = function e(t) {
-						switch (t) {
-							case void 0:
-							case null:
-								j = P.length = 0;
-								break;
-							default:
-								if ('function' == typeof t) P[j++] = t;
-								else if ('object' == typeof t) for (var n = 0, r = t.length; n < r; ++n) e(t[n]);
-								else M = 0 | !!t;
-						}
+				_t(e)
+			);
+		}
+		function St(e, t) {
+			return !t || ('object' != typeof t && 'function' != typeof t)
+				? (function (e) {
+						if (void 0 === e)
+							throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
 						return e;
-					}),
-					(s.set = u),
-					void 0 !== e && u(e),
-					s
-				);
-			};
-			function L(e) {
-				e && R.current.insert(e + '}');
-			}
-			var R = {current: null},
-				B = function (e, t, n, r, o, i, a, u, s, l) {
-					switch (e) {
-						case 1:
-							switch (t.charCodeAt(0)) {
-								case 64:
-									return R.current.insert(t + ';'), '';
-								case 108:
-									if (98 === t.charCodeAt(2)) return '';
-							}
-							break;
-						case 2:
-							if (0 === u) return t + '/*|*/';
-							break;
-						case 3:
-							switch (u) {
-								case 102:
-								case 112:
-									return R.current.insert(n[0] + t), '';
-								default:
-									return t + (0 === l ? '/*|*/' : '');
-							}
-						case -2:
-							t.split('/*|*/}').forEach(L);
-					}
-				},
-				V = function (e) {
-					void 0 === e && (e = {});
-					var t,
-						n = e.key || 'css';
-					void 0 !== e.prefix && (t = {prefix: e.prefix});
-					var r = new T(t);
-					var o,
-						i = {};
-					o = e.container || document.head;
-					var a,
-						u = document.querySelectorAll('style[data-emotion-' + n + ']');
-					Array.prototype.forEach.call(u, function (e) {
-						e
-							.getAttribute('data-emotion-' + n)
-							.split(' ')
-							.forEach(function (e) {
-								i[e] = !0;
-							}),
-							e.parentNode !== o && o.appendChild(e);
-					}),
-						r.use(e.stylisPlugins)(B),
-						(a = function (e, t, n, o) {
-							var i = t.name;
-							(R.current = n), r(e, t.styles), o && (s.inserted[i] = !0);
-						});
-					var s = {
-						key: n,
-						sheet: new M({key: n, container: o, nonce: e.nonce, speedy: e.speedy}),
-						nonce: e.nonce,
-						inserted: i,
-						registered: {},
-						insert: a
-					};
-					return s;
-				};
-			function N(e, t, n) {
-				var r = '';
-				return (
-					n.split(' ').forEach(function (n) {
-						void 0 !== e[n] ? t.push(e[n]) : (r += n + ' ');
-					}),
-					r
-				);
-			}
-			var U = function (e, t, n) {
-				var r = e.key + '-' + t.name;
-				if (
-					(!1 === n && void 0 === e.registered[r] && (e.registered[r] = t.styles),
-					void 0 === e.inserted[t.name])
-				) {
-					var o = t;
-					do {
-						e.insert('.' + r, o, e.sheet, !0);
-						o = o.next;
-					} while (void 0 !== o);
-				}
-			};
-			var z = function (e) {
-					for (var t, n = e.length, r = n ^ n, o = 0; n >= 4; )
-						(t =
-							1540483477 *
-								(65535 &
-									(t =
-										(255 & e.charCodeAt(o)) |
-										((255 & e.charCodeAt(++o)) << 8) |
-										((255 & e.charCodeAt(++o)) << 16) |
-										((255 & e.charCodeAt(++o)) << 24))) +
-							(((1540483477 * (t >>> 16)) & 65535) << 16)),
-							(r =
-								(1540483477 * (65535 & r) + (((1540483477 * (r >>> 16)) & 65535) << 16)) ^
-								(t =
-									1540483477 * (65535 & (t ^= t >>> 24)) +
-									(((1540483477 * (t >>> 16)) & 65535) << 16))),
-							(n -= 4),
-							++o;
-					switch (n) {
-						case 3:
-							r ^= (255 & e.charCodeAt(o + 2)) << 16;
-						case 2:
-							r ^= (255 & e.charCodeAt(o + 1)) << 8;
-						case 1:
-							r =
-								1540483477 * (65535 & (r ^= 255 & e.charCodeAt(o))) +
-								(((1540483477 * (r >>> 16)) & 65535) << 16);
-					}
-					return (
-						(r =
-							1540483477 * (65535 & (r ^= r >>> 13)) + (((1540483477 * (r >>> 16)) & 65535) << 16)),
-						((r ^= r >>> 15) >>> 0).toString(36)
-					);
-				},
-				H = {
-					animationIterationCount: 1,
-					borderImageOutset: 1,
-					borderImageSlice: 1,
-					borderImageWidth: 1,
-					boxFlex: 1,
-					boxFlexGroup: 1,
-					boxOrdinalGroup: 1,
-					columnCount: 1,
-					columns: 1,
-					flex: 1,
-					flexGrow: 1,
-					flexPositive: 1,
-					flexShrink: 1,
-					flexNegative: 1,
-					flexOrder: 1,
-					gridRow: 1,
-					gridRowEnd: 1,
-					gridRowSpan: 1,
-					gridRowStart: 1,
-					gridColumn: 1,
-					gridColumnEnd: 1,
-					gridColumnSpan: 1,
-					gridColumnStart: 1,
-					msGridRow: 1,
-					msGridRowSpan: 1,
-					msGridColumn: 1,
-					msGridColumnSpan: 1,
-					fontWeight: 1,
-					lineHeight: 1,
-					opacity: 1,
-					order: 1,
-					orphans: 1,
-					tabSize: 1,
-					widows: 1,
-					zIndex: 1,
-					zoom: 1,
-					WebkitLineClamp: 1,
-					fillOpacity: 1,
-					floodOpacity: 1,
-					stopOpacity: 1,
-					strokeDasharray: 1,
-					strokeDashoffset: 1,
-					strokeMiterlimit: 1,
-					strokeOpacity: 1,
-					strokeWidth: 1
-				};
-			var W = /[A-Z]|^ms/g,
-				G = /_EMO_([^_]+?)_([^]*?)_EMO_/g,
-				q = function (e) {
-					return 45 === e.charCodeAt(1);
-				},
-				$ = (function (e) {
-					var t = {};
-					return function (n) {
-						return void 0 === t[n] && (t[n] = e(n)), t[n];
-					};
-				})(function (e) {
-					return q(e) ? e : e.replace(W, '-$&').toLowerCase();
-				}),
-				Y = function (e, t) {
-					if (null == t || 'boolean' == typeof t) return '';
-					switch (e) {
-						case 'animation':
-						case 'animationName':
-							if ('string' == typeof t)
-								return t.replace(G, function (e, t, n) {
-									return (Z = {name: t, styles: n, next: Z}), t;
-								});
-					}
-					return 1 === H[e] || q(e) || 'number' != typeof t || 0 === t ? t : t + 'px';
-				};
-			function X(e, t, n, r) {
-				if (null == n) return '';
-				if (void 0 !== n.__emotion_styles) return n;
-				switch (typeof n) {
-					case 'boolean':
-						return '';
-					case 'object':
-						if (1 === n.anim) return (Z = {name: n.name, styles: n.styles, next: Z}), n.name;
-						if (void 0 !== n.styles) {
-							var o = n.next;
-							if (void 0 !== o)
-								for (; void 0 !== o; )
-									(Z = {name: o.name, styles: o.styles, next: Z}), (o = o.next);
-							return n.styles;
-						}
-						return (function (e, t, n) {
-							var r = '';
-							if (Array.isArray(n)) for (var o = 0; o < n.length; o++) r += X(e, t, n[o], !1);
-							else
-								for (var i in n) {
-									var a = n[i];
-									if ('object' != typeof a)
-										null != t && void 0 !== t[a]
-											? (r += i + '{' + t[a] + '}')
-											: (r += $(i) + ':' + Y(i, a) + ';');
-									else if (
-										!Array.isArray(a) ||
-										'string' != typeof a[0] ||
-										(null != t && void 0 !== t[a[0]])
-									) {
-										var u = X(e, t, a, !1);
-										switch (i) {
-											case 'animation':
-											case 'animationName':
-												r += $(i) + ':' + u + ';';
-												break;
-											default:
-												r += i + '{' + u + '}';
-										}
-									} else for (var s = 0; s < a.length; s++) r += $(i) + ':' + Y(i, a[s]) + ';';
-								}
-							return r;
-						})(e, t, n);
-					case 'function':
-						if (void 0 !== e) {
-							var i = Z,
-								a = n(e);
-							return (Z = i), X(e, t, a, r);
-						}
-					default:
-						if (null == t) return n;
-						var u = t[n];
-						return void 0 === u || r ? n : u;
-				}
-			}
-			var Z,
-				K = /label:\s*([^\s;\n{]+)\s*;/g;
-			var J = function (e, t, n) {
-				if (1 === e.length && 'object' == typeof e[0] && null !== e[0] && void 0 !== e[0].styles)
-					return e[0];
-				var r = !0,
-					o = '';
-				Z = void 0;
-				var i = e[0];
-				null == i || void 0 === i.raw ? ((r = !1), (o += X(n, t, i, !1))) : (o += i[0]);
-				for (var a = 1; a < e.length; a++)
-					(o += X(n, t, e[a], 46 === o.charCodeAt(o.length - 1))), r && (o += i[a]);
-				K.lastIndex = 0;
-				for (var u, s = ''; null !== (u = K.exec(o)); ) s += '-' + u[1];
-				return {name: z(o) + s, styles: o, next: Z};
-			};
-			var Q = function () {
-					for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-					return J(t);
-				},
-				ee = Object(A.createContext)('undefined' != typeof HTMLElement ? V() : null),
-				te = Object(A.createContext)({}),
-				ne = ee.Provider,
-				re = function (e) {
-					return Object(A.forwardRef)(function (t, n) {
-						return Object(A.createElement)(ee.Consumer, null, function (r) {
-							return e(t, r, n);
-						});
-					});
-				},
-				oe = '__EMOTION_TYPE_PLEASE_DO_NOT_USE__',
-				ie = Object.prototype.hasOwnProperty,
-				ae = function (e, t, n, r) {
-					var o = null === n ? t.css : t.css(n);
-					'string' == typeof o && void 0 !== e.registered[o] && (o = e.registered[o]);
-					var i = t[oe],
-						a = [o],
-						u = '';
-					void 0 !== t.className && (u = N(e.registered, a, t.className));
-					var s = J(a);
-					U(e, s, 'string' == typeof i);
-					u += e.key + '-' + s.name;
-					var l = {};
-					for (var c in t) ie.call(t, c) && 'css' !== c && c !== oe && (l[c] = t[c]);
-					return (l.ref = r), (l.className = u), Object(A.createElement)(i, l);
-				},
-				ue = re(function (e, t, n) {
-					return 'function' == typeof e.css
-						? Object(A.createElement)(te.Consumer, null, function (r) {
-								return ae(t, e, r, n);
-							})
-						: ae(t, e, null, n);
-				});
-			var se = function (e, t) {
-					var n = arguments;
-					if (null == t || !ie.call(t, 'css')) return A.createElement.apply(void 0, n);
-					var r = n.length,
-						o = new Array(r);
-					o[0] = ue;
-					var i = {};
-					for (var a in t) ie.call(t, a) && (i[a] = t[a]);
-					(i[oe] = e), (o[1] = i);
-					for (var u = 2; u < r; u++) o[u] = n[u];
-					return A.createElement.apply(null, o);
-				},
-				le =
-					(A.Component,
-					function e(t) {
-						for (var n = t.length, r = 0, o = ''; r < n; r++) {
-							var i = t[r];
-							if (null != i) {
-								var a = void 0;
-								switch (typeof i) {
-									case 'boolean':
-										break;
-									case 'object':
-										if (Array.isArray(i)) a = e(i);
-										else for (var u in ((a = ''), i)) i[u] && u && (a && (a += ' '), (a += u));
-										break;
-									default:
-										a = i;
-								}
-								a && (o && (o += ' '), (o += a));
-							}
-						}
-						return o;
-					});
-			function ce(e, t, n) {
-				var r = [],
-					o = N(e, r, n);
-				return r.length < 2 ? n : o + t(r);
-			}
-			var pe = re(function (e, t) {
-					return Object(A.createElement)(te.Consumer, null, function (n) {
-						var r = function () {
-								for (var e = arguments.length, n = new Array(e), r = 0; r < e; r++)
-									n[r] = arguments[r];
-								var o = J(n, t.registered);
-								return U(t, o, !1), t.key + '-' + o.name;
-							},
-							o = {
-								css: r,
-								cx: function () {
-									for (var e = arguments.length, n = new Array(e), o = 0; o < e; o++)
-										n[o] = arguments[o];
-									return ce(t.registered, r, le(n));
-								},
-								theme: n
-							},
-							i = e.children(o);
-						return !0, i;
-					});
-				}),
-				fe = n(9),
-				de = n(1),
-				he = n.n(de),
-				me = function () {};
-			function ge(e, t) {
-				return t ? ('-' === t[0] ? e + t : e + '__' + t) : e;
-			}
-			function be(e, t, n) {
-				var r = [n];
-				if (t && e) for (var o in t) t.hasOwnProperty(o) && t[o] && r.push(''.concat(ge(e, o)));
-				return r
-					.filter(function (e) {
-						return e;
-					})
-					.map(function (e) {
-						return String(e).trim();
-					})
-					.join(' ');
-			}
-			var ve = function (e) {
-				return Array.isArray(e) ? e.filter(Boolean) : 'object' === O(e) && null !== e ? [e] : [];
-			};
-			function ye(e) {
-				return [document.documentElement, document.body, window].indexOf(e) > -1;
-			}
-			function we(e) {
-				return ye(e) ? window.pageYOffset : e.scrollTop;
-			}
-			function Ee(e, t) {
-				ye(e) ? window.scrollTo(0, t) : (e.scrollTop = t);
-			}
-			function Oe(e, t) {
-				var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 200,
-					r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : me,
-					o = we(e),
-					i = t - o,
-					a = 10,
-					u = 0;
-				!(function t() {
-					var s,
-						l = i * ((s = (s = u += a) / n - 1) * s * s + 1) + o;
-					Ee(e, l), u < n ? window.requestAnimationFrame(t) : r(e);
-				})();
-			}
-			function _e() {
+					})(e)
+				: t;
+		}
+		function xt(e) {
+			var t = (function () {
+				if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+				if (Reflect.construct.sham) return !1;
+				if ('function' == typeof Proxy) return !0;
 				try {
-					return document.createEvent('TouchEvent'), !0;
+					return Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0;
 				} catch (e) {
 					return !1;
 				}
+			})();
+			return function () {
+				var n,
+					r = _t(e);
+				if (t) {
+					var o = _t(this).constructor;
+					n = Reflect.construct(r, arguments, o);
+				} else n = r.apply(this, arguments);
+				return St(this, n);
+			};
+		}
+		var Et = [
+				'className',
+				'clearValue',
+				'cx',
+				'getStyles',
+				'getValue',
+				'hasValue',
+				'isMulti',
+				'isRtl',
+				'options',
+				'selectOption',
+				'selectProps',
+				'setValue',
+				'theme'
+			],
+			kt = function () {};
+		function Ct(e, t) {
+			return t ? ('-' === t[0] ? e + t : e + '__' + t) : e;
+		}
+		function Pt(e, t, n) {
+			var r = [n];
+			if (t && e) for (var o in t) t.hasOwnProperty(o) && t[o] && r.push(''.concat(Ct(e, o)));
+			return r
+				.filter(function (e) {
+					return e;
+				})
+				.map(function (e) {
+					return String(e).trim();
+				})
+				.join(' ');
+		}
+		var It = function (e) {
+				return (
+					(t = e),
+					Array.isArray(t) ? e.filter(Boolean) : 'object' === pt(e) && null !== e ? [e] : []
+				);
+				var t;
+			},
+			jt = function (e) {
+				return (
+					e.className,
+					e.clearValue,
+					e.cx,
+					e.getStyles,
+					e.getValue,
+					e.hasValue,
+					e.isMulti,
+					e.isRtl,
+					e.options,
+					e.selectOption,
+					e.selectProps,
+					e.setValue,
+					e.theme,
+					Ot({}, st(e, Et))
+				);
+			};
+		function Mt(e) {
+			return [document.documentElement, document.body, window].indexOf(e) > -1;
+		}
+		function Rt(e) {
+			return Mt(e) ? window.pageYOffset : e.scrollTop;
+		}
+		function Tt(e, t) {
+			Mt(e) ? window.scrollTo(0, t) : (e.scrollTop = t);
+		}
+		function At(e, t, n, r) {
+			return n * ((e = e / r - 1) * e * e + 1) + t;
+		}
+		function Lt(e, t) {
+			var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 200,
+				r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : kt,
+				o = Rt(e),
+				i = t - o,
+				a = 10,
+				s = 0;
+			function l() {
+				var t = At((s += a), o, i, n);
+				Tt(e, t), s < n ? window.requestAnimationFrame(l) : r(e);
 			}
-			var Ce = n(13),
-				Se = n.n(Ce);
-			function xe(e) {
-				var t = e.maxHeight,
-					n = e.menuEl,
-					r = e.minHeight,
-					o = e.placement,
-					i = e.shouldScroll,
-					a = e.isFixedPosition,
-					u = e.theme.spacing,
-					s = (function (e) {
-						var t = getComputedStyle(e),
-							n = 'absolute' === t.position,
-							r = /(auto|scroll)/,
-							o = document.documentElement;
-						if ('fixed' === t.position) return o;
-						for (var i = e; (i = i.parentElement); )
-							if (
-								((t = getComputedStyle(i)),
-								(!n || 'static' !== t.position) && r.test(t.overflow + t.overflowY + t.overflowX))
-							)
-								return i;
-						return o;
-					})(n),
-					l = {placement: 'bottom', maxHeight: t};
-				if (!n || !n.offsetParent) return l;
-				var c = s.getBoundingClientRect().height,
-					p = n.getBoundingClientRect(),
-					f = p.bottom,
-					d = p.height,
-					h = p.top,
-					m = n.offsetParent.getBoundingClientRect().top,
-					g = window.innerHeight,
-					b = we(s),
-					v = parseInt(getComputedStyle(n).marginBottom, 10),
-					y = parseInt(getComputedStyle(n).marginTop, 10),
-					w = m - y,
-					E = g - h,
-					O = w + b,
-					_ = c - b - h,
-					C = f - g + b + v,
-					S = b + h - y;
-				switch (o) {
-					case 'auto':
-					case 'bottom':
-						if (E >= d) return {placement: 'bottom', maxHeight: t};
-						if (_ >= d && !a) return i && Oe(s, C, 160), {placement: 'bottom', maxHeight: t};
-						if ((!a && _ >= r) || (a && E >= r))
-							return i && Oe(s, C, 160), {placement: 'bottom', maxHeight: a ? E - v : _ - v};
-						if ('auto' === o || a) {
-							var x = t,
-								k = a ? w : O;
-							return (
-								k >= r && (x = Math.min(k - v - u.controlHeight, t)),
-								{placement: 'top', maxHeight: x}
-							);
-						}
-						if ('bottom' === o) return Ee(s, C), {placement: 'bottom', maxHeight: t};
-						break;
-					case 'top':
-						if (w >= d) return {placement: 'top', maxHeight: t};
-						if (O >= d && !a) return i && Oe(s, S, 160), {placement: 'top', maxHeight: t};
-						if ((!a && O >= r) || (a && w >= r)) {
-							var A = t;
-							return (
-								((!a && O >= r) || (a && w >= r)) && (A = a ? w - y : O - y),
-								i && Oe(s, S, 160),
-								{placement: 'top', maxHeight: A}
-							);
-						}
-						return {placement: 'bottom', maxHeight: t};
-					default:
-						throw new Error('Invalid placement provided "'.concat(o, '".'));
+			l();
+		}
+		function Dt() {
+			try {
+				return document.createEvent('TouchEvent'), !0;
+			} catch (e) {
+				return !1;
+			}
+		}
+		var Ft = !1,
+			Vt = {
+				get passive() {
+					return (Ft = !0);
 				}
-				return l;
-			}
-			var ke = function (e) {
-					return 'auto' === e ? 'bottom' : e;
-				},
-				Ae = (function (e) {
-					function t() {
-						var e, n;
-						v(this, t);
-						for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++) o[i] = arguments[i];
+			},
+			Nt = 'undefined' != typeof window ? window : {};
+		Nt.addEventListener &&
+			Nt.removeEventListener &&
+			(Nt.addEventListener('p', kt, Vt), Nt.removeEventListener('p', kt, !1));
+		var Ut = Ft;
+		function Bt(e) {
+			return null != e;
+		}
+		function zt(e, t, n) {
+			return e ? t : n;
+		}
+		function Ht(e) {
+			var t = e.maxHeight,
+				n = e.menuEl,
+				r = e.minHeight,
+				o = e.placement,
+				i = e.shouldScroll,
+				a = e.isFixedPosition,
+				s = e.theme.spacing,
+				l = (function (e) {
+					var t = getComputedStyle(e),
+						n = 'absolute' === t.position,
+						r = /(auto|scroll)/;
+					if ('fixed' === t.position) return document.documentElement;
+					for (var o = e; (o = o.parentElement); )
+						if (
+							((t = getComputedStyle(o)),
+							(!n || 'static' !== t.position) && r.test(t.overflow + t.overflowY + t.overflowX))
+						)
+							return o;
+					return document.documentElement;
+				})(n),
+				c = {placement: 'bottom', maxHeight: t};
+			if (!n || !n.offsetParent) return c;
+			var u = l.getBoundingClientRect().height,
+				p = n.getBoundingClientRect(),
+				f = p.bottom,
+				d = p.height,
+				h = p.top,
+				m = n.offsetParent.getBoundingClientRect().top,
+				g = window.innerHeight,
+				v = Rt(l),
+				b = parseInt(getComputedStyle(n).marginBottom, 10),
+				y = parseInt(getComputedStyle(n).marginTop, 10),
+				w = m - y,
+				O = g - h,
+				_ = w + v,
+				S = u - v - h,
+				x = f - g + v + b,
+				E = v + h - y,
+				k = 160;
+			switch (o) {
+				case 'auto':
+				case 'bottom':
+					if (O >= d) return {placement: 'bottom', maxHeight: t};
+					if (S >= d && !a) return i && Lt(l, x, k), {placement: 'bottom', maxHeight: t};
+					if ((!a && S >= r) || (a && O >= r))
+						return i && Lt(l, x, k), {placement: 'bottom', maxHeight: a ? O - b : S - b};
+					if ('auto' === o || a) {
+						var C = t,
+							P = a ? w : _;
 						return (
-							g(_(_((n = C(this, (e = S(t)).call.apply(e, [this].concat(o)))))), 'state', {
-								maxHeight: n.props.maxMenuHeight,
-								placement: null
-							}),
-							g(_(_(n)), 'getPlacement', function (e) {
-								var t = n.props,
-									r = t.minMenuHeight,
-									o = t.maxMenuHeight,
-									i = t.menuPlacement,
-									a = t.menuPosition,
-									u = t.menuShouldScrollIntoView,
-									s = t.theme,
-									l = n.context.getPortalPlacement;
-								if (e) {
-									var c = 'fixed' === a,
-										p = xe({
-											maxHeight: o,
-											menuEl: e,
-											minHeight: r,
-											placement: i,
-											shouldScroll: u && !c,
-											isFixedPosition: c,
-											theme: s
-										});
-									l && l(p), n.setState(p);
-								}
-							}),
-							g(_(_(n)), 'getUpdatedProps', function () {
-								var e = n.props.menuPlacement,
-									t = n.state.placement || ke(e);
-								return b({}, n.props, {placement: t, maxHeight: n.state.maxHeight});
-							}),
-							n
+							P >= r && (C = Math.min(P - b - s.controlHeight, t)), {placement: 'top', maxHeight: C}
 						);
 					}
+					if ('bottom' === o) return i && Tt(l, x), {placement: 'bottom', maxHeight: t};
+					break;
+				case 'top':
+					if (w >= d) return {placement: 'top', maxHeight: t};
+					if (_ >= d && !a) return i && Lt(l, E, k), {placement: 'top', maxHeight: t};
+					if ((!a && _ >= r) || (a && w >= r)) {
+						var I = t;
+						return (
+							((!a && _ >= r) || (a && w >= r)) && (I = a ? w - y : _ - y),
+							i && Lt(l, E, k),
+							{placement: 'top', maxHeight: I}
+						);
+					}
+					return {placement: 'bottom', maxHeight: t};
+				default:
+					throw new Error('Invalid placement provided "'.concat(o, '".'));
+			}
+			return c;
+		}
+		var $t = function (e) {
+				return 'auto' === e ? 'bottom' : e;
+			},
+			Gt = (0, C.createContext)({getPortalPlacement: null}),
+			Wt = (function (e) {
+				gt(n, e);
+				var t = xt(n);
+				function n() {
+					var e;
+					ft(this, n);
+					for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++) o[i] = arguments[i];
 					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'render',
-								value: function () {
-									return (0, this.props.children)({
-										ref: this.getPlacement,
-										placerProps: this.getUpdatedProps()
-									});
-								}
+						((e = t.call.apply(t, [this].concat(o))).state = {
+							maxHeight: e.props.maxMenuHeight,
+							placement: null
+						}),
+						(e.context = void 0),
+						(e.getPlacement = function (t) {
+							var n = e.props,
+								r = n.minMenuHeight,
+								o = n.maxMenuHeight,
+								i = n.menuPlacement,
+								a = n.menuPosition,
+								s = n.menuShouldScrollIntoView,
+								l = n.theme;
+							if (t) {
+								var c = 'fixed' === a,
+									u = Ht({
+										maxHeight: o,
+										menuEl: t,
+										minHeight: r,
+										placement: i,
+										shouldScroll: s && !c,
+										isFixedPosition: c,
+										theme: l
+									}),
+									p = e.context.getPortalPlacement;
+								p && p(u), e.setState(u);
 							}
-						]),
-						t
+						}),
+						(e.getUpdatedProps = function () {
+							var t = e.props.menuPlacement,
+								n = e.state.placement || $t(t);
+							return Ot(Ot({}, e.props), {}, {placement: n, maxHeight: e.state.maxHeight});
+						}),
+						e
 					);
-				})(A.Component);
-			g(Ae, 'contextTypes', {getPortalPlacement: he.a.func});
-			var Ie = function (e) {
-					var t = e.theme,
-						n = t.spacing.baseUnit;
-					return {
-						color: t.colors.neutral40,
-						padding: ''.concat(2 * n, 'px ').concat(3 * n, 'px'),
-						textAlign: 'center'
-					};
-				},
-				Fe = Ie,
-				Pe = Ie,
-				je = function (e) {
-					var t = e.children,
-						n = e.className,
-						r = e.cx,
-						o = e.getStyles,
-						i = e.innerProps;
-					return se(
-						'div',
-						h(
-							{
-								css: o('noOptionsMessage', e),
-								className: r({'menu-notice': !0, 'menu-notice--no-options': !0}, n)
-							},
-							i
-						),
-						t
-					);
+				}
+				return (
+					ht(n, [
+						{
+							key: 'render',
+							value: function () {
+								return (0, this.props.children)({
+									ref: this.getPlacement,
+									placerProps: this.getUpdatedProps()
+								});
+							}
+						}
+					]),
+					n
+				);
+			})(C.Component);
+		Wt.contextType = Gt;
+		var Zt = function (e) {
+				var t = e.theme,
+					n = t.spacing.baseUnit;
+				return {
+					color: t.colors.neutral40,
+					padding: ''.concat(2 * n, 'px ').concat(3 * n, 'px'),
+					textAlign: 'center'
 				};
-			je.defaultProps = {children: 'No options'};
-			var De = function (e) {
+			},
+			qt = Zt,
+			Yt = Zt,
+			Xt = function (e) {
 				var t = e.children,
 					n = e.className,
 					r = e.cx,
 					o = e.getStyles,
 					i = e.innerProps;
-				return se(
+				return tt(
 					'div',
-					h(
+					k(
 						{
-							css: o('loadingMessage', e),
-							className: r({'menu-notice': !0, 'menu-notice--loading': !0}, n)
+							css: o('noOptionsMessage', e),
+							className: r({'menu-notice': !0, 'menu-notice--no-options': !0}, n)
 						},
 						i
 					),
 					t
 				);
 			};
-			De.defaultProps = {children: 'Loading...'};
-			var Me = (function (e) {
-				function t() {
-					var e, n;
-					v(this, t);
+		Xt.defaultProps = {children: 'No options'};
+		var Kt = function (e) {
+			var t = e.children,
+				n = e.className,
+				r = e.cx,
+				o = e.getStyles,
+				i = e.innerProps;
+			return tt(
+				'div',
+				k(
+					{
+						css: o('loadingMessage', e),
+						className: r({'menu-notice': !0, 'menu-notice--loading': !0}, n)
+					},
+					i
+				),
+				t
+			);
+		};
+		Kt.defaultProps = {children: 'Loading...'};
+		var Jt,
+			Qt,
+			en,
+			tn = (function (e) {
+				gt(n, e);
+				var t = xt(n);
+				function n() {
+					var e;
+					ft(this, n);
 					for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++) o[i] = arguments[i];
 					return (
-						g(_(_((n = C(this, (e = S(t)).call.apply(e, [this].concat(o)))))), 'state', {
-							placement: null
+						((e = t.call.apply(t, [this].concat(o))).state = {placement: null}),
+						(e.getPortalPlacement = function (t) {
+							var n = t.placement;
+							n !== $t(e.props.menuPlacement) && e.setState({placement: n});
 						}),
-						g(_(_(n)), 'getPortalPlacement', function (e) {
-							var t = e.placement;
-							t !== ke(n.props.menuPlacement) && n.setState({placement: t});
-						}),
-						n
+						e
 					);
 				}
 				return (
-					k(t, e),
-					w(t, [
-						{
-							key: 'getChildContext',
-							value: function () {
-								return {getPortalPlacement: this.getPortalPlacement};
-							}
-						},
+					ht(n, [
 						{
 							key: 'render',
 							value: function () {
 								var e = this.props,
 									t = e.appendTo,
 									n = e.children,
-									r = e.controlElement,
-									o = e.menuPlacement,
-									i = e.menuPosition,
-									a = e.getStyles,
-									u = 'fixed' === i;
-								if ((!t && !u) || !r) return null;
-								var s = this.state.placement || ke(o),
-									l = (function (e) {
+									r = e.className,
+									o = e.controlElement,
+									i = e.cx,
+									a = e.innerProps,
+									s = e.menuPlacement,
+									l = e.menuPosition,
+									c = e.getStyles,
+									u = 'fixed' === l;
+								if ((!t && !u) || !o) return null;
+								var p = this.state.placement || $t(s),
+									f = (function (e) {
 										var t = e.getBoundingClientRect();
 										return {
 											bottom: t.bottom,
@@ -3307,2007 +2928,2046 @@
 											top: t.top,
 											width: t.width
 										};
-									})(r),
-									c = u ? 0 : window.pageYOffset,
-									p = l[s] + c,
-									f = se('div', {css: a('menuPortal', {offset: p, position: i, rect: l})}, n);
-								return t ? Object(fe.createPortal)(f, t) : f;
-							}
-						}
-					]),
-					t
-				);
-			})(A.Component);
-			g(Me, 'childContextTypes', {getPortalPlacement: he.a.func});
-			var Te = Array.isArray,
-				Le = Object.keys,
-				Re = Object.prototype.hasOwnProperty;
-			function Be(e, t) {
-				try {
-					return (function e(t, n) {
-						if (t === n) return !0;
-						if (t && n && 'object' == O(t) && 'object' == O(n)) {
-							var r,
-								o,
-								i,
-								a = Te(t),
-								u = Te(n);
-							if (a && u) {
-								if ((o = t.length) != n.length) return !1;
-								for (r = o; 0 != r--; ) if (!e(t[r], n[r])) return !1;
-								return !0;
-							}
-							if (a != u) return !1;
-							var s = t instanceof Date,
-								l = n instanceof Date;
-							if (s != l) return !1;
-							if (s && l) return t.getTime() == n.getTime();
-							var c = t instanceof RegExp,
-								p = n instanceof RegExp;
-							if (c != p) return !1;
-							if (c && p) return t.toString() == n.toString();
-							var f = Le(t);
-							if ((o = f.length) !== Le(n).length) return !1;
-							for (r = o; 0 != r--; ) if (!Re.call(n, f[r])) return !1;
-							for (r = o; 0 != r--; )
-								if (!(('_owner' === (i = f[r]) && t.$$typeof) || e(t[i], n[i]))) return !1;
-							return !0;
-						}
-						return t != t && n != n;
-					})(e, t);
-				} catch (e) {
-					if (e.message && e.message.match(/stack|recursion/i))
-						return (
-							console.warn(
-								'Warning: react-fast-compare does not handle circular references.',
-								e.name,
-								e.message
-							),
-							!1
-						);
-					throw e;
-				}
-			}
-			var Ve = (function (e) {
-				function t() {
-					return v(this, t), C(this, S(t).apply(this, arguments));
-				}
-				return (
-					k(t, e),
-					w(t, [
-						{
-							key: 'render',
-							value: function () {
-								var e = this.props,
-									t = e.children,
-									n = e.className,
-									r = e.cx,
-									o = e.isMulti,
-									i = e.getStyles,
-									a = e.hasValue;
-								return se(
-									'div',
-									{
-										css: i('valueContainer', this.props),
-										className: r(
+									})(o),
+									d = u ? 0 : window.pageYOffset,
+									h = f[p] + d,
+									m = tt(
+										'div',
+										k(
 											{
-												'value-container': !0,
-												'value-container--is-multi': o,
-												'value-container--has-value': a
+												css: c('menuPortal', {offset: h, position: l, rect: f}),
+												className: i({'menu-portal': !0}, r)
 											},
-											n
-										)
-									},
-									t
+											a
+										),
+										n
+									);
+								return tt(
+									Gt.Provider,
+									{value: {getPortalPlacement: this.getPortalPlacement}},
+									t ? (0, bt.createPortal)(m, t) : m
 								);
 							}
 						}
 					]),
-					t
-				);
-			})(A.Component);
-			function Ne() {
-				var e,
-					t,
-					n =
-						((e = ['\n  0%, 80%, 100% { opacity: 0; }\n  40% { opacity: 1; }\n']),
-						t || (t = e.slice(0)),
-						Object.freeze(Object.defineProperties(e, {raw: {value: Object.freeze(t)}})));
-				return (
-					(Ne = function () {
-						return n;
-					}),
 					n
 				);
-			}
-			var Ue = {
-					name: '19bqh2r',
-					styles:
-						'display:inline-block;fill:currentColor;line-height:1;stroke:currentColor;stroke-width:0;'
-				},
-				ze = function (e) {
-					var t = e.size,
-						n = d(e, ['size']);
-					return se(
-						'svg',
-						h(
+			})(C.Component),
+			nn = ['size'],
+			rn = {
+				name: '8mmkcg',
+				styles:
+					'display:inline-block;fill:currentColor;line-height:1;stroke:currentColor;stroke-width:0'
+			},
+			on = function (e) {
+				var t = e.size,
+					n = st(e, nn);
+				return tt(
+					'svg',
+					k(
+						{
+							height: t,
+							width: t,
+							viewBox: '0 0 20 20',
+							'aria-hidden': 'true',
+							focusable: 'false',
+							css: rn
+						},
+						n
+					)
+				);
+			},
+			an = function (e) {
+				return tt(
+					on,
+					k({size: 20}, e),
+					tt('path', {
+						d: 'M14.348 14.849c-0.469 0.469-1.229 0.469-1.697 0l-2.651-3.030-2.651 3.029c-0.469 0.469-1.229 0.469-1.697 0-0.469-0.469-0.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-0.469-0.469-0.469-1.228 0-1.697s1.228-0.469 1.697 0l2.652 3.031 2.651-3.031c0.469-0.469 1.228-0.469 1.697 0s0.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c0.469 0.469 0.469 1.229 0 1.698z'
+					})
+				);
+			},
+			sn = function (e) {
+				return tt(
+					on,
+					k({size: 20}, e),
+					tt('path', {
+						d: 'M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z'
+					})
+				);
+			},
+			ln = function (e) {
+				var t = e.isFocused,
+					n = e.theme,
+					r = n.spacing.baseUnit,
+					o = n.colors;
+				return {
+					label: 'indicatorContainer',
+					color: t ? o.neutral60 : o.neutral20,
+					display: 'flex',
+					padding: 2 * r,
+					transition: 'color 150ms',
+					':hover': {color: t ? o.neutral80 : o.neutral40}
+				};
+			},
+			cn = ln,
+			un = ln,
+			pn = (function () {
+				var e = nt.apply(void 0, arguments),
+					t = 'animation-' + e.name;
+				return {
+					name: t,
+					styles: '@keyframes ' + t + '{' + e.styles + '}',
+					anim: 1,
+					toString: function () {
+						return '_EMO_' + this.name + '_' + this.styles + '_EMO_';
+					}
+				};
+			})(
+				Jt ||
+					((Qt = ['\n  0%, 80%, 100% { opacity: 0; }\n  40% { opacity: 1; }\n']),
+					en || (en = Qt.slice(0)),
+					(Jt = Object.freeze(Object.defineProperties(Qt, {raw: {value: Object.freeze(en)}}))))
+			),
+			fn = function (e) {
+				var t = e.delay,
+					n = e.offset;
+				return tt('span', {
+					css: nt(
+						{
+							animation: ''.concat(pn, ' 1s ease-in-out ').concat(t, 'ms infinite;'),
+							backgroundColor: 'currentColor',
+							borderRadius: '1em',
+							display: 'inline-block',
+							marginLeft: n ? '1em' : void 0,
+							height: '1em',
+							verticalAlign: 'top',
+							width: '1em'
+						},
+						'',
+						''
+					)
+				});
+			},
+			dn = function (e) {
+				var t = e.className,
+					n = e.cx,
+					r = e.getStyles,
+					o = e.innerProps,
+					i = e.isRtl;
+				return tt(
+					'div',
+					k(
+						{
+							css: r('loadingIndicator', e),
+							className: n({indicator: !0, 'loading-indicator': !0}, t)
+						},
+						o
+					),
+					tt(fn, {delay: 0, offset: i}),
+					tt(fn, {delay: 160, offset: !0}),
+					tt(fn, {delay: 320, offset: !i})
+				);
+			};
+		dn.defaultProps = {size: 4};
+		var hn = ['data'],
+			mn = ['innerRef', 'isDisabled', 'isHidden', 'inputClassName'],
+			gn = {
+				gridArea: '1 / 2',
+				font: 'inherit',
+				minWidth: '2px',
+				border: 0,
+				margin: 0,
+				outline: 0,
+				padding: 0
+			},
+			vn = {
+				flex: '1 1 auto',
+				display: 'inline-grid',
+				gridArea: '1 / 1 / 2 / 3',
+				gridTemplateColumns: '0 min-content',
+				'&:after': Ot(
+					{content: 'attr(data-value) " "', visibility: 'hidden', whiteSpace: 'pre'},
+					gn
+				)
+			},
+			bn = function (e) {
+				return Ot(
+					{label: 'input', color: 'inherit', background: 0, opacity: e ? 0 : 1, width: '100%'},
+					gn
+				);
+			},
+			yn = function (e) {
+				var t = e.children,
+					n = e.innerProps;
+				return tt('div', n, t);
+			},
+			wn = {
+				ClearIndicator: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.innerProps;
+					return tt(
+						'div',
+						k(
 							{
-								height: t,
-								width: t,
-								viewBox: '0 0 20 20',
-								'aria-hidden': 'true',
-								focusable: 'false',
-								css: Ue
+								css: o('clearIndicator', e),
+								className: r({indicator: !0, 'clear-indicator': !0}, n)
 							},
-							n
+							i
+						),
+						t || tt(an, null)
+					);
+				},
+				Control: function (e) {
+					var t = e.children,
+						n = e.cx,
+						r = e.getStyles,
+						o = e.className,
+						i = e.isDisabled,
+						a = e.isFocused,
+						s = e.innerRef,
+						l = e.innerProps,
+						c = e.menuIsOpen;
+					return tt(
+						'div',
+						k(
+							{
+								ref: s,
+								css: r('control', e),
+								className: n(
+									{
+										control: !0,
+										'control--is-disabled': i,
+										'control--is-focused': a,
+										'control--menu-is-open': c
+									},
+									o
+								)
+							},
+							l
+						),
+						t
+					);
+				},
+				DropdownIndicator: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.innerProps;
+					return tt(
+						'div',
+						k(
+							{
+								css: o('dropdownIndicator', e),
+								className: r({indicator: !0, 'dropdown-indicator': !0}, n)
+							},
+							i
+						),
+						t || tt(sn, null)
+					);
+				},
+				DownChevron: sn,
+				CrossIcon: an,
+				Group: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.Heading,
+						a = e.headingProps,
+						s = e.innerProps,
+						l = e.label,
+						c = e.theme,
+						u = e.selectProps;
+					return tt(
+						'div',
+						k({css: o('group', e), className: r({group: !0}, n)}, s),
+						tt(i, k({}, a, {selectProps: u, theme: c, getStyles: o, cx: r}), l),
+						tt('div', null, t)
+					);
+				},
+				GroupHeading: function (e) {
+					var t = e.getStyles,
+						n = e.cx,
+						r = e.className,
+						o = jt(e);
+					o.data;
+					var i = st(o, hn);
+					return tt(
+						'div',
+						k({css: t('groupHeading', e), className: n({'group-heading': !0}, r)}, i)
+					);
+				},
+				IndicatorsContainer: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.innerProps,
+						i = e.getStyles;
+					return tt(
+						'div',
+						k({css: i('indicatorsContainer', e), className: r({indicators: !0}, n)}, o),
+						t
+					);
+				},
+				IndicatorSeparator: function (e) {
+					var t = e.className,
+						n = e.cx,
+						r = e.getStyles,
+						o = e.innerProps;
+					return tt(
+						'span',
+						k({}, o, {
+							css: r('indicatorSeparator', e),
+							className: n({'indicator-separator': !0}, t)
+						})
+					);
+				},
+				Input: function (e) {
+					var t = e.className,
+						n = e.cx,
+						r = e.getStyles,
+						o = e.value,
+						i = jt(e),
+						a = i.innerRef,
+						s = i.isDisabled,
+						l = i.isHidden,
+						c = i.inputClassName,
+						u = st(i, mn);
+					return tt(
+						'div',
+						{className: n({'input-container': !0}, t), css: r('input', e), 'data-value': o || ''},
+						tt('input', k({className: n({input: !0}, c), ref: a, style: bn(l), disabled: s}, u))
+					);
+				},
+				LoadingIndicator: dn,
+				Menu: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.innerRef,
+						a = e.innerProps;
+					return tt('div', k({css: o('menu', e), className: r({menu: !0}, n), ref: i}, a), t);
+				},
+				MenuList: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.innerProps,
+						a = e.innerRef,
+						s = e.isMulti;
+					return tt(
+						'div',
+						k(
+							{
+								css: o('menuList', e),
+								className: r({'menu-list': !0, 'menu-list--is-multi': s}, n),
+								ref: a
+							},
+							i
+						),
+						t
+					);
+				},
+				MenuPortal: tn,
+				LoadingMessage: Kt,
+				NoOptionsMessage: Xt,
+				MultiValue: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.components,
+						o = e.cx,
+						i = e.data,
+						a = e.getStyles,
+						s = e.innerProps,
+						l = e.isDisabled,
+						c = e.removeProps,
+						u = e.selectProps,
+						p = r.Container,
+						f = r.Label,
+						d = r.Remove;
+					return tt(at, null, function (r) {
+						var h = r.css,
+							m = r.cx;
+						return tt(
+							p,
+							{
+								data: i,
+								innerProps: Ot(
+									{
+										className: m(
+											h(a('multiValue', e)),
+											o({'multi-value': !0, 'multi-value--is-disabled': l}, n)
+										)
+									},
+									s
+								),
+								selectProps: u
+							},
+							tt(
+								f,
+								{
+									data: i,
+									innerProps: {
+										className: m(h(a('multiValueLabel', e)), o({'multi-value__label': !0}, n))
+									},
+									selectProps: u
+								},
+								t
+							),
+							tt(d, {
+								data: i,
+								innerProps: Ot(
+									{
+										className: m(h(a('multiValueRemove', e)), o({'multi-value__remove': !0}, n)),
+										'aria-label': 'Remove '.concat(t || 'option')
+									},
+									c
+								),
+								selectProps: u
+							})
+						);
+					});
+				},
+				MultiValueContainer: yn,
+				MultiValueLabel: yn,
+				MultiValueRemove: function (e) {
+					var t = e.children,
+						n = e.innerProps;
+					return tt('div', k({role: 'button'}, n), t || tt(an, {size: 14}));
+				},
+				Option: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.isDisabled,
+						a = e.isFocused,
+						s = e.isSelected,
+						l = e.innerRef,
+						c = e.innerProps;
+					return tt(
+						'div',
+						k(
+							{
+								css: o('option', e),
+								className: r(
+									{
+										option: !0,
+										'option--is-disabled': i,
+										'option--is-focused': a,
+										'option--is-selected': s
+									},
+									n
+								),
+								ref: l,
+								'aria-disabled': i
+							},
+							c
+						),
+						t
+					);
+				},
+				Placeholder: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.innerProps;
+					return tt('div', k({css: o('placeholder', e), className: r({placeholder: !0}, n)}, i), t);
+				},
+				SelectContainer: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.innerProps,
+						a = e.isDisabled,
+						s = e.isRtl;
+					return tt(
+						'div',
+						k({css: o('container', e), className: r({'--is-disabled': a, '--is-rtl': s}, n)}, i),
+						t
+					);
+				},
+				SingleValue: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.getStyles,
+						i = e.isDisabled,
+						a = e.innerProps;
+					return tt(
+						'div',
+						k(
+							{
+								css: o('singleValue', e),
+								className: r({'single-value': !0, 'single-value--is-disabled': i}, n)
+							},
+							a
+						),
+						t
+					);
+				},
+				ValueContainer: function (e) {
+					var t = e.children,
+						n = e.className,
+						r = e.cx,
+						o = e.innerProps,
+						i = e.isMulti,
+						a = e.getStyles,
+						s = e.hasValue;
+					return tt(
+						'div',
+						k(
+							{
+								css: a('valueContainer', e),
+								className: r(
+									{
+										'value-container': !0,
+										'value-container--is-multi': i,
+										'value-container--has-value': s
+									},
+									n
+								)
+							},
+							o
+						),
+						t
+					);
+				}
+			},
+			On = [
+				'defaultInputValue',
+				'defaultMenuIsOpen',
+				'defaultValue',
+				'inputValue',
+				'menuIsOpen',
+				'onChange',
+				'onInputChange',
+				'onMenuClose',
+				'onMenuOpen',
+				'value'
+			];
+		function _n(e) {
+			var t = e.defaultInputValue,
+				n = void 0 === t ? '' : t,
+				r = e.defaultMenuIsOpen,
+				o = void 0 !== r && r,
+				i = e.defaultValue,
+				a = void 0 === i ? null : i,
+				s = e.inputValue,
+				l = e.menuIsOpen,
+				c = e.onChange,
+				u = e.onInputChange,
+				p = e.onMenuClose,
+				f = e.onMenuOpen,
+				d = e.value,
+				h = st(e, On),
+				m = ut((0, C.useState)(void 0 !== s ? s : n), 2),
+				g = m[0],
+				v = m[1],
+				b = ut((0, C.useState)(void 0 !== l ? l : o), 2),
+				y = b[0],
+				w = b[1],
+				O = ut((0, C.useState)(void 0 !== d ? d : a), 2),
+				_ = O[0],
+				S = O[1],
+				x = (0, C.useCallback)(
+					function (e, t) {
+						'function' == typeof c && c(e, t), S(e);
+					},
+					[c]
+				),
+				E = (0, C.useCallback)(
+					function (e, t) {
+						var n;
+						'function' == typeof u && (n = u(e, t)), v(void 0 !== n ? n : e);
+					},
+					[u]
+				),
+				k = (0, C.useCallback)(
+					function () {
+						'function' == typeof f && f(), w(!0);
+					},
+					[f]
+				),
+				P = (0, C.useCallback)(
+					function () {
+						'function' == typeof p && p(), w(!1);
+					},
+					[p]
+				),
+				I = void 0 !== s ? s : g,
+				j = void 0 !== l ? l : y,
+				M = void 0 !== d ? d : _;
+			return Ot(
+				Ot({}, h),
+				{},
+				{
+					inputValue: I,
+					menuIsOpen: j,
+					onChange: x,
+					onInputChange: E,
+					onMenuClose: P,
+					onMenuOpen: k,
+					value: M
+				}
+			);
+		}
+		function Sn(e) {
+			return (
+				(function (e) {
+					if (Array.isArray(e)) return lt(e);
+				})(e) ||
+				(function (e) {
+					if (
+						('undefined' != typeof Symbol && null != e[Symbol.iterator]) ||
+						null != e['@@iterator']
+					)
+						return Array.from(e);
+				})(e) ||
+				ct(e) ||
+				(function () {
+					throw new TypeError(
+						'Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.'
+					);
+				})()
+			);
+		}
+		var xn =
+			Number.isNaN ||
+			function (e) {
+				return 'number' == typeof e && e != e;
+			};
+		function En(e, t) {
+			if (e.length !== t.length) return !1;
+			for (var n = 0; n < e.length; n++)
+				if (!((r = e[n]) === (o = t[n]) || (xn(r) && xn(o)))) return !1;
+			var r, o;
+			return !0;
+		}
+		for (
+			var kn = {
+					name: '7pg0cj-a11yText',
+					styles:
+						'label:a11yText;z-index:9999;border:0;clip:rect(1px, 1px, 1px, 1px);height:1px;width:1px;position:absolute;overflow:hidden;padding:0;white-space:nowrap'
+				},
+				Cn = function (e) {
+					return tt('span', k({css: kn}, e));
+				},
+				Pn = {
+					guidance: function (e) {
+						var t = e.isSearchable,
+							n = e.isMulti,
+							r = e.isDisabled,
+							o = e.tabSelectsValue;
+						switch (e.context) {
+							case 'menu':
+								return 'Use Up and Down to choose options'
+									.concat(
+										r ? '' : ', press Enter to select the currently focused option',
+										', press Escape to exit the menu'
+									)
+									.concat(o ? ', press Tab to select the option and exit the menu' : '', '.');
+							case 'input':
+								return ''
+									.concat(e['aria-label'] || 'Select', ' is focused ')
+									.concat(t ? ',type to refine list' : '', ', press Down to open the menu, ')
+									.concat(n ? ' press left to focus selected values' : '');
+							case 'value':
+								return 'Use left and right to toggle between focused values, press Backspace to remove the currently focused value';
+							default:
+								return '';
+						}
+					},
+					onChange: function (e) {
+						var t = e.action,
+							n = e.label,
+							r = void 0 === n ? '' : n,
+							o = e.labels,
+							i = e.isDisabled;
+						switch (t) {
+							case 'deselect-option':
+							case 'pop-value':
+							case 'remove-value':
+								return 'option '.concat(r, ', deselected.');
+							case 'clear':
+								return 'All selected options have been cleared.';
+							case 'initial-input-focus':
+								return 'option'
+									.concat(o.length > 1 ? 's' : '', ' ')
+									.concat(o.join(','), ', selected.');
+							case 'select-option':
+								return 'option '.concat(
+									r,
+									i ? ' is disabled. Select another option.' : ', selected.'
+								);
+							default:
+								return '';
+						}
+					},
+					onFocus: function (e) {
+						var t = e.context,
+							n = e.focused,
+							r = e.options,
+							o = e.label,
+							i = void 0 === o ? '' : o,
+							a = e.selectValue,
+							s = e.isDisabled,
+							l = e.isSelected,
+							c = function (e, t) {
+								return e && e.length ? ''.concat(e.indexOf(t) + 1, ' of ').concat(e.length) : '';
+							};
+						if ('value' === t && a) return 'value '.concat(i, ' focused, ').concat(c(a, n), '.');
+						if ('menu' === t) {
+							var u = s ? ' disabled' : '',
+								p = ''.concat(l ? 'selected' : 'focused').concat(u);
+							return 'option '.concat(i, ' ').concat(p, ', ').concat(c(r, n), '.');
+						}
+						return '';
+					},
+					onFilter: function (e) {
+						var t = e.inputValue,
+							n = e.resultsMessage;
+						return ''.concat(n).concat(t ? ' for search term ' + t : '', '.');
+					}
+				},
+				In = function (e) {
+					var t = e.ariaSelection,
+						n = e.focusedOption,
+						r = e.focusedValue,
+						o = e.focusableOptions,
+						i = e.isFocused,
+						a = e.selectValue,
+						s = e.selectProps,
+						l = e.id,
+						c = s.ariaLiveMessages,
+						u = s.getOptionLabel,
+						p = s.inputValue,
+						f = s.isMulti,
+						d = s.isOptionDisabled,
+						h = s.isSearchable,
+						m = s.menuIsOpen,
+						g = s.options,
+						v = s.screenReaderStatus,
+						b = s.tabSelectsValue,
+						y = s['aria-label'],
+						w = s['aria-live'],
+						O = (0, C.useMemo)(
+							function () {
+								return Ot(Ot({}, Pn), c || {});
+							},
+							[c]
+						),
+						_ = (0, C.useMemo)(
+							function () {
+								var e,
+									n = '';
+								if (t && O.onChange) {
+									var r = t.option,
+										o = t.options,
+										i = t.removedValue,
+										s = t.removedValues,
+										l = t.value,
+										c = i || r || ((e = l), Array.isArray(e) ? null : e),
+										p = c ? u(c) : '',
+										f = o || s || void 0,
+										h = f ? f.map(u) : [],
+										m = Ot({isDisabled: c && d(c, a), label: p, labels: h}, t);
+									n = O.onChange(m);
+								}
+								return n;
+							},
+							[t, O, d, a, u]
+						),
+						S = (0, C.useMemo)(
+							function () {
+								var e = '',
+									t = n || r,
+									o = !!(n && a && a.includes(n));
+								if (t && O.onFocus) {
+									var i = {
+										focused: t,
+										label: u(t),
+										isDisabled: d(t, a),
+										isSelected: o,
+										options: g,
+										context: t === n ? 'menu' : 'value',
+										selectValue: a
+									};
+									e = O.onFocus(i);
+								}
+								return e;
+							},
+							[n, r, u, d, O, g, a]
+						),
+						x = (0, C.useMemo)(
+							function () {
+								var e = '';
+								if (m && g.length && O.onFilter) {
+									var t = v({count: o.length});
+									e = O.onFilter({inputValue: p, resultsMessage: t});
+								}
+								return e;
+							},
+							[o, p, m, O, g, v]
+						),
+						E = (0, C.useMemo)(
+							function () {
+								var e = '';
+								if (O.guidance) {
+									var t = r ? 'value' : m ? 'menu' : 'input';
+									e = O.guidance({
+										'aria-label': y,
+										context: t,
+										isDisabled: n && d(n, a),
+										isMulti: f,
+										isSearchable: h,
+										tabSelectsValue: b
+									});
+								}
+								return e;
+							},
+							[y, n, r, f, d, h, m, O, a, b]
+						),
+						k = ''.concat(S, ' ').concat(x, ' ').concat(E),
+						P = tt(
+							C.Fragment,
+							null,
+							tt('span', {id: 'aria-selection'}, _),
+							tt('span', {id: 'aria-context'}, k)
+						),
+						I = 'initial-input-focus' === (null == t ? void 0 : t.action);
+					return tt(
+						C.Fragment,
+						null,
+						tt(Cn, {id: l}, I && P),
+						tt(
+							Cn,
+							{'aria-live': w, 'aria-atomic': 'false', 'aria-relevant': 'additions text'},
+							i && !I && P
 						)
 					);
 				},
-				He = function (e) {
-					return se(
-						ze,
-						h({size: 20}, e),
-						se('path', {
-							d: 'M14.348 14.849c-0.469 0.469-1.229 0.469-1.697 0l-2.651-3.030-2.651 3.029c-0.469 0.469-1.229 0.469-1.697 0-0.469-0.469-0.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-0.469-0.469-0.469-1.228 0-1.697s1.228-0.469 1.697 0l2.652 3.031 2.651-3.031c0.469-0.469 1.228-0.469 1.697 0s0.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c0.469 0.469 0.469 1.229 0 1.698z'
-						})
+				jn = [
+					{base: 'A', letters: 'AⒶＡÀÁÂẦẤẪẨÃĀĂẰẮẴẲȦǠÄǞẢÅǺǍȀȂẠẬẶḀĄȺⱯ'},
+					{base: 'AA', letters: 'Ꜳ'},
+					{base: 'AE', letters: 'ÆǼǢ'},
+					{base: 'AO', letters: 'Ꜵ'},
+					{base: 'AU', letters: 'Ꜷ'},
+					{base: 'AV', letters: 'ꜸꜺ'},
+					{base: 'AY', letters: 'Ꜽ'},
+					{base: 'B', letters: 'BⒷＢḂḄḆɃƂƁ'},
+					{base: 'C', letters: 'CⒸＣĆĈĊČÇḈƇȻꜾ'},
+					{base: 'D', letters: 'DⒹＤḊĎḌḐḒḎĐƋƊƉꝹ'},
+					{base: 'DZ', letters: 'ǱǄ'},
+					{base: 'Dz', letters: 'ǲǅ'},
+					{base: 'E', letters: 'EⒺＥÈÉÊỀẾỄỂẼĒḔḖĔĖËẺĚȄȆẸỆȨḜĘḘḚƐƎ'},
+					{base: 'F', letters: 'FⒻＦḞƑꝻ'},
+					{base: 'G', letters: 'GⒼＧǴĜḠĞĠǦĢǤƓꞠꝽꝾ'},
+					{base: 'H', letters: 'HⒽＨĤḢḦȞḤḨḪĦⱧⱵꞍ'},
+					{base: 'I', letters: 'IⒾＩÌÍÎĨĪĬİÏḮỈǏȈȊỊĮḬƗ'},
+					{base: 'J', letters: 'JⒿＪĴɈ'},
+					{base: 'K', letters: 'KⓀＫḰǨḲĶḴƘⱩꝀꝂꝄꞢ'},
+					{base: 'L', letters: 'LⓁＬĿĹĽḶḸĻḼḺŁȽⱢⱠꝈꝆꞀ'},
+					{base: 'LJ', letters: 'Ǉ'},
+					{base: 'Lj', letters: 'ǈ'},
+					{base: 'M', letters: 'MⓂＭḾṀṂⱮƜ'},
+					{base: 'N', letters: 'NⓃＮǸŃÑṄŇṆŅṊṈȠƝꞐꞤ'},
+					{base: 'NJ', letters: 'Ǌ'},
+					{base: 'Nj', letters: 'ǋ'},
+					{base: 'O', letters: 'OⓄＯÒÓÔỒỐỖỔÕṌȬṎŌṐṒŎȮȰÖȪỎŐǑȌȎƠỜỚỠỞỢỌỘǪǬØǾƆƟꝊꝌ'},
+					{base: 'OI', letters: 'Ƣ'},
+					{base: 'OO', letters: 'Ꝏ'},
+					{base: 'OU', letters: 'Ȣ'},
+					{base: 'P', letters: 'PⓅＰṔṖƤⱣꝐꝒꝔ'},
+					{base: 'Q', letters: 'QⓆＱꝖꝘɊ'},
+					{base: 'R', letters: 'RⓇＲŔṘŘȐȒṚṜŖṞɌⱤꝚꞦꞂ'},
+					{base: 'S', letters: 'SⓈＳẞŚṤŜṠŠṦṢṨȘŞⱾꞨꞄ'},
+					{base: 'T', letters: 'TⓉＴṪŤṬȚŢṰṮŦƬƮȾꞆ'},
+					{base: 'TZ', letters: 'Ꜩ'},
+					{base: 'U', letters: 'UⓊＵÙÚÛŨṸŪṺŬÜǛǗǕǙỦŮŰǓȔȖƯỪỨỮỬỰỤṲŲṶṴɄ'},
+					{base: 'V', letters: 'VⓋＶṼṾƲꝞɅ'},
+					{base: 'VY', letters: 'Ꝡ'},
+					{base: 'W', letters: 'WⓌＷẀẂŴẆẄẈⱲ'},
+					{base: 'X', letters: 'XⓍＸẊẌ'},
+					{base: 'Y', letters: 'YⓎＹỲÝŶỸȲẎŸỶỴƳɎỾ'},
+					{base: 'Z', letters: 'ZⓏＺŹẐŻŽẒẔƵȤⱿⱫꝢ'},
+					{base: 'a', letters: 'aⓐａẚàáâầấẫẩãāăằắẵẳȧǡäǟảåǻǎȁȃạậặḁąⱥɐ'},
+					{base: 'aa', letters: 'ꜳ'},
+					{base: 'ae', letters: 'æǽǣ'},
+					{base: 'ao', letters: 'ꜵ'},
+					{base: 'au', letters: 'ꜷ'},
+					{base: 'av', letters: 'ꜹꜻ'},
+					{base: 'ay', letters: 'ꜽ'},
+					{base: 'b', letters: 'bⓑｂḃḅḇƀƃɓ'},
+					{base: 'c', letters: 'cⓒｃćĉċčçḉƈȼꜿↄ'},
+					{base: 'd', letters: 'dⓓｄḋďḍḑḓḏđƌɖɗꝺ'},
+					{base: 'dz', letters: 'ǳǆ'},
+					{base: 'e', letters: 'eⓔｅèéêềếễểẽēḕḗĕėëẻěȅȇẹệȩḝęḙḛɇɛǝ'},
+					{base: 'f', letters: 'fⓕｆḟƒꝼ'},
+					{base: 'g', letters: 'gⓖｇǵĝḡğġǧģǥɠꞡᵹꝿ'},
+					{base: 'h', letters: 'hⓗｈĥḣḧȟḥḩḫẖħⱨⱶɥ'},
+					{base: 'hv', letters: 'ƕ'},
+					{base: 'i', letters: 'iⓘｉìíîĩīĭïḯỉǐȉȋịįḭɨı'},
+					{base: 'j', letters: 'jⓙｊĵǰɉ'},
+					{base: 'k', letters: 'kⓚｋḱǩḳķḵƙⱪꝁꝃꝅꞣ'},
+					{base: 'l', letters: 'lⓛｌŀĺľḷḹļḽḻſłƚɫⱡꝉꞁꝇ'},
+					{base: 'lj', letters: 'ǉ'},
+					{base: 'm', letters: 'mⓜｍḿṁṃɱɯ'},
+					{base: 'n', letters: 'nⓝｎǹńñṅňṇņṋṉƞɲŉꞑꞥ'},
+					{base: 'nj', letters: 'ǌ'},
+					{base: 'o', letters: 'oⓞｏòóôồốỗổõṍȭṏōṑṓŏȯȱöȫỏőǒȍȏơờớỡởợọộǫǭøǿɔꝋꝍɵ'},
+					{base: 'oi', letters: 'ƣ'},
+					{base: 'ou', letters: 'ȣ'},
+					{base: 'oo', letters: 'ꝏ'},
+					{base: 'p', letters: 'pⓟｐṕṗƥᵽꝑꝓꝕ'},
+					{base: 'q', letters: 'qⓠｑɋꝗꝙ'},
+					{base: 'r', letters: 'rⓡｒŕṙřȑȓṛṝŗṟɍɽꝛꞧꞃ'},
+					{base: 's', letters: 'sⓢｓßśṥŝṡšṧṣṩșşȿꞩꞅẛ'},
+					{base: 't', letters: 'tⓣｔṫẗťṭțţṱṯŧƭʈⱦꞇ'},
+					{base: 'tz', letters: 'ꜩ'},
+					{base: 'u', letters: 'uⓤｕùúûũṹūṻŭüǜǘǖǚủůűǔȕȗưừứữửựụṳųṷṵʉ'},
+					{base: 'v', letters: 'vⓥｖṽṿʋꝟʌ'},
+					{base: 'vy', letters: 'ꝡ'},
+					{base: 'w', letters: 'wⓦｗẁẃŵẇẅẘẉⱳ'},
+					{base: 'x', letters: 'xⓧｘẋẍ'},
+					{base: 'y', letters: 'yⓨｙỳýŷỹȳẏÿỷẙỵƴɏỿ'},
+					{base: 'z', letters: 'zⓩｚźẑżžẓẕƶȥɀⱬꝣ'}
+				],
+				Mn = new RegExp(
+					'[' +
+						jn
+							.map(function (e) {
+								return e.letters;
+							})
+							.join('') +
+						']',
+					'g'
+				),
+				Rn = {},
+				Tn = 0;
+			Tn < jn.length;
+			Tn++
+		)
+			for (var An = jn[Tn], Ln = 0; Ln < An.letters.length; Ln++) Rn[An.letters[Ln]] = An.base;
+		var Dn = function (e) {
+				return e.replace(Mn, function (e) {
+					return Rn[e];
+				});
+			},
+			Fn = (function (e, t) {
+				var n;
+				void 0 === t && (t = En);
+				var r,
+					o = [],
+					i = !1;
+				return function () {
+					for (var a = [], s = 0; s < arguments.length; s++) a[s] = arguments[s];
+					return (
+						(i && n === this && t(a, o)) || ((r = e.apply(this, a)), (i = !0), (n = this), (o = a)),
+						r
 					);
-				},
-				We = function (e) {
-					return se(
-						ze,
-						h({size: 20}, e),
-						se('path', {
-							d: 'M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z'
-						})
+				};
+			})(Dn),
+			Vn = function (e) {
+				return e.replace(/^\s+|\s+$/g, '');
+			},
+			Nn = function (e) {
+				return ''.concat(e.label, ' ').concat(e.value);
+			},
+			Un = ['innerRef'];
+		function Bn(e) {
+			var t = e.innerRef,
+				n = (function (e) {
+					for (var t = arguments.length, n = new Array(t > 1 ? t - 1 : 0), r = 1; r < t; r++)
+						n[r - 1] = arguments[r];
+					var o = Object.entries(e).filter(function (e) {
+						var t = ut(e, 1)[0];
+						return !n.includes(t);
+					});
+					return o.reduce(function (e, t) {
+						var n = ut(t, 2),
+							r = n[0],
+							o = n[1];
+						return (e[r] = o), e;
+					}, {});
+				})(st(e, Un), 'onExited', 'in', 'enter', 'exit', 'appear');
+			return tt(
+				'input',
+				k({ref: t}, n, {
+					css: nt(
+						{
+							label: 'dummyInput',
+							background: 0,
+							border: 0,
+							caretColor: 'transparent',
+							fontSize: 'inherit',
+							gridArea: '1 / 1 / 2 / 3',
+							outline: 0,
+							padding: 0,
+							width: 1,
+							color: 'transparent',
+							left: -100,
+							opacity: 0,
+							position: 'relative',
+							transform: 'scale(.01)'
+						},
+						'',
+						''
+					)
+				})
+			);
+		}
+		var zn = ['boxSizing', 'height', 'overflow', 'paddingRight', 'position'],
+			Hn = {boxSizing: 'border-box', overflow: 'hidden', position: 'relative', height: '100%'};
+		function $n(e) {
+			e.preventDefault();
+		}
+		function Gn(e) {
+			e.stopPropagation();
+		}
+		function Wn() {
+			var e = this.scrollTop,
+				t = this.scrollHeight,
+				n = e + this.offsetHeight;
+			0 === e ? (this.scrollTop = 1) : n === t && (this.scrollTop = e - 1);
+		}
+		function Zn() {
+			return 'ontouchstart' in window || navigator.maxTouchPoints;
+		}
+		var qn = !('undefined' == typeof window || !window.document || !window.document.createElement),
+			Yn = 0,
+			Xn = {capture: !1, passive: !1},
+			Kn = function () {
+				return document.activeElement && document.activeElement.blur();
+			},
+			Jn = {name: '1kfdb0e', styles: 'position:fixed;left:0;bottom:0;right:0;top:0'};
+		function Qn(e) {
+			var t = e.children,
+				n = e.lockEnabled,
+				r = e.captureEnabled,
+				o = (function (e) {
+					var t = e.isEnabled,
+						n = e.onBottomArrive,
+						r = e.onBottomLeave,
+						o = e.onTopArrive,
+						i = e.onTopLeave,
+						a = (0, C.useRef)(!1),
+						s = (0, C.useRef)(!1),
+						l = (0, C.useRef)(0),
+						c = (0, C.useRef)(null),
+						u = (0, C.useCallback)(
+							function (e, t) {
+								if (null !== c.current) {
+									var l = c.current,
+										u = l.scrollTop,
+										p = l.scrollHeight,
+										f = l.clientHeight,
+										d = c.current,
+										h = t > 0,
+										m = p - f - u,
+										g = !1;
+									m > t && a.current && (r && r(e), (a.current = !1)),
+										h && s.current && (i && i(e), (s.current = !1)),
+										h && t > m
+											? (n && !a.current && n(e), (d.scrollTop = p), (g = !0), (a.current = !0))
+											: !h &&
+												-t > u &&
+												(o && !s.current && o(e), (d.scrollTop = 0), (g = !0), (s.current = !0)),
+										g &&
+											(function (e) {
+												e.preventDefault(), e.stopPropagation();
+											})(e);
+								}
+							},
+							[n, r, o, i]
+						),
+						p = (0, C.useCallback)(
+							function (e) {
+								u(e, e.deltaY);
+							},
+							[u]
+						),
+						f = (0, C.useCallback)(function (e) {
+							l.current = e.changedTouches[0].clientY;
+						}, []),
+						d = (0, C.useCallback)(
+							function (e) {
+								var t = l.current - e.changedTouches[0].clientY;
+								u(e, t);
+							},
+							[u]
+						),
+						h = (0, C.useCallback)(
+							function (e) {
+								if (e) {
+									var t = !!Ut && {passive: !1};
+									e.addEventListener('wheel', p, t),
+										e.addEventListener('touchstart', f, t),
+										e.addEventListener('touchmove', d, t);
+								}
+							},
+							[d, f, p]
+						),
+						m = (0, C.useCallback)(
+							function (e) {
+								e &&
+									(e.removeEventListener('wheel', p, !1),
+									e.removeEventListener('touchstart', f, !1),
+									e.removeEventListener('touchmove', d, !1));
+							},
+							[d, f, p]
+						);
+					return (
+						(0, C.useEffect)(
+							function () {
+								if (t) {
+									var e = c.current;
+									return (
+										h(e),
+										function () {
+											m(e);
+										}
+									);
+								}
+							},
+							[t, h, m]
+						),
+						function (e) {
+							c.current = e;
+						}
 					);
+				})({
+					isEnabled: void 0 === r || r,
+					onBottomArrive: e.onBottomArrive,
+					onBottomLeave: e.onBottomLeave,
+					onTopArrive: e.onTopArrive,
+					onTopLeave: e.onTopLeave
+				}),
+				i = (function (e) {
+					var t = e.isEnabled,
+						n = e.accountForScrollbars,
+						r = void 0 === n || n,
+						o = (0, C.useRef)({}),
+						i = (0, C.useRef)(null),
+						a = (0, C.useCallback)(
+							function (e) {
+								if (qn) {
+									var t = document.body,
+										n = t && t.style;
+									if (
+										(r &&
+											zn.forEach(function (e) {
+												var t = n && n[e];
+												o.current[e] = t;
+											}),
+										r && Yn < 1)
+									) {
+										var i = parseInt(o.current.paddingRight, 10) || 0,
+											a = document.body ? document.body.clientWidth : 0,
+											s = window.innerWidth - a + i || 0;
+										Object.keys(Hn).forEach(function (e) {
+											var t = Hn[e];
+											n && (n[e] = t);
+										}),
+											n && (n.paddingRight = ''.concat(s, 'px'));
+									}
+									t &&
+										Zn() &&
+										(t.addEventListener('touchmove', $n, Xn),
+										e &&
+											(e.addEventListener('touchstart', Wn, Xn),
+											e.addEventListener('touchmove', Gn, Xn))),
+										(Yn += 1);
+								}
+							},
+							[r]
+						),
+						s = (0, C.useCallback)(
+							function (e) {
+								if (qn) {
+									var t = document.body,
+										n = t && t.style;
+									(Yn = Math.max(Yn - 1, 0)),
+										r &&
+											Yn < 1 &&
+											zn.forEach(function (e) {
+												var t = o.current[e];
+												n && (n[e] = t);
+											}),
+										t &&
+											Zn() &&
+											(t.removeEventListener('touchmove', $n, Xn),
+											e &&
+												(e.removeEventListener('touchstart', Wn, Xn),
+												e.removeEventListener('touchmove', Gn, Xn)));
+								}
+							},
+							[r]
+						);
+					return (
+						(0, C.useEffect)(
+							function () {
+								if (t) {
+									var e = i.current;
+									return (
+										a(e),
+										function () {
+											s(e);
+										}
+									);
+								}
+							},
+							[t, a, s]
+						),
+						function (e) {
+							i.current = e;
+						}
+					);
+				})({isEnabled: n});
+			return tt(
+				C.Fragment,
+				null,
+				n && tt('div', {onClick: Kn, css: Jn}),
+				t(function (e) {
+					o(e), i(e);
+				})
+			);
+		}
+		var er = {
+				clearIndicator: un,
+				container: function (e) {
+					var t = e.isDisabled;
+					return {
+						label: 'container',
+						direction: e.isRtl ? 'rtl' : void 0,
+						pointerEvents: t ? 'none' : void 0,
+						position: 'relative'
+					};
 				},
-				Ge = function (e) {
-					var t = e.isFocused,
+				control: function (e) {
+					var t = e.isDisabled,
+						n = e.isFocused,
+						r = e.theme,
+						o = r.colors,
+						i = r.borderRadius,
+						a = r.spacing;
+					return {
+						label: 'control',
+						alignItems: 'center',
+						backgroundColor: t ? o.neutral5 : o.neutral0,
+						borderColor: t ? o.neutral10 : n ? o.primary : o.neutral20,
+						borderRadius: i,
+						borderStyle: 'solid',
+						borderWidth: 1,
+						boxShadow: n ? '0 0 0 1px '.concat(o.primary) : void 0,
+						cursor: 'default',
+						display: 'flex',
+						flexWrap: 'wrap',
+						justifyContent: 'space-between',
+						minHeight: a.controlHeight,
+						outline: '0 !important',
+						position: 'relative',
+						transition: 'all 100ms',
+						'&:hover': {borderColor: n ? o.primary : o.neutral30}
+					};
+				},
+				dropdownIndicator: cn,
+				group: function (e) {
+					var t = e.theme.spacing;
+					return {paddingBottom: 2 * t.baseUnit, paddingTop: 2 * t.baseUnit};
+				},
+				groupHeading: function (e) {
+					var t = e.theme.spacing;
+					return {
+						label: 'group',
+						color: '#999',
+						cursor: 'default',
+						display: 'block',
+						fontSize: '75%',
+						fontWeight: 500,
+						marginBottom: '0.25em',
+						paddingLeft: 3 * t.baseUnit,
+						paddingRight: 3 * t.baseUnit,
+						textTransform: 'uppercase'
+					};
+				},
+				indicatorsContainer: function () {
+					return {alignItems: 'center', alignSelf: 'stretch', display: 'flex', flexShrink: 0};
+				},
+				indicatorSeparator: function (e) {
+					var t = e.isDisabled,
 						n = e.theme,
 						r = n.spacing.baseUnit,
 						o = n.colors;
 					return {
-						label: 'indicatorContainer',
+						label: 'indicatorSeparator',
+						alignSelf: 'stretch',
+						backgroundColor: t ? o.neutral10 : o.neutral20,
+						marginBottom: 2 * r,
+						marginTop: 2 * r,
+						width: 1
+					};
+				},
+				input: function (e) {
+					var t = e.isDisabled,
+						n = e.value,
+						r = e.theme,
+						o = r.spacing,
+						i = r.colors;
+					return Ot(
+						{
+							margin: o.baseUnit / 2,
+							paddingBottom: o.baseUnit / 2,
+							paddingTop: o.baseUnit / 2,
+							visibility: t ? 'hidden' : 'visible',
+							color: i.neutral80,
+							transform: n ? 'translateZ(0)' : ''
+						},
+						vn
+					);
+				},
+				loadingIndicator: function (e) {
+					var t = e.isFocused,
+						n = e.size,
+						r = e.theme,
+						o = r.colors,
+						i = r.spacing.baseUnit;
+					return {
+						label: 'loadingIndicator',
 						color: t ? o.neutral60 : o.neutral20,
 						display: 'flex',
-						padding: 2 * r,
+						padding: 2 * i,
 						transition: 'color 150ms',
-						':hover': {color: t ? o.neutral80 : o.neutral40}
+						alignSelf: 'center',
+						fontSize: n,
+						lineHeight: 1,
+						marginRight: n,
+						textAlign: 'center',
+						verticalAlign: 'middle'
 					};
 				},
-				qe = Ge,
-				$e = Ge,
-				Ye = (function () {
-					var e = Q.apply(void 0, arguments),
-						t = 'animation-' + e.name;
-					return {
-						name: t,
-						styles: '@keyframes ' + t + '{' + e.styles + '}',
-						anim: 1,
-						toString: function () {
-							return '_EMO_' + this.name + '_' + this.styles + '_EMO_';
-						}
-					};
-				})(Ne()),
-				Xe = function (e) {
-					var t = e.delay,
-						n = e.offset;
-					return se('span', {
-						css: Q(
-							{
-								animation: ''.concat(Ye, ' 1s ease-in-out ').concat(t, 'ms infinite;'),
-								backgroundColor: 'currentColor',
-								borderRadius: '1em',
-								display: 'inline-block',
-								marginLeft: n ? '1em' : null,
-								height: '1em',
-								verticalAlign: 'top',
-								width: '1em'
-							},
-							''
-						)
-					});
-				},
-				Ze = function (e) {
-					var t = e.className,
-						n = e.cx,
-						r = e.getStyles,
-						o = e.innerProps,
-						i = e.isRtl;
-					return se(
-						'div',
-						h({}, o, {
-							css: r('loadingIndicator', e),
-							className: n({indicator: !0, 'loading-indicator': !0}, t)
-						}),
-						se(Xe, {delay: 0, offset: i}),
-						se(Xe, {delay: 160, offset: !0}),
-						se(Xe, {delay: 320, offset: !i})
+				loadingMessage: Yt,
+				menu: function (e) {
+					var t,
+						n = e.placement,
+						r = e.theme,
+						o = r.borderRadius,
+						i = r.spacing,
+						a = r.colors;
+					return (
+						vt(
+							(t = {label: 'menu'}),
+							(function (e) {
+								return e ? {bottom: 'top', top: 'bottom'}[e] : 'bottom';
+							})(n),
+							'100%'
+						),
+						vt(t, 'backgroundColor', a.neutral0),
+						vt(t, 'borderRadius', o),
+						vt(t, 'boxShadow', '0 0 0 1px hsla(0, 0%, 0%, 0.1), 0 4px 11px hsla(0, 0%, 0%, 0.1)'),
+						vt(t, 'marginBottom', i.menuGutter),
+						vt(t, 'marginTop', i.menuGutter),
+						vt(t, 'position', 'absolute'),
+						vt(t, 'width', '100%'),
+						vt(t, 'zIndex', 1),
+						t
 					);
-				};
-			Ze.defaultProps = {size: 4};
-			var Ke = function (e) {
+				},
+				menuList: function (e) {
+					var t = e.maxHeight,
+						n = e.theme.spacing.baseUnit;
 					return {
-						label: 'input',
-						background: 0,
-						border: 0,
+						maxHeight: t,
+						overflowY: 'auto',
+						paddingBottom: n,
+						paddingTop: n,
+						position: 'relative',
+						WebkitOverflowScrolling: 'touch'
+					};
+				},
+				menuPortal: function (e) {
+					var t = e.rect,
+						n = e.offset,
+						r = e.position;
+					return {left: t.left, position: r, top: n, width: t.width, zIndex: 1};
+				},
+				multiValue: function (e) {
+					var t = e.theme,
+						n = t.spacing,
+						r = t.borderRadius;
+					return {
+						label: 'multiValue',
+						backgroundColor: t.colors.neutral10,
+						borderRadius: r / 2,
+						display: 'flex',
+						margin: n.baseUnit / 2,
+						minWidth: 0
+					};
+				},
+				multiValueLabel: function (e) {
+					var t = e.theme,
+						n = t.borderRadius,
+						r = t.colors,
+						o = e.cropWithEllipsis;
+					return {
+						borderRadius: n / 2,
+						color: r.neutral80,
+						fontSize: '85%',
+						overflow: 'hidden',
+						padding: 3,
+						paddingLeft: 6,
+						textOverflow: o || void 0 === o ? 'ellipsis' : void 0,
+						whiteSpace: 'nowrap'
+					};
+				},
+				multiValueRemove: function (e) {
+					var t = e.theme,
+						n = t.spacing,
+						r = t.borderRadius,
+						o = t.colors;
+					return {
+						alignItems: 'center',
+						borderRadius: r / 2,
+						backgroundColor: e.isFocused ? o.dangerLight : void 0,
+						display: 'flex',
+						paddingLeft: n.baseUnit,
+						paddingRight: n.baseUnit,
+						':hover': {backgroundColor: o.dangerLight, color: o.danger}
+					};
+				},
+				noOptionsMessage: qt,
+				option: function (e) {
+					var t = e.isDisabled,
+						n = e.isFocused,
+						r = e.isSelected,
+						o = e.theme,
+						i = o.spacing,
+						a = o.colors;
+					return {
+						label: 'option',
+						backgroundColor: r ? a.primary : n ? a.primary25 : 'transparent',
+						color: t ? a.neutral20 : r ? a.neutral0 : 'inherit',
+						cursor: 'default',
+						display: 'block',
 						fontSize: 'inherit',
-						opacity: e ? 0 : 1,
-						outline: 0,
-						padding: 0,
-						color: 'inherit'
+						padding: ''.concat(2 * i.baseUnit, 'px ').concat(3 * i.baseUnit, 'px'),
+						width: '100%',
+						userSelect: 'none',
+						WebkitTapHighlightColor: 'rgba(0, 0, 0, 0)',
+						':active': {backgroundColor: t ? void 0 : r ? a.primary : a.primary50}
 					};
 				},
-				Je = function (e) {
-					var t = e.children,
-						n = e.innerProps;
-					return se('div', n, t);
+				placeholder: function (e) {
+					var t = e.theme,
+						n = t.spacing;
+					return {
+						label: 'placeholder',
+						color: t.colors.neutral50,
+						gridArea: '1 / 1 / 2 / 3',
+						marginLeft: n.baseUnit / 2,
+						marginRight: n.baseUnit / 2
+					};
 				},
-				Qe = Je,
-				et = Je,
-				tt = (function (e) {
-					function t() {
-						return v(this, t), C(this, S(t).apply(this, arguments));
-					}
+				singleValue: function (e) {
+					var t = e.isDisabled,
+						n = e.theme,
+						r = n.spacing,
+						o = n.colors;
+					return {
+						label: 'singleValue',
+						color: t ? o.neutral40 : o.neutral80,
+						gridArea: '1 / 1 / 2 / 3',
+						marginLeft: r.baseUnit / 2,
+						marginRight: r.baseUnit / 2,
+						maxWidth: '100%',
+						overflow: 'hidden',
+						textOverflow: 'ellipsis',
+						whiteSpace: 'nowrap'
+					};
+				},
+				valueContainer: function (e) {
+					var t = e.theme.spacing,
+						n = e.isMulti,
+						r = e.hasValue,
+						o = e.selectProps.controlShouldRenderValue;
+					return {
+						alignItems: 'center',
+						display: n && r && o ? 'flex' : 'grid',
+						flex: 1,
+						flexWrap: 'wrap',
+						padding: ''.concat(t.baseUnit / 2, 'px ').concat(2 * t.baseUnit, 'px'),
+						WebkitOverflowScrolling: 'touch',
+						position: 'relative',
+						overflow: 'hidden'
+					};
+				}
+			},
+			tr = {
+				borderRadius: 4,
+				colors: {
+					primary: '#2684FF',
+					primary75: '#4C9AFF',
+					primary50: '#B2D4FF',
+					primary25: '#DEEBFF',
+					danger: '#DE350B',
+					dangerLight: '#FFBDAD',
+					neutral0: 'hsl(0, 0%, 100%)',
+					neutral5: 'hsl(0, 0%, 95%)',
+					neutral10: 'hsl(0, 0%, 90%)',
+					neutral20: 'hsl(0, 0%, 80%)',
+					neutral30: 'hsl(0, 0%, 70%)',
+					neutral40: 'hsl(0, 0%, 60%)',
+					neutral50: 'hsl(0, 0%, 50%)',
+					neutral60: 'hsl(0, 0%, 40%)',
+					neutral70: 'hsl(0, 0%, 30%)',
+					neutral80: 'hsl(0, 0%, 20%)',
+					neutral90: 'hsl(0, 0%, 10%)'
+				},
+				spacing: {baseUnit: 4, controlHeight: 38, menuGutter: 8}
+			},
+			nr = {
+				'aria-live': 'polite',
+				backspaceRemovesValue: !0,
+				blurInputOnSelect: Dt(),
+				captureMenuScroll: !Dt(),
+				closeMenuOnSelect: !0,
+				closeMenuOnScroll: !1,
+				components: {},
+				controlShouldRenderValue: !0,
+				escapeClearsValue: !1,
+				filterOption: function (e, t) {
+					if (e.data.__isNew__) return !0;
+					var n = Ot(
+							{ignoreCase: !0, ignoreAccents: !0, stringify: Nn, trim: !0, matchFrom: 'any'},
+							undefined
+						),
+						r = n.ignoreCase,
+						o = n.ignoreAccents,
+						i = n.stringify,
+						a = n.trim,
+						s = n.matchFrom,
+						l = a ? Vn(t) : t,
+						c = a ? Vn(i(e)) : i(e);
 					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'render',
-								value: function () {
-									var e = this.props,
-										t = e.children,
-										n = e.innerProps;
-									return se('div', n, t || se(He, {size: 14}));
-								}
-							}
-						]),
-						t
+						r && ((l = l.toLowerCase()), (c = c.toLowerCase())),
+						o && ((l = Fn(l)), (c = Dn(c))),
+						'start' === s ? c.substr(0, l.length) === l : c.indexOf(l) > -1
 					);
-				})(A.Component),
-				nt = (function (e) {
-					function t() {
-						return v(this, t), C(this, S(t).apply(this, arguments));
-					}
-					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'render',
-								value: function () {
-									var e = this,
-										t = this.props,
-										n = t.children,
-										r = t.className,
-										o = t.components,
-										i = t.cx,
-										a = t.data,
-										u = t.getStyles,
-										s = t.innerProps,
-										l = t.isDisabled,
-										c = t.removeProps,
-										p = t.selectProps,
-										f = o.Container,
-										d = o.Label,
-										h = o.Remove;
-									return se(pe, null, function (t) {
-										var o = t.css,
-											m = t.cx;
-										return se(
-											f,
-											{
-												data: a,
-												innerProps: b({}, s, {
-													className: m(
-														o(u('multiValue', e.props)),
-														i({'multi-value': !0, 'multi-value--is-disabled': l}, r)
-													)
-												}),
-												selectProps: p
-											},
-											se(
-												d,
-												{
-													data: a,
-													innerProps: {
-														className: m(
-															o(u('multiValueLabel', e.props)),
-															i({'multi-value__label': !0}, r)
-														)
-													},
-													selectProps: p
-												},
-												n
-											),
-											se(h, {
-												data: a,
-												innerProps: b(
-													{
-														className: m(
-															o(u('multiValueRemove', e.props)),
-															i({'multi-value__remove': !0}, r)
-														)
-													},
-													c
-												),
-												selectProps: p
-											})
-										);
-									});
-								}
-							}
-						]),
-						t
-					);
-				})(A.Component);
-			g(nt, 'defaultProps', {cropWithEllipsis: !0});
-			var rt = {
-					ClearIndicator: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.innerProps;
-						return se(
-							'div',
-							h({}, i, {
-								css: o('clearIndicator', e),
-								className: r({indicator: !0, 'clear-indicator': !0}, n)
-							}),
-							t || se(He, null)
-						);
-					},
-					Control: function (e) {
-						var t = e.children,
-							n = e.cx,
-							r = e.getStyles,
-							o = e.className,
-							i = e.isDisabled,
-							a = e.isFocused,
-							u = e.innerRef,
-							s = e.innerProps,
-							l = e.menuIsOpen;
-						return se(
-							'div',
-							h(
-								{
-									ref: u,
-									css: r('control', e),
-									className: n(
-										{
-											control: !0,
-											'control--is-disabled': i,
-											'control--is-focused': a,
-											'control--menu-is-open': l
-										},
-										o
-									)
-								},
-								s
-							),
-							t
-						);
-					},
-					DropdownIndicator: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.innerProps;
-						return se(
-							'div',
-							h({}, i, {
-								css: o('dropdownIndicator', e),
-								className: r({indicator: !0, 'dropdown-indicator': !0}, n)
-							}),
-							t || se(We, null)
-						);
-					},
-					DownChevron: We,
-					CrossIcon: He,
-					Group: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.Heading,
-							a = e.headingProps,
-							u = e.label,
-							s = e.theme,
-							l = e.selectProps;
-						return se(
-							'div',
-							{css: o('group', e), className: r({group: !0}, n)},
-							se(i, h({}, a, {selectProps: l, theme: s, getStyles: o, cx: r}), u),
-							se('div', null, t)
-						);
-					},
-					GroupHeading: function (e) {
-						var t = e.className,
-							n = e.cx,
-							r = e.getStyles,
-							o = e.theme,
-							i = (e.selectProps, d(e, ['className', 'cx', 'getStyles', 'theme', 'selectProps']));
-						return se(
-							'div',
-							h(
-								{css: r('groupHeading', b({theme: o}, i)), className: n({'group-heading': !0}, t)},
-								i
-							)
-						);
-					},
-					IndicatorsContainer: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles;
-						return se(
-							'div',
-							{css: o('indicatorsContainer', e), className: r({indicators: !0}, n)},
-							t
-						);
-					},
-					IndicatorSeparator: function (e) {
-						var t = e.className,
-							n = e.cx,
-							r = e.getStyles,
-							o = e.innerProps;
-						return se(
-							'span',
-							h({}, o, {
-								css: r('indicatorSeparator', e),
-								className: n({'indicator-separator': !0}, t)
-							})
-						);
-					},
-					Input: function (e) {
-						var t = e.className,
-							n = e.cx,
-							r = e.getStyles,
-							o = e.innerRef,
-							i = e.isHidden,
-							a = e.isDisabled,
-							u = e.theme,
-							s =
-								(e.selectProps,
-								d(e, [
-									'className',
-									'cx',
-									'getStyles',
-									'innerRef',
-									'isHidden',
-									'isDisabled',
-									'theme',
-									'selectProps'
-								]));
-						return se(
-							'div',
-							{css: r('input', b({theme: u}, s))},
-							se(
-								Se.a,
-								h({className: n({input: !0}, t), inputRef: o, inputStyle: Ke(i), disabled: a}, s)
-							)
-						);
-					},
-					LoadingIndicator: Ze,
-					Menu: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.innerRef,
-							a = e.innerProps;
-						return se('div', h({css: o('menu', e), className: r({menu: !0}, n)}, a, {ref: i}), t);
-					},
-					MenuList: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.isMulti,
-							a = e.innerRef;
-						return se(
-							'div',
-							{
-								css: o('menuList', e),
-								className: r({'menu-list': !0, 'menu-list--is-multi': i}, n),
-								ref: a
-							},
-							t
-						);
-					},
-					MenuPortal: Me,
-					LoadingMessage: De,
-					NoOptionsMessage: je,
-					MultiValue: nt,
-					MultiValueContainer: Qe,
-					MultiValueLabel: et,
-					MultiValueRemove: tt,
-					Option: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.isDisabled,
-							a = e.isFocused,
-							u = e.isSelected,
-							s = e.innerRef,
-							l = e.innerProps;
-						return se(
-							'div',
-							h(
-								{
-									css: o('option', e),
-									className: r(
-										{
-											option: !0,
-											'option--is-disabled': i,
-											'option--is-focused': a,
-											'option--is-selected': u
-										},
-										n
-									),
-									ref: s
-								},
-								l
-							),
-							t
-						);
-					},
-					Placeholder: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.innerProps;
-						return se(
-							'div',
-							h({css: o('placeholder', e), className: r({placeholder: !0}, n)}, i),
-							t
-						);
-					},
-					SelectContainer: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.innerProps,
-							a = e.isDisabled,
-							u = e.isRtl;
-						return se(
-							'div',
-							h({css: o('container', e), className: r({'--is-disabled': a, '--is-rtl': u}, n)}, i),
-							t
-						);
-					},
-					SingleValue: function (e) {
-						var t = e.children,
-							n = e.className,
-							r = e.cx,
-							o = e.getStyles,
-							i = e.isDisabled,
-							a = e.innerProps;
-						return se(
-							'div',
-							h(
-								{
-									css: o('singleValue', e),
-									className: r({'single-value': !0, 'single-value--is-disabled': i}, n)
-								},
-								a
-							),
-							t
-						);
-					},
-					ValueContainer: Ve
 				},
-				ot = function (e) {
-					return b({}, rt, e.components);
+				formatGroupLabel: function (e) {
+					return e.label;
 				},
-				it = [
-					{
-						base: 'A',
-						letters:
-							/[\u0041\u24B6\uFF21\u00C0\u00C1\u00C2\u1EA6\u1EA4\u1EAA\u1EA8\u00C3\u0100\u0102\u1EB0\u1EAE\u1EB4\u1EB2\u0226\u01E0\u00C4\u01DE\u1EA2\u00C5\u01FA\u01CD\u0200\u0202\u1EA0\u1EAC\u1EB6\u1E00\u0104\u023A\u2C6F]/g
-					},
-					{base: 'AA', letters: /[\uA732]/g},
-					{base: 'AE', letters: /[\u00C6\u01FC\u01E2]/g},
-					{base: 'AO', letters: /[\uA734]/g},
-					{base: 'AU', letters: /[\uA736]/g},
-					{base: 'AV', letters: /[\uA738\uA73A]/g},
-					{base: 'AY', letters: /[\uA73C]/g},
-					{base: 'B', letters: /[\u0042\u24B7\uFF22\u1E02\u1E04\u1E06\u0243\u0182\u0181]/g},
-					{
-						base: 'C',
-						letters: /[\u0043\u24B8\uFF23\u0106\u0108\u010A\u010C\u00C7\u1E08\u0187\u023B\uA73E]/g
-					},
-					{
-						base: 'D',
-						letters:
-							/[\u0044\u24B9\uFF24\u1E0A\u010E\u1E0C\u1E10\u1E12\u1E0E\u0110\u018B\u018A\u0189\uA779]/g
-					},
-					{base: 'DZ', letters: /[\u01F1\u01C4]/g},
-					{base: 'Dz', letters: /[\u01F2\u01C5]/g},
-					{
-						base: 'E',
-						letters:
-							/[\u0045\u24BA\uFF25\u00C8\u00C9\u00CA\u1EC0\u1EBE\u1EC4\u1EC2\u1EBC\u0112\u1E14\u1E16\u0114\u0116\u00CB\u1EBA\u011A\u0204\u0206\u1EB8\u1EC6\u0228\u1E1C\u0118\u1E18\u1E1A\u0190\u018E]/g
-					},
-					{base: 'F', letters: /[\u0046\u24BB\uFF26\u1E1E\u0191\uA77B]/g},
-					{
-						base: 'G',
-						letters:
-							/[\u0047\u24BC\uFF27\u01F4\u011C\u1E20\u011E\u0120\u01E6\u0122\u01E4\u0193\uA7A0\uA77D\uA77E]/g
-					},
-					{
-						base: 'H',
-						letters:
-							/[\u0048\u24BD\uFF28\u0124\u1E22\u1E26\u021E\u1E24\u1E28\u1E2A\u0126\u2C67\u2C75\uA78D]/g
-					},
-					{
-						base: 'I',
-						letters:
-							/[\u0049\u24BE\uFF29\u00CC\u00CD\u00CE\u0128\u012A\u012C\u0130\u00CF\u1E2E\u1EC8\u01CF\u0208\u020A\u1ECA\u012E\u1E2C\u0197]/g
-					},
-					{base: 'J', letters: /[\u004A\u24BF\uFF2A\u0134\u0248]/g},
-					{
-						base: 'K',
-						letters:
-							/[\u004B\u24C0\uFF2B\u1E30\u01E8\u1E32\u0136\u1E34\u0198\u2C69\uA740\uA742\uA744\uA7A2]/g
-					},
-					{
-						base: 'L',
-						letters:
-							/[\u004C\u24C1\uFF2C\u013F\u0139\u013D\u1E36\u1E38\u013B\u1E3C\u1E3A\u0141\u023D\u2C62\u2C60\uA748\uA746\uA780]/g
-					},
-					{base: 'LJ', letters: /[\u01C7]/g},
-					{base: 'Lj', letters: /[\u01C8]/g},
-					{base: 'M', letters: /[\u004D\u24C2\uFF2D\u1E3E\u1E40\u1E42\u2C6E\u019C]/g},
-					{
-						base: 'N',
-						letters:
-							/[\u004E\u24C3\uFF2E\u01F8\u0143\u00D1\u1E44\u0147\u1E46\u0145\u1E4A\u1E48\u0220\u019D\uA790\uA7A4]/g
-					},
-					{base: 'NJ', letters: /[\u01CA]/g},
-					{base: 'Nj', letters: /[\u01CB]/g},
-					{
-						base: 'O',
-						letters:
-							/[\u004F\u24C4\uFF2F\u00D2\u00D3\u00D4\u1ED2\u1ED0\u1ED6\u1ED4\u00D5\u1E4C\u022C\u1E4E\u014C\u1E50\u1E52\u014E\u022E\u0230\u00D6\u022A\u1ECE\u0150\u01D1\u020C\u020E\u01A0\u1EDC\u1EDA\u1EE0\u1EDE\u1EE2\u1ECC\u1ED8\u01EA\u01EC\u00D8\u01FE\u0186\u019F\uA74A\uA74C]/g
-					},
-					{base: 'OI', letters: /[\u01A2]/g},
-					{base: 'OO', letters: /[\uA74E]/g},
-					{base: 'OU', letters: /[\u0222]/g},
-					{base: 'P', letters: /[\u0050\u24C5\uFF30\u1E54\u1E56\u01A4\u2C63\uA750\uA752\uA754]/g},
-					{base: 'Q', letters: /[\u0051\u24C6\uFF31\uA756\uA758\u024A]/g},
-					{
-						base: 'R',
-						letters:
-							/[\u0052\u24C7\uFF32\u0154\u1E58\u0158\u0210\u0212\u1E5A\u1E5C\u0156\u1E5E\u024C\u2C64\uA75A\uA7A6\uA782]/g
-					},
-					{
-						base: 'S',
-						letters:
-							/[\u0053\u24C8\uFF33\u1E9E\u015A\u1E64\u015C\u1E60\u0160\u1E66\u1E62\u1E68\u0218\u015E\u2C7E\uA7A8\uA784]/g
-					},
-					{
-						base: 'T',
-						letters:
-							/[\u0054\u24C9\uFF34\u1E6A\u0164\u1E6C\u021A\u0162\u1E70\u1E6E\u0166\u01AC\u01AE\u023E\uA786]/g
-					},
-					{base: 'TZ', letters: /[\uA728]/g},
-					{
-						base: 'U',
-						letters:
-							/[\u0055\u24CA\uFF35\u00D9\u00DA\u00DB\u0168\u1E78\u016A\u1E7A\u016C\u00DC\u01DB\u01D7\u01D5\u01D9\u1EE6\u016E\u0170\u01D3\u0214\u0216\u01AF\u1EEA\u1EE8\u1EEE\u1EEC\u1EF0\u1EE4\u1E72\u0172\u1E76\u1E74\u0244]/g
-					},
-					{base: 'V', letters: /[\u0056\u24CB\uFF36\u1E7C\u1E7E\u01B2\uA75E\u0245]/g},
-					{base: 'VY', letters: /[\uA760]/g},
-					{base: 'W', letters: /[\u0057\u24CC\uFF37\u1E80\u1E82\u0174\u1E86\u1E84\u1E88\u2C72]/g},
-					{base: 'X', letters: /[\u0058\u24CD\uFF38\u1E8A\u1E8C]/g},
-					{
-						base: 'Y',
-						letters:
-							/[\u0059\u24CE\uFF39\u1EF2\u00DD\u0176\u1EF8\u0232\u1E8E\u0178\u1EF6\u1EF4\u01B3\u024E\u1EFE]/g
-					},
-					{
-						base: 'Z',
-						letters:
-							/[\u005A\u24CF\uFF3A\u0179\u1E90\u017B\u017D\u1E92\u1E94\u01B5\u0224\u2C7F\u2C6B\uA762]/g
-					},
-					{
-						base: 'a',
-						letters:
-							/[\u0061\u24D0\uFF41\u1E9A\u00E0\u00E1\u00E2\u1EA7\u1EA5\u1EAB\u1EA9\u00E3\u0101\u0103\u1EB1\u1EAF\u1EB5\u1EB3\u0227\u01E1\u00E4\u01DF\u1EA3\u00E5\u01FB\u01CE\u0201\u0203\u1EA1\u1EAD\u1EB7\u1E01\u0105\u2C65\u0250]/g
-					},
-					{base: 'aa', letters: /[\uA733]/g},
-					{base: 'ae', letters: /[\u00E6\u01FD\u01E3]/g},
-					{base: 'ao', letters: /[\uA735]/g},
-					{base: 'au', letters: /[\uA737]/g},
-					{base: 'av', letters: /[\uA739\uA73B]/g},
-					{base: 'ay', letters: /[\uA73D]/g},
-					{base: 'b', letters: /[\u0062\u24D1\uFF42\u1E03\u1E05\u1E07\u0180\u0183\u0253]/g},
-					{
-						base: 'c',
-						letters:
-							/[\u0063\u24D2\uFF43\u0107\u0109\u010B\u010D\u00E7\u1E09\u0188\u023C\uA73F\u2184]/g
-					},
-					{
-						base: 'd',
-						letters:
-							/[\u0064\u24D3\uFF44\u1E0B\u010F\u1E0D\u1E11\u1E13\u1E0F\u0111\u018C\u0256\u0257\uA77A]/g
-					},
-					{base: 'dz', letters: /[\u01F3\u01C6]/g},
-					{
-						base: 'e',
-						letters:
-							/[\u0065\u24D4\uFF45\u00E8\u00E9\u00EA\u1EC1\u1EBF\u1EC5\u1EC3\u1EBD\u0113\u1E15\u1E17\u0115\u0117\u00EB\u1EBB\u011B\u0205\u0207\u1EB9\u1EC7\u0229\u1E1D\u0119\u1E19\u1E1B\u0247\u025B\u01DD]/g
-					},
-					{base: 'f', letters: /[\u0066\u24D5\uFF46\u1E1F\u0192\uA77C]/g},
-					{
-						base: 'g',
-						letters:
-							/[\u0067\u24D6\uFF47\u01F5\u011D\u1E21\u011F\u0121\u01E7\u0123\u01E5\u0260\uA7A1\u1D79\uA77F]/g
-					},
-					{
-						base: 'h',
-						letters:
-							/[\u0068\u24D7\uFF48\u0125\u1E23\u1E27\u021F\u1E25\u1E29\u1E2B\u1E96\u0127\u2C68\u2C76\u0265]/g
-					},
-					{base: 'hv', letters: /[\u0195]/g},
-					{
-						base: 'i',
-						letters:
-							/[\u0069\u24D8\uFF49\u00EC\u00ED\u00EE\u0129\u012B\u012D\u00EF\u1E2F\u1EC9\u01D0\u0209\u020B\u1ECB\u012F\u1E2D\u0268\u0131]/g
-					},
-					{base: 'j', letters: /[\u006A\u24D9\uFF4A\u0135\u01F0\u0249]/g},
-					{
-						base: 'k',
-						letters:
-							/[\u006B\u24DA\uFF4B\u1E31\u01E9\u1E33\u0137\u1E35\u0199\u2C6A\uA741\uA743\uA745\uA7A3]/g
-					},
-					{
-						base: 'l',
-						letters:
-							/[\u006C\u24DB\uFF4C\u0140\u013A\u013E\u1E37\u1E39\u013C\u1E3D\u1E3B\u017F\u0142\u019A\u026B\u2C61\uA749\uA781\uA747]/g
-					},
-					{base: 'lj', letters: /[\u01C9]/g},
-					{base: 'm', letters: /[\u006D\u24DC\uFF4D\u1E3F\u1E41\u1E43\u0271\u026F]/g},
-					{
-						base: 'n',
-						letters:
-							/[\u006E\u24DD\uFF4E\u01F9\u0144\u00F1\u1E45\u0148\u1E47\u0146\u1E4B\u1E49\u019E\u0272\u0149\uA791\uA7A5]/g
-					},
-					{base: 'nj', letters: /[\u01CC]/g},
-					{
-						base: 'o',
-						letters:
-							/[\u006F\u24DE\uFF4F\u00F2\u00F3\u00F4\u1ED3\u1ED1\u1ED7\u1ED5\u00F5\u1E4D\u022D\u1E4F\u014D\u1E51\u1E53\u014F\u022F\u0231\u00F6\u022B\u1ECF\u0151\u01D2\u020D\u020F\u01A1\u1EDD\u1EDB\u1EE1\u1EDF\u1EE3\u1ECD\u1ED9\u01EB\u01ED\u00F8\u01FF\u0254\uA74B\uA74D\u0275]/g
-					},
-					{base: 'oi', letters: /[\u01A3]/g},
-					{base: 'ou', letters: /[\u0223]/g},
-					{base: 'oo', letters: /[\uA74F]/g},
-					{base: 'p', letters: /[\u0070\u24DF\uFF50\u1E55\u1E57\u01A5\u1D7D\uA751\uA753\uA755]/g},
-					{base: 'q', letters: /[\u0071\u24E0\uFF51\u024B\uA757\uA759]/g},
-					{
-						base: 'r',
-						letters:
-							/[\u0072\u24E1\uFF52\u0155\u1E59\u0159\u0211\u0213\u1E5B\u1E5D\u0157\u1E5F\u024D\u027D\uA75B\uA7A7\uA783]/g
-					},
-					{
-						base: 's',
-						letters:
-							/[\u0073\u24E2\uFF53\u00DF\u015B\u1E65\u015D\u1E61\u0161\u1E67\u1E63\u1E69\u0219\u015F\u023F\uA7A9\uA785\u1E9B]/g
-					},
-					{
-						base: 't',
-						letters:
-							/[\u0074\u24E3\uFF54\u1E6B\u1E97\u0165\u1E6D\u021B\u0163\u1E71\u1E6F\u0167\u01AD\u0288\u2C66\uA787]/g
-					},
-					{base: 'tz', letters: /[\uA729]/g},
-					{
-						base: 'u',
-						letters:
-							/[\u0075\u24E4\uFF55\u00F9\u00FA\u00FB\u0169\u1E79\u016B\u1E7B\u016D\u00FC\u01DC\u01D8\u01D6\u01DA\u1EE7\u016F\u0171\u01D4\u0215\u0217\u01B0\u1EEB\u1EE9\u1EEF\u1EED\u1EF1\u1EE5\u1E73\u0173\u1E77\u1E75\u0289]/g
-					},
-					{base: 'v', letters: /[\u0076\u24E5\uFF56\u1E7D\u1E7F\u028B\uA75F\u028C]/g},
-					{base: 'vy', letters: /[\uA761]/g},
-					{
-						base: 'w',
-						letters: /[\u0077\u24E6\uFF57\u1E81\u1E83\u0175\u1E87\u1E85\u1E98\u1E89\u2C73]/g
-					},
-					{base: 'x', letters: /[\u0078\u24E7\uFF58\u1E8B\u1E8D]/g},
-					{
-						base: 'y',
-						letters:
-							/[\u0079\u24E8\uFF59\u1EF3\u00FD\u0177\u1EF9\u0233\u1E8F\u00FF\u1EF7\u1E99\u1EF5\u01B4\u024F\u1EFF]/g
-					},
-					{
-						base: 'z',
-						letters:
-							/[\u007A\u24E9\uFF5A\u017A\u1E91\u017C\u017E\u1E93\u1E95\u01B6\u0225\u0240\u2C6C\uA763]/g
-					}
-				],
-				at = function (e) {
-					for (var t = 0; t < it.length; t++) e = e.replace(it[t].letters, it[t].base);
-					return e;
+				getOptionLabel: function (e) {
+					return e.label;
 				},
-				ut = function (e) {
-					return e.replace(/^\s+|\s+$/g, '');
+				getOptionValue: function (e) {
+					return e.value;
 				},
-				st = function (e) {
-					return ''.concat(e.label, ' ').concat(e.value);
-				},
-				lt = {
-					name: '1laao21-a11yText',
-					styles:
-						'label:a11yText;z-index:9999;border:0;clip:rect(1px, 1px, 1px, 1px);height:1px;width:1px;position:absolute;overflow:hidden;padding:0;white-space:nowrap;'
-				},
-				ct = function (e) {
-					return se('span', h({css: lt}, e));
-				},
-				pt = (function (e) {
-					function t() {
-						return v(this, t), C(this, S(t).apply(this, arguments));
-					}
-					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'render',
-								value: function () {
-									var e = this.props,
-										t = (e.in, e.out, e.onExited, e.appear, e.enter, e.exit, e.innerRef),
-										n =
-											(e.emotion,
-											d(e, [
-												'in',
-												'out',
-												'onExited',
-												'appear',
-												'enter',
-												'exit',
-												'innerRef',
-												'emotion'
-											]));
-									return se(
-										'input',
-										h({ref: t}, n, {
-											css: Q(
-												{
-													label: 'dummyInput',
-													background: 0,
-													border: 0,
-													fontSize: 'inherit',
-													outline: 0,
-													padding: 0,
-													width: 1,
-													color: 'transparent',
-													left: -100,
-													opacity: 0,
-													position: 'relative',
-													transform: 'scale(0)'
-												},
-												''
-											)
-										})
-									);
-								}
-							}
-						]),
-						t
-					);
-				})(A.Component),
-				ft = (function (e) {
-					function t() {
-						return v(this, t), C(this, S(t).apply(this, arguments));
-					}
-					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									this.props.innerRef(Object(fe.findDOMNode)(this));
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									this.props.innerRef(null);
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									return this.props.children;
-								}
-							}
-						]),
-						t
-					);
-				})(A.Component),
-				dt = ['boxSizing', 'height', 'overflow', 'paddingRight', 'position'],
-				ht = {boxSizing: 'border-box', overflow: 'hidden', position: 'relative', height: '100%'};
-			function mt(e) {
-				e.preventDefault();
-			}
-			function gt(e) {
-				e.stopPropagation();
-			}
-			function bt() {
-				var e = this.scrollTop,
-					t = this.scrollHeight,
-					n = e + this.offsetHeight;
-				0 === e ? (this.scrollTop = 1) : n === t && (this.scrollTop = e - 1);
-			}
-			function vt() {
-				return 'ontouchstart' in window || navigator.maxTouchPoints;
-			}
-			var yt = !(!window.document || !window.document.createElement),
-				wt = 0,
-				Et = (function (e) {
-					function t() {
-						var e, n;
-						v(this, t);
-						for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++) o[i] = arguments[i];
-						return (
-							g(
-								_(_((n = C(this, (e = S(t)).call.apply(e, [this].concat(o)))))),
-								'originalStyles',
-								{}
-							),
-							g(_(_(n)), 'listenerOptions', {capture: !1, passive: !1}),
-							n
-						);
-					}
-					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									var e = this;
-									if (yt) {
-										var t = this.props,
-											n = t.accountForScrollbars,
-											r = t.touchScrollTarget,
-											o = document.body,
-											i = o && o.style;
-										if (
-											(n &&
-												dt.forEach(function (t) {
-													var n = i && i[t];
-													e.originalStyles[t] = n;
-												}),
-											n && wt < 1)
-										) {
-											var a = parseInt(this.originalStyles.paddingRight, 10) || 0,
-												u = document.body ? document.body.clientWidth : 0,
-												s = window.innerWidth - u + a || 0;
-											Object.keys(ht).forEach(function (e) {
-												var t = ht[e];
-												i && (i[e] = t);
-											}),
-												i && (i.paddingRight = ''.concat(s, 'px'));
-										}
-										o &&
-											vt() &&
-											(o.addEventListener('touchmove', mt, this.listenerOptions),
-											r &&
-												(r.addEventListener('touchstart', bt, this.listenerOptions),
-												r.addEventListener('touchmove', gt, this.listenerOptions))),
-											(wt += 1);
-									}
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									var e = this;
-									if (yt) {
-										var t = this.props,
-											n = t.accountForScrollbars,
-											r = t.touchScrollTarget,
-											o = document.body,
-											i = o && o.style;
-										(wt = Math.max(wt - 1, 0)),
-											n &&
-												wt < 1 &&
-												dt.forEach(function (t) {
-													var n = e.originalStyles[t];
-													i && (i[t] = n);
-												}),
-											o &&
-												vt() &&
-												(o.removeEventListener('touchmove', mt, this.listenerOptions),
-												r &&
-													(r.removeEventListener('touchstart', bt, this.listenerOptions),
-													r.removeEventListener('touchmove', gt, this.listenerOptions)));
-									}
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									return null;
-								}
-							}
-						]),
-						t
-					);
-				})(A.Component);
-			g(Et, 'defaultProps', {accountForScrollbars: !0});
-			var Ot = {name: '1dsbpcp', styles: 'position:fixed;left:0;bottom:0;right:0;top:0;'},
-				_t = (function (e) {
-					function t() {
-						var e, n;
-						v(this, t);
-						for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++) o[i] = arguments[i];
-						return (
-							g(_(_((n = C(this, (e = S(t)).call.apply(e, [this].concat(o)))))), 'state', {
-								touchScrollTarget: null
-							}),
-							g(_(_(n)), 'getScrollTarget', function (e) {
-								e !== n.state.touchScrollTarget && n.setState({touchScrollTarget: e});
-							}),
-							g(_(_(n)), 'blurSelectInput', function () {
-								document.activeElement && document.activeElement.blur();
-							}),
-							n
-						);
-					}
-					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'render',
-								value: function () {
-									var e = this.props,
-										t = e.children,
-										n = e.isEnabled,
-										r = this.state.touchScrollTarget;
-									return n
-										? se(
-												'div',
-												null,
-												se('div', {onClick: this.blurSelectInput, css: Ot}),
-												se(ft, {innerRef: this.getScrollTarget}, t),
-												r ? se(Et, {touchScrollTarget: r}) : null
-											)
-										: t;
-								}
-							}
-						]),
-						t
-					);
-				})(A.PureComponent),
-				Ct = (function (e) {
-					function t() {
-						var e, n;
-						v(this, t);
-						for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++) o[i] = arguments[i];
-						return (
-							g(_(_((n = C(this, (e = S(t)).call.apply(e, [this].concat(o)))))), 'isBottom', !1),
-							g(_(_(n)), 'isTop', !1),
-							g(_(_(n)), 'scrollTarget', void 0),
-							g(_(_(n)), 'touchStart', void 0),
-							g(_(_(n)), 'cancelScroll', function (e) {
-								e.preventDefault(), e.stopPropagation();
-							}),
-							g(_(_(n)), 'handleEventDelta', function (e, t) {
-								var r = n.props,
-									o = r.onBottomArrive,
-									i = r.onBottomLeave,
-									a = r.onTopArrive,
-									u = r.onTopLeave,
-									s = n.scrollTarget,
-									l = s.scrollTop,
-									c = s.scrollHeight,
-									p = s.clientHeight,
-									f = n.scrollTarget,
-									d = t > 0,
-									h = c - p - l,
-									m = !1;
-								h > t && n.isBottom && (i && i(e), (n.isBottom = !1)),
-									d && n.isTop && (u && u(e), (n.isTop = !1)),
-									d && t > h
-										? (o && !n.isBottom && o(e), (f.scrollTop = c), (m = !0), (n.isBottom = !0))
-										: !d &&
-											-t > l &&
-											(a && !n.isTop && a(e), (f.scrollTop = 0), (m = !0), (n.isTop = !0)),
-									m && n.cancelScroll(e);
-							}),
-							g(_(_(n)), 'onWheel', function (e) {
-								n.handleEventDelta(e, e.deltaY);
-							}),
-							g(_(_(n)), 'onTouchStart', function (e) {
-								n.touchStart = e.changedTouches[0].clientY;
-							}),
-							g(_(_(n)), 'onTouchMove', function (e) {
-								var t = n.touchStart - e.changedTouches[0].clientY;
-								n.handleEventDelta(e, t);
-							}),
-							g(_(_(n)), 'getScrollTarget', function (e) {
-								n.scrollTarget = e;
-							}),
-							n
-						);
-					}
-					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									this.startListening(this.scrollTarget);
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									this.stopListening(this.scrollTarget);
-								}
-							},
-							{
-								key: 'startListening',
-								value: function (e) {
-									e &&
-										('function' == typeof e.addEventListener &&
-											e.addEventListener('wheel', this.onWheel, !1),
-										'function' == typeof e.addEventListener &&
-											e.addEventListener('touchstart', this.onTouchStart, !1),
-										'function' == typeof e.addEventListener &&
-											e.addEventListener('touchmove', this.onTouchMove, !1));
-								}
-							},
-							{
-								key: 'stopListening',
-								value: function (e) {
-									'function' == typeof e.removeEventListener &&
-										e.removeEventListener('wheel', this.onWheel, !1),
-										'function' == typeof e.removeEventListener &&
-											e.removeEventListener('touchstart', this.onTouchStart, !1),
-										'function' == typeof e.removeEventListener &&
-											e.removeEventListener('touchmove', this.onTouchMove, !1);
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									return I.a.createElement(
-										ft,
-										{innerRef: this.getScrollTarget},
-										this.props.children
-									);
-								}
-							}
-						]),
-						t
-					);
-				})(A.Component),
-				St = (function (e) {
-					function t() {
-						return v(this, t), C(this, S(t).apply(this, arguments));
-					}
-					return (
-						k(t, e),
-						w(t, [
-							{
-								key: 'render',
-								value: function () {
-									var e = this.props,
-										t = e.isEnabled,
-										n = d(e, ['isEnabled']);
-									return t ? I.a.createElement(Ct, n) : this.props.children;
-								}
-							}
-						]),
-						t
-					);
-				})(A.Component);
-			g(St, 'defaultProps', {isEnabled: !0});
-			var xt = function (e) {
-					var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-						n = t.isSearchable,
-						r = t.isMulti,
-						o = t.label,
-						i = t.isDisabled;
-					switch (e) {
-						case 'menu':
-							return 'Use Up and Down to choose options'.concat(
-								i ? '' : ', press Enter to select the currently focused option',
-								', press Escape to exit the menu, press Tab to select the option and exit the menu.'
-							);
-						case 'input':
-							return ''
-								.concat(o || 'Select', ' is focused ')
-								.concat(n ? ',type to refine list' : '', ', press Down to open the menu, ')
-								.concat(r ? ' press left to focus selected values' : '');
-						case 'value':
-							return 'Use left and right to toggle between focused values, press Backspace to remove the currently focused value';
-					}
-				},
-				kt = function (e, t) {
-					var n = t.value,
-						r = t.isDisabled;
-					if (n)
-						switch (e) {
-							case 'deselect-option':
-							case 'pop-value':
-							case 'remove-value':
-								return 'option '.concat(n, ', deselected.');
-							case 'select-option':
-								return 'option '.concat(
-									n,
-									r ? ' is disabled. Select another option.' : ', selected.'
-								);
-						}
-				},
-				At = function (e) {
+				isDisabled: !1,
+				isLoading: !1,
+				isMulti: !1,
+				isRtl: !1,
+				isSearchable: !0,
+				isOptionDisabled: function (e) {
 					return !!e.isDisabled;
 				},
-				It = {
-					clearIndicator: $e,
-					container: function (e) {
-						var t = e.isDisabled;
-						return {
-							label: 'container',
-							direction: e.isRtl ? 'rtl' : null,
-							pointerEvents: t ? 'none' : null,
-							position: 'relative'
-						};
-					},
-					control: function (e) {
-						var t = e.isDisabled,
-							n = e.isFocused,
-							r = e.theme,
-							o = r.colors,
-							i = r.borderRadius,
-							a = r.spacing;
-						return {
-							label: 'control',
-							alignItems: 'center',
-							backgroundColor: t ? o.neutral5 : o.neutral0,
-							borderColor: t ? o.neutral10 : n ? o.primary : o.neutral20,
-							borderRadius: i,
-							borderStyle: 'solid',
-							borderWidth: 1,
-							boxShadow: n ? '0 0 0 1px '.concat(o.primary) : null,
-							cursor: 'default',
-							display: 'flex',
-							flexWrap: 'wrap',
-							justifyContent: 'space-between',
-							minHeight: a.controlHeight,
-							outline: '0 !important',
-							position: 'relative',
-							transition: 'all 100ms',
-							'&:hover': {borderColor: n ? o.primary : o.neutral30}
-						};
-					},
-					dropdownIndicator: qe,
-					group: function (e) {
-						var t = e.theme.spacing;
-						return {paddingBottom: 2 * t.baseUnit, paddingTop: 2 * t.baseUnit};
-					},
-					groupHeading: function (e) {
-						var t = e.theme.spacing;
-						return {
-							label: 'group',
-							color: '#999',
-							cursor: 'default',
-							display: 'block',
-							fontSize: '75%',
-							fontWeight: '500',
-							marginBottom: '0.25em',
-							paddingLeft: 3 * t.baseUnit,
-							paddingRight: 3 * t.baseUnit,
-							textTransform: 'uppercase'
-						};
-					},
-					indicatorsContainer: function () {
-						return {alignItems: 'center', alignSelf: 'stretch', display: 'flex', flexShrink: 0};
-					},
-					indicatorSeparator: function (e) {
-						var t = e.isDisabled,
-							n = e.theme,
-							r = n.spacing.baseUnit,
-							o = n.colors;
-						return {
-							label: 'indicatorSeparator',
-							alignSelf: 'stretch',
-							backgroundColor: t ? o.neutral10 : o.neutral20,
-							marginBottom: 2 * r,
-							marginTop: 2 * r,
-							width: 1
-						};
-					},
-					input: function (e) {
-						var t = e.isDisabled,
-							n = e.theme,
-							r = n.spacing,
-							o = n.colors;
-						return {
-							margin: r.baseUnit / 2,
-							paddingBottom: r.baseUnit / 2,
-							paddingTop: r.baseUnit / 2,
-							visibility: t ? 'hidden' : 'visible',
-							color: o.neutral80
-						};
-					},
-					loadingIndicator: function (e) {
-						var t = e.isFocused,
-							n = e.size,
-							r = e.theme,
-							o = r.colors,
-							i = r.spacing.baseUnit;
-						return {
-							label: 'loadingIndicator',
-							color: t ? o.neutral60 : o.neutral20,
-							display: 'flex',
-							padding: 2 * i,
-							transition: 'color 150ms',
-							alignSelf: 'center',
-							fontSize: n,
-							lineHeight: 1,
-							marginRight: n,
-							textAlign: 'center',
-							verticalAlign: 'middle'
-						};
-					},
-					loadingMessage: Pe,
-					menu: function (e) {
-						var t,
-							n = e.placement,
-							r = e.theme,
-							o = r.borderRadius,
-							i = r.spacing,
-							a = r.colors;
-						return (
-							g(
-								(t = {label: 'menu'}),
-								(function (e) {
-									return e ? {bottom: 'top', top: 'bottom'}[e] : 'bottom';
-								})(n),
-								'100%'
-							),
-							g(t, 'backgroundColor', a.neutral0),
-							g(t, 'borderRadius', o),
-							g(t, 'boxShadow', '0 0 0 1px hsla(0, 0%, 0%, 0.1), 0 4px 11px hsla(0, 0%, 0%, 0.1)'),
-							g(t, 'marginBottom', i.menuGutter),
-							g(t, 'marginTop', i.menuGutter),
-							g(t, 'position', 'absolute'),
-							g(t, 'width', '100%'),
-							g(t, 'zIndex', 1),
-							t
+				loadingMessage: function () {
+					return 'Loading...';
+				},
+				maxMenuHeight: 300,
+				minMenuHeight: 140,
+				menuIsOpen: !1,
+				menuPlacement: 'bottom',
+				menuPosition: 'absolute',
+				menuShouldBlockScroll: !1,
+				menuShouldScrollIntoView: !(function () {
+					try {
+						return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+							navigator.userAgent
 						);
-					},
-					menuList: function (e) {
-						var t = e.maxHeight,
-							n = e.theme.spacing.baseUnit;
-						return {
-							maxHeight: t,
-							overflowY: 'auto',
-							paddingBottom: n,
-							paddingTop: n,
-							position: 'relative',
-							WebkitOverflowScrolling: 'touch'
-						};
-					},
-					menuPortal: function (e) {
-						var t = e.rect,
-							n = e.offset,
-							r = e.position;
-						return {left: t.left, position: r, top: n, width: t.width, zIndex: 1};
-					},
-					multiValue: function (e) {
-						var t = e.theme,
-							n = t.spacing,
-							r = t.borderRadius;
-						return {
-							label: 'multiValue',
-							backgroundColor: t.colors.neutral10,
-							borderRadius: r / 2,
-							display: 'flex',
-							margin: n.baseUnit / 2,
-							minWidth: 0
-						};
-					},
-					multiValueLabel: function (e) {
-						var t = e.theme,
-							n = t.borderRadius,
-							r = t.colors,
-							o = e.cropWithEllipsis;
-						return {
-							borderRadius: n / 2,
-							color: r.neutral80,
-							fontSize: '85%',
-							overflow: 'hidden',
-							padding: 3,
-							paddingLeft: 6,
-							textOverflow: o ? 'ellipsis' : null,
-							whiteSpace: 'nowrap'
-						};
-					},
-					multiValueRemove: function (e) {
-						var t = e.theme,
-							n = t.spacing,
-							r = t.borderRadius,
-							o = t.colors;
-						return {
-							alignItems: 'center',
-							borderRadius: r / 2,
-							backgroundColor: e.isFocused && o.dangerLight,
-							display: 'flex',
-							paddingLeft: n.baseUnit,
-							paddingRight: n.baseUnit,
-							':hover': {backgroundColor: o.dangerLight, color: o.danger}
-						};
-					},
-					noOptionsMessage: Fe,
-					option: function (e) {
-						var t = e.isDisabled,
-							n = e.isFocused,
-							r = e.isSelected,
-							o = e.theme,
-							i = o.spacing,
-							a = o.colors;
-						return {
-							label: 'option',
-							backgroundColor: r ? a.primary : n ? a.primary25 : 'transparent',
-							color: t ? a.neutral20 : r ? a.neutral0 : 'inherit',
-							cursor: 'default',
-							display: 'block',
-							fontSize: 'inherit',
-							padding: ''.concat(2 * i.baseUnit, 'px ').concat(3 * i.baseUnit, 'px'),
-							width: '100%',
-							userSelect: 'none',
-							WebkitTapHighlightColor: 'rgba(0, 0, 0, 0)',
-							':active': {backgroundColor: !t && (r ? a.primary : a.primary50)}
-						};
-					},
-					placeholder: function (e) {
-						var t = e.theme,
-							n = t.spacing;
-						return {
-							label: 'placeholder',
-							color: t.colors.neutral50,
-							marginLeft: n.baseUnit / 2,
-							marginRight: n.baseUnit / 2,
-							position: 'absolute',
-							top: '50%',
-							transform: 'translateY(-50%)'
-						};
-					},
-					singleValue: function (e) {
-						var t = e.isDisabled,
-							n = e.theme,
-							r = n.spacing,
-							o = n.colors;
-						return {
-							label: 'singleValue',
-							color: t ? o.neutral40 : o.neutral80,
-							marginLeft: r.baseUnit / 2,
-							marginRight: r.baseUnit / 2,
-							maxWidth: 'calc(100% - '.concat(2 * r.baseUnit, 'px)'),
-							overflow: 'hidden',
-							position: 'absolute',
-							textOverflow: 'ellipsis',
-							whiteSpace: 'nowrap',
-							top: '50%',
-							transform: 'translateY(-50%)'
-						};
-					},
-					valueContainer: function (e) {
-						var t = e.theme.spacing;
-						return {
-							alignItems: 'center',
-							display: 'flex',
-							flex: 1,
-							flexWrap: 'wrap',
-							padding: ''.concat(t.baseUnit / 2, 'px ').concat(2 * t.baseUnit, 'px'),
-							WebkitOverflowScrolling: 'touch',
-							position: 'relative',
-							overflow: 'hidden'
-						};
+					} catch (e) {
+						return !1;
 					}
-				};
-			var Ft,
-				Pt = {
-					borderRadius: 4,
-					colors: {
-						primary: '#2684FF',
-						primary75: '#4C9AFF',
-						primary50: '#B2D4FF',
-						primary25: '#DEEBFF',
-						danger: '#DE350B',
-						dangerLight: '#FFBDAD',
-						neutral0: 'hsl(0, 0%, 100%)',
-						neutral5: 'hsl(0, 0%, 95%)',
-						neutral10: 'hsl(0, 0%, 90%)',
-						neutral20: 'hsl(0, 0%, 80%)',
-						neutral30: 'hsl(0, 0%, 70%)',
-						neutral40: 'hsl(0, 0%, 60%)',
-						neutral50: 'hsl(0, 0%, 50%)',
-						neutral60: 'hsl(0, 0%, 40%)',
-						neutral70: 'hsl(0, 0%, 30%)',
-						neutral80: 'hsl(0, 0%, 20%)',
-						neutral90: 'hsl(0, 0%, 10%)'
-					},
-					spacing: {baseUnit: 4, controlHeight: 38, menuGutter: 8}
+				})(),
+				noOptionsMessage: function () {
+					return 'No options';
 				},
-				jt = {
-					backspaceRemovesValue: !0,
-					blurInputOnSelect: _e(),
-					captureMenuScroll: !_e(),
-					closeMenuOnSelect: !0,
-					closeMenuOnScroll: !1,
-					components: {},
-					controlShouldRenderValue: !0,
-					escapeClearsValue: !1,
-					filterOption: function (e, t) {
-						var n = b(
-								{ignoreCase: !0, ignoreAccents: !0, stringify: st, trim: !0, matchFrom: 'any'},
-								Ft
-							),
-							r = n.ignoreCase,
-							o = n.ignoreAccents,
-							i = n.stringify,
-							a = n.trim,
-							u = n.matchFrom,
-							s = a ? ut(t) : t,
-							l = a ? ut(i(e)) : i(e);
-						return (
-							r && ((s = s.toLowerCase()), (l = l.toLowerCase())),
-							o && ((s = at(s)), (l = at(l))),
-							'start' === u ? l.substr(0, s.length) === s : l.indexOf(s) > -1
-						);
-					},
-					formatGroupLabel: function (e) {
-						return e.label;
-					},
-					getOptionLabel: function (e) {
-						return e.label;
-					},
-					getOptionValue: function (e) {
-						return e.value;
-					},
-					isDisabled: !1,
-					isLoading: !1,
-					isMulti: !1,
-					isRtl: !1,
-					isSearchable: !0,
-					isOptionDisabled: At,
-					loadingMessage: function () {
-						return 'Loading...';
-					},
-					maxMenuHeight: 300,
-					minMenuHeight: 140,
-					menuIsOpen: !1,
-					menuPlacement: 'bottom',
-					menuPosition: 'absolute',
-					menuShouldBlockScroll: !1,
-					menuShouldScrollIntoView: !(function () {
-						try {
-							return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-								navigator.userAgent
-							);
-						} catch (e) {
-							return !1;
-						}
-					})(),
-					noOptionsMessage: function () {
-						return 'No options';
-					},
-					openMenuOnFocus: !1,
-					openMenuOnClick: !0,
-					options: [],
-					pageSize: 5,
-					placeholder: 'Select...',
-					screenReaderStatus: function (e) {
-						var t = e.count;
-						return ''.concat(t, ' result').concat(1 !== t ? 's' : '', ' available');
-					},
-					styles: {},
-					tabIndex: '0',
-					tabSelectsValue: !0
+				openMenuOnFocus: !1,
+				openMenuOnClick: !0,
+				options: [],
+				pageSize: 5,
+				placeholder: 'Select...',
+				screenReaderStatus: function (e) {
+					var t = e.count;
+					return ''.concat(t, ' result').concat(1 !== t ? 's' : '', ' available');
 				},
-				Dt = 1,
-				Mt = (function (e) {
-					function t(e) {
-						var n;
-						v(this, t),
-							g(_(_((n = C(this, S(t).call(this, e))))), 'state', {
-								ariaLiveSelection: '',
-								ariaLiveContext: '',
-								focusedOption: null,
-								focusedValue: null,
-								inputIsHidden: !1,
-								isFocused: !1,
-								menuOptions: {render: [], focusable: []},
-								selectValue: []
-							}),
-							g(_(_(n)), 'blockOptionHover', !1),
-							g(_(_(n)), 'isComposing', !1),
-							g(_(_(n)), 'clearFocusValueOnUpdate', !1),
-							g(_(_(n)), 'commonProps', void 0),
-							g(_(_(n)), 'components', void 0),
-							g(_(_(n)), 'hasGroups', !1),
-							g(_(_(n)), 'initialTouchX', 0),
-							g(_(_(n)), 'initialTouchY', 0),
-							g(_(_(n)), 'inputIsHiddenAfterUpdate', void 0),
-							g(_(_(n)), 'instancePrefix', ''),
-							g(_(_(n)), 'openAfterFocus', !1),
-							g(_(_(n)), 'scrollToFocusedOptionOnUpdate', !1),
-							g(_(_(n)), 'userIsDragging', void 0),
-							g(_(_(n)), 'controlRef', null),
-							g(_(_(n)), 'getControlRef', function (e) {
-								n.controlRef = e;
-							}),
-							g(_(_(n)), 'focusedOptionRef', null),
-							g(_(_(n)), 'getFocusedOptionRef', function (e) {
-								n.focusedOptionRef = e;
-							}),
-							g(_(_(n)), 'menuListRef', null),
-							g(_(_(n)), 'getMenuListRef', function (e) {
-								n.menuListRef = e;
-							}),
-							g(_(_(n)), 'inputRef', null),
-							g(_(_(n)), 'getInputRef', function (e) {
-								n.inputRef = e;
-							}),
-							g(_(_(n)), 'cacheComponents', function (e) {
-								n.components = ot({components: e});
-							}),
-							g(_(_(n)), 'focus', n.focusInput),
-							g(_(_(n)), 'blur', n.blurInput),
-							g(_(_(n)), 'onChange', function (e, t) {
-								var r = n.props;
-								(0, r.onChange)(e, b({}, t, {name: r.name}));
-							}),
-							g(_(_(n)), 'setValue', function (e) {
-								var t =
-										arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 'set-value',
-									r = arguments.length > 2 ? arguments[2] : void 0,
-									o = n.props,
-									i = o.closeMenuOnSelect,
-									a = o.isMulti;
-								n.onInputChange('', {action: 'set-value'}),
-									i && ((n.inputIsHiddenAfterUpdate = !a), n.onMenuClose()),
-									(n.clearFocusValueOnUpdate = !0),
-									n.onChange(e, {action: t, option: r});
-							}),
-							g(_(_(n)), 'selectOption', function (e) {
-								var t = n.props,
-									r = t.blurInputOnSelect,
-									o = t.isMulti,
-									i = n.state.selectValue;
-								if (o)
-									if (n.isOptionSelected(e, i)) {
-										var a = n.getOptionValue(e);
-										n.setValue(
-											i.filter(function (e) {
-												return n.getOptionValue(e) !== a;
-											}),
-											'deselect-option',
-											e
-										),
-											n.announceAriaLiveSelection({
-												event: 'deselect-option',
-												context: {value: n.getOptionLabel(e)}
-											});
-									} else
-										n.isOptionDisabled(e, i)
-											? n.announceAriaLiveSelection({
-													event: 'select-option',
-													context: {value: n.getOptionLabel(e), isDisabled: !0}
-												})
-											: (n.setValue([].concat(m(i), [e]), 'select-option', e),
-												n.announceAriaLiveSelection({
-													event: 'select-option',
-													context: {value: n.getOptionLabel(e)}
-												}));
-								else
-									n.isOptionDisabled(e, i)
-										? n.announceAriaLiveSelection({
-												event: 'select-option',
-												context: {value: n.getOptionLabel(e), isDisabled: !0}
-											})
-										: (n.setValue(e, 'select-option'),
-											n.announceAriaLiveSelection({
-												event: 'select-option',
-												context: {value: n.getOptionLabel(e)}
-											}));
-								r && n.blurInput();
-							}),
-							g(_(_(n)), 'removeValue', function (e) {
-								var t = n.state.selectValue,
-									r = n.getOptionValue(e),
-									o = t.filter(function (e) {
-										return n.getOptionValue(e) !== r;
-									});
-								n.onChange(o.length ? o : null, {action: 'remove-value', removedValue: e}),
-									n.announceAriaLiveSelection({
-										event: 'remove-value',
-										context: {value: e ? n.getOptionLabel(e) : ''}
-									}),
-									n.focusInput();
-							}),
-							g(_(_(n)), 'clearValue', function () {
-								var e = n.props.isMulti;
-								n.onChange(e ? [] : null, {action: 'clear'});
-							}),
-							g(_(_(n)), 'popValue', function () {
-								var e = n.state.selectValue,
-									t = e[e.length - 1],
-									r = e.slice(0, e.length - 1);
-								n.announceAriaLiveSelection({
-									event: 'pop-value',
-									context: {value: t ? n.getOptionLabel(t) : ''}
-								}),
-									n.onChange(r.length ? r : null, {action: 'pop-value', removedValue: t});
-							}),
-							g(_(_(n)), 'getOptionLabel', function (e) {
-								return n.props.getOptionLabel(e);
-							}),
-							g(_(_(n)), 'getOptionValue', function (e) {
-								return n.props.getOptionValue(e);
-							}),
-							g(_(_(n)), 'getStyles', function (e, t) {
-								var r = It[e](t);
-								r.boxSizing = 'border-box';
-								var o = n.props.styles[e];
-								return o ? o(r, t) : r;
-							}),
-							g(_(_(n)), 'getElementId', function (e) {
-								return ''.concat(n.instancePrefix, '-').concat(e);
-							}),
-							g(_(_(n)), 'getActiveDescendentId', function () {
-								var e = n.props.menuIsOpen,
-									t = n.state,
-									r = t.menuOptions,
-									o = t.focusedOption;
-								if (o && e) {
-									var i = r.focusable.indexOf(o),
-										a = r.render[i];
-									return a && a.key;
-								}
-							}),
-							g(_(_(n)), 'announceAriaLiveSelection', function (e) {
-								var t = e.event,
-									r = e.context;
-								n.setState({ariaLiveSelection: kt(t, r)});
-							}),
-							g(_(_(n)), 'announceAriaLiveContext', function (e) {
-								var t = e.event,
-									r = e.context;
-								n.setState({ariaLiveContext: xt(t, b({}, r, {label: n.props['aria-label']}))});
-							}),
-							g(_(_(n)), 'onMenuMouseDown', function (e) {
-								0 === e.button && (e.stopPropagation(), e.preventDefault(), n.focusInput());
-							}),
-							g(_(_(n)), 'onMenuMouseMove', function (e) {
-								n.blockOptionHover = !1;
-							}),
-							g(_(_(n)), 'onControlMouseDown', function (e) {
-								var t = n.props.openMenuOnClick;
-								n.state.isFocused
-									? n.props.menuIsOpen
-										? 'INPUT' !== e.target.tagName && n.onMenuClose()
-										: t && n.openMenu('first')
-									: (t && (n.openAfterFocus = !0), n.focusInput()),
-									'INPUT' !== e.target.tagName && e.preventDefault();
-							}),
-							g(_(_(n)), 'onDropdownIndicatorMouseDown', function (e) {
-								if (!((e && 'mousedown' === e.type && 0 !== e.button) || n.props.isDisabled)) {
-									var t = n.props,
-										r = t.isMulti,
-										o = t.menuIsOpen;
-									n.focusInput(),
-										o ? ((n.inputIsHiddenAfterUpdate = !r), n.onMenuClose()) : n.openMenu('first'),
-										e.preventDefault(),
-										e.stopPropagation();
-								}
-							}),
-							g(_(_(n)), 'onClearIndicatorMouseDown', function (e) {
-								(e && 'mousedown' === e.type && 0 !== e.button) ||
-									(n.clearValue(),
-									e.stopPropagation(),
-									(n.openAfterFocus = !1),
-									'touchend' === e.type
-										? n.focusInput()
-										: setTimeout(function () {
-												return n.focusInput();
-											}));
-							}),
-							g(_(_(n)), 'onScroll', function (e) {
-								'boolean' == typeof n.props.closeMenuOnScroll
-									? e.target instanceof HTMLElement && ye(e.target) && n.props.onMenuClose()
-									: 'function' == typeof n.props.closeMenuOnScroll &&
-										n.props.closeMenuOnScroll(e) &&
-										n.props.onMenuClose();
-							}),
-							g(_(_(n)), 'onCompositionStart', function () {
-								n.isComposing = !0;
-							}),
-							g(_(_(n)), 'onCompositionEnd', function () {
-								n.isComposing = !1;
-							}),
-							g(_(_(n)), 'onTouchStart', function (e) {
-								var t = e.touches.item(0);
-								t &&
-									((n.initialTouchX = t.clientX),
-									(n.initialTouchY = t.clientY),
-									(n.userIsDragging = !1));
-							}),
-							g(_(_(n)), 'onTouchMove', function (e) {
-								var t = e.touches.item(0);
-								if (t) {
-									var r = Math.abs(t.clientX - n.initialTouchX),
-										o = Math.abs(t.clientY - n.initialTouchY);
-									n.userIsDragging = r > 5 || o > 5;
-								}
-							}),
-							g(_(_(n)), 'onTouchEnd', function (e) {
-								n.userIsDragging ||
-									(n.controlRef &&
-										!n.controlRef.contains(e.target) &&
-										n.menuListRef &&
-										!n.menuListRef.contains(e.target) &&
-										n.blurInput(),
-									(n.initialTouchX = 0),
-									(n.initialTouchY = 0));
-							}),
-							g(_(_(n)), 'onControlTouchEnd', function (e) {
-								n.userIsDragging || n.onControlMouseDown(e);
-							}),
-							g(_(_(n)), 'onClearIndicatorTouchEnd', function (e) {
-								n.userIsDragging || n.onClearIndicatorMouseDown(e);
-							}),
-							g(_(_(n)), 'onDropdownIndicatorTouchEnd', function (e) {
-								n.userIsDragging || n.onDropdownIndicatorMouseDown(e);
-							}),
-							g(_(_(n)), 'handleInputChange', function (e) {
-								var t = e.currentTarget.value;
-								(n.inputIsHiddenAfterUpdate = !1),
-									n.onInputChange(t, {action: 'input-change'}),
-									n.onMenuOpen();
-							}),
-							g(_(_(n)), 'onInputFocus', function (e) {
-								var t = n.props,
-									r = t.isSearchable,
-									o = t.isMulti;
-								n.props.onFocus && n.props.onFocus(e),
-									(n.inputIsHiddenAfterUpdate = !1),
-									n.announceAriaLiveContext({
-										event: 'input',
-										context: {isSearchable: r, isMulti: o}
-									}),
-									n.setState({isFocused: !0}),
-									(n.openAfterFocus || n.props.openMenuOnFocus) && n.openMenu('first'),
-									(n.openAfterFocus = !1);
-							}),
-							g(_(_(n)), 'onInputBlur', function (e) {
-								n.menuListRef && n.menuListRef.contains(document.activeElement)
-									? n.inputRef.focus()
-									: (n.props.onBlur && n.props.onBlur(e),
-										n.onInputChange('', {action: 'input-blur'}),
-										n.onMenuClose(),
-										n.setState({focusedValue: null, isFocused: !1}));
-							}),
-							g(_(_(n)), 'onOptionHover', function (e) {
-								n.blockOptionHover || n.state.focusedOption === e || n.setState({focusedOption: e});
-							}),
-							g(_(_(n)), 'shouldHideSelectedOptions', function () {
-								var e = n.props,
-									t = e.hideSelectedOptions,
-									r = e.isMulti;
-								return void 0 === t ? r : t;
-							}),
-							g(_(_(n)), 'onKeyDown', function (e) {
-								var t = n.props,
-									r = t.isMulti,
-									o = t.backspaceRemovesValue,
-									i = t.escapeClearsValue,
-									a = t.inputValue,
-									u = t.isClearable,
-									s = t.isDisabled,
-									l = t.menuIsOpen,
-									c = t.onKeyDown,
-									p = t.tabSelectsValue,
-									f = t.openMenuOnFocus,
-									d = n.state,
-									h = d.focusedOption,
-									m = d.focusedValue,
-									g = d.selectValue;
-								if (!(s || ('function' == typeof c && (c(e), e.defaultPrevented)))) {
-									switch (((n.blockOptionHover = !0), e.key)) {
-										case 'ArrowLeft':
-											if (!r || a) return;
-											n.focusValue('previous');
-											break;
-										case 'ArrowRight':
-											if (!r || a) return;
-											n.focusValue('next');
-											break;
-										case 'Delete':
-										case 'Backspace':
-											if (a) return;
-											if (m) n.removeValue(m);
-											else {
-												if (!o) return;
-												r ? n.popValue() : u && n.clearValue();
-											}
-											break;
-										case 'Tab':
-											if (n.isComposing) return;
-											if (e.shiftKey || !l || !p || !h || (f && n.isOptionSelected(h, g))) return;
-											n.selectOption(h);
-											break;
-										case 'Enter':
-											if (229 === e.keyCode) break;
-											if (l) {
-												if (!h) return;
-												if (n.isComposing) return;
-												n.selectOption(h);
-												break;
-											}
-											return;
-										case 'Escape':
-											l
-												? ((n.inputIsHiddenAfterUpdate = !1),
-													n.onInputChange('', {action: 'menu-close'}),
-													n.onMenuClose())
-												: u && i && n.clearValue();
-											break;
-										case ' ':
-											if (a) return;
-											if (!l) {
-												n.openMenu('first');
-												break;
-											}
-											if (!h) return;
-											n.selectOption(h);
-											break;
-										case 'ArrowUp':
-											l ? n.focusOption('up') : n.openMenu('last');
-											break;
-										case 'ArrowDown':
-											l ? n.focusOption('down') : n.openMenu('first');
-											break;
-										case 'PageUp':
-											if (!l) return;
-											n.focusOption('pageup');
-											break;
-										case 'PageDown':
-											if (!l) return;
-											n.focusOption('pagedown');
-											break;
-										case 'Home':
-											if (!l) return;
-											n.focusOption('first');
-											break;
-										case 'End':
-											if (!l) return;
-											n.focusOption('last');
-											break;
-										default:
-											return;
-									}
-									e.preventDefault();
-								}
+				styles: {},
+				tabIndex: 0,
+				tabSelectsValue: !0
+			};
+		function rr(e, t, n, r) {
+			return {
+				type: 'option',
+				data: t,
+				isDisabled: cr(e, t, n),
+				isSelected: ur(e, t, n),
+				label: sr(e, t),
+				value: lr(e, t),
+				index: r
+			};
+		}
+		function or(e, t) {
+			return e.options
+				.map(function (n, r) {
+					if ('options' in n) {
+						var o = n.options
+							.map(function (n, r) {
+								return rr(e, n, t, r);
+							})
+							.filter(function (t) {
+								return ar(e, t);
 							});
-						var r = e.value;
-						(n.cacheComponents = P(n.cacheComponents, Be).bind(_(_(n)))),
-							n.cacheComponents(e.components),
-							(n.instancePrefix = 'react-select-' + (n.props.instanceId || ++Dt));
-						var o = ve(r),
-							i = e.menuIsOpen ? n.buildMenuOptions(e, o) : {render: [], focusable: []};
-						return (n.state.menuOptions = i), (n.state.selectValue = o), n;
+						return o.length > 0 ? {type: 'group', data: n, options: o, index: r} : void 0;
 					}
+					var i = rr(e, n, t, r);
+					return ar(e, i) ? i : void 0;
+				})
+				.filter(Bt);
+		}
+		function ir(e) {
+			return e.reduce(function (e, t) {
+				return (
+					'group' === t.type
+						? e.push.apply(
+								e,
+								Sn(
+									t.options.map(function (e) {
+										return e.data;
+									})
+								)
+							)
+						: e.push(t.data),
+					e
+				);
+			}, []);
+		}
+		function ar(e, t) {
+			var n = e.inputValue,
+				r = void 0 === n ? '' : n,
+				o = t.data,
+				i = t.isSelected,
+				a = t.label,
+				s = t.value;
+			return (!fr(e) || !i) && pr(e, {label: a, value: s, data: o}, r);
+		}
+		var sr = function (e, t) {
+				return e.getOptionLabel(t);
+			},
+			lr = function (e, t) {
+				return e.getOptionValue(t);
+			};
+		function cr(e, t, n) {
+			return 'function' == typeof e.isOptionDisabled && e.isOptionDisabled(t, n);
+		}
+		function ur(e, t, n) {
+			if (n.indexOf(t) > -1) return !0;
+			if ('function' == typeof e.isOptionSelected) return e.isOptionSelected(t, n);
+			var r = lr(e, t);
+			return n.some(function (t) {
+				return lr(e, t) === r;
+			});
+		}
+		function pr(e, t, n) {
+			return !e.filterOption || e.filterOption(t, n);
+		}
+		var fr = function (e) {
+				var t = e.hideSelectedOptions,
+					n = e.isMulti;
+				return void 0 === t ? n : t;
+			},
+			dr = 1,
+			hr = (function (e) {
+				gt(n, e);
+				var t = xt(n);
+				function n(e) {
+					var r;
 					return (
-						k(t, e),
-						w(t, [
+						ft(this, n),
+						((r = t.call(this, e)).state = {
+							ariaSelection: null,
+							focusedOption: null,
+							focusedValue: null,
+							inputIsHidden: !1,
+							isFocused: !1,
+							selectValue: [],
+							clearFocusValueOnUpdate: !1,
+							prevWasFocused: !1,
+							inputIsHiddenAfterUpdate: void 0,
+							prevProps: void 0
+						}),
+						(r.blockOptionHover = !1),
+						(r.isComposing = !1),
+						(r.commonProps = void 0),
+						(r.initialTouchX = 0),
+						(r.initialTouchY = 0),
+						(r.instancePrefix = ''),
+						(r.openAfterFocus = !1),
+						(r.scrollToFocusedOptionOnUpdate = !1),
+						(r.userIsDragging = void 0),
+						(r.controlRef = null),
+						(r.getControlRef = function (e) {
+							r.controlRef = e;
+						}),
+						(r.focusedOptionRef = null),
+						(r.getFocusedOptionRef = function (e) {
+							r.focusedOptionRef = e;
+						}),
+						(r.menuListRef = null),
+						(r.getMenuListRef = function (e) {
+							r.menuListRef = e;
+						}),
+						(r.inputRef = null),
+						(r.getInputRef = function (e) {
+							r.inputRef = e;
+						}),
+						(r.focus = r.focusInput),
+						(r.blur = r.blurInput),
+						(r.onChange = function (e, t) {
+							var n = r.props,
+								o = n.onChange,
+								i = n.name;
+							(t.name = i), r.ariaOnChange(e, t), o(e, t);
+						}),
+						(r.setValue = function (e, t, n) {
+							var o = r.props,
+								i = o.closeMenuOnSelect,
+								a = o.isMulti,
+								s = o.inputValue;
+							r.onInputChange('', {action: 'set-value', prevInputValue: s}),
+								i && (r.setState({inputIsHiddenAfterUpdate: !a}), r.onMenuClose()),
+								r.setState({clearFocusValueOnUpdate: !0}),
+								r.onChange(e, {action: t, option: n});
+						}),
+						(r.selectOption = function (e) {
+							var t = r.props,
+								n = t.blurInputOnSelect,
+								o = t.isMulti,
+								i = t.name,
+								a = r.state.selectValue,
+								s = o && r.isOptionSelected(e, a),
+								l = r.isOptionDisabled(e, a);
+							if (s) {
+								var c = r.getOptionValue(e);
+								r.setValue(
+									a.filter(function (e) {
+										return r.getOptionValue(e) !== c;
+									}),
+									'deselect-option',
+									e
+								);
+							} else {
+								if (l) return void r.ariaOnChange(e, {action: 'select-option', option: e, name: i});
+								o
+									? r.setValue([].concat(Sn(a), [e]), 'select-option', e)
+									: r.setValue(e, 'select-option');
+							}
+							n && r.blurInput();
+						}),
+						(r.removeValue = function (e) {
+							var t = r.props.isMulti,
+								n = r.state.selectValue,
+								o = r.getOptionValue(e),
+								i = n.filter(function (e) {
+									return r.getOptionValue(e) !== o;
+								}),
+								a = zt(t, i, i[0] || null);
+							r.onChange(a, {action: 'remove-value', removedValue: e}), r.focusInput();
+						}),
+						(r.clearValue = function () {
+							var e = r.state.selectValue;
+							r.onChange(zt(r.props.isMulti, [], null), {action: 'clear', removedValues: e});
+						}),
+						(r.popValue = function () {
+							var e = r.props.isMulti,
+								t = r.state.selectValue,
+								n = t[t.length - 1],
+								o = t.slice(0, t.length - 1),
+								i = zt(e, o, o[0] || null);
+							r.onChange(i, {action: 'pop-value', removedValue: n});
+						}),
+						(r.getValue = function () {
+							return r.state.selectValue;
+						}),
+						(r.cx = function () {
+							for (var e = arguments.length, t = new Array(e), n = 0; n < e; n++)
+								t[n] = arguments[n];
+							return Pt.apply(void 0, [r.props.classNamePrefix].concat(t));
+						}),
+						(r.getOptionLabel = function (e) {
+							return sr(r.props, e);
+						}),
+						(r.getOptionValue = function (e) {
+							return lr(r.props, e);
+						}),
+						(r.getStyles = function (e, t) {
+							var n = er[e](t);
+							n.boxSizing = 'border-box';
+							var o = r.props.styles[e];
+							return o ? o(n, t) : n;
+						}),
+						(r.getElementId = function (e) {
+							return ''.concat(r.instancePrefix, '-').concat(e);
+						}),
+						(r.getComponents = function () {
+							return (e = r.props), Ot(Ot({}, wn), e.components);
+							var e;
+						}),
+						(r.buildCategorizedOptions = function () {
+							return or(r.props, r.state.selectValue);
+						}),
+						(r.getCategorizedOptions = function () {
+							return r.props.menuIsOpen ? r.buildCategorizedOptions() : [];
+						}),
+						(r.buildFocusableOptions = function () {
+							return ir(r.buildCategorizedOptions());
+						}),
+						(r.getFocusableOptions = function () {
+							return r.props.menuIsOpen ? r.buildFocusableOptions() : [];
+						}),
+						(r.ariaOnChange = function (e, t) {
+							r.setState({ariaSelection: Ot({value: e}, t)});
+						}),
+						(r.onMenuMouseDown = function (e) {
+							0 === e.button && (e.stopPropagation(), e.preventDefault(), r.focusInput());
+						}),
+						(r.onMenuMouseMove = function (e) {
+							r.blockOptionHover = !1;
+						}),
+						(r.onControlMouseDown = function (e) {
+							if (!e.defaultPrevented) {
+								var t = r.props.openMenuOnClick;
+								r.state.isFocused
+									? r.props.menuIsOpen
+										? 'INPUT' !== e.target.tagName &&
+											'TEXTAREA' !== e.target.tagName &&
+											r.onMenuClose()
+										: t && r.openMenu('first')
+									: (t && (r.openAfterFocus = !0), r.focusInput()),
+									'INPUT' !== e.target.tagName &&
+										'TEXTAREA' !== e.target.tagName &&
+										e.preventDefault();
+							}
+						}),
+						(r.onDropdownIndicatorMouseDown = function (e) {
+							if (!((e && 'mousedown' === e.type && 0 !== e.button) || r.props.isDisabled)) {
+								var t = r.props,
+									n = t.isMulti,
+									o = t.menuIsOpen;
+								r.focusInput(),
+									o
+										? (r.setState({inputIsHiddenAfterUpdate: !n}), r.onMenuClose())
+										: r.openMenu('first'),
+									e.preventDefault();
+							}
+						}),
+						(r.onClearIndicatorMouseDown = function (e) {
+							(e && 'mousedown' === e.type && 0 !== e.button) ||
+								(r.clearValue(),
+								e.preventDefault(),
+								(r.openAfterFocus = !1),
+								'touchend' === e.type
+									? r.focusInput()
+									: setTimeout(function () {
+											return r.focusInput();
+										}));
+						}),
+						(r.onScroll = function (e) {
+							'boolean' == typeof r.props.closeMenuOnScroll
+								? e.target instanceof HTMLElement && Mt(e.target) && r.props.onMenuClose()
+								: 'function' == typeof r.props.closeMenuOnScroll &&
+									r.props.closeMenuOnScroll(e) &&
+									r.props.onMenuClose();
+						}),
+						(r.onCompositionStart = function () {
+							r.isComposing = !0;
+						}),
+						(r.onCompositionEnd = function () {
+							r.isComposing = !1;
+						}),
+						(r.onTouchStart = function (e) {
+							var t = e.touches,
+								n = t && t.item(0);
+							n &&
+								((r.initialTouchX = n.clientX),
+								(r.initialTouchY = n.clientY),
+								(r.userIsDragging = !1));
+						}),
+						(r.onTouchMove = function (e) {
+							var t = e.touches,
+								n = t && t.item(0);
+							if (n) {
+								var o = Math.abs(n.clientX - r.initialTouchX),
+									i = Math.abs(n.clientY - r.initialTouchY);
+								r.userIsDragging = o > 5 || i > 5;
+							}
+						}),
+						(r.onTouchEnd = function (e) {
+							r.userIsDragging ||
+								(r.controlRef &&
+									!r.controlRef.contains(e.target) &&
+									r.menuListRef &&
+									!r.menuListRef.contains(e.target) &&
+									r.blurInput(),
+								(r.initialTouchX = 0),
+								(r.initialTouchY = 0));
+						}),
+						(r.onControlTouchEnd = function (e) {
+							r.userIsDragging || r.onControlMouseDown(e);
+						}),
+						(r.onClearIndicatorTouchEnd = function (e) {
+							r.userIsDragging || r.onClearIndicatorMouseDown(e);
+						}),
+						(r.onDropdownIndicatorTouchEnd = function (e) {
+							r.userIsDragging || r.onDropdownIndicatorMouseDown(e);
+						}),
+						(r.handleInputChange = function (e) {
+							var t = r.props.inputValue,
+								n = e.currentTarget.value;
+							r.setState({inputIsHiddenAfterUpdate: !1}),
+								r.onInputChange(n, {action: 'input-change', prevInputValue: t}),
+								r.props.menuIsOpen || r.onMenuOpen();
+						}),
+						(r.onInputFocus = function (e) {
+							r.props.onFocus && r.props.onFocus(e),
+								r.setState({inputIsHiddenAfterUpdate: !1, isFocused: !0}),
+								(r.openAfterFocus || r.props.openMenuOnFocus) && r.openMenu('first'),
+								(r.openAfterFocus = !1);
+						}),
+						(r.onInputBlur = function (e) {
+							var t = r.props.inputValue;
+							r.menuListRef && r.menuListRef.contains(document.activeElement)
+								? r.inputRef.focus()
+								: (r.props.onBlur && r.props.onBlur(e),
+									r.onInputChange('', {action: 'input-blur', prevInputValue: t}),
+									r.onMenuClose(),
+									r.setState({focusedValue: null, isFocused: !1}));
+						}),
+						(r.onOptionHover = function (e) {
+							r.blockOptionHover || r.state.focusedOption === e || r.setState({focusedOption: e});
+						}),
+						(r.shouldHideSelectedOptions = function () {
+							return fr(r.props);
+						}),
+						(r.onKeyDown = function (e) {
+							var t = r.props,
+								n = t.isMulti,
+								o = t.backspaceRemovesValue,
+								i = t.escapeClearsValue,
+								a = t.inputValue,
+								s = t.isClearable,
+								l = t.isDisabled,
+								c = t.menuIsOpen,
+								u = t.onKeyDown,
+								p = t.tabSelectsValue,
+								f = t.openMenuOnFocus,
+								d = r.state,
+								h = d.focusedOption,
+								m = d.focusedValue,
+								g = d.selectValue;
+							if (!(l || ('function' == typeof u && (u(e), e.defaultPrevented)))) {
+								switch (((r.blockOptionHover = !0), e.key)) {
+									case 'ArrowLeft':
+										if (!n || a) return;
+										r.focusValue('previous');
+										break;
+									case 'ArrowRight':
+										if (!n || a) return;
+										r.focusValue('next');
+										break;
+									case 'Delete':
+									case 'Backspace':
+										if (a) return;
+										if (m) r.removeValue(m);
+										else {
+											if (!o) return;
+											n ? r.popValue() : s && r.clearValue();
+										}
+										break;
+									case 'Tab':
+										if (r.isComposing) return;
+										if (e.shiftKey || !c || !p || !h || (f && r.isOptionSelected(h, g))) return;
+										r.selectOption(h);
+										break;
+									case 'Enter':
+										if (229 === e.keyCode) break;
+										if (c) {
+											if (!h) return;
+											if (r.isComposing) return;
+											r.selectOption(h);
+											break;
+										}
+										return;
+									case 'Escape':
+										c
+											? (r.setState({inputIsHiddenAfterUpdate: !1}),
+												r.onInputChange('', {action: 'menu-close', prevInputValue: a}),
+												r.onMenuClose())
+											: s && i && r.clearValue();
+										break;
+									case ' ':
+										if (a) return;
+										if (!c) {
+											r.openMenu('first');
+											break;
+										}
+										if (!h) return;
+										r.selectOption(h);
+										break;
+									case 'ArrowUp':
+										c ? r.focusOption('up') : r.openMenu('last');
+										break;
+									case 'ArrowDown':
+										c ? r.focusOption('down') : r.openMenu('first');
+										break;
+									case 'PageUp':
+										if (!c) return;
+										r.focusOption('pageup');
+										break;
+									case 'PageDown':
+										if (!c) return;
+										r.focusOption('pagedown');
+										break;
+									case 'Home':
+										if (!c) return;
+										r.focusOption('first');
+										break;
+									case 'End':
+										if (!c) return;
+										r.focusOption('last');
+										break;
+									default:
+										return;
+								}
+								e.preventDefault();
+							}
+						}),
+						(r.instancePrefix = 'react-select-' + (r.props.instanceId || ++dr)),
+						(r.state.selectValue = It(e.value)),
+						r
+					);
+				}
+				return (
+					ht(
+						n,
+						[
 							{
 								key: 'componentDidMount',
 								value: function () {
@@ -5321,34 +4981,6 @@
 								}
 							},
 							{
-								key: 'UNSAFE_componentWillReceiveProps',
-								value: function (e) {
-									var t = this.props,
-										n = t.options,
-										r = t.value,
-										o = t.menuIsOpen,
-										i = t.inputValue;
-									if (
-										(this.cacheComponents(e.components),
-										e.value !== r || e.options !== n || e.menuIsOpen !== o || e.inputValue !== i)
-									) {
-										var a = ve(e.value),
-											u = e.menuIsOpen ? this.buildMenuOptions(e, a) : {render: [], focusable: []},
-											s = this.getNextFocusedValue(a),
-											l = this.getNextFocusedOption(u.focusable);
-										this.setState({
-											menuOptions: u,
-											selectValue: a,
-											focusedOption: l,
-											focusedValue: s
-										});
-									}
-									null != this.inputIsHiddenAfterUpdate &&
-										(this.setState({inputIsHidden: this.inputIsHiddenAfterUpdate}),
-										delete this.inputIsHiddenAfterUpdate);
-								}
-							},
-							{
 								key: 'componentDidUpdate',
 								value: function (e) {
 									var t,
@@ -5357,10 +4989,11 @@
 										o,
 										i,
 										a = this.props,
-										u = a.isDisabled,
-										s = a.menuIsOpen,
-										l = this.state.isFocused;
-									((l && !u && e.isDisabled) || (l && s && !e.menuIsOpen)) && this.focusInput(),
+										s = a.isDisabled,
+										l = a.menuIsOpen,
+										c = this.state.isFocused;
+									((c && !s && e.isDisabled) || (c && l && !e.menuIsOpen)) && this.focusInput(),
+										c && s && !e.isDisabled && this.setState({isFocused: !1}, this.onMenuClose),
 										this.menuListRef &&
 											this.focusedOptionRef &&
 											this.scrollToFocusedOptionOnUpdate &&
@@ -5370,15 +5003,15 @@
 											(o = n.getBoundingClientRect()),
 											(i = n.offsetHeight / 3),
 											o.bottom + i > r.bottom
-												? Ee(
+												? Tt(
 														t,
 														Math.min(
 															n.offsetTop + n.clientHeight - t.offsetHeight + i,
 															t.scrollHeight
 														)
 													)
-												: o.top - i < r.top && Ee(t, Math.max(n.offsetTop - i, 0))),
-										(this.scrollToFocusedOptionOnUpdate = !1);
+												: o.top - i < r.top && Tt(t, Math.max(n.offsetTop - i, 0)),
+											(this.scrollToFocusedOptionOnUpdate = !1));
 								}
 							},
 							{
@@ -5398,14 +5031,10 @@
 							{
 								key: 'onMenuClose',
 								value: function () {
-									var e = this.props,
-										t = e.isSearchable,
-										n = e.isMulti;
-									this.announceAriaLiveContext({
-										event: 'input',
-										context: {isSearchable: t, isMulti: n}
+									this.onInputChange('', {
+										action: 'menu-close',
+										prevInputValue: this.props.inputValue
 									}),
-										this.onInputChange('', {action: 'menu-close'}),
 										this.props.onMenuClose();
 								}
 							},
@@ -5430,52 +5059,46 @@
 							{
 								key: 'openMenu',
 								value: function (e) {
-									var t = this.state,
-										n = t.menuOptions,
-										r = t.selectValue,
-										o = t.isFocused,
-										i = this.props.isMulti,
-										a = 'first' === e ? 0 : n.focusable.length - 1;
-									if (!i) {
-										var u = n.focusable.indexOf(r[0]);
-										u > -1 && (a = u);
+									var t = this,
+										n = this.state,
+										r = n.selectValue,
+										o = n.isFocused,
+										i = this.buildFocusableOptions(),
+										a = 'first' === e ? 0 : i.length - 1;
+									if (!this.props.isMulti) {
+										var s = i.indexOf(r[0]);
+										s > -1 && (a = s);
 									}
 									(this.scrollToFocusedOptionOnUpdate = !(o && this.menuListRef)),
-										(this.inputIsHiddenAfterUpdate = !1),
-										this.onMenuOpen(),
-										this.setState({focusedValue: null, focusedOption: n.focusable[a]}),
-										this.announceAriaLiveContext({event: 'menu'});
+										this.setState(
+											{inputIsHiddenAfterUpdate: !1, focusedValue: null, focusedOption: i[a]},
+											function () {
+												return t.onMenuOpen();
+											}
+										);
 								}
 							},
 							{
 								key: 'focusValue',
 								value: function (e) {
-									var t = this.props,
-										n = t.isMulti,
-										r = t.isSearchable,
-										o = this.state,
-										i = o.selectValue,
-										a = o.focusedValue;
-									if (n) {
+									var t = this.state,
+										n = t.selectValue,
+										r = t.focusedValue;
+									if (this.props.isMulti) {
 										this.setState({focusedOption: null});
-										var u = i.indexOf(a);
-										a || ((u = -1), this.announceAriaLiveContext({event: 'value'}));
-										var s = i.length - 1,
-											l = -1;
-										if (i.length) {
+										var o = n.indexOf(r);
+										r || (o = -1);
+										var i = n.length - 1,
+											a = -1;
+										if (n.length) {
 											switch (e) {
 												case 'previous':
-													l = 0 === u ? 0 : -1 === u ? s : u - 1;
+													a = 0 === o ? 0 : -1 === o ? i : o - 1;
 													break;
 												case 'next':
-													u > -1 && u < s && (l = u + 1);
+													o > -1 && o < i && (a = o + 1);
 											}
-											-1 === l &&
-												this.announceAriaLiveContext({
-													event: 'input',
-													context: {isSearchable: r, isMulti: n}
-												}),
-												this.setState({inputIsHidden: -1 !== l, focusedValue: i[l]});
+											this.setState({inputIsHidden: -1 !== a, focusedValue: n[a]});
 										}
 									}
 								}
@@ -5485,29 +5108,23 @@
 								value: function () {
 									var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 'first',
 										t = this.props.pageSize,
-										n = this.state,
-										r = n.focusedOption,
-										o = n.menuOptions,
-										i = o.focusable;
-									if (i.length) {
-										var a = 0,
-											u = i.indexOf(r);
-										r || ((u = -1), this.announceAriaLiveContext({event: 'menu'})),
+										n = this.state.focusedOption,
+										r = this.getFocusableOptions();
+									if (r.length) {
+										var o = 0,
+											i = r.indexOf(n);
+										n || (i = -1),
 											'up' === e
-												? (a = u > 0 ? u - 1 : i.length - 1)
+												? (o = i > 0 ? i - 1 : r.length - 1)
 												: 'down' === e
-													? (a = (u + 1) % i.length)
+													? (o = (i + 1) % r.length)
 													: 'pageup' === e
-														? (a = u - t) < 0 && (a = 0)
+														? (o = i - t) < 0 && (o = 0)
 														: 'pagedown' === e
-															? (a = u + t) > i.length - 1 && (a = i.length - 1)
-															: 'last' === e && (a = i.length - 1),
+															? (o = i + t) > r.length - 1 && (o = r.length - 1)
+															: 'last' === e && (o = r.length - 1),
 											(this.scrollToFocusedOptionOnUpdate = !0),
-											this.setState({focusedOption: i[a], focusedValue: null}),
-											this.announceAriaLiveContext({
-												event: 'menu',
-												context: {isDisabled: At(i[a])}
-											});
+											this.setState({focusedOption: r[o], focusedValue: null});
 									}
 								}
 							},
@@ -5516,63 +5133,38 @@
 								value: function () {
 									return this.props.theme
 										? 'function' == typeof this.props.theme
-											? this.props.theme(Pt)
-											: b({}, Pt, this.props.theme)
-										: Pt;
+											? this.props.theme(tr)
+											: Ot(Ot({}, tr), this.props.theme)
+										: tr;
 								}
 							},
 							{
 								key: 'getCommonProps',
 								value: function () {
 									var e = this.clearValue,
-										t = this.getStyles,
-										n = this.setValue,
-										r = this.selectOption,
-										o = this.props,
-										i = o.classNamePrefix,
-										a = o.isMulti,
-										u = o.isRtl,
-										s = o.options,
-										l = this.state.selectValue,
-										c = this.hasValue();
+										t = this.cx,
+										n = this.getStyles,
+										r = this.getValue,
+										o = this.selectOption,
+										i = this.setValue,
+										a = this.props,
+										s = a.isMulti,
+										l = a.isRtl,
+										c = a.options;
 									return {
-										cx: be.bind(null, i),
 										clearValue: e,
-										getStyles: t,
-										getValue: function () {
-											return l;
-										},
-										hasValue: c,
-										isMulti: a,
-										isRtl: u,
-										options: s,
-										selectOption: r,
-										setValue: n,
-										selectProps: o,
+										cx: t,
+										getStyles: n,
+										getValue: r,
+										hasValue: this.hasValue(),
+										isMulti: s,
+										isRtl: l,
+										options: c,
+										selectOption: o,
+										selectProps: a,
+										setValue: i,
 										theme: this.getTheme()
 									};
-								}
-							},
-							{
-								key: 'getNextFocusedValue',
-								value: function (e) {
-									if (this.clearFocusValueOnUpdate)
-										return (this.clearFocusValueOnUpdate = !1), null;
-									var t = this.state,
-										n = t.focusedValue,
-										r = t.selectValue.indexOf(n);
-									if (r > -1) {
-										if (e.indexOf(n) > -1) return n;
-										if (r < e.length) return e[r];
-									}
-									return null;
-								}
-							},
-							{
-								key: 'getNextFocusedOption',
-								value: function (e) {
-									var t = this.state.focusedOption;
-									return t && e.indexOf(t) > -1 ? t : e[0];
 								}
 							},
 							{
@@ -5584,13 +5176,7 @@
 							{
 								key: 'hasOptions',
 								value: function () {
-									return !!this.state.menuOptions.render.length;
-								}
-							},
-							{
-								key: 'countOptions',
-								value: function () {
-									return this.state.menuOptions.focusable.length;
+									return !!this.getFocusableOptions().length;
 								}
 							},
 							{
@@ -5605,29 +5191,19 @@
 							{
 								key: 'isOptionDisabled',
 								value: function (e, t) {
-									return (
-										'function' == typeof this.props.isOptionDisabled &&
-										this.props.isOptionDisabled(e, t)
-									);
+									return cr(this.props, e, t);
 								}
 							},
 							{
 								key: 'isOptionSelected',
 								value: function (e, t) {
-									var n = this;
-									if (t.indexOf(e) > -1) return !0;
-									if ('function' == typeof this.props.isOptionSelected)
-										return this.props.isOptionSelected(e, t);
-									var r = this.getOptionValue(e);
-									return t.some(function (e) {
-										return n.getOptionValue(e) === r;
-									});
+									return ur(this.props, e, t);
 								}
 							},
 							{
 								key: 'filterOption',
 								value: function (e, t) {
-									return !this.props.filterOption || this.props.filterOption(e, t);
+									return pr(this.props, e, t);
 								}
 							},
 							{
@@ -5690,122 +5266,6 @@
 								}
 							},
 							{
-								key: 'buildMenuOptions',
-								value: function (e, t) {
-									var n = this,
-										r = e.inputValue,
-										o = void 0 === r ? '' : r,
-										i = e.options,
-										a = function (e, r) {
-											var i = n.isOptionDisabled(e, t),
-												a = n.isOptionSelected(e, t),
-												u = n.getOptionLabel(e),
-												s = n.getOptionValue(e);
-											if (
-												!(
-													(n.shouldHideSelectedOptions() && a) ||
-													!n.filterOption({label: u, value: s, data: e}, o)
-												)
-											) {
-												var l = i
-														? void 0
-														: function () {
-																return n.onOptionHover(e);
-															},
-													c = i
-														? void 0
-														: function () {
-																return n.selectOption(e);
-															},
-													p = ''.concat(n.getElementId('option'), '-').concat(r);
-												return {
-													innerProps: {
-														id: p,
-														onClick: c,
-														onMouseMove: l,
-														onMouseOver: l,
-														tabIndex: -1
-													},
-													data: e,
-													isDisabled: i,
-													isSelected: a,
-													key: p,
-													label: u,
-													type: 'option',
-													value: s
-												};
-											}
-										};
-									return i.reduce(
-										function (e, t, r) {
-											if (t.options) {
-												n.hasGroups || (n.hasGroups = !0);
-												var o = t.options
-													.map(function (t, n) {
-														var o = a(t, ''.concat(r, '-').concat(n));
-														return o && e.focusable.push(t), o;
-													})
-													.filter(Boolean);
-												if (o.length) {
-													var i = ''.concat(n.getElementId('group'), '-').concat(r);
-													e.render.push({type: 'group', key: i, data: t, options: o});
-												}
-											} else {
-												var u = a(t, ''.concat(r));
-												u && (e.render.push(u), e.focusable.push(t));
-											}
-											return e;
-										},
-										{render: [], focusable: []}
-									);
-								}
-							},
-							{
-								key: 'constructAriaLiveMessage',
-								value: function () {
-									var e = this.state,
-										t = e.ariaLiveContext,
-										n = e.selectValue,
-										r = e.focusedValue,
-										o = e.focusedOption,
-										i = this.props,
-										a = i.options,
-										u = i.menuIsOpen,
-										s = i.inputValue,
-										l = i.screenReaderStatus,
-										c = r
-											? (function (e) {
-													var t = e.focusedValue,
-														n = e.getOptionLabel,
-														r = e.selectValue;
-													return 'value '
-														.concat(n(t), ' focused, ')
-														.concat(r.indexOf(t) + 1, ' of ')
-														.concat(r.length, '.');
-												})({focusedValue: r, getOptionLabel: this.getOptionLabel, selectValue: n})
-											: '',
-										p =
-											o && u
-												? (function (e) {
-														var t = e.focusedOption,
-															n = e.getOptionLabel,
-															r = e.options;
-														return 'option '
-															.concat(n(t), ' focused')
-															.concat(t.isDisabled ? ' disabled' : '', ', ')
-															.concat(r.indexOf(t) + 1, ' of ')
-															.concat(r.length, '.');
-													})({focusedOption: o, getOptionLabel: this.getOptionLabel, options: a})
-												: '',
-										f = (function (e) {
-											var t = e.inputValue,
-												n = e.screenReaderMessage;
-											return ''.concat(n).concat(t ? ' for search term ' + t : '', '.');
-										})({inputValue: s, screenReaderMessage: l({count: this.countOptions()})});
-									return ''.concat(c, ' ').concat(p, ' ').concat(f, ' ').concat(t);
-								}
-							},
-							{
 								key: 'renderInput',
 								value: function () {
 									var e = this.props,
@@ -5814,98 +5274,132 @@
 										r = e.inputId,
 										o = e.inputValue,
 										i = e.tabIndex,
-										a = this.components.Input,
-										u = this.state.inputIsHidden,
-										s = r || this.getElementId('input');
-									if (!n)
-										return I.a.createElement(pt, {
-											id: s,
-											innerRef: this.getInputRef,
-											onBlur: this.onInputBlur,
-											onChange: me,
-											onFocus: this.onInputFocus,
-											readOnly: !0,
-											disabled: t,
-											tabIndex: i,
-											value: ''
-										});
-									var l = {
-											'aria-autocomplete': 'list',
-											'aria-label': this.props['aria-label'],
-											'aria-labelledby': this.props['aria-labelledby']
-										},
-										c = this.commonProps,
-										p = c.cx,
-										f = c.theme,
-										d = c.selectProps;
-									return I.a.createElement(
-										a,
-										h(
-											{
-												autoCapitalize: 'none',
-												autoComplete: 'off',
-												autoCorrect: 'off',
-												cx: p,
-												getStyles: this.getStyles,
-												id: s,
-												innerRef: this.getInputRef,
-												isDisabled: t,
-												isHidden: u,
-												onBlur: this.onInputBlur,
-												onChange: this.handleInputChange,
-												onFocus: this.onInputFocus,
-												selectProps: d,
-												spellCheck: 'false',
-												tabIndex: i,
-												theme: f,
-												type: 'text',
-												value: o
-											},
-											l
-										)
-									);
+										a = e.form,
+										s = e.menuIsOpen,
+										l = this.getComponents().Input,
+										c = this.state,
+										u = c.inputIsHidden,
+										p = c.ariaSelection,
+										f = this.commonProps,
+										d = r || this.getElementId('input'),
+										h = Ot(
+											Ot(
+												Ot(
+													{
+														'aria-autocomplete': 'list',
+														'aria-expanded': s,
+														'aria-haspopup': !0,
+														'aria-errormessage': this.props['aria-errormessage'],
+														'aria-invalid': this.props['aria-invalid'],
+														'aria-label': this.props['aria-label'],
+														'aria-labelledby': this.props['aria-labelledby'],
+														role: 'combobox'
+													},
+													s && {
+														'aria-controls': this.getElementId('listbox'),
+														'aria-owns': this.getElementId('listbox')
+													}
+												),
+												!n && {'aria-readonly': !0}
+											),
+											this.hasValue()
+												? 'initial-input-focus' === (null == p ? void 0 : p.action) && {
+														'aria-describedby': this.getElementId('live-region')
+													}
+												: {'aria-describedby': this.getElementId('placeholder')}
+										);
+									return n
+										? C.createElement(
+												l,
+												k(
+													{},
+													f,
+													{
+														autoCapitalize: 'none',
+														autoComplete: 'off',
+														autoCorrect: 'off',
+														id: d,
+														innerRef: this.getInputRef,
+														isDisabled: t,
+														isHidden: u,
+														onBlur: this.onInputBlur,
+														onChange: this.handleInputChange,
+														onFocus: this.onInputFocus,
+														spellCheck: 'false',
+														tabIndex: i,
+														form: a,
+														type: 'text',
+														value: o
+													},
+													h
+												)
+											)
+										: C.createElement(
+												Bn,
+												k(
+													{
+														id: d,
+														innerRef: this.getInputRef,
+														onBlur: this.onInputBlur,
+														onChange: kt,
+														onFocus: this.onInputFocus,
+														disabled: t,
+														tabIndex: i,
+														inputMode: 'none',
+														form: a,
+														value: ''
+													},
+													h
+												)
+											);
 								}
 							},
 							{
 								key: 'renderPlaceholderOrValue',
 								value: function () {
 									var e = this,
-										t = this.components,
+										t = this.getComponents(),
 										n = t.MultiValue,
 										r = t.MultiValueContainer,
 										o = t.MultiValueLabel,
 										i = t.MultiValueRemove,
 										a = t.SingleValue,
-										u = t.Placeholder,
-										s = this.commonProps,
-										l = this.props,
-										c = l.controlShouldRenderValue,
-										p = l.isDisabled,
-										f = l.isMulti,
-										d = l.inputValue,
-										m = l.placeholder,
-										g = this.state,
-										b = g.selectValue,
-										v = g.focusedValue,
-										y = g.isFocused;
-									if (!this.hasValue() || !c)
+										s = t.Placeholder,
+										l = this.commonProps,
+										c = this.props,
+										u = c.controlShouldRenderValue,
+										p = c.isDisabled,
+										f = c.isMulti,
+										d = c.inputValue,
+										h = c.placeholder,
+										m = this.state,
+										g = m.selectValue,
+										v = m.focusedValue,
+										b = m.isFocused;
+									if (!this.hasValue() || !u)
 										return d
 											? null
-											: I.a.createElement(
-													u,
-													h({}, s, {key: 'placeholder', isDisabled: p, isFocused: y}),
-													m
+											: C.createElement(
+													s,
+													k({}, l, {
+														key: 'placeholder',
+														isDisabled: p,
+														isFocused: b,
+														innerProps: {id: this.getElementId('placeholder')}
+													}),
+													h
 												);
 									if (f)
-										return b.map(function (t, a) {
-											var u = t === v;
-											return I.a.createElement(
+										return g.map(function (t, a) {
+											var s = t === v,
+												c = ''.concat(e.getOptionLabel(t), '-').concat(e.getOptionValue(t));
+											return C.createElement(
 												n,
-												h({}, s, {
+												k({}, l, {
 													components: {Container: r, Label: o, Remove: i},
-													isFocused: u,
+													isFocused: s,
 													isDisabled: p,
-													key: e.getOptionValue(t),
+													key: c,
 													index: a,
 													removeProps: {
 														onClick: function () {
@@ -5915,7 +5409,7 @@
 															return e.removeValue(t);
 														},
 														onMouseDown: function (e) {
-															e.preventDefault(), e.stopPropagation();
+															e.preventDefault();
 														}
 													},
 													data: t
@@ -5924,18 +5418,18 @@
 											);
 										});
 									if (d) return null;
-									var w = b[0];
-									return I.a.createElement(
+									var y = g[0];
+									return C.createElement(
 										a,
-										h({}, s, {data: w, isDisabled: p}),
-										this.formatOptionLabel(w, 'value')
+										k({}, l, {data: y, isDisabled: p}),
+										this.formatOptionLabel(y, 'value')
 									);
 								}
 							},
 							{
 								key: 'renderClearIndicator',
 								value: function () {
-									var e = this.components.ClearIndicator,
+									var e = this.getComponents().ClearIndicator,
 										t = this.commonProps,
 										n = this.props,
 										r = n.isDisabled,
@@ -5947,42 +5441,43 @@
 										onTouchEnd: this.onClearIndicatorTouchEnd,
 										'aria-hidden': 'true'
 									};
-									return I.a.createElement(e, h({}, t, {innerProps: a, isFocused: i}));
+									return C.createElement(e, k({}, t, {innerProps: a, isFocused: i}));
 								}
 							},
 							{
 								key: 'renderLoadingIndicator',
 								value: function () {
-									var e = this.components.LoadingIndicator,
+									var e = this.getComponents().LoadingIndicator,
 										t = this.commonProps,
 										n = this.props,
 										r = n.isDisabled,
 										o = n.isLoading,
 										i = this.state.isFocused;
-									if (!e || !o) return null;
-									return I.a.createElement(
-										e,
-										h({}, t, {innerProps: {'aria-hidden': 'true'}, isDisabled: r, isFocused: i})
-									);
+									return e && o
+										? C.createElement(
+												e,
+												k({}, t, {innerProps: {'aria-hidden': 'true'}, isDisabled: r, isFocused: i})
+											)
+										: null;
 								}
 							},
 							{
 								key: 'renderIndicatorSeparator',
 								value: function () {
-									var e = this.components,
+									var e = this.getComponents(),
 										t = e.DropdownIndicator,
 										n = e.IndicatorSeparator;
 									if (!t || !n) return null;
 									var r = this.commonProps,
 										o = this.props.isDisabled,
 										i = this.state.isFocused;
-									return I.a.createElement(n, h({}, r, {isDisabled: o, isFocused: i}));
+									return C.createElement(n, k({}, r, {isDisabled: o, isFocused: i}));
 								}
 							},
 							{
 								key: 'renderDropdownIndicator',
 								value: function () {
-									var e = this.components.DropdownIndicator;
+									var e = this.getComponents().DropdownIndicator;
 									if (!e) return null;
 									var t = this.commonProps,
 										n = this.props.isDisabled,
@@ -5992,137 +5487,169 @@
 											onTouchEnd: this.onDropdownIndicatorTouchEnd,
 											'aria-hidden': 'true'
 										};
-									return I.a.createElement(
-										e,
-										h({}, t, {innerProps: o, isDisabled: n, isFocused: r})
-									);
+									return C.createElement(e, k({}, t, {innerProps: o, isDisabled: n, isFocused: r}));
 								}
 							},
 							{
 								key: 'renderMenu',
 								value: function () {
 									var e = this,
-										t = this.components,
+										t = this.getComponents(),
 										n = t.Group,
 										r = t.GroupHeading,
 										o = t.Menu,
 										i = t.MenuList,
 										a = t.MenuPortal,
-										u = t.LoadingMessage,
-										s = t.NoOptionsMessage,
-										l = t.Option,
-										c = this.commonProps,
-										p = this.state,
-										f = p.focusedOption,
-										m = p.menuOptions,
-										g = this.props,
-										b = g.captureMenuScroll,
-										v = g.inputValue,
-										y = g.isLoading,
-										w = g.loadingMessage,
-										E = g.minMenuHeight,
-										O = g.maxMenuHeight,
-										_ = g.menuIsOpen,
-										C = g.menuPlacement,
-										S = g.menuPosition,
-										x = g.menuPortalTarget,
-										k = g.menuShouldBlockScroll,
-										A = g.menuShouldScrollIntoView,
-										F = g.noOptionsMessage,
-										P = g.onMenuScrollToTop,
-										j = g.onMenuScrollToBottom;
-									if (!_) return null;
-									var D,
-										M = function (t) {
-											var n = f === t.data;
-											return (
-												(t.innerRef = n ? e.getFocusedOptionRef : void 0),
-												I.a.createElement(
-													l,
-													h({}, c, t, {isFocused: n}),
-													e.formatOptionLabel(t.data, 'menu')
-												)
+										s = t.LoadingMessage,
+										l = t.NoOptionsMessage,
+										c = t.Option,
+										u = this.commonProps,
+										p = this.state.focusedOption,
+										f = this.props,
+										d = f.captureMenuScroll,
+										h = f.inputValue,
+										m = f.isLoading,
+										g = f.loadingMessage,
+										v = f.minMenuHeight,
+										b = f.maxMenuHeight,
+										y = f.menuIsOpen,
+										w = f.menuPlacement,
+										O = f.menuPosition,
+										_ = f.menuPortalTarget,
+										S = f.menuShouldBlockScroll,
+										x = f.menuShouldScrollIntoView,
+										E = f.noOptionsMessage,
+										P = f.onMenuScrollToTop,
+										I = f.onMenuScrollToBottom;
+									if (!y) return null;
+									var j,
+										M = function (t, n) {
+											var r = t.type,
+												o = t.data,
+												i = t.isDisabled,
+												a = t.isSelected,
+												s = t.label,
+												l = t.value,
+												f = p === o,
+												d = i
+													? void 0
+													: function () {
+															return e.onOptionHover(o);
+														},
+												h = i
+													? void 0
+													: function () {
+															return e.selectOption(o);
+														},
+												m = ''.concat(e.getElementId('option'), '-').concat(n),
+												g = {id: m, onClick: h, onMouseMove: d, onMouseOver: d, tabIndex: -1};
+											return C.createElement(
+												c,
+												k({}, u, {
+													innerProps: g,
+													data: o,
+													isDisabled: i,
+													isSelected: a,
+													key: m,
+													label: s,
+													type: r,
+													value: l,
+													isFocused: f,
+													innerRef: f ? e.getFocusedOptionRef : void 0
+												}),
+												e.formatOptionLabel(t.data, 'menu')
 											);
 										};
 									if (this.hasOptions())
-										D = m.render.map(function (t) {
+										j = this.getCategorizedOptions().map(function (t) {
 											if ('group' === t.type) {
-												t.type;
-												var o = d(t, ['type']),
-													i = ''.concat(t.key, '-heading');
-												return I.a.createElement(
+												var o = t.data,
+													i = t.options,
+													a = t.index,
+													s = ''.concat(e.getElementId('group'), '-').concat(a),
+													l = ''.concat(s, '-heading');
+												return C.createElement(
 													n,
-													h({}, c, o, {
+													k({}, u, {
+														key: s,
+														data: o,
+														options: i,
 														Heading: r,
-														headingProps: {id: i},
+														headingProps: {id: l, data: t.data},
 														label: e.formatGroupLabel(t.data)
 													}),
 													t.options.map(function (e) {
-														return M(e);
+														return M(e, ''.concat(a, '-').concat(e.index));
 													})
 												);
 											}
-											if ('option' === t.type) return M(t);
+											if ('option' === t.type) return M(t, ''.concat(t.index));
 										});
-									else if (y) {
-										var T = w({inputValue: v});
-										if (null === T) return null;
-										D = I.a.createElement(u, c, T);
+									else if (m) {
+										var R = g({inputValue: h});
+										if (null === R) return null;
+										j = C.createElement(s, u, R);
 									} else {
-										var L = F({inputValue: v});
-										if (null === L) return null;
-										D = I.a.createElement(s, c, L);
+										var T = E({inputValue: h});
+										if (null === T) return null;
+										j = C.createElement(l, u, T);
 									}
-									var R = {
-											minMenuHeight: E,
-											maxMenuHeight: O,
-											menuPlacement: C,
-											menuPosition: S,
-											menuShouldScrollIntoView: A
+									var A = {
+											minMenuHeight: v,
+											maxMenuHeight: b,
+											menuPlacement: w,
+											menuPosition: O,
+											menuShouldScrollIntoView: x
 										},
-										B = I.a.createElement(Ae, h({}, c, R), function (t) {
+										L = C.createElement(Wt, k({}, u, A), function (t) {
 											var n = t.ref,
 												r = t.placerProps,
 												a = r.placement,
-												u = r.maxHeight;
-											return I.a.createElement(
+												s = r.maxHeight;
+											return C.createElement(
 												o,
-												h({}, c, R, {
+												k({}, u, A, {
 													innerRef: n,
 													innerProps: {
 														onMouseDown: e.onMenuMouseDown,
-														onMouseMove: e.onMenuMouseMove
+														onMouseMove: e.onMenuMouseMove,
+														id: e.getElementId('listbox')
 													},
-													isLoading: y,
+													isLoading: m,
 													placement: a
 												}),
-												I.a.createElement(
-													St,
-													{isEnabled: b, onTopArrive: P, onBottomArrive: j},
-													I.a.createElement(
-														_t,
-														{isEnabled: k},
-														I.a.createElement(
+												C.createElement(
+													Qn,
+													{captureEnabled: d, onTopArrive: P, onBottomArrive: I, lockEnabled: S},
+													function (t) {
+														return C.createElement(
 															i,
-															h({}, c, {innerRef: e.getMenuListRef, isLoading: y, maxHeight: u}),
-															D
-														)
-													)
+															k({}, u, {
+																innerRef: function (n) {
+																	e.getMenuListRef(n), t(n);
+																},
+																isLoading: m,
+																maxHeight: s,
+																focusedOption: p
+															}),
+															j
+														);
+													}
 												)
 											);
 										});
-									return x || 'fixed' === S
-										? I.a.createElement(
+									return _ || 'fixed' === O
+										? C.createElement(
 												a,
-												h({}, c, {
-													appendTo: x,
+												k({}, u, {
+													appendTo: _,
 													controlElement: this.controlRef,
-													menuPlacement: C,
-													menuPosition: S
+													menuPlacement: w,
+													menuPosition: O
 												}),
-												B
+												L
 											)
-										: B;
+										: L;
 								}
 							},
 							{
@@ -6138,99 +5665,101 @@
 									if (i && !r) {
 										if (o) {
 											if (n) {
-												var u = a
+												var s = a
 													.map(function (t) {
 														return e.getOptionValue(t);
 													})
 													.join(n);
-												return I.a.createElement('input', {name: i, type: 'hidden', value: u});
+												return C.createElement('input', {name: i, type: 'hidden', value: s});
 											}
-											var s =
+											var l =
 												a.length > 0
 													? a.map(function (t, n) {
-															return I.a.createElement('input', {
+															return C.createElement('input', {
 																key: 'i-'.concat(n),
 																name: i,
 																type: 'hidden',
 																value: e.getOptionValue(t)
 															});
 														})
-													: I.a.createElement('input', {name: i, type: 'hidden'});
-											return I.a.createElement('div', null, s);
+													: C.createElement('input', {name: i, type: 'hidden'});
+											return C.createElement('div', null, l);
 										}
-										var l = a[0] ? this.getOptionValue(a[0]) : '';
-										return I.a.createElement('input', {name: i, type: 'hidden', value: l});
+										var c = a[0] ? this.getOptionValue(a[0]) : '';
+										return C.createElement('input', {name: i, type: 'hidden', value: c});
 									}
 								}
 							},
 							{
 								key: 'renderLiveRegion',
 								value: function () {
-									return this.state.isFocused
-										? I.a.createElement(
-												ct,
-												{'aria-live': 'polite'},
-												I.a.createElement(
-													'p',
-													{id: 'aria-selection-event'},
-													' ',
-													this.state.ariaLiveSelection
-												),
-												I.a.createElement(
-													'p',
-													{id: 'aria-context'},
-													' ',
-													this.constructAriaLiveMessage()
-												)
-											)
-										: null;
+									var e = this.commonProps,
+										t = this.state,
+										n = t.ariaSelection,
+										r = t.focusedOption,
+										o = t.focusedValue,
+										i = t.isFocused,
+										a = t.selectValue,
+										s = this.getFocusableOptions();
+									return C.createElement(
+										In,
+										k({}, e, {
+											id: this.getElementId('live-region'),
+											ariaSelection: n,
+											focusedOption: r,
+											focusedValue: o,
+											isFocused: i,
+											selectValue: a,
+											focusableOptions: s
+										})
+									);
 								}
 							},
 							{
 								key: 'render',
 								value: function () {
-									var e = this.components,
+									var e = this.getComponents(),
 										t = e.Control,
 										n = e.IndicatorsContainer,
 										r = e.SelectContainer,
 										o = e.ValueContainer,
 										i = this.props,
 										a = i.className,
-										u = i.id,
-										s = i.isDisabled,
-										l = i.menuIsOpen,
-										c = this.state.isFocused,
+										s = i.id,
+										l = i.isDisabled,
+										c = i.menuIsOpen,
+										u = this.state.isFocused,
 										p = (this.commonProps = this.getCommonProps());
-									return I.a.createElement(
+									return C.createElement(
 										r,
-										h({}, p, {
+										k({}, p, {
 											className: a,
-											innerProps: {id: u, onKeyDown: this.onKeyDown},
-											isDisabled: s,
-											isFocused: c
+											innerProps: {id: s, onKeyDown: this.onKeyDown},
+											isDisabled: l,
+											isFocused: u
 										}),
 										this.renderLiveRegion(),
-										I.a.createElement(
+										C.createElement(
 											t,
-											h({}, p, {
+											k({}, p, {
 												innerRef: this.getControlRef,
 												innerProps: {
 													onMouseDown: this.onControlMouseDown,
 													onTouchEnd: this.onControlTouchEnd
 												},
-												isDisabled: s,
-												isFocused: c,
-												menuIsOpen: l
+												isDisabled: l,
+												isFocused: u,
+												menuIsOpen: c
 											}),
-											I.a.createElement(
+											C.createElement(
 												o,
-												h({}, p, {isDisabled: s}),
+												k({}, p, {isDisabled: l}),
 												this.renderPlaceholderOrValue(),
 												this.renderInput()
 											),
-											I.a.createElement(
+											C.createElement(
 												n,
-												h({}, p, {isDisabled: s}),
+												k({}, p, {isDisabled: l}),
 												this.renderClearIndicator(),
 												this.renderLoadingIndicator(),
 												this.renderIndicatorSeparator(),
@@ -6242,302 +5771,215 @@
 									);
 								}
 							}
-						]),
-						t
-					);
-				})(A.Component);
-			g(Mt, 'defaultProps', jt);
-			var Tt,
-				Lt,
-				Rt,
-				Bt = {defaultInputValue: '', defaultMenuIsOpen: !1, defaultValue: null},
-				Vt = function (e) {
-					var t, n;
-					return (
-						(n = t =
-							(function (t) {
-								function n() {
-									var e, t;
-									v(this, n);
-									for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++)
-										o[i] = arguments[i];
-									return (
-										g(
-											_(_((t = C(this, (e = S(n)).call.apply(e, [this].concat(o)))))),
-											'select',
-											void 0
-										),
-										g(_(_(t)), 'state', {
-											inputValue:
-												void 0 !== t.props.inputValue
-													? t.props.inputValue
-													: t.props.defaultInputValue,
-											menuIsOpen:
-												void 0 !== t.props.menuIsOpen
-													? t.props.menuIsOpen
-													: t.props.defaultMenuIsOpen,
-											value: void 0 !== t.props.value ? t.props.value : t.props.defaultValue
-										}),
-										g(_(_(t)), 'onChange', function (e, n) {
-											t.callProp('onChange', e, n), t.setState({value: e});
-										}),
-										g(_(_(t)), 'onInputChange', function (e, n) {
-											var r = t.callProp('onInputChange', e, n);
-											t.setState({inputValue: void 0 !== r ? r : e});
-										}),
-										g(_(_(t)), 'onMenuOpen', function () {
-											t.callProp('onMenuOpen'), t.setState({menuIsOpen: !0});
-										}),
-										g(_(_(t)), 'onMenuClose', function () {
-											t.callProp('onMenuClose'), t.setState({menuIsOpen: !1});
-										}),
-										t
-									);
-								}
-								return (
-									k(n, t),
-									w(n, [
-										{
-											key: 'focus',
-											value: function () {
-												this.select.focus();
-											}
-										},
-										{
-											key: 'blur',
-											value: function () {
-												this.select.blur();
-											}
-										},
-										{
-											key: 'getProp',
-											value: function (e) {
-												return void 0 !== this.props[e] ? this.props[e] : this.state[e];
-											}
-										},
-										{
-											key: 'callProp',
-											value: function (e) {
-												if ('function' == typeof this.props[e]) {
-													for (
-														var t, n = arguments.length, r = new Array(n > 1 ? n - 1 : 0), o = 1;
-														o < n;
-														o++
-													)
-														r[o - 1] = arguments[o];
-													return (t = this.props)[e].apply(t, r);
-												}
-											}
-										},
-										{
-											key: 'render',
-											value: function () {
-												var t = this,
-													n = this.props,
-													r =
-														(n.defaultInputValue,
-														n.defaultMenuIsOpen,
-														n.defaultValue,
-														d(n, ['defaultInputValue', 'defaultMenuIsOpen', 'defaultValue']));
-												return I.a.createElement(
-													e,
-													h({}, r, {
-														ref: function (e) {
-															t.select = e;
-														},
-														inputValue: this.getProp('inputValue'),
-														menuIsOpen: this.getProp('menuIsOpen'),
-														onChange: this.onChange,
-														onInputChange: this.onInputChange,
-														onMenuClose: this.onMenuClose,
-														onMenuOpen: this.onMenuOpen,
-														value: this.getProp('value')
-													})
-												);
-											}
-										}
-									]),
-									n
-								);
-							})(A.Component)),
-						g(t, 'defaultProps', Bt),
-						n
-					);
-				},
-				Nt = (A.Component, Vt(Mt)),
-				Ut = n(7),
-				zt = n(4),
-				Ht = {cacheOptions: !1, defaultOptions: !1, filterOption: null},
-				Wt = Vt(Mt),
-				Gt =
-					((Tt = Wt),
-					(Rt = Lt =
-						(function (e) {
-							function t(e) {
-								var n;
-								return (
-									v(this, t),
-									g(_(_((n = C(this, S(t).call(this))))), 'select', void 0),
-									g(_(_(n)), 'lastRequest', void 0),
-									g(_(_(n)), 'mounted', !1),
-									g(_(_(n)), 'optionsCache', {}),
-									g(_(_(n)), 'handleInputChange', function (e, t) {
-										var r = n.props,
-											o = r.cacheOptions,
-											i = (function (e, t, n) {
-												if (n) {
-													var r = n(e, t);
-													if ('string' == typeof r) return r;
-												}
-												return e;
-											})(e, t, r.onInputChange);
-										if (!i)
-											return (
-												delete n.lastRequest,
-												void n.setState({
-													inputValue: '',
-													loadedInputValue: '',
-													loadedOptions: [],
-													isLoading: !1,
-													passEmptyOptions: !1
-												})
-											);
-										if (o && n.optionsCache[i])
-											n.setState({
-												inputValue: i,
-												loadedInputValue: i,
-												loadedOptions: n.optionsCache[i],
-												isLoading: !1,
-												passEmptyOptions: !1
-											});
-										else {
-											var a = (n.lastRequest = {});
-											n.setState(
-												{inputValue: i, isLoading: !0, passEmptyOptions: !n.state.loadedInputValue},
-												function () {
-													n.loadOptions(i, function (e) {
-														n.mounted &&
-															(e && (n.optionsCache[i] = e),
-															a === n.lastRequest &&
-																(delete n.lastRequest,
-																n.setState({
-																	isLoading: !1,
-																	loadedInputValue: i,
-																	loadedOptions: e || [],
-																	passEmptyOptions: !1
-																})));
-													});
-												}
-											);
-										}
-										return i;
-									}),
-									(n.state = {
-										defaultOptions: Array.isArray(e.defaultOptions) ? e.defaultOptions : void 0,
-										inputValue: void 0 !== e.inputValue ? e.inputValue : '',
-										isLoading: !0 === e.defaultOptions,
-										loadedOptions: [],
-										passEmptyOptions: !1
-									}),
-									n
-								);
-							}
-							return (
-								k(t, e),
-								w(t, [
-									{
-										key: 'componentDidMount',
-										value: function () {
-											var e = this;
-											this.mounted = !0;
-											var t = this.props.defaultOptions,
-												n = this.state.inputValue;
-											!0 === t &&
-												this.loadOptions(n, function (t) {
-													if (e.mounted) {
-														var n = !!e.lastRequest;
-														e.setState({defaultOptions: t || [], isLoading: n});
-													}
-												});
-										}
-									},
-									{
-										key: 'UNSAFE_componentWillReceiveProps',
-										value: function (e) {
-											e.cacheOptions !== this.props.cacheOptions && (this.optionsCache = {}),
-												e.defaultOptions !== this.props.defaultOptions &&
-													this.setState({
-														defaultOptions: Array.isArray(e.defaultOptions)
-															? e.defaultOptions
-															: void 0
-													});
-										}
-									},
-									{
-										key: 'componentWillUnmount',
-										value: function () {
-											this.mounted = !1;
-										}
-									},
-									{
-										key: 'focus',
-										value: function () {
-											this.select.focus();
-										}
-									},
-									{
-										key: 'blur',
-										value: function () {
-											this.select.blur();
-										}
-									},
-									{
-										key: 'loadOptions',
-										value: function (e, t) {
-											var n = this.props.loadOptions;
-											if (!n) return t();
-											var r = n(e, t);
-											r &&
-												'function' == typeof r.then &&
-												r.then(t, function () {
-													return t();
-												});
-										}
-									},
-									{
-										key: 'render',
-										value: function () {
-											var e = this,
-												t = this.props,
-												n = (t.loadOptions, d(t, ['loadOptions'])),
-												r = this.state,
-												o = r.defaultOptions,
-												i = r.inputValue,
-												a = r.isLoading,
-												u = r.loadedInputValue,
-												s = r.loadedOptions,
-												l = r.passEmptyOptions ? [] : i && u ? s : o || [];
-											return I.a.createElement(
-												Tt,
-												h({}, n, {
-													ref: function (t) {
-														e.select = t;
-													},
-													options: l,
-													isLoading: a,
-													onInputChange: this.handleInputChange
-												})
-											);
-										}
+						],
+						[
+							{
+								key: 'getDerivedStateFromProps',
+								value: function (e, t) {
+									var n = t.prevProps,
+										r = t.clearFocusValueOnUpdate,
+										o = t.inputIsHiddenAfterUpdate,
+										i = t.ariaSelection,
+										a = t.isFocused,
+										s = t.prevWasFocused,
+										l = e.options,
+										c = e.value,
+										u = e.menuIsOpen,
+										p = e.inputValue,
+										f = e.isMulti,
+										d = It(c),
+										h = {};
+									if (
+										n &&
+										(c !== n.value || l !== n.options || u !== n.menuIsOpen || p !== n.inputValue)
+									) {
+										var m = u
+												? (function (e, t) {
+														return ir(or(e, t));
+													})(e, d)
+												: [],
+											g = r
+												? (function (e, t) {
+														var n = e.focusedValue,
+															r = e.selectValue.indexOf(n);
+														if (r > -1) {
+															if (t.indexOf(n) > -1) return n;
+															if (r < t.length) return t[r];
+														}
+														return null;
+													})(t, d)
+												: null,
+											v = (function (e, t) {
+												var n = e.focusedOption;
+												return n && t.indexOf(n) > -1 ? n : t[0];
+											})(t, m);
+										h = {
+											selectValue: d,
+											focusedOption: v,
+											focusedValue: g,
+											clearFocusValueOnUpdate: !1
+										};
 									}
-								]),
-								t
-							);
-						})(A.Component)),
-					g(Lt, 'defaultProps', Ht),
-					Rt);
-			function qt(e) {
-				return (qt =
+									var b =
+											null != o && e !== n
+												? {inputIsHidden: o, inputIsHiddenAfterUpdate: void 0}
+												: {},
+										y = i,
+										w = a && s;
+									return (
+										a &&
+											!w &&
+											((y = {
+												value: zt(f, d, d[0] || null),
+												options: d,
+												action: 'initial-input-focus'
+											}),
+											(w = !s)),
+										'initial-input-focus' === (null == i ? void 0 : i.action) && (y = null),
+										Ot(Ot(Ot({}, h), b), {}, {prevProps: e, ariaSelection: y, prevWasFocused: w})
+									);
+								}
+							}
+						]
+					),
+					n
+				);
+			})(C.Component);
+		hr.defaultProps = nr;
+		var mr = (0, C.forwardRef)(function (e, t) {
+			var n = _n(e);
+			return C.createElement(hr, k({ref: t}, n));
+		});
+		C.Component;
+		const gr = mr,
+			vr = window.wp.blockEditor,
+			br = window.wp.components;
+		var yr = [
+				'defaultOptions',
+				'cacheOptions',
+				'loadOptions',
+				'options',
+				'isLoading',
+				'onInputChange',
+				'filterOption'
+			],
+			wr = (0, C.forwardRef)(function (e, t) {
+				var n = (function (e) {
+						var t = e.defaultOptions,
+							n = void 0 !== t && t,
+							r = e.cacheOptions,
+							o = void 0 !== r && r,
+							i = e.loadOptions;
+						e.options;
+						var a = e.isLoading,
+							s = void 0 !== a && a,
+							l = e.onInputChange,
+							c = e.filterOption,
+							u = void 0 === c ? null : c,
+							p = st(e, yr),
+							f = p.inputValue,
+							d = (0, C.useRef)(void 0),
+							h = (0, C.useRef)(!1),
+							m = ut((0, C.useState)(Array.isArray(n) ? n : void 0), 2),
+							g = m[0],
+							v = m[1],
+							b = ut((0, C.useState)(void 0 !== f ? f : ''), 2),
+							y = b[0],
+							w = b[1],
+							O = ut((0, C.useState)(!0 === n), 2),
+							_ = O[0],
+							S = O[1],
+							x = ut((0, C.useState)(void 0), 2),
+							E = x[0],
+							k = x[1],
+							P = ut((0, C.useState)([]), 2),
+							I = P[0],
+							j = P[1],
+							M = ut((0, C.useState)(!1), 2),
+							R = M[0],
+							T = M[1],
+							A = ut((0, C.useState)({}), 2),
+							L = A[0],
+							D = A[1],
+							F = ut((0, C.useState)(void 0), 2),
+							V = F[0],
+							N = F[1],
+							U = ut((0, C.useState)(void 0), 2),
+							B = U[0],
+							z = U[1];
+						o !== B && (D({}), z(o)),
+							n !== V && (v(Array.isArray(n) ? n : void 0), N(n)),
+							(0, C.useEffect)(function () {
+								return (
+									(h.current = !0),
+									function () {
+										h.current = !1;
+									}
+								);
+							}, []);
+						var H = (0, C.useCallback)(
+							function (e, t) {
+								if (!i) return t();
+								var n = i(e, t);
+								n &&
+									'function' == typeof n.then &&
+									n.then(t, function () {
+										return t();
+									});
+							},
+							[i]
+						);
+						(0, C.useEffect)(function () {
+							!0 === n &&
+								H(y, function (e) {
+									h.current && (v(e || []), S(!!d.current));
+								});
+						}, []);
+						var $ = (0, C.useCallback)(
+								function (e, t) {
+									var n = (function (e, t, n) {
+										if (n) {
+											var r = n(e, t);
+											if ('string' == typeof r) return r;
+										}
+										return e;
+									})(e, t, l);
+									if (!n) return (d.current = void 0), w(''), k(''), j([]), S(!1), void T(!1);
+									if (o && L[n]) w(n), k(n), j(L[n]), S(!1), T(!1);
+									else {
+										var r = (d.current = {});
+										w(n),
+											S(!0),
+											T(!E),
+											H(n, function (e) {
+												h &&
+													r === d.current &&
+													((d.current = void 0),
+													S(!1),
+													k(n),
+													j(e || []),
+													T(!1),
+													D(e ? Ot(Ot({}, L), {}, vt({}, n, e)) : L));
+											});
+									}
+								},
+								[o, H, E, L, l]
+							),
+							G = R ? [] : y && E ? I : g || [];
+						return Ot(
+							Ot({}, p),
+							{},
+							{options: G, isLoading: _ || s, onInputChange: $, filterOption: u}
+						);
+					})(e),
+					r = _n(n);
+				return C.createElement(hr, k({ref: t}, r));
+			});
+		const Or = wr,
+			_r = window.wp.htmlEntities;
+		function Sr(e) {
+			return (
+				(Sr =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -6549,174 +5991,211 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
+							}),
+				Sr(e)
+			);
+		}
+		function xr(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function Er(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function $t(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function Yt(e) {
-				return (Yt = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function Xt(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function Zt(e, t) {
-				return (Zt =
+		}
+		function kr(e, t) {
+			return (
+				(kr =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function Kt(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var Jt = envira_args.options.galleries.map(function (e) {
-					return Object.assign({}, {value: e.id, label: e.title.rendered});
-				}),
-				Qt = (function (e) {
-					function t(e) {
-						var n;
-						!(function (e, t) {
-							if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-						})(this, t),
-							(n = (function (e, t) {
-								return !t || ('object' !== qt(t) && 'function' != typeof t) ? Xt(e) : t;
-							})(this, Yt(t).apply(this, arguments))),
-							Kt(Xt(n), 'loadOptions', function (e) {
-								if (!e) return [];
-								if (!n._mounted) return [];
-								return a()({path: '/wp/v2/envira-gallery?search=' + e})
-									.then(function (e) {
-										return e;
-									})
-									.then(function (e) {
-										return e.map(function (e) {
-											return Object.assign({}, {value: e.id, label: e.title.rendered});
-										});
-									});
-							}),
-							Kt(Xt(n), 'handleInputChange', function (e) {
-								var t = n.props.onSelect;
-								n.setState({selectedOption: e}), t(e);
-							});
-						var r = '' === n.props.title ? Object(s.__)('(No Title)') : n.props.title;
-						return (
-							(n.state = {
-								selectedOption:
-									null != n.props.galleryId ? {value: n.props.galleryId, label: r} : '',
-								defaultOptions: Jt
-							}),
-							n
-						);
-					}
-					var n, r, i;
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && Zt(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									this._mounted = !0;
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									this._mounted = !1;
-								}
-							},
-							{
-								key: 'componentDidUpdate',
-								value: function (e) {
-									e.galleryId != this.props.galleryId &&
-										this._mounted &&
-										this.setState({
-											selectedOption: {value: this.props.galleryId, label: this.props.title}
-										});
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									var e = this.state,
-										t = e.selectedOption,
-										n = e.defaultOptions;
-									return wp.element.createElement(
-										o.Fragment,
-										null,
-										wp.element.createElement(Gt, {
-											placeholder: this.props.placeholder,
-											value: t,
-											filterOptions: !1,
-											cacheOptions: !0,
-											defaultOptions: n,
-											onChange: this.handleInputChange,
-											loadOptions: this.loadOptions
-										})
-									);
-								}
+					}),
+				kr(e, t)
+			);
+		}
+		function Cr(e, t) {
+			if (t && ('object' === Sr(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return Pr(e);
+		}
+		function Pr(e) {
+			if (void 0 === e)
+				throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+			return e;
+		}
+		function Ir(e) {
+			return (
+				(Ir = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				Ir(e)
+			);
+		}
+		function jr(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var Mr = envira_args.options.galleries.map(function (e) {
+				return Object.assign({}, {value: e.id, label: e.title.rendered});
+			}),
+			Rr = (function (e) {
+				!(function (e, t) {
+					if ('function' != typeof t && null !== t)
+						throw new TypeError('Super expression must either be null or a function');
+					(e.prototype = Object.create(t && t.prototype, {
+						constructor: {value: e, writable: !0, configurable: !0}
+					})),
+						Object.defineProperty(e, 'prototype', {writable: !1}),
+						t && kr(e, t);
+				})(c, e);
+				var n,
+					r,
+					o,
+					a,
+					l =
+						((o = c),
+						(a = (function () {
+							if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+							if (Reflect.construct.sham) return !1;
+							if ('function' == typeof Proxy) return !0;
+							try {
+								return (
+									Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+								);
+							} catch (e) {
+								return !1;
 							}
-						]) && $t(n.prototype, r),
-						i && $t(n, i),
+						})()),
+						function () {
+							var e,
+								t = Ir(o);
+							if (a) {
+								var n = Ir(this).constructor;
+								e = Reflect.construct(t, arguments, n);
+							} else e = t.apply(this, arguments);
+							return Cr(this, e);
+						});
+				function c(e) {
+					var t;
+					xr(this, c),
+						jr(Pr((t = l.apply(this, arguments))), 'loadOptions', function (e) {
+							return e && t._mounted
+								? i()({path: '/wp/v2/envira-gallery?search=' + e})
+										.then(function (e) {
+											return e;
+										})
+										.then(function (e) {
+											return e.map(function (e) {
+												return Object.assign(
+													{},
+													{value: e.id, label: (0, _r.decodeEntities)(e.title.rendered)}
+												);
+											});
+										})
+								: [];
+						}),
+						jr(Pr(t), 'handleInputChange', function (e) {
+							var n = t.props.onSelect;
+							t.setState({selectedOption: e}), n(e);
+						});
+					var n = '' === t.props.title ? (0, s.__)('(No Title)') : t.props.title;
+					return (
+						(t.state = {
+							selectedOption: null != t.props.galleryId ? {value: t.props.galleryId, label: n} : '',
+							defaultOptions: Mr
+						}),
 						t
 					);
-				})(o.Component),
-				en = Object(l.compose)([
-					Object(u.withSelect)(function (e, t) {
-						var n = t.clientId,
-							r = e('core/block-editor').getBlock(n);
-						return r
-							? {
-									clientId: n,
-									galleryId: r.attributes ? r.attributes.galleryId : null,
-									title: r.attributes ? r.attributes.title : ''
-								}
-							: {clientId: null, galleryId: null, title: ''};
-					}),
-					Object(u.withDispatch)(function (e, t) {
-						var n = t.clientId;
-						return {
-							onSelect: function (t) {
-								e('core/block-editor').updateBlockAttributes(n, {
-									galleryId: t.value,
-									title: t.label
-								});
+				}
+				return (
+					(n = c),
+					(r = [
+						{
+							key: 'componentDidMount',
+							value: function () {
+								this._mounted = !0;
 							}
-						};
-					})
-				])(Qt);
-			function tn(e) {
-				return (tn =
+						},
+						{
+							key: 'componentWillUnmount',
+							value: function () {
+								this._mounted = !1;
+							}
+						},
+						{
+							key: 'componentDidUpdate',
+							value: function (e) {
+								e.galleryId != this.props.galleryId &&
+									this._mounted &&
+									this.setState({
+										selectedOption: {
+											value: this.props.galleryId,
+											label: (0, _r.decodeEntities)(this.props.title)
+										}
+									});
+							}
+						},
+						{
+							key: 'render',
+							value: function () {
+								var e = this.state,
+									n = e.selectedOption,
+									r = e.defaultOptions;
+								return wp.element.createElement(
+									t.Fragment,
+									null,
+									wp.element.createElement(Or, {
+										placeholder: this.props.placeholder,
+										value: n,
+										filterOptions: !1,
+										cacheOptions: !0,
+										defaultOptions: r,
+										onChange: this.handleInputChange,
+										loadOptions: this.loadOptions
+									})
+								);
+							}
+						}
+					]) && Er(n.prototype, r),
+					Object.defineProperty(n, 'prototype', {writable: !1}),
+					c
+				);
+			})(t.Component);
+		const Tr = (0, l.compose)([
+			(0, a.withSelect)(function (e, t) {
+				var n = t.clientId,
+					r = e('core/block-editor').getBlock(n);
+				return r
+					? {
+							clientId: n,
+							galleryId: r.attributes ? r.attributes.galleryId : null,
+							title: r.attributes ? r.attributes.title : ''
+						}
+					: {clientId: null, galleryId: null, title: ''};
+			}),
+			(0, a.withDispatch)(function (e, t) {
+				var n = t.clientId;
+				return {
+					onSelect: function (t) {
+						e('core/block-editor').updateBlockAttributes(n, {galleryId: t.value, title: t.label});
+					}
+				};
+			})
+		])(Rr);
+		function Ar(e) {
+			return (
+				(Ar =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -6728,828 +6207,517 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
+							}),
+				Ar(e)
+			);
+		}
+		function Lr(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function Dr(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function nn(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function rn(e) {
-				return (rn = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function on(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function an(e, t) {
-				return (an =
+		}
+		function Fr(e, t) {
+			return (
+				(Fr =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function un(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var sn = [
-					{value: '0', label: Object(s.__)('None')},
-					{value: '1', label: Object(s.__)('Small')},
-					{value: '5', label: Object(s.__)('Medium')},
-					{value: '20', label: Object(s.__)('Large')},
-					{value: 'custom', label: Object(s.__)('Custom')}
-				],
-				ln = (function (e) {
-					function t(e) {
-						var n;
-						!(function (e, t) {
-							if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-						})(this, t),
-							(n = (function (e, t) {
-								return !t || ('object' !== tn(t) && 'function' != typeof t) ? on(e) : t;
-							})(this, rn(t).apply(this, arguments))),
-							un(on(n), 'changeColumns', function (e) {
-								n.setState({columns: e.value}), n.props.updateAttribute('columns', e.value);
-							}),
-							un(on(n), 'changeCustomMargin', function (e) {
-								(e = '' == e || isNaN(e) ? null : parseInt(e)),
-									n.setState({custom_margins: null === e ? '' : e}),
-									n.props.updateAttribute('custom_margins', e);
-							}),
-							un(on(n), 'changeRowHeight', function (e) {
-								(e = '' == e || isNaN(e) ? null : parseInt(e)),
-									n.setState({row_height: null === e ? '' : e}),
-									n.props.updateAttribute('row_height', e);
-							}),
-							un(on(n), 'changeMargins', function (e) {
-								n.setState({margins: e}), n.props.updateAttribute('margins', e);
-							}),
-							un(on(n), 'toggleLightbox', function (e) {
-								n.setState({lightbox_enabled: e}), n.props.updateAttribute('lightbox_enabled', e);
-							}),
-							un(on(n), 'toggleIsotope', function (e) {
-								n.setState({isotope: e}), n.props.updateAttribute('isotope', e);
-							}),
-							un(on(n), 'onLightboxThemeChange', function (e) {
-								n.setState({lightbox_theme: e}), n.props.updateAttribute('lightbox_theme', e);
-							}),
-							un(on(n), 'onImageSizeChange', function (e) {
-								n.setState({image_size: e.value}), n.props.updateAttribute('image_size', e.value);
-							}),
-							un(on(n), 'onSelectedImageTitleChange', function (e) {
-								var t = n.state.selectedImage;
-								(t.title = e), n.setState({selectedImage: t});
-							}),
-							un(on(n), 'clearSelectedImage', function (e) {
-								n.props.setAttributes({selectedImage: null});
-							}),
-							un(on(n), 'onSelectedImageTitleBlur', function (e) {
-								var t = n.state.selectedImage,
-									r = n.props.galleryId;
-								(t.title = e.target.value), n.setState({selectedImage: t});
-								var o = {gallery_data: {update_image: t, attach_id: t.id, updated_image: t}};
-								return a()({path: '/wp/v2/envira-gallery/'.concat(r), method: 'POST', data: o});
-							}),
-							un(on(n), 'onSelectedImageCaptionChange', function (e) {
-								var t = n.state.selectedImage;
-								(t.caption = e), n.setState({selectedImage: t});
-							}),
-							un(on(n), 'onSelectedImageCaptionBlur', function (e) {
-								var t = n.state,
-									r = t.selectedImage,
-									o = t.galleryId;
-								(r.caption = e.target.value), n.setState({selectedImage: r});
-								var i = {gallery_data: {update_image: !0, attach_id: r.id, updated_image: r}};
-								return a()({path: '/wp/v2/envira-gallery/'.concat(o), method: 'PUT', data: i})
-									.then(function (e) {
-										return e;
-									})
-									.then(function (e) {
-										return e;
-									});
-							});
-						var r = null != n.props.galleryId;
-						return (
-							(n.state = {
-								hasGallery: r,
-								column_options: envira_args.options.columns,
-								lightbox_options: envira_args.options.lightbox_themes,
-								sorting_options: envira_args.options.sorting_options,
-								image_sizes: envira_args.options.image_sizes,
-								galleryId: n.props.galleryId,
-								columns: n.props.columns,
-								margins: n.props.margins,
-								custom_margins: n.props.custom_margins,
-								row_height: n.props.row_height,
-								lightbox_enabled: n.props.lightbox_enabled,
-								lightbox_theme: n.props.lightbox_theme,
-								isotope: n.props.isotope,
-								image_size: n.props.image_size,
-								selectedImage: n.props.selectedImage
-							}),
-							n
-						);
-					}
-					var n, r, i;
+					}),
+				Fr(e, t)
+			);
+		}
+		function Vr(e, t) {
+			if (t && ('object' === Ar(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return Nr(e);
+		}
+		function Nr(e) {
+			if (void 0 === e)
+				throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+			return e;
+		}
+		function Ur(e) {
+			return (
+				(Ur = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				Ur(e)
+			);
+		}
+		function Br(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var zr = [
+				{value: '0', label: (0, s.__)('None')},
+				{value: '1', label: (0, s.__)('Small')},
+				{value: '5', label: (0, s.__)('Medium')},
+				{value: '20', label: (0, s.__)('Large')},
+				{value: 'custom', label: (0, s.__)('Custom')}
+			],
+			Hr = (function (e) {
+				!(function (e, t) {
+					if ('function' != typeof t && null !== t)
+						throw new TypeError('Super expression must either be null or a function');
+					(e.prototype = Object.create(t && t.prototype, {
+						constructor: {value: e, writable: !0, configurable: !0}
+					})),
+						Object.defineProperty(e, 'prototype', {writable: !1}),
+						t && Fr(e, t);
+				})(c, e);
+				var n,
+					r,
+					o,
+					a,
+					l =
+						((o = c),
+						(a = (function () {
+							if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+							if (Reflect.construct.sham) return !1;
+							if ('function' == typeof Proxy) return !0;
+							try {
+								return (
+									Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+								);
+							} catch (e) {
+								return !1;
+							}
+						})()),
+						function () {
+							var e,
+								t = Ur(o);
+							if (a) {
+								var n = Ur(this).constructor;
+								e = Reflect.construct(t, arguments, n);
+							} else e = t.apply(this, arguments);
+							return Vr(this, e);
+						});
+				function c(e) {
+					var t;
+					Lr(this, c),
+						Br(Nr((t = l.apply(this, arguments))), 'changeColumns', function (e) {
+							t.setState({columns: e.value}), t.props.updateAttribute('columns', e.value);
+						}),
+						Br(Nr(t), 'changeCustomMargin', function (e) {
+							(e = '' == e || isNaN(e) ? null : parseInt(e)),
+								t.setState({custom_margins: null === e ? '' : e}),
+								t.props.updateAttribute('custom_margins', e);
+						}),
+						Br(Nr(t), 'changeRowHeight', function (e) {
+							(e = '' == e || isNaN(e) ? null : parseInt(e)),
+								t.setState({row_height: null === e ? '' : e}),
+								t.props.updateAttribute('row_height', e);
+						}),
+						Br(Nr(t), 'changeMargins', function (e) {
+							t.setState({margins: e}), t.props.updateAttribute('margins', e);
+						}),
+						Br(Nr(t), 'toggleLightbox', function (e) {
+							t.setState({lightbox_enabled: e}), t.props.updateAttribute('lightbox_enabled', e);
+						}),
+						Br(Nr(t), 'toggleIsotope', function (e) {
+							t.setState({isotope: e}), t.props.updateAttribute('isotope', e);
+						}),
+						Br(Nr(t), 'onLightboxThemeChange', function (e) {
+							t.setState({lightbox_theme: e}), t.props.updateAttribute('lightbox_theme', e);
+						}),
+						Br(Nr(t), 'onImageSizeChange', function (e) {
+							t.setState({image_size: e.value}), t.props.updateAttribute('image_size', e.value);
+						}),
+						Br(Nr(t), 'onSelectedImageTitleChange', function (e) {
+							var n = t.state.selectedImage;
+							(n.title = e), t.setState({selectedImage: n});
+						}),
+						Br(Nr(t), 'clearSelectedImage', function (e) {
+							t.props.setAttributes({selectedImage: null});
+						}),
+						Br(Nr(t), 'onSelectedImageTitleBlur', function (e) {
+							var n = t.state.selectedImage,
+								r = t.props.galleryId;
+							(n.title = e.target.value), t.setState({selectedImage: n});
+							var o = {gallery_data: {update_image: n, attach_id: n.id, updated_image: n}};
+							return i()({path: '/wp/v2/envira-gallery/'.concat(r), method: 'POST', data: o});
+						}),
+						Br(Nr(t), 'onSelectedImageCaptionChange', function (e) {
+							var n = t.state.selectedImage;
+							(n.caption = e), t.setState({selectedImage: n});
+						}),
+						Br(Nr(t), 'onSelectedImageCaptionBlur', function (e) {
+							var n = t.state,
+								r = n.selectedImage,
+								o = n.galleryId;
+							(r.caption = e.target.value), t.setState({selectedImage: r});
+							var a = {gallery_data: {update_image: !0, attach_id: r.id, updated_image: r}};
+							return i()({path: '/wp/v2/envira-gallery/'.concat(o), method: 'PUT', data: a})
+								.then(function (e) {
+									return e;
+								})
+								.then(function (e) {
+									return e;
+								});
+						});
+					var n = null != t.props.galleryId;
 					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && an(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									this._mounted = !0;
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									this._mounted = !1;
-								}
-							},
-							{
-								key: 'componentDidUpdate',
-								value: function (e) {
-									var t = null != this.props.galleryId;
-									if (!this._mounted) return null;
-									this.props.selectedImage != e.selectedImage &&
-										this.setState({selectedImage: this.props.selectedImage}),
-										this.props.attributes != e.attributes &&
-											this.setState({
-												hasGallery: t,
-												galleryId: this.props.galleryId,
-												columns: this.props.columns,
-												margins: this.props.margins,
-												custom_margins: this.props.custom_margins,
-												row_height: this.props.row_height,
-												lightbox_enabled: this.props.lightbox_enabled,
-												lightbox_theme: this.props.lightbox_theme,
-												isotope: this.props.isotope,
-												image_size: this.props.image_size
-											});
-								}
-							},
-							{
-								key: 'renderGalleryPanel',
-								value: function () {
-									var e = this.state,
-										t = e.hasGallery,
-										n = e.columns,
-										r = e.margins,
-										i = e.row_height,
-										a = e.column_options,
-										u = e.isotope,
-										l = e.custom_margins;
-									if ((e.image_sizes, e.image_size, !1 === t)) return null;
-									var c = sn.find(function (e) {
-										return e.value == r;
-									});
-									c = void 0 === c ? {value: 'custom', label: Object(s.__)('Custom')} : c;
-									var p = a.find(function (e) {
-										return e.value == n;
-									});
-									return wp.element.createElement(
-										'div',
-										null,
+						(t.state = {
+							hasGallery: n,
+							column_options: envira_args.options.columns,
+							lightbox_options: envira_args.options.lightbox_themes,
+							sorting_options: envira_args.options.sorting_options,
+							image_sizes: envira_args.options.image_sizes,
+							galleryId: t.props.galleryId,
+							columns: t.props.columns,
+							margins: t.props.margins,
+							custom_margins: t.props.custom_margins,
+							row_height: t.props.row_height,
+							lightbox_enabled: t.props.lightbox_enabled,
+							lightbox_theme: t.props.lightbox_theme,
+							isotope: t.props.isotope,
+							image_size: t.props.image_size,
+							selectedImage: t.props.selectedImage
+						}),
+						t
+					);
+				}
+				return (
+					(n = c),
+					(r = [
+						{
+							key: 'componentDidMount',
+							value: function () {
+								this._mounted = !0;
+							}
+						},
+						{
+							key: 'componentWillUnmount',
+							value: function () {
+								this._mounted = !1;
+							}
+						},
+						{
+							key: 'componentDidUpdate',
+							value: function (e) {
+								var t = null != this.props.galleryId;
+								if (!this._mounted) return null;
+								this.props.selectedImage != e.selectedImage &&
+									this.setState({selectedImage: this.props.selectedImage}),
+									this.props.attributes != e.attributes &&
+										this.setState({
+											hasGallery: t,
+											galleryId: this.props.galleryId,
+											columns: this.props.columns,
+											margins: this.props.margins,
+											custom_margins: this.props.custom_margins,
+											row_height: this.props.row_height,
+											lightbox_enabled: this.props.lightbox_enabled,
+											lightbox_theme: this.props.lightbox_theme,
+											isotope: this.props.isotope,
+											image_size: this.props.image_size
+										});
+							}
+						},
+						{
+							key: 'renderGalleryPanel',
+							value: function () {
+								var e = this.state,
+									n = e.hasGallery,
+									r = e.columns,
+									o = e.margins,
+									i = e.row_height,
+									a = e.column_options,
+									l = e.isotope,
+									c = e.custom_margins;
+								if ((e.image_sizes, e.image_size, !1 === n)) return null;
+								var u = zr.find(function (e) {
+									return e.value == o;
+								});
+								u = void 0 === u ? {value: 'custom', label: (0, s.__)('Custom')} : u;
+								var p = a.find(function (e) {
+									return e.value == r;
+								});
+								return wp.element.createElement(
+									'div',
+									null,
+									wp.element.createElement(
+										'h3',
+										{className: 'envira-heading'},
+										(0, s.__)('Select Layout')
+									),
+									wp.element.createElement(gr, {
+										value: p,
+										onChange: this.changeColumns,
+										options: a
+									}),
+									'0' === this.props.columns &&
 										wp.element.createElement(
-											'h3',
-											{className: 'envira-heading'},
-											Object(s.__)('Select Layout')
-										),
-										wp.element.createElement(Nt, {
-											value: p,
-											onChange: this.changeColumns,
-											options: a
-										}),
-										'0' === this.props.columns &&
-											wp.element.createElement(
-												o.Fragment,
-												null,
-												wp.element.createElement(
-													'h3',
-													{className: 'envira-heading'},
-													Object(s.__)('Set Row Height')
-												),
-												wp.element.createElement(zt.TextControl, {
-													value: i,
-													onChange: this.changeRowHeight
-												})
-											),
-										'0' != this.props.columns &&
-											wp.element.createElement(
-												o.Fragment,
-												null,
-												wp.element.createElement(
-													'h3',
-													{className: 'envira-heading'},
-													Object(s.__)('Enable Isotope')
-												),
-												wp.element.createElement(zt.ToggleControl, {
-													checked: u,
-													onChange: this.toggleIsotope
-												})
-											),
-										wp.element.createElement(
-											'h3',
-											{className: 'envira-heading'},
-											Object(s.__)('Gallery Margins')
-										),
-										wp.element.createElement(zt.SelectControl, {
-											value: this.props.margins,
-											onChange: this.changeMargins,
-											options: sn
-										}),
-										'custom' === c.value &&
-											wp.element.createElement(
-												o.Fragment,
-												null,
-												wp.element.createElement(
-													'h3',
-													{className: 'envira-heading'},
-													Object(s.__)('Custom Margin')
-												),
-												wp.element.createElement(zt.TextControl, {
-													value: l,
-													onChange: this.changeCustomMargin
-												})
-											)
-									);
-								}
-							},
-							{
-								key: 'renderLightboxPanel',
-								value: function () {
-									var e = this.state,
-										t = e.hasGallery,
-										n = e.lightbox_options,
-										r = e.lightbox_enabled;
-									return (
-										e.lightbox_theme,
-										!1 === t
-											? null
-											: wp.element.createElement(
-													zt.PanelBody,
-													{
-														title: Object(s.__)('Lightbox'),
-														className: 'envira-inspector-panelbody'
-													},
-													wp.element.createElement(
-														'h3',
-														{className: 'envira-heading'},
-														Object(s.__)('Enable Lightbox?')
-													),
-													wp.element.createElement(zt.ToggleControl, {
-														checked: r,
-														onChange: this.toggleLightbox
-													}),
-													r &&
-														wp.element.createElement(
-															o.Fragment,
-															null,
-															wp.element.createElement(
-																'h3',
-																{className: 'envira-heading'},
-																Object(s.__)('Select Lightbox Theme')
-															),
-															wp.element.createElement(zt.SelectControl, {
-																value: this.props.lightbox_theme,
-																onChange: this.onLightboxThemeChange,
-																options: n
-															})
-														)
-												)
-									);
-								}
-							},
-							{
-								key: 'renderImageEditPanel',
-								value: function () {
-									var e = this.state.selectedImage,
-										t = '',
-										n = '';
-									return (
-										null != e &&
-											((t = null !== e.title ? e.title : ''),
-											(n = null !== e.caption ? e.caption : '')),
-										wp.element.createElement(
-											Ut.InspectorControls,
+											t.Fragment,
 											null,
 											wp.element.createElement(
-												zt.PanelBody,
-												{title: Object(s.__)('Image'), className: 'envira-inspector-panelbody'},
-												wp.element.createElement(
-													zt.Button,
-													{onClick: this.clearSelectedImage, isLink: !0},
-													'Go Back'
-												),
-												wp.element.createElement(
-													o.Fragment,
-													null,
-													wp.element.createElement(
-														'h3',
-														{className: 'envira-heading'},
-														Object(s.__)('Title')
-													),
-													wp.element.createElement(zt.TextControl, {
-														value: t,
-														onBlur: this.onSelectedImageTitleBlur,
-														onChange: this.onSelectedImageTitleChange
-													})
-												),
-												wp.element.createElement(
-													o.Fragment,
-													null,
-													wp.element.createElement(
-														'h3',
-														{className: 'envira-heading'},
-														Object(s.__)('Caption')
-													),
-													wp.element.createElement(zt.TextareaControl, {
-														value: n,
-														onBlur: this.onSelectedImageCaptionBlur,
-														onChange: this.onSelectedImageCaptionChange
-													})
-												)
-											)
-										)
-									);
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									var e = this.props.galleryId;
-									return null !== this.props.selectedImage
-										? [this.renderImageEditPanel()]
-										: wp.element.createElement(
-												Ut.InspectorControls,
-												null,
-												wp.element.createElement(
-													zt.PanelBody,
-													{title: Object(s.__)('Gallery'), className: 'envira-inspector-panelbody'},
-													wp.element.createElement(
-														'h3',
-														{className: 'envira-heading'},
-														Object(s.__)('Search for a Gallery')
-													),
-													wp.element.createElement(en, {
-														clientId: this.props.clientId,
-														placeholder: ' '
-													}),
-													null != e &&
-														wp.element.createElement(
-															zt.Button,
-															{
-																isDefault: !0,
-																target: '_blank',
-																className: 'envira-button',
-																href: envira_args.admin_url + 'post.php?post=' + e + '&action=edit'
-															},
-															'Edit Gallery'
-														),
-													this.renderGalleryPanel()
-												),
-												this.renderLightboxPanel()
-											);
-								}
-							}
-						]) && nn(n.prototype, r),
-						i && nn(n, i),
-						t
-					);
-				})(o.Component),
-				cn = Object(l.compose)([
-					Object(u.withSelect)(function (e, t) {
-						var n = t.clientId,
-							r = e('core/block-editor').getBlock(n);
-						return {
-							clientId: n,
-							attributes: r.attributes ? r.attributes : {},
-							galleryId: r.attributes ? r.attributes.galleryId : null,
-							columns: r.attributes ? r.attributes.columns : 0,
-							margins: r.attributes ? r.attributes.margins : 1,
-							row_height: r.attributes ? r.attributes.row_height : 100,
-							lightbox_enabled: !!r.attributes && r.attributes.lightbox_enabled,
-							lightbox_theme: r.attributes ? r.attributes.lightbox_theme : 'base_dark',
-							custom_margins: !!r.attributes && r.attributes.custom_margins,
-							isotope: !!r.attributes && r.attributes.isotope,
-							selectedImage: r.attributes ? r.attributes.selectedImage : {},
-							images: r.attributes ? r.attributes.images : {}
-						};
-					}),
-					Object(u.withDispatch)(function (e, t) {
-						var n = t.clientId;
-						return {
-							updateAttribute: function (t, r) {
-								e('core/block-editor').updateBlockAttributes(n, un({}, t, r));
-							}
-						};
-					})
-				])(ln),
-				pn = Object(l.compose)([
-					Object(u.withSelect)(function (e, t) {
-						var n = t.clientId,
-							r = e('core/block-editor').getBlock(n);
-						return {clientId: n, galleryId: r.attributes ? r.attributes.galleryId : null};
-					})
-				])(function (e) {
-					var t = e.galleryId;
-					return wp.element.createElement(
-						o.Fragment,
-						null,
-						wp.element.createElement(
-							Ut.BlockControls,
-							null,
-							wp.element.createElement(
-								zt.Toolbar,
-								null,
-								t &&
-									wp.element.createElement(
-										o.Fragment,
-										null,
-										wp.element.createElement(zt.IconButton, {
-											className: 'components-toolbar__control',
-											label: Object(s.__)('Edit gallery'),
-											icon: 'edit',
-											target: '_blank',
-											href: envira_args.admin_url + 'post.php?post=' + t + '&action=edit'
-										})
-									)
-							)
-						)
-					);
-				});
-			function fn(e) {
-				return (fn =
-					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
-						? function (e) {
-								return typeof e;
-							}
-						: function (e) {
-								return e &&
-									'function' == typeof Symbol &&
-									e.constructor === Symbol &&
-									e !== Symbol.prototype
-									? 'symbol'
-									: typeof e;
-							})(e);
-			}
-			function dn(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function hn(e) {
-				return (hn = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function mn(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function gn(e, t) {
-				return (gn =
-					Object.setPrototypeOf ||
-					function (e, t) {
-						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			var bn = (function (e) {
-					function t(e) {
-						var n;
-						return (
-							(function (e, t) {
-								if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-							})(this, t),
-							((n = (function (e, t) {
-								return !t || ('object' !== fn(t) && 'function' != typeof t) ? mn(e) : t;
-							})(this, hn(t).apply(this, arguments))).updateGallery = n.updateGallery.bind(mn(n))),
-							n
-						);
-					}
-					var n, r, o;
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && gn(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									this._mounted = !0;
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									this._mounted = !1;
-								}
-							},
-							{
-								key: 'shouldComponentUpdate',
-								value: function (e) {
-									return (
-										e.attributes.selectedImage == this.props.attributes.selectedImage &&
-										e.attributes != this.props.attributes
-									);
-								}
-							},
-							{
-								key: 'componentDidUpdate',
-								value: function (e) {
-									this.props.galleryId === e.galleryId && this.updateGallery();
-								}
-							},
-							{
-								key: 'updateGallery',
-								value: function () {
-									if (null == this.props.galleryId) return null;
-									if (null == this.props.attributes) return null;
-									if (!this._mounted) return null;
-									var e =
-											'custom' === this.props.attributes.margins
-												? this.props.attributes.custom_margins
-												: this.props.attributes.margins,
-										t = {
-											gallery_data: {
-												config: {
-													columns: this.props.attributes.columns,
-													justified_margins: e,
-													justified_row_height: this.props.attributes.row_height,
-													gutter: e,
-													margin: e,
-													isotope: this.props.attributes.isotope,
-													lightbox_enabled: this.props.attributes.lightbox_enabled,
-													lightbox_theme: this.props.attributes.lightbox_theme,
-													image_size: this.props.attributes.image_size
-												}
-											}
-										};
-									return (
-										a()({
-											path: '/wp/v2/envira-gallery/'.concat(this.props.galleryId),
-											method: 'PUT',
-											data: t
-										}),
-										!0
-									);
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									return null;
-								}
-							}
-						]) && dn(n.prototype, r),
-						o && dn(n, o),
-						t
-					);
-				})(o.Component),
-				vn = Object(l.compose)([
-					Object(u.withSelect)(function (e, t) {
-						var n = t.clientId,
-							r = e('core/block-editor').getBlock(n);
-						return {
-							clientId: n,
-							galleryId: r.attributes.galleryId ? r.attributes.galleryId : null,
-							title: r.attributes.title ? r.attributes.title : '',
-							attributes: r.attributes ? r.attributes : {}
-						};
-					})
-				])(bn),
-				yn = n(10),
-				wn = n.n(yn),
-				En = function (e) {
-					var t = e.selected;
-					return wp.element.createElement(
-						'div',
-						{
-							style: t
-								? {left: '6px', top: '6px', position: 'relative', zIndex: '1'}
-								: {display: 'none'}
-						},
-						wp.element.createElement(
-							'svg',
-							{style: {fill: 'white', position: 'absolute'}, width: '24px', height: '24px'},
-							wp.element.createElement('circle', {cx: '12.5', cy: '12.2', r: '8.292'})
-						),
-						wp.element.createElement(
-							'svg',
-							{style: {fill: '#7cc048', position: 'absolute'}, width: '24px', height: '24px'},
-							wp.element.createElement('path', {
-								d: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'
-							})
-						)
-					);
-				};
-			function On(e) {
-				return (On =
-					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
-						? function (e) {
-								return typeof e;
-							}
-						: function (e) {
-								return e &&
-									'function' == typeof Symbol &&
-									e.constructor === Symbol &&
-									e !== Symbol.prototype
-									? 'symbol'
-									: typeof e;
-							})(e);
-			}
-			function _n(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function Cn(e) {
-				return (Cn = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function Sn(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function xn(e, t) {
-				return (xn =
-					Object.setPrototypeOf ||
-					function (e, t) {
-						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function kn(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var An = (function (e) {
-					function t(e) {
-						var n;
-						!(function (e, t) {
-							if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-						})(this, t),
-							(n = (function (e, t) {
-								return !t || ('object' !== On(t) && 'function' != typeof t) ? Sn(e) : t;
-							})(this, Cn(t).apply(this, arguments))),
-							kn(Sn(n), 'outsideClick', function (e) {
-								e.stopPropagation(),
-									n.node.current.contains(e.target) ||
-										(n.setState({isImageSelected: !1}),
-										n.props.setAttributes({selectedImage: null}));
-							}),
-							kn(Sn(n), 'handleOnClick', function (e) {
-								var t = n.state.isImageSelected;
-								e.stopPropagation(),
-									n.setState({isImageSelected: !t}),
-									t
-										? n.props.setAttributes({selectedImage: null})
-										: n.props.setAttributes({selectedImage: n.props.data});
-							});
-						var r = '0' != n.props.attributes.margins ? n.props.attributes.margins : '0';
-						return (
-							(n.node = Object(o.createRef)()),
-							(n.state = {
-								isImageSelected: !1,
-								itemStyles: {
-									paddingLeft: '0' != n.props.attributes.columns ? r / 2 + 'px' : '0px',
-									paddingRight: '0' != n.props.attributes.columns ? r / 2 + 'px' : '0px',
-									paddingBottom: '0' != n.props.attributes.columns ? r + 'px' : '0px'
-								}
-							}),
-							n
-						);
-					}
-					var n, r, i;
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && xn(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									document.addEventListener('mousedown', this.outsideClick, !1);
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									document.removeEventListener('mousedown', this.outsideClick, !1);
-								}
-							},
-							{
-								key: 'componentDidUpdate',
-								value: function (e) {
-									if (e.attributes != this.props.attributes) {
-										var t =
-												'custom' === this.props.attributes.margins
-													? this.props.attributes.custom_margins
-													: this.props.attributes.margins,
-											n =
-												null !== this.props.attributes.selectedImage &&
-												this.props.attributes.selectedImage.id;
-										this.setState({
-											isImageSelected: n == this.props.data.id,
-											itemStyles: {
-												paddingLeft: '0' != this.props.attributes.columns ? t / 2 + 'px' : '0px',
-												paddingRight: '0' != this.props.attributes.columns ? t / 2 + 'px' : '0px',
-												paddingBottom: '0' != this.props.attributes.columns ? t + 'px' : '0px'
-											}
-										});
-									}
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									var e = this.state.isImageSelected,
-										t = wn()({'envira-gallery-item': !0});
-									return wp.element.createElement(
-										'div',
-										{className: t, style: this.state.itemStyles, ref: this.node},
+												'h3',
+												{className: 'envira-heading'},
+												(0, s.__)('Set Row Height')
+											),
+											wp.element.createElement(br.TextControl, {
+												value: i,
+												onChange: this.changeRowHeight
+											})
+										),
+									'0' != this.props.columns &&
 										wp.element.createElement(
-											'div',
-											{className: 'envira-gallery-item-inner', key: this.props.key},
-											wp.element.createElement(En, {selected: !!e}),
-											wp.element.createElement('img', {
-												src: this.props.data.src,
-												onClick: this.handleOnClick
+											t.Fragment,
+											null,
+											wp.element.createElement(
+												'h3',
+												{className: 'envira-heading'},
+												(0, s.__)('Enable Isotope')
+											),
+											wp.element.createElement(br.ToggleControl, {
+												checked: l,
+												onChange: this.toggleIsotope
+											})
+										),
+									wp.element.createElement(
+										'h3',
+										{className: 'envira-heading'},
+										(0, s.__)('Gallery Margins')
+									),
+									wp.element.createElement(br.SelectControl, {
+										value: this.props.margins,
+										onChange: this.changeMargins,
+										options: zr
+									}),
+									'custom' === u.value &&
+										wp.element.createElement(
+											t.Fragment,
+											null,
+											wp.element.createElement(
+												'h3',
+												{className: 'envira-heading'},
+												(0, s.__)('Custom Margin')
+											),
+											wp.element.createElement(br.TextControl, {
+												value: c,
+												onChange: this.changeCustomMargin
 											})
 										)
-									);
-								}
+								);
 							}
-						]) && _n(n.prototype, r),
-						i && _n(n, i),
-						t
-					);
-				})(o.Component),
-				In = n(20);
-			function Fn(e) {
-				return (Fn =
+						},
+						{
+							key: 'renderLightboxPanel',
+							value: function () {
+								var e = this.state,
+									n = e.hasGallery,
+									r = e.lightbox_options,
+									o = e.lightbox_enabled;
+								return (
+									e.lightbox_theme,
+									!1 === n
+										? null
+										: wp.element.createElement(
+												br.PanelBody,
+												{title: (0, s.__)('Lightbox'), className: 'envira-inspector-panelbody'},
+												wp.element.createElement(
+													'h3',
+													{className: 'envira-heading'},
+													(0, s.__)('Enable Lightbox?')
+												),
+												wp.element.createElement(br.ToggleControl, {
+													checked: o,
+													onChange: this.toggleLightbox
+												}),
+												o &&
+													wp.element.createElement(
+														t.Fragment,
+														null,
+														wp.element.createElement(
+															'h3',
+															{className: 'envira-heading'},
+															(0, s.__)('Select Lightbox Theme')
+														),
+														wp.element.createElement(br.SelectControl, {
+															value: this.props.lightbox_theme,
+															onChange: this.onLightboxThemeChange,
+															options: r
+														})
+													)
+											)
+								);
+							}
+						},
+						{
+							key: 'renderImageEditPanel',
+							value: function () {
+								var e = this.state.selectedImage,
+									n = '',
+									r = '';
+								return (
+									null != e &&
+										((n = null !== e.title ? e.title : ''),
+										(r = null !== e.caption ? e.caption : '')),
+									wp.element.createElement(
+										vr.InspectorControls,
+										{key: this.props.selectedImage.id},
+										wp.element.createElement(
+											br.PanelBody,
+											{title: (0, s.__)('Image'), className: 'envira-inspector-panelbody'},
+											wp.element.createElement(
+												br.Button,
+												{onClick: this.clearSelectedImage, isLink: !0},
+												'Go Back'
+											),
+											wp.element.createElement(
+												t.Fragment,
+												null,
+												wp.element.createElement(
+													'h3',
+													{className: 'envira-heading'},
+													(0, s.__)('Title')
+												),
+												wp.element.createElement(br.TextControl, {
+													value: n,
+													onBlur: this.onSelectedImageTitleBlur,
+													onChange: this.onSelectedImageTitleChange
+												})
+											),
+											wp.element.createElement(
+												t.Fragment,
+												null,
+												wp.element.createElement(
+													'h3',
+													{className: 'envira-heading'},
+													(0, s.__)('Caption')
+												),
+												wp.element.createElement(br.TextareaControl, {
+													value: r,
+													onBlur: this.onSelectedImageCaptionBlur,
+													onChange: this.onSelectedImageCaptionChange
+												})
+											)
+										)
+									)
+								);
+							}
+						},
+						{
+							key: 'render',
+							value: function () {
+								var e = this.props.galleryId;
+								return null !== this.props.selectedImage
+									? [this.renderImageEditPanel()]
+									: wp.element.createElement(
+											vr.InspectorControls,
+											null,
+											wp.element.createElement(
+												br.PanelBody,
+												{title: (0, s.__)('Gallery'), className: 'envira-inspector-panelbody'},
+												wp.element.createElement(
+													'h3',
+													{className: 'envira-heading'},
+													(0, s.__)('Search for a Gallery')
+												),
+												wp.element.createElement(Tr, {
+													clientId: this.props.clientId,
+													placeholder: ' '
+												}),
+												null != e &&
+													wp.element.createElement(
+														br.Button,
+														{
+															isDefault: !0,
+															target: '_blank',
+															className: 'envira-button',
+															href: envira_args.admin_url + 'post.php?post=' + e + '&action=edit'
+														},
+														'Edit Gallery'
+													),
+												this.renderGalleryPanel()
+											),
+											this.renderLightboxPanel()
+										);
+							}
+						}
+					]) && Dr(n.prototype, r),
+					Object.defineProperty(n, 'prototype', {writable: !1}),
+					c
+				);
+			})(t.Component);
+		const $r = (0, l.compose)([
+				(0, a.withSelect)(function (e, t) {
+					var n = t.clientId,
+						r = e('core/block-editor').getBlock(n);
+					return {
+						clientId: n,
+						attributes: r.attributes ? r.attributes : {},
+						galleryId: r.attributes ? r.attributes.galleryId : null,
+						columns: r.attributes ? r.attributes.columns : 0,
+						margins: r.attributes ? r.attributes.margins : 1,
+						row_height: r.attributes ? r.attributes.row_height : 100,
+						lightbox_enabled: !!r.attributes && r.attributes.lightbox_enabled,
+						lightbox_theme: r.attributes ? r.attributes.lightbox_theme : 'base_dark',
+						custom_margins: !!r.attributes && r.attributes.custom_margins,
+						isotope: !!r.attributes && r.attributes.isotope,
+						selectedImage: r.attributes ? r.attributes.selectedImage : {},
+						images: r.attributes ? r.attributes.images : {}
+					};
+				}),
+				(0, a.withDispatch)(function (e, t) {
+					var n = t.clientId;
+					return {
+						updateAttribute: function (t, r) {
+							e('core/block-editor').updateBlockAttributes(n, Br({}, t, r));
+						}
+					};
+				})
+			])(Hr),
+			Gr = (0, l.compose)([
+				(0, a.withSelect)(function (e, t) {
+					var n = t.clientId,
+						r = e('core/block-editor').getBlock(n);
+					return {clientId: n, galleryId: r.attributes ? r.attributes.galleryId : null};
+				})
+			])(function (e) {
+				var n = e.galleryId;
+				return wp.element.createElement(
+					t.Fragment,
+					null,
+					wp.element.createElement(
+						vr.BlockControls,
+						null,
+						wp.element.createElement(
+							br.Toolbar,
+							null,
+							n &&
+								wp.element.createElement(
+									t.Fragment,
+									null,
+									wp.element.createElement(br.IconButton, {
+										className: 'components-toolbar__control',
+										label: (0, s.__)('Edit gallery'),
+										icon: 'edit',
+										target: '_blank',
+										href: envira_args.admin_url + 'post.php?post=' + n + '&action=edit'
+									})
+								)
+						)
+					)
+				);
+			});
+		function Wr(e) {
+			return (
+				(Wr =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -7561,10 +6729,808 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
+							}),
+				Wr(e)
+			);
+		}
+		function Zr(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function qr(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function Pn() {
-				return (Pn =
+		}
+		function Yr(e, t) {
+			return (
+				(Yr =
+					Object.setPrototypeOf ||
+					function (e, t) {
+						return (e.__proto__ = t), e;
+					}),
+				Yr(e, t)
+			);
+		}
+		function Xr(e, t) {
+			if (t && ('object' === Wr(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return Kr(e);
+		}
+		function Kr(e) {
+			if (void 0 === e)
+				throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+			return e;
+		}
+		function Jr(e) {
+			return (
+				(Jr = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				Jr(e)
+			);
+		}
+		var Qr = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && Yr(e, t);
+			})(s, e);
+			var t,
+				n,
+				r,
+				o,
+				a =
+					((r = s),
+					(o = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = Jr(r);
+						if (o) {
+							var n = Jr(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return Xr(this, e);
+					});
+			function s(e) {
+				var t;
+				return (
+					Zr(this, s),
+					((t = a.apply(this, arguments)).updateGallery = t.updateGallery.bind(Kr(t))),
+					t
+				);
+			}
+			return (
+				(t = s),
+				(n = [
+					{
+						key: 'componentDidMount',
+						value: function () {
+							this._mounted = !0;
+						}
+					},
+					{
+						key: 'componentWillUnmount',
+						value: function () {
+							this._mounted = !1;
+						}
+					},
+					{
+						key: 'shouldComponentUpdate',
+						value: function (e) {
+							return (
+								e.attributes.selectedImage == this.props.attributes.selectedImage &&
+								e.attributes != this.props.attributes
+							);
+						}
+					},
+					{
+						key: 'componentDidUpdate',
+						value: function (e) {
+							this.props.galleryId === e.galleryId && this.updateGallery();
+						}
+					},
+					{
+						key: 'updateGallery',
+						value: function () {
+							if (null == this.props.galleryId) return null;
+							if (null == this.props.attributes) return null;
+							if (!this._mounted) return null;
+							var e =
+									'custom' === this.props.attributes.margins
+										? this.props.attributes.custom_margins
+										: this.props.attributes.margins,
+								t = {
+									gallery_data: {
+										config: {
+											columns: this.props.attributes.columns,
+											justified_margins: e,
+											justified_row_height: this.props.attributes.row_height,
+											gutter: e,
+											margin: e,
+											isotope: this.props.attributes.isotope,
+											lightbox_enabled: this.props.attributes.lightbox_enabled,
+											lightbox_theme: this.props.attributes.lightbox_theme,
+											image_size: this.props.attributes.image_size
+										}
+									}
+								};
+							return (
+								i()({
+									path: '/wp/v2/envira-gallery/'.concat(this.props.galleryId),
+									method: 'PUT',
+									data: t
+								}),
+								!0
+							);
+						}
+					},
+					{
+						key: 'render',
+						value: function () {
+							return null;
+						}
+					}
+				]) && qr(t.prototype, n),
+				Object.defineProperty(t, 'prototype', {writable: !1}),
+				s
+			);
+		})(t.Component);
+		const eo = (0, l.compose)([
+			(0, a.withSelect)(function (e, t) {
+				var n = t.clientId,
+					r = e('core/block-editor').getBlock(n);
+				return {
+					clientId: n,
+					galleryId: r.attributes.galleryId ? r.attributes.galleryId : null,
+					title: r.attributes.title ? r.attributes.title : '',
+					attributes: r.attributes ? r.attributes : {}
+				};
+			})
+		])(Qr);
+		var to = n(184),
+			no = n.n(to);
+		const ro = function (e) {
+			var t = e.selected;
+			return wp.element.createElement(
+				'div',
+				{
+					style: t
+						? {left: '6px', top: '6px', position: 'relative', zIndex: '1'}
+						: {display: 'none'}
+				},
+				wp.element.createElement(
+					'svg',
+					{style: {fill: 'white', position: 'absolute'}, width: '24px', height: '24px'},
+					wp.element.createElement('circle', {cx: '12.5', cy: '12.2', r: '8.292'})
+				),
+				wp.element.createElement(
+					'svg',
+					{style: {fill: '#7cc048', position: 'absolute'}, width: '24px', height: '24px'},
+					wp.element.createElement('path', {
+						d: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'
+					})
+				)
+			);
+		};
+		function oo(e) {
+			return (
+				(oo =
+					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
+						? function (e) {
+								return typeof e;
+							}
+						: function (e) {
+								return e &&
+									'function' == typeof Symbol &&
+									e.constructor === Symbol &&
+									e !== Symbol.prototype
+									? 'symbol'
+									: typeof e;
+							}),
+				oo(e)
+			);
+		}
+		function io(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function ao(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
+			}
+		}
+		function so(e, t) {
+			return (
+				(so =
+					Object.setPrototypeOf ||
+					function (e, t) {
+						return (e.__proto__ = t), e;
+					}),
+				so(e, t)
+			);
+		}
+		function lo(e, t) {
+			if (t && ('object' === oo(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return co(e);
+		}
+		function co(e) {
+			if (void 0 === e)
+				throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+			return e;
+		}
+		function uo(e) {
+			return (
+				(uo = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				uo(e)
+			);
+		}
+		function po(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		const fo = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && so(e, t);
+			})(s, e);
+			var n,
+				r,
+				o,
+				i,
+				a =
+					((o = s),
+					(i = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = uo(o);
+						if (i) {
+							var n = uo(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return lo(this, e);
+					});
+			function s(e) {
+				var n;
+				io(this, s),
+					po(co((n = a.apply(this, arguments))), 'outsideClick', function (e) {
+						e.stopPropagation();
+						var t = document.getElementsByClassName('edit-post-sidebar');
+						n.node.current.contains(e.target) ||
+							(t instanceof Function && t.length > 0 && t.contains(e.target)) ||
+							n.node.current.contains(e.target) ||
+							(n.setState({isImageSelected: !1}), n.props.setAttributes({selectedImage: null}));
+					}),
+					po(co(n), 'handleOnClick', function (e) {
+						var t = n.state.isImageSelected;
+						e.stopPropagation(),
+							n.setState({isImageSelected: !t}),
+							t
+								? n.props.setAttributes({selectedImage: null})
+								: n.props.setAttributes({selectedImage: n.props.data});
+					});
+				var r = '0' != n.props.attributes.margins ? n.props.attributes.margins : '0';
+				return (
+					(n.node = (0, t.createRef)()),
+					(n.state = {
+						isImageSelected: !1,
+						itemStyles: {
+							paddingLeft: '0' != n.props.attributes.columns ? r / 2 + 'px' : '0px',
+							paddingRight: '0' != n.props.attributes.columns ? r / 2 + 'px' : '0px',
+							paddingBottom: '0' != n.props.attributes.columns ? r + 'px' : '0px'
+						}
+					}),
+					n
+				);
+			}
+			return (
+				(n = s),
+				(r = [
+					{
+						key: 'componentDidMount',
+						value: function () {
+							document.addEventListener('mousedown', this.outsideClick, !1);
+						}
+					},
+					{
+						key: 'componentWillUnmount',
+						value: function () {
+							document.removeEventListener('mousedown', this.outsideClick, !1);
+						}
+					},
+					{
+						key: 'componentDidUpdate',
+						value: function (e) {
+							if (e.attributes != this.props.attributes) {
+								var t =
+										'custom' === this.props.attributes.margins
+											? this.props.attributes.custom_margins
+											: this.props.attributes.margins,
+									n =
+										null !== this.props.attributes.selectedImage &&
+										this.props.attributes.selectedImage.id;
+								this.setState({
+									isImageSelected: n == this.props.data.id,
+									itemStyles: {
+										paddingLeft: '0' != this.props.attributes.columns ? t / 2 + 'px' : '0px',
+										paddingRight: '0' != this.props.attributes.columns ? t / 2 + 'px' : '0px',
+										paddingBottom: '0' != this.props.attributes.columns ? t + 'px' : '0px'
+									}
+								});
+							}
+						}
+					},
+					{
+						key: 'render',
+						value: function () {
+							var e = this.state.isImageSelected,
+								t = no()({'envira-gallery-item': !0});
+							return wp.element.createElement(
+								'div',
+								{
+									className: t,
+									style: this.state.itemStyles,
+									ref: this.node,
+									id: this.props.id,
+									key: this.props.id
+								},
+								wp.element.createElement(
+									'div',
+									{className: 'envira-gallery-item-inner', key: this.props.id},
+									wp.element.createElement(ro, {selected: !!e}),
+									wp.element.createElement('img', {
+										src: this.props.data.src,
+										onClick: this.handleOnClick
+									})
+								)
+							);
+						}
+					}
+				]) && ao(n.prototype, r),
+				Object.defineProperty(n, 'prototype', {writable: !1}),
+				s
+			);
+		})(t.Component);
+		var ho = n(697),
+			mo = n.n(ho),
+			go = (function () {
+				if ('undefined' != typeof Map) return Map;
+				function e(e, t) {
+					var n = -1;
+					return (
+						e.some(function (e, r) {
+							return e[0] === t && ((n = r), !0);
+						}),
+						n
+					);
+				}
+				return (function () {
+					function t() {
+						this.__entries__ = [];
+					}
+					return (
+						Object.defineProperty(t.prototype, 'size', {
+							get: function () {
+								return this.__entries__.length;
+							},
+							enumerable: !0,
+							configurable: !0
+						}),
+						(t.prototype.get = function (t) {
+							var n = e(this.__entries__, t),
+								r = this.__entries__[n];
+							return r && r[1];
+						}),
+						(t.prototype.set = function (t, n) {
+							var r = e(this.__entries__, t);
+							~r ? (this.__entries__[r][1] = n) : this.__entries__.push([t, n]);
+						}),
+						(t.prototype.delete = function (t) {
+							var n = this.__entries__,
+								r = e(n, t);
+							~r && n.splice(r, 1);
+						}),
+						(t.prototype.has = function (t) {
+							return !!~e(this.__entries__, t);
+						}),
+						(t.prototype.clear = function () {
+							this.__entries__.splice(0);
+						}),
+						(t.prototype.forEach = function (e, t) {
+							void 0 === t && (t = null);
+							for (var n = 0, r = this.__entries__; n < r.length; n++) {
+								var o = r[n];
+								e.call(t, o[1], o[0]);
+							}
+						}),
+						t
+					);
+				})();
+			})(),
+			vo =
+				'undefined' != typeof window &&
+				'undefined' != typeof document &&
+				window.document === document,
+			bo =
+				void 0 !== n.g && n.g.Math === Math
+					? n.g
+					: 'undefined' != typeof self && self.Math === Math
+						? self
+						: 'undefined' != typeof window && window.Math === Math
+							? window
+							: Function('return this')(),
+			yo =
+				'function' == typeof requestAnimationFrame
+					? requestAnimationFrame.bind(bo)
+					: function (e) {
+							return setTimeout(function () {
+								return e(Date.now());
+							}, 1e3 / 60);
+						},
+			wo = ['top', 'right', 'bottom', 'left', 'width', 'height', 'size', 'weight'],
+			Oo = 'undefined' != typeof MutationObserver,
+			_o = (function () {
+				function e() {
+					(this.connected_ = !1),
+						(this.mutationEventsAdded_ = !1),
+						(this.mutationsObserver_ = null),
+						(this.observers_ = []),
+						(this.onTransitionEnd_ = this.onTransitionEnd_.bind(this)),
+						(this.refresh = (function (e, t) {
+							var n = !1,
+								r = !1,
+								o = 0;
+							function i() {
+								n && ((n = !1), e()), r && s();
+							}
+							function a() {
+								yo(i);
+							}
+							function s() {
+								var e = Date.now();
+								if (n) {
+									if (e - o < 2) return;
+									r = !0;
+								} else (n = !0), (r = !1), setTimeout(a, 20);
+								o = e;
+							}
+							return s;
+						})(this.refresh.bind(this)));
+				}
+				return (
+					(e.prototype.addObserver = function (e) {
+						~this.observers_.indexOf(e) || this.observers_.push(e),
+							this.connected_ || this.connect_();
+					}),
+					(e.prototype.removeObserver = function (e) {
+						var t = this.observers_,
+							n = t.indexOf(e);
+						~n && t.splice(n, 1), !t.length && this.connected_ && this.disconnect_();
+					}),
+					(e.prototype.refresh = function () {
+						this.updateObservers_() && this.refresh();
+					}),
+					(e.prototype.updateObservers_ = function () {
+						var e = this.observers_.filter(function (e) {
+							return e.gatherActive(), e.hasActive();
+						});
+						return (
+							e.forEach(function (e) {
+								return e.broadcastActive();
+							}),
+							e.length > 0
+						);
+					}),
+					(e.prototype.connect_ = function () {
+						vo &&
+							!this.connected_ &&
+							(document.addEventListener('transitionend', this.onTransitionEnd_),
+							window.addEventListener('resize', this.refresh),
+							Oo
+								? ((this.mutationsObserver_ = new MutationObserver(this.refresh)),
+									this.mutationsObserver_.observe(document, {
+										attributes: !0,
+										childList: !0,
+										characterData: !0,
+										subtree: !0
+									}))
+								: (document.addEventListener('DOMSubtreeModified', this.refresh),
+									(this.mutationEventsAdded_ = !0)),
+							(this.connected_ = !0));
+					}),
+					(e.prototype.disconnect_ = function () {
+						vo &&
+							this.connected_ &&
+							(document.removeEventListener('transitionend', this.onTransitionEnd_),
+							window.removeEventListener('resize', this.refresh),
+							this.mutationsObserver_ && this.mutationsObserver_.disconnect(),
+							this.mutationEventsAdded_ &&
+								document.removeEventListener('DOMSubtreeModified', this.refresh),
+							(this.mutationsObserver_ = null),
+							(this.mutationEventsAdded_ = !1),
+							(this.connected_ = !1));
+					}),
+					(e.prototype.onTransitionEnd_ = function (e) {
+						var t = e.propertyName,
+							n = void 0 === t ? '' : t;
+						wo.some(function (e) {
+							return !!~n.indexOf(e);
+						}) && this.refresh();
+					}),
+					(e.getInstance = function () {
+						return this.instance_ || (this.instance_ = new e()), this.instance_;
+					}),
+					(e.instance_ = null),
+					e
+				);
+			})(),
+			So = function (e, t) {
+				for (var n = 0, r = Object.keys(t); n < r.length; n++) {
+					var o = r[n];
+					Object.defineProperty(e, o, {
+						value: t[o],
+						enumerable: !1,
+						writable: !1,
+						configurable: !0
+					});
+				}
+				return e;
+			},
+			xo = function (e) {
+				return (e && e.ownerDocument && e.ownerDocument.defaultView) || bo;
+			},
+			Eo = jo(0, 0, 0, 0);
+		function ko(e) {
+			return parseFloat(e) || 0;
+		}
+		function Co(e) {
+			for (var t = [], n = 1; n < arguments.length; n++) t[n - 1] = arguments[n];
+			return t.reduce(function (t, n) {
+				return t + ko(e['border-' + n + '-width']);
+			}, 0);
+		}
+		var Po =
+			'undefined' != typeof SVGGraphicsElement
+				? function (e) {
+						return e instanceof xo(e).SVGGraphicsElement;
+					}
+				: function (e) {
+						return e instanceof xo(e).SVGElement && 'function' == typeof e.getBBox;
+					};
+		function Io(e) {
+			return vo
+				? Po(e)
+					? (function (e) {
+							var t = e.getBBox();
+							return jo(0, 0, t.width, t.height);
+						})(e)
+					: (function (e) {
+							var t = e.clientWidth,
+								n = e.clientHeight;
+							if (!t && !n) return Eo;
+							var r = xo(e).getComputedStyle(e),
+								o = (function (e) {
+									for (
+										var t = {}, n = 0, r = ['top', 'right', 'bottom', 'left'];
+										n < r.length;
+										n++
+									) {
+										var o = r[n],
+											i = e['padding-' + o];
+										t[o] = ko(i);
+									}
+									return t;
+								})(r),
+								i = o.left + o.right,
+								a = o.top + o.bottom,
+								s = ko(r.width),
+								l = ko(r.height);
+							if (
+								('border-box' === r.boxSizing &&
+									(Math.round(s + i) !== t && (s -= Co(r, 'left', 'right') + i),
+									Math.round(l + a) !== n && (l -= Co(r, 'top', 'bottom') + a)),
+								!(function (e) {
+									return e === xo(e).document.documentElement;
+								})(e))
+							) {
+								var c = Math.round(s + i) - t,
+									u = Math.round(l + a) - n;
+								1 !== Math.abs(c) && (s -= c), 1 !== Math.abs(u) && (l -= u);
+							}
+							return jo(o.left, o.top, s, l);
+						})(e)
+				: Eo;
+		}
+		function jo(e, t, n, r) {
+			return {x: e, y: t, width: n, height: r};
+		}
+		var Mo = (function () {
+				function e(e) {
+					(this.broadcastWidth = 0),
+						(this.broadcastHeight = 0),
+						(this.contentRect_ = jo(0, 0, 0, 0)),
+						(this.target = e);
+				}
+				return (
+					(e.prototype.isActive = function () {
+						var e = Io(this.target);
+						return (
+							(this.contentRect_ = e),
+							e.width !== this.broadcastWidth || e.height !== this.broadcastHeight
+						);
+					}),
+					(e.prototype.broadcastRect = function () {
+						var e = this.contentRect_;
+						return (this.broadcastWidth = e.width), (this.broadcastHeight = e.height), e;
+					}),
+					e
+				);
+			})(),
+			Ro = function (e, t) {
+				var n,
+					r,
+					o,
+					i,
+					a,
+					s,
+					l,
+					c =
+						((r = (n = t).x),
+						(o = n.y),
+						(i = n.width),
+						(a = n.height),
+						(s = 'undefined' != typeof DOMRectReadOnly ? DOMRectReadOnly : Object),
+						(l = Object.create(s.prototype)),
+						So(l, {x: r, y: o, width: i, height: a, top: o, right: r + i, bottom: a + o, left: r}),
+						l);
+				So(this, {target: e, contentRect: c});
+			},
+			To = (function () {
+				function e(e, t, n) {
+					if (
+						((this.activeObservations_ = []),
+						(this.observations_ = new go()),
+						'function' != typeof e)
+					)
+						throw new TypeError('The callback provided as parameter 1 is not a function.');
+					(this.callback_ = e), (this.controller_ = t), (this.callbackCtx_ = n);
+				}
+				return (
+					(e.prototype.observe = function (e) {
+						if (!arguments.length) throw new TypeError('1 argument required, but only 0 present.');
+						if ('undefined' != typeof Element && Element instanceof Object) {
+							if (!(e instanceof xo(e).Element))
+								throw new TypeError('parameter 1 is not of type "Element".');
+							var t = this.observations_;
+							t.has(e) ||
+								(t.set(e, new Mo(e)),
+								this.controller_.addObserver(this),
+								this.controller_.refresh());
+						}
+					}),
+					(e.prototype.unobserve = function (e) {
+						if (!arguments.length) throw new TypeError('1 argument required, but only 0 present.');
+						if ('undefined' != typeof Element && Element instanceof Object) {
+							if (!(e instanceof xo(e).Element))
+								throw new TypeError('parameter 1 is not of type "Element".');
+							var t = this.observations_;
+							t.has(e) && (t.delete(e), t.size || this.controller_.removeObserver(this));
+						}
+					}),
+					(e.prototype.disconnect = function () {
+						this.clearActive(), this.observations_.clear(), this.controller_.removeObserver(this);
+					}),
+					(e.prototype.gatherActive = function () {
+						var e = this;
+						this.clearActive(),
+							this.observations_.forEach(function (t) {
+								t.isActive() && e.activeObservations_.push(t);
+							});
+					}),
+					(e.prototype.broadcastActive = function () {
+						if (this.hasActive()) {
+							var e = this.callbackCtx_,
+								t = this.activeObservations_.map(function (e) {
+									return new Ro(e.target, e.broadcastRect());
+								});
+							this.callback_.call(e, t, e), this.clearActive();
+						}
+					}),
+					(e.prototype.clearActive = function () {
+						this.activeObservations_.splice(0);
+					}),
+					(e.prototype.hasActive = function () {
+						return this.activeObservations_.length > 0;
+					}),
+					e
+				);
+			})(),
+			Ao = 'undefined' != typeof WeakMap ? new WeakMap() : new go(),
+			Lo = function e(t) {
+				if (!(this instanceof e)) throw new TypeError('Cannot call a class as a function.');
+				if (!arguments.length) throw new TypeError('1 argument required, but only 0 present.');
+				var n = _o.getInstance(),
+					r = new To(t, n, this);
+				Ao.set(this, r);
+			};
+		['observe', 'unobserve', 'disconnect'].forEach(function (e) {
+			Lo.prototype[e] = function () {
+				var t;
+				return (t = Ao.get(this))[e].apply(t, arguments);
+			};
+		});
+		const Do = void 0 !== bo.ResizeObserver ? bo.ResizeObserver : Lo;
+		function Fo(e) {
+			return (
+				(Fo =
+					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
+						? function (e) {
+								return typeof e;
+							}
+						: function (e) {
+								return e &&
+									'function' == typeof Symbol &&
+									e.constructor === Symbol &&
+									e !== Symbol.prototype
+									? 'symbol'
+									: typeof e;
+							}),
+				Fo(e)
+			);
+		}
+		function Vo() {
+			return (
+				(Vo =
 					Object.assign ||
 					function (e) {
 						for (var t = 1; t < arguments.length; t++) {
@@ -7572,799 +7538,735 @@
 							for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
 						}
 						return e;
-					}).apply(this, arguments);
+					}),
+				Vo.apply(this, arguments)
+			);
+		}
+		function No(e, t) {
+			var n = Object.keys(e);
+			if (Object.getOwnPropertySymbols) {
+				var r = Object.getOwnPropertySymbols(e);
+				t &&
+					(r = r.filter(function (t) {
+						return Object.getOwnPropertyDescriptor(e, t).enumerable;
+					})),
+					n.push.apply(n, r);
 			}
-			function jn(e, t) {
-				var n = Object.keys(e);
-				if (Object.getOwnPropertySymbols) {
-					var r = Object.getOwnPropertySymbols(e);
-					t &&
-						(r = r.filter(function (t) {
-							return Object.getOwnPropertyDescriptor(e, t).enumerable;
-						})),
-						n.push.apply(n, r);
-				}
-				return n;
+			return n;
+		}
+		function Uo(e) {
+			for (var t = 1; t < arguments.length; t++) {
+				var n = null != arguments[t] ? arguments[t] : {};
+				t % 2
+					? No(Object(n), !0).forEach(function (t) {
+							Zo(e, t, n[t]);
+						})
+					: Object.getOwnPropertyDescriptors
+						? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n))
+						: No(Object(n)).forEach(function (t) {
+								Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
+							});
 			}
-			function Dn(e) {
-				for (var t = 1; t < arguments.length; t++) {
-					var n = null != arguments[t] ? arguments[t] : {};
-					t % 2
-						? jn(n, !0).forEach(function (t) {
-								Bn(e, t, n[t]);
-							})
-						: Object.getOwnPropertyDescriptors
-							? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n))
-							: jn(n).forEach(function (t) {
-									Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
-								});
-				}
-				return e;
+			return e;
+		}
+		function Bo(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function zo(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function Mn(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function Tn(e) {
-				return (Tn = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function Ln(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function Rn(e, t) {
-				return (Rn =
+		}
+		function Ho(e, t) {
+			return (
+				(Ho =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function Bn(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var Vn = {
-					backgroundColor: '#eee',
-					cursor: 'pointer',
-					overflow: 'hidden',
-					position: 'relative'
-				},
-				Nn = (function (e) {
-					function t(e) {
-						var n;
-						return (
-							(function (e, t) {
-								if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-							})(this, t),
-							(n = (function (e, t) {
-								return !t || ('object' !== Fn(t) && 'function' != typeof t) ? Ln(e) : t;
-							})(this, Tn(t).apply(this, arguments))),
-							Bn(Ln(n), 'outsideClick', function (e) {
-								e.stopPropagation(),
-									n.node.current.contains(e.target) ||
-										(n.setState({isSelected: !1}), n.props.setAttributes({selectedImage: null}));
-							}),
-							Bn(Ln(n), 'handleOnClick', function (e) {
-								var t = n.state.isSelected;
-								e.stopPropagation(),
-									n.setState({isSelected: !t}),
-									t
-										? n.props.setAttributes({selectedImage: null})
-										: n.props.setAttributes({selectedImage: n.props.photo});
-							}),
-							(n.node = Object(o.createRef)()),
-							(n.state = {isSelected: !1}),
-							n
-						);
-					}
-					var n, r, i;
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && Rn(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									document.addEventListener('mousedown', this.outsideClick, !1),
-										(this._mounted = !0);
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									document.removeEventListener('mousedown', this.outsideClick, !1),
-										(this._mounted = !1);
-								}
-							},
-							{
-								key: 'componentDidUpdate',
-								value: function (e) {
-									e.attributes != this.props.attributes &&
-										this._mounted &&
-										null != this.props.attributes.selectedImage &&
-										this.setState({
-											isSelected: this.props.attributes.selectedImage.id == this.props.photo.id
-										});
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									var e = this.props,
-										t = (e.index, e.onClick, e.photo),
-										n = e.margin,
-										r = e.direction,
-										o = e.top,
-										i = e.left,
-										a =
-											(e.max_height,
-											e.selected,
-											e.clientID,
-											e.setAttributes,
-											e.attributes,
-											this.state.isSelected),
-										u = {display: 'block', maxHeight: t.height};
-									return (
-										'column' === r && ((u.position = 'absolute'), (u.left = i), (u.top = o)),
-										wp.element.createElement(
-											'div',
-											{
-												style: Dn({margin: n, height: t.height, width: t.width}, Vn),
-												className: a ? '' : 'not-selected'
-											},
-											wp.element.createElement(En, {selected: !!a}),
-											wp.element.createElement(
-												'img',
-												Pn({style: u}, t, {onClick: this.handleOnClick, ref: this.node})
-											),
-											wp.element.createElement(
-												'style',
-												null,
-												'.not-selected:hover{outline:2px solid #06befa}'
-											)
-										)
-									);
-								}
+					}),
+				Ho(e, t)
+			);
+		}
+		function $o(e, t) {
+			if (t && ('object' === Fo(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return Go(e);
+		}
+		function Go(e) {
+			if (void 0 === e)
+				throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+			return e;
+		}
+		function Wo(e) {
+			return (
+				(Wo = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				Wo(e)
+			);
+		}
+		function Zo(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var qo = {backgroundColor: '#eee', cursor: 'pointer', overflow: 'hidden', position: 'relative'},
+			Yo = (function (e) {
+				!(function (e, t) {
+					if ('function' != typeof t && null !== t)
+						throw new TypeError('Super expression must either be null or a function');
+					(e.prototype = Object.create(t && t.prototype, {
+						constructor: {value: e, writable: !0, configurable: !0}
+					})),
+						Object.defineProperty(e, 'prototype', {writable: !1}),
+						t && Ho(e, t);
+				})(s, e);
+				var n,
+					r,
+					o,
+					i,
+					a =
+						((o = s),
+						(i = (function () {
+							if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+							if (Reflect.construct.sham) return !1;
+							if ('function' == typeof Proxy) return !0;
+							try {
+								return (
+									Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+								);
+							} catch (e) {
+								return !1;
 							}
-						]) && Mn(n.prototype, r),
-						i && Mn(n, i),
-						t
+						})()),
+						function () {
+							var e,
+								t = Wo(o);
+							if (i) {
+								var n = Wo(this).constructor;
+								e = Reflect.construct(t, arguments, n);
+							} else e = t.apply(this, arguments);
+							return $o(this, e);
+						});
+				function s(e) {
+					var n;
+					return (
+						Bo(this, s),
+						Zo(Go((n = a.apply(this, arguments))), 'outsideClick', function (e) {
+							e.stopPropagation();
+							var t = document.getElementsByClassName('edit-post-sidebar');
+							n.node.current.contains(e.target) ||
+								(t instanceof Function && t.length > 0 && t.contains(e.target)) ||
+								(n.setState({isSelected: !1}), n.props.setAttributes({selectedImage: null}));
+						}),
+						Zo(Go(n), 'handleOnClick', function (e) {
+							var t = n.state.isSelected;
+							e.stopPropagation(),
+								n.setState({isSelected: !t}),
+								t
+									? n.props.setAttributes({selectedImage: null})
+									: n.props.setAttributes({selectedImage: n.props.photo});
+						}),
+						(n.node = (0, t.createRef)()),
+						(n.state = {isSelected: !1}),
+						n
 					);
-				})(o.Component),
-				Un = he.a.shape({
-					key: he.a.string,
-					src: he.a.string.isRequired,
-					width: he.a.number.isRequired,
-					height: he.a.number.isRequired,
-					alt: he.a.string,
-					title: he.a.string,
-					srcSet: he.a.oneOfType([he.a.string, he.a.array]),
-					sizes: he.a.oneOfType([he.a.string, he.a.array])
-				});
-			Nn.propTypes = {
-				index: he.a.number.isRequired,
-				onClick: he.a.func,
-				photo: Un.isRequired,
-				margin: he.a.number,
-				top: function (e) {
-					if ('column' === e.direction && 'number' != typeof e.top)
-						return new Error('top is a required number when direction is set to `column`');
-				},
-				left: function (e) {
-					if ('column' === e.direction && 'number' != typeof e.left)
-						return new Error('left is a required number when direction is set to `column`');
-				},
-				direction: he.a.string
-			};
-			var zn = Nn,
-				Hn = function (e, t) {
-					return t || (t = 0), Number(Math.round(e + 'e' + t) + 'e-' + t);
-				};
-			function Wn(e, t) {
-				var n = Object.keys(e);
-				if (Object.getOwnPropertySymbols) {
-					var r = Object.getOwnPropertySymbols(e);
-					t &&
-						(r = r.filter(function (t) {
-							return Object.getOwnPropertyDescriptor(e, t).enumerable;
-						})),
-						n.push.apply(n, r);
 				}
-				return n;
-			}
-			function Gn(e, t, n) {
 				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
+					(n = s),
+					(r = [
+						{
+							key: 'componentDidMount',
+							value: function () {
+								document.addEventListener('mousedown', this.outsideClick, !1), (this._mounted = !0);
+							}
+						},
+						{
+							key: 'componentWillUnmount',
+							value: function () {
+								document.removeEventListener('mousedown', this.outsideClick, !1),
+									(this._mounted = !1);
+							}
+						},
+						{
+							key: 'componentDidUpdate',
+							value: function (e) {
+								e.attributes != this.props.attributes &&
+									this._mounted &&
+									null != this.props.attributes.selectedImage &&
+									this.setState({
+										isSelected: this.props.attributes.selectedImage.id == this.props.photo.id
+									});
+							}
+						},
+						{
+							key: 'render',
+							value: function () {
+								var e = this.props,
+									t = e.index,
+									n = (e.onClick, e.photo),
+									r = e.margin,
+									o = e.direction,
+									i = e.top,
+									a = e.left,
+									s =
+										(e.max_height,
+										e.selected,
+										e.clientID,
+										e.setAttributes,
+										e.attributes,
+										this.state.isSelected),
+									l = {display: 'block', maxHeight: n.height};
+								return (
+									'column' === o && ((l.position = 'absolute'), (l.left = a), (l.top = i)),
+									wp.element.createElement(
+										'div',
+										{
+											style: Uo({margin: r, height: n.height, width: n.width}, qo),
+											className: s ? '' : 'not-selected',
+											key: t
+										},
+										wp.element.createElement(ro, {selected: !!s}),
+										wp.element.createElement(
+											'img',
+											Vo({style: l}, n, {onClick: this.handleOnClick, ref: this.node, key: t})
+										),
+										wp.element.createElement(
+											'style',
+											null,
+											'.not-selected:hover{outline:2px solid #06befa}'
+										)
+									)
+								);
+							}
+						}
+					]) && zo(n.prototype, r),
+					Object.defineProperty(n, 'prototype', {writable: !1}),
+					s
 				);
+			})(t.Component),
+			Xo = mo().shape({
+				key: mo().string,
+				src: mo().string.isRequired,
+				width: mo().number.isRequired,
+				height: mo().number.isRequired,
+				alt: mo().string,
+				title: mo().string,
+				srcSet: mo().oneOfType([mo().string, mo().array]),
+				sizes: mo().oneOfType([mo().string, mo().array])
+			});
+		Yo.propTypes = {
+			index: mo().number.isRequired,
+			onClick: mo().func,
+			photo: Xo.isRequired,
+			margin: mo().number,
+			top: function (e) {
+				if ('column' === e.direction && 'number' != typeof e.top)
+					return new Error('top is a required number when direction is set to `column`');
+			},
+			left: function (e) {
+				if ('column' === e.direction && 'number' != typeof e.left)
+					return new Error('left is a required number when direction is set to `column`');
+			},
+			direction: mo().string
+		};
+		const Ko = Yo;
+		var Jo = function (e, t) {
+			return t || (t = 0), Number(Math.round(e + 'e' + t) + 'e-' + t);
+		};
+		function Qo(e, t) {
+			var n = Object.keys(e);
+			if (Object.getOwnPropertySymbols) {
+				var r = Object.getOwnPropertySymbols(e);
+				t &&
+					(r = r.filter(function (t) {
+						return Object.getOwnPropertyDescriptor(e, t).enumerable;
+					})),
+					n.push.apply(n, r);
 			}
-			var qn = function (e) {
-					for (
-						var t = e.photos,
-							n = e.columns,
-							r = e.containerWidth,
-							o = e.margin,
-							i = (r - 2 * o * n) / n,
-							a = t.map(function (e) {
-								var t = (e.height / e.width) * i;
-								return (function (e) {
-									for (var t = 1; t < arguments.length; t++) {
-										var n = null != arguments[t] ? arguments[t] : {};
-										t % 2
-											? Wn(n, !0).forEach(function (t) {
-													Gn(e, t, n[t]);
-												})
-											: Object.getOwnPropertyDescriptors
-												? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n))
-												: Wn(n).forEach(function (t) {
-														Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
-													});
-									}
-									return e;
-								})({}, e, {width: Hn(i, 1), height: Hn(t, 1)});
-							}),
-							u = [],
-							s = [],
-							l = 0;
-						l < n;
-						l++
-					)
-						(u[l] = Hn(l * (i + 2 * o), 1)), (s[l] = 0);
-					return a.map(function (e) {
-						var t = s.reduce(function (e, t, n) {
-							return (e = t < s[e] ? n : e);
-						}, 0);
-						(e.top = s[t]), (e.left = u[t]), (s[t] = s[t] + e.height + 2 * o);
-						var n = s.reduce(function (e, t, n) {
-							return (e = t > s[e] ? n : e);
-						}, 0);
-						return (e.containerHeight = s[n]), e;
-					});
-				},
-				$n = function (e) {
-					var t = e.width,
-						n = e.height;
-					return Hn(t / n, 2);
-				};
-			function Yn(e) {
-				(this.content = []), (this.scoreFunction = e);
+			return n;
+		}
+		function ei(e) {
+			for (var t = 1; t < arguments.length; t++) {
+				var n = null != arguments[t] ? arguments[t] : {};
+				t % 2
+					? Qo(Object(n), !0).forEach(function (t) {
+							ti(e, t, n[t]);
+						})
+					: Object.getOwnPropertyDescriptors
+						? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n))
+						: Qo(Object(n)).forEach(function (t) {
+								Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
+							});
 			}
-			Yn.prototype = {
-				push: function (e) {
-					this.content.push(e), this.bubbleUp(this.content.length - 1);
-				},
-				pop: function () {
-					var e = this.content[0],
-						t = this.content.pop();
-					return this.content.length > 0 && ((this.content[0] = t), this.sinkDown(0)), e;
-				},
-				remove: function (e) {
-					for (var t = this.content.length, n = 0; n < t; n++)
-						if (this.content[n] == e) {
-							var r = this.content.pop();
-							if (n == t - 1) break;
-							(this.content[n] = r), this.bubbleUp(n), this.sinkDown(n);
-							break;
-						}
-				},
-				size: function () {
-					return this.content.length;
-				},
-				bubbleUp: function (e) {
-					for (var t = this.content[e], n = this.scoreFunction(t); e > 0; ) {
-						var r = Math.floor((e + 1) / 2) - 1,
-							o = this.content[r];
-						if (n >= this.scoreFunction(o)) break;
-						(this.content[r] = t), (this.content[e] = o), (e = r);
+			return e;
+		}
+		function ti(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var ni = function (e) {
+			var t = e.width,
+				n = e.height;
+			return Jo(t / n, 2);
+		};
+		function ri(e) {
+			(this.content = []), (this.scoreFunction = e);
+		}
+		ri.prototype = {
+			push: function (e) {
+				this.content.push(e), this.bubbleUp(this.content.length - 1);
+			},
+			pop: function () {
+				var e = this.content[0],
+					t = this.content.pop();
+				return this.content.length > 0 && ((this.content[0] = t), this.sinkDown(0)), e;
+			},
+			remove: function (e) {
+				for (var t = this.content.length, n = 0; n < t; n++)
+					if (this.content[n] == e) {
+						var r = this.content.pop();
+						if (n == t - 1) break;
+						(this.content[n] = r), this.bubbleUp(n), this.sinkDown(n);
+						break;
 					}
-				},
-				sinkDown: function (e) {
-					for (var t = this.content.length, n = this.content[e], r = this.scoreFunction(n); ; ) {
-						var o = 2 * (e + 1),
-							i = o - 1,
-							a = null;
-						if (i < t) {
-							var u = this.content[i],
-								s = this.scoreFunction(u);
-							s < r && (a = i);
-						}
-						if (o < t) {
-							var l = this.content[o];
-							this.scoreFunction(l) < (null == a ? r : s) && (a = o);
-						}
-						if (null == a) break;
-						(this.content[e] = this.content[a]), (this.content[a] = n), (e = a);
-					}
+			},
+			size: function () {
+				return this.content.length;
+			},
+			bubbleUp: function (e) {
+				for (var t = this.content[e], n = this.scoreFunction(t); e > 0; ) {
+					var r = Math.floor((e + 1) / 2) - 1,
+						o = this.content[r];
+					if (n >= this.scoreFunction(o)) break;
+					(this.content[r] = t), (this.content[e] = o), (e = r);
 				}
-			};
-			var Xn = function (e, t, n) {
-					return (function (e, t) {
-						for (var n = [], r = t; r; ) n.push(r), e[r], (r = e[r]);
-						return n.reverse();
-					})(
-						(function (e, t, n) {
+			},
+			sinkDown: function (e) {
+				for (var t = this.content.length, n = this.content[e], r = this.scoreFunction(n); ; ) {
+					var o = 2 * (e + 1),
+						i = o - 1,
+						a = null;
+					if (i < t) {
+						var s = this.content[i],
+							l = this.scoreFunction(s);
+						l < r && (a = i);
+					}
+					if (o < t) {
+						var c = this.content[o];
+						this.scoreFunction(c) < (null == a ? r : l) && (a = o);
+					}
+					if (null == a) break;
+					(this.content[e] = this.content[a]), (this.content[a] = n), (e = a);
+				}
+			}
+		};
+		var oi = function (e, t, n) {
+				return (
+					(t - e.length * (2 * n)) /
+					e.reduce(function (e, t) {
+						return e + ni(t);
+					}, 0)
+				);
+			},
+			ii = function (e, t, n, r, o, i) {
+				var a = e.slice(t, n),
+					s = oi(a, r, i);
+				return Math.pow(Math.abs(s - o), 2);
+			},
+			ai = function (e) {
+				var t,
+					n,
+					r,
+					o,
+					i = e.containerWidth,
+					a = e.limitNodeSearch,
+					s = e.targetRowHeight,
+					l = e.margin,
+					c = e.photos,
+					u = (function (e, t, n, r, o) {
+						return function (i) {
+							var a = {};
+							a[+(i = +i)] = 0;
+							for (var s = i + 1; s < n.length + 1 && !(s - i > r); ++s)
+								a[s.toString()] = ii(n, i, s, t, e, o);
+							return a;
+						};
+					})(s, i, c, a, l),
+					p =
+						((t = u),
+						(n = '0'),
+						(r = c.length),
+						(o = (function (e, t, n) {
 							var r = {},
 								o = {},
 								i = {};
 							i[t] = 0;
-							var a = new Yn(function (e) {
+							var a = new ri(function (e) {
 								return e.weight;
 							});
 							for (a.push({id: t, weight: 0}); a.size(); ) {
-								var u = a.pop(),
-									s = u.id;
-								if (!o[s]) {
-									var l = e(s) || {};
-									for (var c in ((o[s] = 1), l)) {
-										var p = u.weight + l[c];
-										(void 0 === i[c] || i[c] > p) &&
-											((i[c] = p), a.push({id: c, weight: p}), (r[c] = s));
+								var s = a.pop(),
+									l = s.id;
+								if (!o[l]) {
+									var c = e(l) || {};
+									for (var u in ((o[l] = 1), c)) {
+										var p = s.weight + c[u];
+										(void 0 === i[u] || i[u] > p) &&
+											((i[u] = p), a.push({id: u, weight: p}), (r[u] = l));
 									}
 								}
 							}
 							if (void 0 === i[n])
 								throw new Error('There is no path from '.concat(t, ' to ').concat(n));
 							return r;
-						})(e, t, n),
-						n
-					);
-				},
-				Zn = function (e, t, n) {
-					return (
-						(t - e.length * (2 * n)) /
-						e.reduce(function (e, t) {
-							return e + $n(t);
-						}, 0)
-					);
-				},
-				Kn = function (e, t, n, r, o, i) {
-					var a = e.slice(t, n),
-						u = Zn(a, r, i);
-					return Math.pow(Math.abs(u - o), 2);
-				},
-				Jn = function (e) {
-					var t = e.containerWidth,
-						n = e.limitNodeSearch,
-						r = e.targetRowHeight,
-						o = e.margin,
-						i = e.photos,
-						a = (function (e, t, n, r, o) {
-							return function (i) {
-								var a = {};
-								a[+(i = +i)] = 0;
-								for (var u = i + 1; u < n.length + 1 && !(u - i > r); ++u)
-									a[u.toString()] = Kn(n, i, u, t, e, o);
-								return a;
-							};
-						})(r, t, i, n, o),
-						u = Xn(a, '0', i.length);
-					u = u.map(function (e) {
-						return +e;
-					});
-					for (var s = 1; s < u.length; ++s)
-						for (var l = i.slice(u[s - 1], u[s]), c = Zn(l, t, o), p = u[s - 1]; p < u[s]; ++p)
-							(i[p].width = Hn(c * $n(i[p]), 1)), (i[p].height = c);
-					return i;
-				};
-			function Qn(e) {
-				return (Qn =
-					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
-						? function (e) {
-								return typeof e;
-							}
-						: function (e) {
-								return e &&
-									'function' == typeof Symbol &&
-									e.constructor === Symbol &&
-									e !== Symbol.prototype
-									? 'symbol'
-									: typeof e;
-							})(e);
-			}
-			function er(e, t) {
-				if (null == e) return {};
-				var n,
-					r,
-					o = (function (e, t) {
-						if (null == e) return {};
-						var n,
-							r,
-							o = {},
-							i = Object.keys(e);
-						for (r = 0; r < i.length; r++) (n = i[r]), t.indexOf(n) >= 0 || (o[n] = e[n]);
-						return o;
-					})(e, t);
-				if (Object.getOwnPropertySymbols) {
-					var i = Object.getOwnPropertySymbols(e);
-					for (r = 0; r < i.length; r++)
-						(n = i[r]),
-							t.indexOf(n) >= 0 ||
-								(Object.prototype.propertyIsEnumerable.call(e, n) && (o[n] = e[n]));
-				}
-				return o;
-			}
-			function tr(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function nr(e) {
-				return (nr = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function rr(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function or(e, t) {
-				return (or =
-					Object.setPrototypeOf ||
-					function (e, t) {
-						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function ir(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var ar = (function (e) {
-				function t() {
-					var e, n;
-					!(function (e, t) {
-						if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-					})(this, t);
-					for (var r = arguments.length, o = new Array(r), i = 0; i < r; i++) o[i] = arguments[i];
-					return (
-						(n = (function (e, t) {
-							return !t || ('object' !== Qn(t) && 'function' != typeof t) ? rr(e) : t;
-						})(this, (e = nr(t)).call.apply(e, [this].concat(o)))),
-						ir(rr(n), 'state', {containerWidth: 0}),
-						ir(rr(n), 'handleClick', function (e, t) {
-							var r = t.index,
-								o = n.props,
-								i = o.photos;
-							(0, o.onClick)(e, {
-								index: r,
-								photo: i[r],
-								previous: i[r - 1] || null,
-								next: i[r + 1] || null
-							});
-						}),
-						n
-					);
-				}
-				var n, r, o;
-				return (
-					(function (e, t) {
-						if ('function' != typeof t && null !== t)
-							throw new TypeError('Super expression must either be null or a function');
-						(e.prototype = Object.create(t && t.prototype, {
-							constructor: {value: e, writable: !0, configurable: !0}
-						})),
-							t && or(e, t);
-					})(t, e),
-					(n = t),
-					(r = [
-						{
-							key: 'componentDidMount',
-							value: function () {
-								var e = this;
-								(this.animationFrameID = null),
-									(this.observer = new In.a(function (t) {
-										var n = t[0].contentRect.width;
-										e.state.containerWidth !== n &&
-											(e.animationFrameID = window.requestAnimationFrame(function () {
-												e.setState({containerWidth: Math.floor(n)});
-											}));
-									})),
-									this.observer.observe(this._gallery);
-							}
-						},
-						{key: 'componentDidUpdate', value: function () {}},
-						{
-							key: 'componentWillUnmount',
-							value: function () {
-								this.observer.disconnect(), window.cancelAnimationFrame(this.animationFrameID);
-							}
-						},
-						{
-							key: 'render',
-							value: function () {
-								var e = this,
-									t = this.state.containerWidth;
-								if (!t)
-									return wp.element.createElement(
-										'div',
-										{
-											ref: function (t) {
-												return (e._gallery = t);
-											}
-										},
-										' '
-									);
-								var n,
-									r,
-									o = this.props,
-									i = o.margin,
-									a = o.onClick,
-									u = o.direction,
-									s = o.photos,
-									l = t - 1;
-								if ('row' === u) {
-									var c = this.props,
-										p = c.limitNodeSearch,
-										f = c.targetRowHeight;
-									'function' == typeof p && (p = p(t)),
-										'function' == typeof f && (f = f(t)),
-										void 0 === p &&
-											((p = 1),
-											t >= 450 &&
-												(p = (function (e) {
-													var t = e.targetRowHeight,
-														n = e.containerWidth;
-													return Hn(n / t / 1.5) + 8;
-												})({containerWidth: t, targetRowHeight: f}))),
-										(n = {display: 'flex', flexWrap: 'wrap', flexDirection: 'row'}),
-										(r = Jn({
-											containerWidth: l,
-											limitNodeSearch: p,
-											targetRowHeight: f,
-											margin: i,
-											photos: s
-										}));
-								}
-								if ('column' === u) {
-									var d = this.props.columns;
-									'function' == typeof d && (d = d(t)),
-										void 0 === d &&
-											((d = 1), t >= 500 && (d = 2), t >= 900 && (d = 3), t >= 1500 && (d = 4)),
-										(n = {position: 'relative'}),
-										(r = qn({containerWidth: l, columns: d, margin: i, photos: s})),
-										(n.height = r[r.length - 1].containerHeight);
-								}
-								var h = this.props,
-									m = h.clientId,
-									g = h.targetRowHeight,
-									b = h.renderImage,
-									v = void 0 === b ? zn : b,
-									y = h.setAttributes,
-									w = h.attributes;
-								return wp.element.createElement(
-									'div',
-									{className: 'react-photo-gallery--gallery'},
-									wp.element.createElement(
-										'div',
-										{
-											ref: function (t) {
-												return (e._gallery = t);
-											},
-											style: n
-										},
-										r.map(function (t, n) {
-											var r = t.left,
-												o = t.top,
-												s =
-													(t.key,
-													t.containerHeight,
-													er(t, ['left', 'top', 'key', 'containerHeight']));
-											return wp.element.createElement(v, {
-												key: t.id,
-												margin: i,
-												index: n,
-												photo: s,
-												direction: u,
-												left: r,
-												top: o,
-												max_height: g,
-												clientId: m,
-												onClick: a ? e.handleClick : null,
-												setAttributes: y,
-												attributes: w
-											});
-										})
-									)
-								);
-							}
-						}
-					]) && tr(n.prototype, r),
-					o && tr(n, o),
-					t
-				);
-			})(I.a.Component);
-			(ar.propTypes = {
-				photos: he.a.arrayOf(Un).isRequired,
-				direction: he.a.string,
-				onClick: he.a.func,
-				columns: he.a.oneOfType([he.a.func, he.a.number]),
-				targetRowHeight: he.a.oneOfType([he.a.func, he.a.number]),
-				limitNodeSearch: he.a.oneOfType([he.a.func, he.a.number]),
-				margin: he.a.number,
-				renderImage: he.a.func
-			}),
-				(ar.defaultProps = {margin: 2, direction: 'row', targetRowHeight: 300});
-			var ur = ar;
-			function sr(e) {
-				return (sr =
-					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
-						? function (e) {
-								return typeof e;
-							}
-						: function (e) {
-								return e &&
-									'function' == typeof Symbol &&
-									e.constructor === Symbol &&
-									e !== Symbol.prototype
-									? 'symbol'
-									: typeof e;
-							})(e);
-			}
-			function lr(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function cr(e, t) {
-				return !t || ('object' !== sr(t) && 'function' != typeof t)
-					? (function (e) {
-							if (void 0 === e)
-								throw new ReferenceError(
-									"this hasn't been initialised - super() hasn't been called"
-								);
-							return e;
-						})(e)
-					: t;
-			}
-			function pr(e) {
-				return (pr = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function fr(e, t) {
-				return (fr =
-					Object.setPrototypeOf ||
-					function (e, t) {
-						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function dr(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var hr = (function (e) {
-				function t(e) {
-					return (
+						})(t, n, r)),
 						(function (e, t) {
-							if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-						})(this, t),
-						cr(this, pr(t).apply(this, arguments))
-					);
-				}
-				var n, r, o;
+							for (var n = [], r = t; r; ) n.push(r), e[r], (r = e[r]);
+							return n.reverse();
+						})(o, r));
+				p = p.map(function (e) {
+					return +e;
+				});
+				for (var f = 1; f < p.length; ++f)
+					for (var d = c.slice(p[f - 1], p[f]), h = oi(d, i, l), m = p[f - 1]; m < p[f]; ++m)
+						(c[m].width = Jo(h * ni(c[m]), 1)), (c[m].height = h);
+				return c;
+			};
+		function si(e) {
+			return (
+				(si =
+					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
+						? function (e) {
+								return typeof e;
+							}
+						: function (e) {
+								return e &&
+									'function' == typeof Symbol &&
+									e.constructor === Symbol &&
+									e !== Symbol.prototype
+									? 'symbol'
+									: typeof e;
+							}),
+				si(e)
+			);
+		}
+		var li = ['left', 'top', 'key', 'containerHeight'];
+		function ci(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function ui(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
+			}
+		}
+		function pi(e, t) {
+			return (
+				(pi =
+					Object.setPrototypeOf ||
+					function (e, t) {
+						return (e.__proto__ = t), e;
+					}),
+				pi(e, t)
+			);
+		}
+		function fi(e, t) {
+			if (t && ('object' === si(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return di(e);
+		}
+		function di(e) {
+			if (void 0 === e)
+				throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+			return e;
+		}
+		function hi(e) {
+			return (
+				(hi = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				hi(e)
+			);
+		}
+		function mi(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var gi = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && pi(e, t);
+			})(a, e);
+			var t,
+				n,
+				r,
+				o,
+				i =
+					((r = a),
+					(o = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = hi(r);
+						if (o) {
+							var n = hi(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return fi(this, e);
+					});
+			function a() {
+				var e;
+				ci(this, a);
+				for (var t = arguments.length, n = new Array(t), r = 0; r < t; r++) n[r] = arguments[r];
 				return (
-					(function (e, t) {
-						if ('function' != typeof t && null !== t)
-							throw new TypeError('Super expression must either be null or a function');
-						(e.prototype = Object.create(t && t.prototype, {
-							constructor: {value: e, writable: !0, configurable: !0}
-						})),
-							t && fr(e, t);
-					})(t, e),
-					(n = t),
-					(r = [
-						{
-							key: 'render',
-							value: function () {
-								for (var e = {}, t = [], n = 0; n < this.props.columns; n++)
-									e['column'.concat(n)] = [];
-								for (var r = 0; r < this.props.children.length; r++) {
-									var o = r % this.props.columns;
-									e['column'.concat(o)].push(
-										wp.element.createElement(
-											'div',
-											{style: {marginBottom: ''.concat(this.props.margin, 'px')}},
-											this.props.children[r]
-										)
-									);
-								}
-								for (var i = 0; i < this.props.columns; i++)
-									t.push(
-										wp.element.createElement(
-											'div',
-											{
-												style: {marginLeft: ''.concat(i > 0 ? this.props.margin : 0, 'px'), flex: 1}
-											},
-											e['column'.concat(i)]
-										)
-									);
+					mi(di((e = i.call.apply(i, [this].concat(n)))), 'state', {containerWidth: 0}),
+					mi(di(e), 'handleClick', function (t, n) {
+						var r = n.index,
+							o = e.props,
+							i = o.photos;
+						(0, o.onClick)(t, {
+							index: r,
+							photo: i[r],
+							previous: i[r - 1] || null,
+							next: i[r + 1] || null
+						});
+					}),
+					e
+				);
+			}
+			return (
+				(t = a),
+				(n = [
+					{
+						key: 'componentDidMount',
+						value: function () {
+							var e = this;
+							(this.animationFrameID = null),
+								(this.observer = new Do(function (t) {
+									var n = t[0].contentRect.width;
+									e.state.containerWidth !== n &&
+										(e.animationFrameID = window.requestAnimationFrame(function () {
+											e.setState({containerWidth: Math.floor(n)});
+										}));
+								})),
+								this.observer.observe(this._gallery);
+						}
+					},
+					{key: 'componentDidUpdate', value: function () {}},
+					{
+						key: 'componentWillUnmount',
+						value: function () {
+							this.observer.disconnect(), window.cancelAnimationFrame(this.animationFrameID);
+						}
+					},
+					{
+						key: 'render',
+						value: function () {
+							var e = this,
+								t = this.state.containerWidth;
+							if (!t)
 								return wp.element.createElement(
 									'div',
 									{
-										className: 'envira-gallery-wrap envira-gallery-isotope',
-										style: {display: 'flex'}
+										ref: function (t) {
+											return (e._gallery = t);
+										}
 									},
-									t
+									' '
 								);
+							var n,
+								r,
+								o = this.props,
+								i = o.margin,
+								a = o.onClick,
+								s = o.direction,
+								l = o.photos,
+								c = t - 1;
+							if ('row' === s) {
+								var u = this.props,
+									p = u.limitNodeSearch,
+									f = u.targetRowHeight;
+								'function' == typeof p && (p = p(t)),
+									'function' == typeof f && (f = f(t)),
+									void 0 === p &&
+										((p = 1),
+										t >= 450 &&
+											(p = (function (e) {
+												return Jo(e.containerWidth / e.targetRowHeight / 1.5) + 8;
+											})({containerWidth: t, targetRowHeight: f}))),
+									(n = {display: 'flex', flexWrap: 'wrap', flexDirection: 'row'}),
+									(r = ai({
+										containerWidth: c,
+										limitNodeSearch: p,
+										targetRowHeight: f,
+										margin: i,
+										photos: l
+									}));
 							}
+							if ('column' === s) {
+								var d = this.props.columns;
+								'function' == typeof d && (d = d(t)),
+									void 0 === d &&
+										((d = 1), t >= 500 && (d = 2), t >= 900 && (d = 3), t >= 1500 && (d = 4)),
+									(n = {position: 'relative'}),
+									(r = (function (e) {
+										for (
+											var t = e.columns,
+												n = e.margin,
+												r = (e.containerWidth - 2 * n * t) / t,
+												o = e.photos.map(function (e) {
+													var t = (e.height / e.width) * r;
+													return ei(ei({}, e), {}, {width: Jo(r, 1), height: Jo(t, 1)});
+												}),
+												i = [],
+												a = [],
+												s = 0;
+											s < t;
+											s++
+										)
+											(i[s] = Jo(s * (r + 2 * n), 1)), (a[s] = 0);
+										var l = o.map(function (e) {
+											var t = a.reduce(function (e, t, n) {
+												return t < a[e] ? n : e;
+											}, 0);
+											(e.top = a[t]), (e.left = i[t]), (a[t] = a[t] + e.height + 2 * n);
+											var r = a.reduce(function (e, t, n) {
+												return t > a[e] ? n : e;
+											}, 0);
+											return (e.containerHeight = a[r]), e;
+										});
+										return l;
+									})({containerWidth: c, columns: parseInt(d), margin: i, photos: l})),
+									(n.height = r[r.length - 1].containerHeight);
+							}
+							var h = this.props,
+								m = h.clientId,
+								g = h.targetRowHeight,
+								v = h.renderImage,
+								b = void 0 === v ? Ko : v,
+								y = h.setAttributes,
+								w = h.attributes;
+							return wp.element.createElement(
+								'div',
+								{className: 'react-photo-gallery--gallery'},
+								wp.element.createElement(
+									'div',
+									{
+										ref: function (t) {
+											return (e._gallery = t);
+										},
+										style: n
+									},
+									r.map(function (t, n) {
+										var r = t.left,
+											o = t.top,
+											l =
+												(t.key,
+												t.containerHeight,
+												(function (e, t) {
+													if (null == e) return {};
+													var n,
+														r,
+														o = (function (e, t) {
+															if (null == e) return {};
+															var n,
+																r,
+																o = {},
+																i = Object.keys(e);
+															for (r = 0; r < i.length; r++)
+																(n = i[r]), t.indexOf(n) >= 0 || (o[n] = e[n]);
+															return o;
+														})(e, t);
+													if (Object.getOwnPropertySymbols) {
+														var i = Object.getOwnPropertySymbols(e);
+														for (r = 0; r < i.length; r++)
+															(n = i[r]),
+																t.indexOf(n) >= 0 ||
+																	(Object.prototype.propertyIsEnumerable.call(e, n) &&
+																		(o[n] = e[n]));
+													}
+													return o;
+												})(t, li));
+										return wp.element.createElement(b, {
+											key: t.id,
+											margin: i,
+											index: n,
+											photo: l,
+											direction: s,
+											left: r,
+											top: o,
+											max_height: g,
+											clientId: m,
+											onClick: a ? e.handleClick : null,
+											setAttributes: y,
+											attributes: w
+										});
+									})
+								)
+							);
 						}
-					]) && lr(n.prototype, r),
-					o && lr(n, o),
-					t
-				);
-			})(o.Component);
-			dr(hr, 'propTypes', {
-				columns: he.a.number.isRequired,
-				margin: he.a.number.isRequired,
-				images: he.a.arrayOf(he.a.element)
-			}),
-				dr(hr, 'defaultProps', {columns: 2, margin: 0});
-			var mr = hr;
-			function gr(e) {
-				return (gr =
+					}
+				]),
+				n && ui(t.prototype, n),
+				Object.defineProperty(t, 'prototype', {writable: !1}),
+				a
+			);
+		})(P().Component);
+		(gi.propTypes = {
+			photos: mo().arrayOf(Xo).isRequired,
+			direction: mo().string,
+			onClick: mo().func,
+			columns: mo().oneOfType([mo().func, mo().number, mo().string]),
+			targetRowHeight: mo().oneOfType([mo().func, mo().number]),
+			limitNodeSearch: mo().oneOfType([mo().func, mo().number]),
+			margin: mo().number,
+			renderImage: mo().func
+		}),
+			(gi.defaultProps = {margin: 2, direction: 'row', targetRowHeight: 300});
+		const vi = gi;
+		function bi(e) {
+			return (
+				(bi =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -8376,152 +8278,152 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
+							}),
+				bi(e)
+			);
+		}
+		function yi(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function wi(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function br(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function vr(e, t) {
-				return !t || ('object' !== gr(t) && 'function' != typeof t)
-					? (function (e) {
-							if (void 0 === e)
-								throw new ReferenceError(
-									"this hasn't been initialised - super() hasn't been called"
-								);
-							return e;
-						})(e)
-					: t;
-			}
-			function yr(e) {
-				return (yr = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function wr(e, t) {
-				return (wr =
+		}
+		function Oi(e, t) {
+			return (
+				(Oi =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
+					}),
+				Oi(e, t)
+			);
+		}
+		function _i(e, t) {
+			if (t && ('object' === bi(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return (function (e) {
+				if (void 0 === e)
+					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+				return e;
+			})(e);
+		}
+		function Si(e) {
+			return (
+				(Si = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				Si(e)
+			);
+		}
+		function xi(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var Ei = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && Oi(e, t);
+			})(a, e);
+			var t,
+				n,
+				r,
+				o,
+				i =
+					((r = a),
+					(o = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = Si(r);
+						if (o) {
+							var n = Si(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return _i(this, e);
+					});
+			function a(e) {
+				return yi(this, a), i.apply(this, arguments);
 			}
-			function Er(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var Or = (function (e) {
-				function t(e) {
-					return (
-						(function (e, t) {
-							if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-						})(this, t),
-						vr(this, yr(t).apply(this, arguments))
-					);
-				}
-				var n, r, o;
-				return (
-					(function (e, t) {
-						if ('function' != typeof t && null !== t)
-							throw new TypeError('Super expression must either be null or a function');
-						(e.prototype = Object.create(t && t.prototype, {
-							constructor: {value: e, writable: !0, configurable: !0}
-						})),
-							t && wr(e, t);
-					})(t, e),
-					(n = t),
-					(r = [
-						{
-							key: 'render',
-							value: function () {
-								var e = this.props.columns,
-									t = '0' !== e ? e + '-columns' : 'automatic',
-									n = wn()(
-										'envira-gallery-public',
-										'envira-clear',
-										Er({}, ' envira-gallery-'.concat(t), !0)
-									);
-								return wp.element.createElement(
-									'div',
-									{className: 'envira-gallery-wrap'},
-									wp.element.createElement('div', {className: n}, this.props.children)
+			return (
+				(t = a),
+				(n = [
+					{
+						key: 'render',
+						value: function () {
+							for (var e = {}, t = [], n = 0; n < this.props.columns; n++)
+								e['column'.concat(n)] = [];
+							for (var r = 0; r < this.props.children.length; r++) {
+								var o = r % this.props.columns;
+								e['column'.concat(o)].push(
+									wp.element.createElement(
+										'div',
+										{key: r, style: {marginBottom: ''.concat(this.props.margin, 'px')}},
+										this.props.children[r]
+									)
 								);
 							}
+							for (var i = 0; i < this.props.columns; i++)
+								t.push(
+									wp.element.createElement(
+										'div',
+										{
+											key: i,
+											style: {marginLeft: ''.concat(i > 0 ? this.props.margin : 0, 'px'), flex: 1}
+										},
+										e['column'.concat(i)]
+									)
+								);
+							return wp.element.createElement(
+								'div',
+								{className: 'envira-gallery-wrap envira-gallery-isotope', style: {display: 'flex'}},
+								t
+							);
 						}
-					]) && br(n.prototype, r),
-					o && br(n, o),
-					t
-				);
-			})(o.Component);
-			Er(Or, 'propTypes', {
-				columns: he.a.number.isRequired,
-				margin: he.a.number.isRequired,
-				children: he.a.arrayOf(he.a.element)
-			}),
-				Er(Or, 'defaultProps', {columns: 2, margin: 0});
-			var _r = Or;
-			n(26);
-			function Cr(e, t, n) {
-				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var Sr = function (e) {
-				var t,
-					n = e.className,
-					r = e.big,
-					o = e.color;
-				return wp.element.createElement(
-					zt.Placeholder,
-					null,
-					wp.element.createElement(
-						'div',
-						{className: 'envira-isLoading'},
-						wp.element.createElement(
-							'div',
-							{
-								className: wn()(
-									'envira-loading',
-									((t = {}), Cr(t, n, n), Cr(t, 'big', r), Cr(t, o, o), t)
-								)
-							},
-							wp.element.createElement('div', null),
-							wp.element.createElement('div', null),
-							wp.element.createElement('div', null),
-							wp.element.createElement('div', null)
-						)
-					)
-				);
-			};
-			(Sr.propTypes = {big: he.a.bool, color: he.a.oneOf(['green', 'gray'])}),
-				(Sr.defaultProps = {big: !1, color: 'green'});
-			var xr = Sr;
-			n(28);
-			function kr(e) {
-				return (kr =
+					}
+				]),
+				n && wi(t.prototype, n),
+				Object.defineProperty(t, 'prototype', {writable: !1}),
+				a
+			);
+		})(t.Component);
+		xi(Ei, 'propTypes', {
+			columns: mo().number.isRequired,
+			margin: mo().number.isRequired,
+			images: mo().arrayOf(mo().element)
+		}),
+			xi(Ei, 'defaultProps', {columns: 2, margin: 0});
+		const ki = Ei;
+		function Ci(e) {
+			return (
+				(Ci =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -8533,10 +8435,202 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
+							}),
+				Ci(e)
+			);
+		}
+		function Pi(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function Ii(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function Ar() {
-				return (Ar =
+		}
+		function ji(e, t) {
+			return (
+				(ji =
+					Object.setPrototypeOf ||
+					function (e, t) {
+						return (e.__proto__ = t), e;
+					}),
+				ji(e, t)
+			);
+		}
+		function Mi(e, t) {
+			if (t && ('object' === Ci(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return (function (e) {
+				if (void 0 === e)
+					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+				return e;
+			})(e);
+		}
+		function Ri(e) {
+			return (
+				(Ri = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				Ri(e)
+			);
+		}
+		function Ti(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var Ai = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && ji(e, t);
+			})(a, e);
+			var t,
+				n,
+				r,
+				o,
+				i =
+					((r = a),
+					(o = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = Ri(r);
+						if (o) {
+							var n = Ri(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return Mi(this, e);
+					});
+			function a(e) {
+				return Pi(this, a), i.apply(this, arguments);
+			}
+			return (
+				(t = a),
+				(n = [
+					{
+						key: 'render',
+						value: function () {
+							var e = this.props.columns,
+								t = '0' !== e ? e + '-columns' : 'automatic',
+								n = no()(
+									'envira-gallery-public',
+									'envira-clear',
+									Ti({}, ' envira-gallery-'.concat(t), !0)
+								);
+							return wp.element.createElement(
+								'div',
+								{className: 'envira-gallery-wrap'},
+								wp.element.createElement('div', {className: n}, this.props.children)
+							);
+						}
+					}
+				]) && Ii(t.prototype, n),
+				Object.defineProperty(t, 'prototype', {writable: !1}),
+				a
+			);
+		})(t.Component);
+		Ti(Ai, 'propTypes', {
+			columns: mo().number.isRequired,
+			margin: mo().number.isRequired,
+			children: mo().arrayOf(mo().element)
+		}),
+			Ti(Ai, 'defaultProps', {columns: 2, margin: 0});
+		const Li = Ai;
+		var Di = n(225),
+			Fi = {};
+		function Vi(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		(Fi.styleTagTransform = S()),
+			(Fi.setAttributes = y()),
+			(Fi.insert = v().bind(null, 'head')),
+			(Fi.domAPI = m()),
+			(Fi.insertStyleElement = O()),
+			d()(Di.Z, Fi),
+			Di.Z && Di.Z.locals && Di.Z.locals;
+		var Ni = function (e) {
+			var t,
+				n = e.className,
+				r = e.big,
+				o = e.color;
+			return wp.element.createElement(
+				br.Placeholder,
+				null,
+				wp.element.createElement(
+					'div',
+					{className: 'envira-isLoading'},
+					wp.element.createElement(
+						'div',
+						{
+							className: no()(
+								'envira-loading',
+								((t = {}), Vi(t, n, n), Vi(t, 'big', r), Vi(t, o, o), t)
+							)
+						},
+						wp.element.createElement('div', null),
+						wp.element.createElement('div', null),
+						wp.element.createElement('div', null),
+						wp.element.createElement('div', null)
+					)
+				)
+			);
+		};
+		(Ni.propTypes = {big: mo().bool, color: mo().oneOf(['green', 'gray'])}),
+			(Ni.defaultProps = {big: !1, color: 'green'});
+		const Ui = Ni;
+		var Bi = n(90),
+			zi = {};
+		function Hi(e) {
+			return (
+				(Hi =
+					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
+						? function (e) {
+								return typeof e;
+							}
+						: function (e) {
+								return e &&
+									'function' == typeof Symbol &&
+									e.constructor === Symbol &&
+									e !== Symbol.prototype
+									? 'symbol'
+									: typeof e;
+							}),
+				Hi(e)
+			);
+		}
+		function $i() {
+			return (
+				($i =
 					Object.assign ||
 					function (e) {
 						for (var t = 1; t < arguments.length; t++) {
@@ -8544,341 +8638,313 @@
 							for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
 						}
 						return e;
-					}).apply(this, arguments);
+					}),
+				$i.apply(this, arguments)
+			);
+		}
+		function Gi(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function Wi(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function Ir(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function Fr(e, t) {
-				return !t || ('object' !== kr(t) && 'function' != typeof t)
-					? (function (e) {
-							if (void 0 === e)
-								throw new ReferenceError(
-									"this hasn't been initialised - super() hasn't been called"
-								);
-							return e;
-						})(e)
-					: t;
-			}
-			function Pr(e) {
-				return (Pr = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function jr(e, t) {
-				return (jr =
+		}
+		function Zi(e, t) {
+			return (
+				(Zi =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
+					}),
+				Zi(e, t)
+			);
+		}
+		function qi(e, t) {
+			if (t && ('object' === Hi(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return (function (e) {
+				if (void 0 === e)
+					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+				return e;
+			})(e);
+		}
+		function Yi(e) {
+			return (
+				(Yi = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				Yi(e)
+			);
+		}
+		(zi.styleTagTransform = S()),
+			(zi.setAttributes = y()),
+			(zi.insert = v().bind(null, 'head')),
+			(zi.domAPI = m()),
+			(zi.insertStyleElement = O()),
+			d()(Bi.Z, zi),
+			Bi.Z && Bi.Z.locals && Bi.Z.locals;
+		var Xi = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && Zi(e, t);
+			})(l, e);
+			var n,
+				r,
+				o,
+				i,
+				a =
+					((o = l),
+					(i = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = Yi(o);
+						if (i) {
+							var n = Yi(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return qi(this, e);
+					});
+			function l(e) {
+				var t;
+				return (
+					Gi(this, l),
+					((t = a.apply(this, arguments)).state = {
+						isLoadingGallery: !0,
+						isotope: !1,
+						activeGallery: null
+					}),
+					t
+				);
 			}
-			var Dr = (function (e) {
-					function t(e) {
-						var n;
-						return (
-							(function (e, t) {
-								if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-							})(this, t),
-							((n = Fr(this, Pr(t).apply(this, arguments))).state = {
-								isLoadingGallery: !0,
-								isotope: !1,
-								activeGallery: null
-							}),
-							n
-						);
-					}
-					var n, r, i;
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && jr(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'shouldComponentUpdate',
-								value: function () {
-									return !0;
-								}
-							},
-							{
-								key: 'renderGallery',
-								value: function () {
-									var e = this.state,
-										t = (e.isLoadingGallery, e.activeGallery, e.selectedImage, this.props),
-										n = t.clientId,
-										r = t.attributes,
-										o = t.columns,
-										i = t.isotope,
-										a = t.row_height,
-										u = t.margins,
-										s = t.custom_margins,
-										l = t.images,
-										c = this.props;
-									if (0 === parseInt(o)) {
-										var p = 'custom' === u ? s : u;
-										return wp.element.createElement(
-											ur,
-											Ar(
-												{photos: l, clientID: n, targetRowHeight: parseInt(a), margin: parseInt(p)},
-												c
-											)
-										);
-									}
-									return i
-										? wp.element.createElement(
-												mr,
-												{columns: parseInt(o)},
-												Object.keys(l).map(function (e) {
-													return wp.element.createElement(
-														An,
-														Ar({key: e, data: l[e], attributes: r}, c)
-													);
-												})
-											)
-										: wp.element.createElement(
-												_r,
-												{columns: o},
-												Object.keys(l).map(function (e) {
-													return wp.element.createElement(
-														An,
-														Ar({key: e, data: l[e], attributes: r}, c)
-													);
-												})
+			return (
+				(n = l),
+				(r = [
+					{
+						key: 'shouldComponentUpdate',
+						value: function () {
+							return !0;
+						}
+					},
+					{
+						key: 'renderGallery',
+						value: function () {
+							var e = this.state,
+								t = (e.isLoadingGallery, e.activeGallery, e.selectedImage, this.props),
+								n = t.clientId,
+								r = t.attributes,
+								o = t.columns,
+								i = t.isotope,
+								a = t.row_height,
+								s = t.margins,
+								l = t.custom_margins,
+								c = t.images,
+								u = this.props;
+							if (0 === parseInt(o)) {
+								var p = 'custom' === s ? l : s;
+								return wp.element.createElement(
+									vi,
+									$i({photos: c, clientID: n, targetRowHeight: parseInt(a), margin: parseInt(p)}, u)
+								);
+							}
+							return i
+								? wp.element.createElement(
+										ki,
+										{columns: parseInt(o)},
+										Object.keys(c).map(function (e) {
+											return wp.element.createElement(
+												fo,
+												$i({key: e, data: c[e], attributes: r}, u)
 											);
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									var e = this.props,
-										t = e.isSelected,
-										n = e.images;
-									return null != n
-										? null != n
-											? wp.element.createElement(
-													o.Fragment,
-													null,
+										})
+									)
+								: wp.element.createElement(
+										Li,
+										{columns: parseInt(o)},
+										Object.keys(c).map(function (e) {
+											return wp.element.createElement(
+												fo,
+												$i({key: e, data: c[e], attributes: r}, u)
+											);
+										})
+									);
+						}
+					},
+					{
+						key: 'render',
+						value: function () {
+							var e = this.props,
+								n = e.isSelected,
+								r = e.images;
+							return null != r
+								? null != r
+									? wp.element.createElement(
+											t.Fragment,
+											null,
+											wp.element.createElement(
+												vr.MediaUploadCheck,
+												null,
+												wp.element.createElement(br.DropZone, {
+													onFilesDrop: this.props.onFilesUpload
+												})
+											),
+											this.renderGallery(),
+											n &&
+												wp.element.createElement(
+													'div',
+													{className: 'envira-uploader'},
 													wp.element.createElement(
-														Ut.MediaUploadCheck,
+														vr.MediaUploadCheck,
 														null,
-														wp.element.createElement(zt.DropZone, {
-															onFilesDrop: this.props.onFilesUpload
-														})
-													),
-													this.renderGallery(),
-													t &&
 														wp.element.createElement(
-															'div',
-															{className: 'envira-uploader'},
-															wp.element.createElement(
-																Ut.MediaUploadCheck,
-																null,
-																wp.element.createElement(
-																	zt.FormFileUpload,
-																	{
-																		isLarge: !0,
-																		className: 'envira-media__button',
-																		onChange: this.props.onUpload,
-																		accept: 'image/*',
-																		multiple: !0,
-																		icon: 'plus'
-																	},
-																	Object(s.__)('Upload')
-																),
-																wp.element.createElement(Ut.MediaUpload, {
-																	onSelect: this.props.onSelect,
-																	allowedTypes: ['image'],
-																	multiple: !0,
-																	render: function (e) {
-																		var t = e.open;
-																		return wp.element.createElement(
-																			zt.IconButton,
-																			{
-																				className: 'envira-media__button',
-																				label: Object(s.__)('Upload from Media Library'),
-																				icon: 'format-gallery',
-																				onClick: t
-																			},
-																			Object(s.__)('Media Library')
-																		);
-																	}
-																})
-															)
-														)
-												)
-											: wp.element.createElement(
-													o.Fragment,
-													null,
-													wp.element.createElement(
-														Ut.MediaUploadCheck,
-														null,
-														wp.element.createElement(zt.DropZone, {
-															onFilesDrop: this.props.onFilesUpload
-														}),
-														wp.element.createElement(
-															zt.FormFileUpload,
+															br.FormFileUpload,
 															{
-																isLarge: !0,
-																className: 'editor-media-placeholder__button',
+																islarge: 'true',
+																className: 'envira-media__button',
 																onChange: this.props.onUpload,
-																accept: !1,
-																multiple: !0
+																accept: 'image/*',
+																multiple: !0,
+																icon: 'plus'
 															},
-															Object(s.__)('Upload')
+															(0, s.__)('Upload')
 														),
-														wp.element.createElement(Ut.MediaUpload, {
-															multiple: !0,
+														wp.element.createElement(vr.MediaUpload, {
 															onSelect: this.props.onSelect,
-															value: {}.id,
+															allowedTypes: ['image'],
+															multiple: !0,
 															render: function (e) {
 																var t = e.open;
 																return wp.element.createElement(
-																	zt.Button,
+																	br.IconButton,
 																	{
-																		isLarge: !0,
-																		className: 'editor-media-placeholder__button',
+																		className: 'envira-media__button',
+																		label: (0, s.__)('Upload from Media Library'),
+																		icon: 'format-gallery',
 																		onClick: t
 																	},
-																	Object(s.__)('Media Library')
+																	(0, s.__)('Media Library')
 																);
 															}
 														})
 													)
 												)
-										: wp.element.createElement(
-												o.Fragment,
+										)
+									: wp.element.createElement(
+											t.Fragment,
+											null,
+											wp.element.createElement(
+												vr.MediaUploadCheck,
 												null,
-												wp.element.createElement(xr, null)
-											);
-								}
-							}
-						]) && Ir(n.prototype, r),
-						i && Ir(n, i),
-						t
-					);
-				})(o.Component),
-				Mr = Object(l.compose)([
-					Object(u.withSelect)(function (e, t) {
-						var n = t.clientId,
-							r = e('core/block-editor').getBlock(n);
-						return {
-							clientId: n,
-							galleryId: r.attributes.galleryId,
-							columns: r.attributes.columns,
-							row_height: r.attributes.row_height,
-							margins: r.attributes.margins,
-							isotope: r.attributes.isotope,
-							custom_margins: r.attributes.custom_margins,
-							image_size: r.attributes.image_size,
-							editMode: r.attributes.editMode,
-							images: r.attributes.images,
-							isLoading: r.attributes.isLoading,
-							attributes: r.attributes
-						};
-					}),
-					Object(u.withDispatch)(function (e, t) {
-						var n = t.clientId;
-						return {
-							setLoading: function (t) {
-								e('core/block-editor').updateBlockAttributes(n, {isLoading: t});
-							},
-							setGallery: function (t) {
-								e('core/block-editor').updateBlockAttributes(n, {galleryId: t});
-							},
-							onActivateGallery: function (t) {
-								if (void 0 === t) return null;
-								e('core/block-editor').updateBlockAttributes(n, {
-									columns: t.columns,
-									row_height: t.justified_row_height,
-									margins: '0' != t.columns ? t.gutter : t.justified_margins,
-									custom_margins: '0' != t.columns ? t.gutter : t.justified_margins,
-									lightbox_enabled: t.lightbox_enabled,
-									isotope: t.isotope
-								});
-							}
-						};
-					})
-				])(Dr),
-				Tr = wp.element.createElement(
-					'svg',
-					{
-						id: 'envira-logo',
-						xmlns: 'http://www.w3.org/2000/svg',
-						width: '400',
-						height: '41.333',
-						viewBox: '0 0 400 41.333'
+												wp.element.createElement(br.DropZone, {
+													onFilesDrop: this.props.onFilesUpload
+												}),
+												wp.element.createElement(
+													br.FormFileUpload,
+													{
+														islarge: 'true',
+														className: 'editor-media-placeholder__button',
+														onChange: this.props.onUpload,
+														accept: 'image/*',
+														multiple: !0
+													},
+													(0, s.__)('Upload')
+												),
+												wp.element.createElement(vr.MediaUpload, {
+													multiple: !0,
+													onSelect: this.props.onSelect,
+													value: {}.id,
+													render: function (e) {
+														var t = e.open;
+														return wp.element.createElement(
+															br.Button,
+															{
+																islarge: 'true',
+																className: 'editor-media-placeholder__button',
+																onClick: t
+															},
+															(0, s.__)('Media Library')
+														);
+													}
+												})
+											)
+										)
+								: wp.element.createElement(t.Fragment, null, wp.element.createElement(Ui, null));
+						}
+					}
+				]),
+				r && Wi(n.prototype, r),
+				Object.defineProperty(n, 'prototype', {writable: !1}),
+				l
+			);
+		})(t.Component);
+		const Ki = (0, l.compose)([
+			(0, a.withSelect)(function (e, t) {
+				var n = t.clientId,
+					r = e('core/block-editor').getBlock(n);
+				return {
+					clientId: n,
+					galleryId: r.attributes.galleryId,
+					columns: r.attributes.columns,
+					row_height: r.attributes.row_height,
+					margins: r.attributes.margins,
+					isotope: r.attributes.isotope,
+					custom_margins: r.attributes.custom_margins,
+					image_size: r.attributes.image_size,
+					editMode: r.attributes.editMode,
+					images: r.attributes.images,
+					isLoading: r.attributes.isLoading,
+					attributes: r.attributes
+				};
+			}),
+			(0, a.withDispatch)(function (e, t) {
+				var n = t.clientId;
+				return {
+					setLoading: function (t) {
+						e('core/block-editor').updateBlockAttributes(n, {isLoading: t});
 					},
-					wp.element.createElement(
-						'g',
-						{id: 'Layer_1_1_'},
-						wp.element.createElement('path', {
-							d: 'M80.339,279.15c0.337,0.628,0.932,1.585,1.35,1.892c0.419,0.308,0.874,0.533-0.091,0.126 c-0.964-0.408-1.669-1.564-2.136-2.439c-0.359-0.673-0.668-1.286-1.338-1.741c-0.67-0.455,0.078-0.135,0.078-0.135 C79.427,277.451,79.871,278.276,80.339,279.15 M79.053,281.124c1.335,1.04,2.601,0.6,3.179,0.539l1.041,1.035h0.384l-1.196-1.188 c-0.009-0.712,1.636-5.325-5.441-5.325C77.792,278.841,77.719,280.084,79.053,281.124',
-							fill: '#7bc049',
-							transform: 'matrix(4.08032 0 0 4.08032 -309.725 -1118.87)'
-						}),
-						wp.element.createElement(
-							'g',
-							{transform: 'matrix(4.08032 0 0 4.08032 -299.725 -1118.87)', fill: '#231f20'},
-							wp.element.createElement('path', {
-								d: 'M82.952,276.099h4.718v0.455h-4.225v2.605h3.799v0.455h-3.799v2.662h4.273v0.455h-4.765V276.099z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M89.679,276.099h0.464l4.576,5.77v-5.77h0.474v6.632h-0.369l-4.671-5.893v5.893h-0.474V276.099z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M96.974,276.099h0.55l2.596,6.101l2.605-6.101h0.521l-2.918,6.679h-0.436L96.974,276.099z'
-							}),
-							wp.element.createElement('rect', {
-								x: '105.093',
-								y: '276.099',
-								width: '0.493',
-								height: '6.632'
-							}),
-							wp.element.createElement('path', {
-								d: 'M110.73,279.538c0.278,0,0.535-0.035,0.772-0.104c0.237-0.069,0.441-0.169,0.611-0.298 c0.171-0.129,0.305-0.287,0.403-0.474c0.098-0.186,0.147-0.399,0.147-0.639v-0.019c0-0.448-0.166-0.802-0.497-1.061 c-0.332-0.259-0.801-0.388-1.407-0.388h-2.264v2.984H110.73z M108.002,276.099h2.785c0.411,0,0.774,0.058,1.09,0.175 s0.575,0.276,0.777,0.478c0.158,0.158,0.281,0.343,0.369,0.554s0.133,0.437,0.133,0.677v0.019c0,0.278-0.049,0.526-0.147,0.744 c-0.098,0.218-0.234,0.406-0.407,0.564c-0.174,0.158-0.379,0.286-0.616,0.384c-0.237,0.098-0.494,0.166-0.772,0.204l2.189,2.833 h-0.625l-2.113-2.747h-0.019h-2.151v2.747h-0.493V276.099z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M119.721,280.429l-1.743-3.837l-1.753,3.837H119.721z M117.751,276.052h0.474l3.089,6.679h-0.54 l-0.843-1.857h-3.913l-0.843,1.857h-0.512L117.751,276.052z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M126.107,282.845c-0.518,0-0.988-0.087-1.412-0.261c-0.423-0.174-0.785-0.414-1.085-0.72 c-0.3-0.306-0.532-0.666-0.696-1.08c-0.164-0.414-0.246-0.864-0.246-1.35v-0.019c0-0.461,0.084-0.9,0.251-1.317 c0.167-0.417,0.403-0.782,0.706-1.094c0.303-0.313,0.665-0.561,1.085-0.744c0.42-0.183,0.88-0.275,1.378-0.275 c0.291,0,0.554,0.021,0.791,0.062c0.237,0.041,0.456,0.099,0.658,0.175c0.202,0.076,0.393,0.169,0.573,0.279 c0.18,0.111,0.355,0.238,0.526,0.384l-0.739,0.881c-0.126-0.107-0.256-0.205-0.388-0.294c-0.133-0.088-0.272-0.163-0.417-0.223 c-0.145-0.06-0.305-0.107-0.478-0.142c-0.174-0.035-0.365-0.052-0.573-0.052c-0.303,0-0.586,0.063-0.848,0.189 c-0.262,0.126-0.489,0.295-0.682,0.507c-0.193,0.212-0.344,0.46-0.455,0.744c-0.111,0.284-0.166,0.584-0.166,0.9v0.019 c0,0.341,0.054,0.657,0.161,0.947c0.107,0.291,0.261,0.54,0.46,0.748c0.199,0.208,0.436,0.373,0.711,0.493 c0.275,0.12,0.583,0.18,0.924,0.18c0.316,0,0.611-0.046,0.886-0.137s0.513-0.213,0.715-0.365v-1.241h-1.696v-1.014h2.823v2.785 c-0.164,0.139-0.346,0.272-0.545,0.398c-0.199,0.126-0.414,0.237-0.644,0.332c-0.231,0.095-0.478,0.169-0.744,0.223 C126.675,282.818,126.397,282.845,126.107,282.845z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M134.785,280.097l-1.146-2.653l-1.137,2.653H134.785z M133.118,276.052h1.08l2.918,6.679h-1.232 l-0.673-1.601h-3.136l-0.682,1.601H130.2L133.118,276.052z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M138.632,276.099h1.165v5.571h3.486v1.061h-4.652V276.099z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M144.875,276.099h1.165v5.571h3.486v1.061h-4.652V276.099z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M151.119,276.099h4.917v1.042h-3.752v1.724h3.325v1.042h-3.325v1.781h3.799v1.042h-4.964V276.099z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M160.716,279.387c0.417,0,0.748-0.099,0.995-0.298c0.246-0.199,0.37-0.469,0.37-0.81v-0.019 c0-0.36-0.12-0.633-0.36-0.82c-0.24-0.186-0.578-0.279-1.014-0.279h-1.696v2.226H160.716z M157.845,276.099h2.956 c0.417,0,0.786,0.058,1.108,0.175c0.322,0.117,0.591,0.279,0.805,0.488c0.177,0.183,0.313,0.395,0.407,0.635 c0.095,0.24,0.142,0.505,0.142,0.796v0.019c0,0.272-0.039,0.516-0.118,0.734c-0.079,0.218-0.188,0.411-0.327,0.578 c-0.139,0.167-0.305,0.309-0.497,0.426s-0.406,0.207-0.64,0.27l1.791,2.511h-1.374l-1.63-2.312h-0.019h-1.44v2.312h-1.165V276.099 z'
-							}),
-							wp.element.createElement('path', {
-								d: 'M167.026,280.116l-2.634-4.017h1.374l1.857,2.937l1.876-2.937h1.336l-2.634,3.989v2.643h-1.175 V280.116z'
-							})
-						)
-					)
-				);
-			function Lr(e) {
-				return (Lr =
+					setGallery: function (t) {
+						e('core/block-editor').updateBlockAttributes(n, {galleryId: t});
+					},
+					onActivateGallery: function (t) {
+						if (void 0 === t) return null;
+						e('core/block-editor').updateBlockAttributes(n, {
+							columns: t.columns,
+							row_height: t.justified_row_height,
+							margins: '0' != t.columns ? t.gutter : t.justified_margins,
+							custom_margins: '0' != t.columns ? t.gutter : t.justified_margins,
+							lightbox_enabled: t.lightbox_enabled,
+							isotope: t.isotope
+						});
+					}
+				};
+			})
+		])(Xi);
+		function Ji(e) {
+			return (
+				(Ji =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -8890,164 +8956,191 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
+							}),
+				Ji(e)
+			);
+		}
+		function Qi(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function ea(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function Rr(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function Br(e, t) {
-				return !t || ('object' !== Lr(t) && 'function' != typeof t)
-					? (function (e) {
-							if (void 0 === e)
-								throw new ReferenceError(
-									"this hasn't been initialised - super() hasn't been called"
-								);
-							return e;
-						})(e)
-					: t;
-			}
-			function Vr(e) {
-				return (Vr = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function Nr(e, t) {
-				return (Nr =
+		}
+		function ta(e, t) {
+			return (
+				(ta =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			var Ur = (function (e) {
-					function t(e) {
-						return (
-							(function (e, t) {
-								if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-							})(this, t),
-							Br(this, Vr(t).apply(this, arguments))
-						);
-					}
-					var n, r, o;
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && Nr(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'render',
-								value: function () {
-									return wp.element.createElement(
-										zt.Placeholder,
-										{key: 'placeholder', className: 'envira-block__placeholder'},
-										wp.element.createElement(
-											'div',
-											{className: 'envira-block__placeholder-brand'},
-											Tr
-										),
-										wp.element.createElement(
-											'div',
-											{className: 'envira-block-instructions'},
-											wp.element.createElement(
-												'p',
-												null,
-												Object(s.__)(
-													'Drop your images here, upload new images, select images from your Media Library or select an existing gallery.'
-												)
-											)
-										),
-										wp.element.createElement(
-											'div',
-											{className: 'envira-block-select'},
-											wp.element.createElement(en, {
-												clientId: this.props.clientId,
-												placeholder: Object(s.__)('Search for a gallery.')
-											})
-										),
-										wp.element.createElement(
-											Ut.MediaUploadCheck,
-											null,
-											wp.element.createElement(zt.DropZone, {
-												onFilesDrop: this.props.onFilesUpload
-											}),
-											wp.element.createElement(
-												zt.FormFileUpload,
-												{
-													isLarge: !0,
-													className: 'editor-media-placeholder__button',
-													onChange: this.props.onUpload,
-													accept: !1,
-													multiple: !0
-												},
-												Object(s.__)('Upload')
-											),
-											wp.element.createElement(Ut.MediaUpload, {
-												multiple: !0,
-												onSelect: this.props.onSelect,
-												value: {}.id,
-												render: function (e) {
-													var t = e.open;
-													return wp.element.createElement(
-														zt.Button,
-														{
-															isLarge: !0,
-															className: 'editor-media-placeholder__button',
-															onClick: t
-														},
-														Object(s.__)('Media Library')
-													);
-												}
-											})
-										)
-									);
-								}
-							}
-						]) && Rr(n.prototype, r),
-						o && Rr(n, o),
-						t
-					);
-				})(o.Component),
-				zr = Object(l.compose)([
-					Object(u.withSelect)(function (e) {
-						return {pageTitle: (0, e('core/editor').getEditedPostAttribute)('title')};
 					}),
-					Object(u.withDispatch)(function (e, t) {
-						var n = t.clientId;
-						return {
-							setGallery: function (t) {
-								e('core/block-editor').updateBlockAttributes(n, {galleryId: t});
-							}
-						};
-					})
-				])(Ur),
-				Hr = n(14),
-				Wr = function (e) {
-					var t = Object(Hr.pick)(e, ['alt', 'id', 'link', 'caption', 'media_details']);
-					return (
-						(t.src =
-							Object(Hr.get)(e, ['sizes', 'large', 'url']) ||
-							Object(Hr.get)(e, ['media_details', 'sizes', 'large', 'source_url']) ||
-							e.url),
-						t.media_details &&
-							((t.height = t.media_details.height), (t.width = t.media_details.width)),
-						t
-					);
-				};
-			function Gr(e) {
-				return (Gr =
+				ta(e, t)
+			);
+		}
+		function na(e, t) {
+			if (t && ('object' === Ji(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return (function (e) {
+				if (void 0 === e)
+					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+				return e;
+			})(e);
+		}
+		function ra(e) {
+			return (
+				(ra = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				ra(e)
+			);
+		}
+		var oa = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && ta(e, t);
+			})(a, e);
+			var t,
+				n,
+				r,
+				o,
+				i =
+					((r = a),
+					(o = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = ra(r);
+						if (o) {
+							var n = ra(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return na(this, e);
+					});
+			function a(e) {
+				return Qi(this, a), i.apply(this, arguments);
+			}
+			return (
+				(t = a),
+				(n = [
+					{
+						key: 'render',
+						value: function () {
+							return wp.element.createElement(
+								br.Placeholder,
+								{key: 'placeholder', className: 'envira-block__placeholder'},
+								wp.element.createElement('div', {className: 'envira-block__placeholder-brand'}, ya),
+								wp.element.createElement(
+									'div',
+									{className: 'envira-block-instructions'},
+									wp.element.createElement(
+										'p',
+										null,
+										(0, s.__)(
+											'Drop your images here, upload new images, select images from your Media Library or select an existing gallery.'
+										)
+									)
+								),
+								wp.element.createElement(
+									'div',
+									{className: 'envira-block-select'},
+									wp.element.createElement(Tr, {
+										clientId: this.props.clientId,
+										placeholder: (0, s.__)('Search for a gallery.')
+									})
+								),
+								wp.element.createElement(
+									vr.MediaUploadCheck,
+									null,
+									wp.element.createElement(br.DropZone, {onFilesDrop: this.props.onFilesUpload}),
+									wp.element.createElement(
+										br.FormFileUpload,
+										{
+											islarge: 'true',
+											className: 'editor-media-placeholder__button',
+											onChange: this.props.onUpload,
+											accept: 'image/*',
+											multiple: !0
+										},
+										(0, s.__)('Upload')
+									),
+									wp.element.createElement(vr.MediaUpload, {
+										multiple: !0,
+										onSelect: this.props.onSelect,
+										value: {}.id,
+										render: function (e) {
+											var t = e.open;
+											return wp.element.createElement(
+												br.Button,
+												{
+													islarge: 'true',
+													className: 'editor-media-placeholder__button',
+													onClick: t
+												},
+												(0, s.__)('Media Library')
+											);
+										}
+									})
+								)
+							);
+						}
+					}
+				]),
+				n && ea(t.prototype, n),
+				Object.defineProperty(t, 'prototype', {writable: !1}),
+				a
+			);
+		})(t.Component);
+		const ia = (0, l.compose)([
+				(0, a.withSelect)(function (e) {
+					return {pageTitle: (0, e('core/editor').getEditedPostAttribute)('title')};
+				}),
+				(0, a.withDispatch)(function (e, t) {
+					var n = t.clientId;
+					return {
+						setGallery: function (t) {
+							e('core/block-editor').updateBlockAttributes(n, {galleryId: t});
+						}
+					};
+				})
+			])(oa),
+			aa = window.lodash;
+		var sa = function (e) {
+			var t = (0, aa.pick)(e, ['alt', 'id', 'link', 'caption', 'media_details']);
+			return (
+				(t.src =
+					(0, aa.get)(e, ['sizes', 'large', 'url']) ||
+					(0, aa.get)(e, ['media_details', 'sizes', 'large', 'source_url']) ||
+					e.url),
+				t.media_details && ((t.height = t.media_details.height), (t.width = t.media_details.width)),
+				t
+			);
+		};
+		function la(e) {
+			return (
+				(la =
 					'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
 						? function (e) {
 								return typeof e;
@@ -9059,10 +9152,13 @@
 									e !== Symbol.prototype
 									? 'symbol'
 									: typeof e;
-							})(e);
-			}
-			function qr() {
-				return (qr =
+							}),
+				la(e)
+			);
+		}
+		function ca() {
+			return (
+				(ca =
 					Object.assign ||
 					function (e) {
 						for (var t = 1; t < arguments.length; t++) {
@@ -9070,348 +9166,451 @@
 							for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
 						}
 						return e;
-					}).apply(this, arguments);
+					}),
+				ca.apply(this, arguments)
+			);
+		}
+		function ua(e, t) {
+			if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
+		}
+		function pa(e, t) {
+			for (var n = 0; n < t.length; n++) {
+				var r = t[n];
+				(r.enumerable = r.enumerable || !1),
+					(r.configurable = !0),
+					'value' in r && (r.writable = !0),
+					Object.defineProperty(e, r.key, r);
 			}
-			function $r(e, t) {
-				for (var n = 0; n < t.length; n++) {
-					var r = t[n];
-					(r.enumerable = r.enumerable || !1),
-						(r.configurable = !0),
-						'value' in r && (r.writable = !0),
-						Object.defineProperty(e, r.key, r);
-				}
-			}
-			function Yr(e) {
-				return (Yr = Object.setPrototypeOf
-					? Object.getPrototypeOf
-					: function (e) {
-							return e.__proto__ || Object.getPrototypeOf(e);
-						})(e);
-			}
-			function Xr(e) {
-				if (void 0 === e)
-					throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-				return e;
-			}
-			function Zr(e, t) {
-				return (Zr =
+		}
+		function fa(e, t) {
+			return (
+				(fa =
 					Object.setPrototypeOf ||
 					function (e, t) {
 						return (e.__proto__ = t), e;
-					})(e, t);
-			}
-			function Kr(e, t, n) {
+					}),
+				fa(e, t)
+			);
+		}
+		function da(e, t) {
+			if (t && ('object' === la(t) || 'function' == typeof t)) return t;
+			if (void 0 !== t)
+				throw new TypeError('Derived constructors may only return object or undefined');
+			return ha(e);
+		}
+		function ha(e) {
+			if (void 0 === e)
+				throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+			return e;
+		}
+		function ma(e) {
+			return (
+				(ma = Object.setPrototypeOf
+					? Object.getPrototypeOf
+					: function (e) {
+							return e.__proto__ || Object.getPrototypeOf(e);
+						}),
+				ma(e)
+			);
+		}
+		function ga(e, t, n) {
+			return (
+				t in e
+					? Object.defineProperty(e, t, {value: n, enumerable: !0, configurable: !0, writable: !0})
+					: (e[t] = n),
+				e
+			);
+		}
+		var va = (function (e) {
+			!(function (e, t) {
+				if ('function' != typeof t && null !== t)
+					throw new TypeError('Super expression must either be null or a function');
+				(e.prototype = Object.create(t && t.prototype, {
+					constructor: {value: e, writable: !0, configurable: !0}
+				})),
+					Object.defineProperty(e, 'prototype', {writable: !1}),
+					t && fa(e, t);
+			})(l, e);
+			var n,
+				r,
+				o,
+				a,
+				s =
+					((o = l),
+					(a = (function () {
+						if ('undefined' == typeof Reflect || !Reflect.construct) return !1;
+						if (Reflect.construct.sham) return !1;
+						if ('function' == typeof Proxy) return !0;
+						try {
+							return (
+								Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0
+							);
+						} catch (e) {
+							return !1;
+						}
+					})()),
+					function () {
+						var e,
+							t = ma(o);
+						if (a) {
+							var n = ma(this).constructor;
+							e = Reflect.construct(t, arguments, n);
+						} else e = t.apply(this, arguments);
+						return da(this, e);
+					});
+			function l(e) {
+				var t;
 				return (
-					t in e
-						? Object.defineProperty(e, t, {
-								value: n,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (e[t] = n),
-					e
-				);
-			}
-			var Jr = (function (e) {
-					function t(e) {
-						var n;
-						return (
-							(function (e, t) {
-								if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function');
-							})(this, t),
-							(n = (function (e, t) {
-								return !t || ('object' !== Gr(t) && 'function' != typeof t) ? Xr(e) : t;
-							})(this, Yr(t).apply(this, arguments))),
-							Kr(Xr(n), 'getActiveGallery', function (e) {
-								return null == e
-									? null
-									: a()({path: '/wp/v2/envira-gallery/' + e})
-											.then(function (e) {
-												return e;
-											})
-											.then(function (e) {
-												return (
-													n.props.setAttributes({
-														title: e.gallery_data.config.title,
-														images: e.gallery_data.gallery,
-														columns: e.gallery_data.config.columns,
-														row_height: e.gallery_data.config.justified_row_height,
-														lazyload_enabled: e.gallery_data.config.lazy_loading,
-														lightbox_enabled: e.gallery_data.config.lightbox_enabled,
-														lightbox_theme: e.gallery_data.config.lightbox_theme
-													}),
-													e.gallery_data
-												);
-											});
-							}),
-							Kr(Xr(n), 'onUpload', function (e) {
-								n.onFilesUpload(e.target.files);
-							}),
-							Kr(Xr(n), 'onSelect', function (e) {
-								var t = n.props.attributes,
-									r = e.map(Wr);
-								null === t.galleryId ? n.createGallery(r) : n.updateGallery(r);
-							}),
-							Kr(Xr(n), 'onFilesUpload', function (e) {
-								var t = n.props,
-									r = t.setAttributes,
-									o = t.attributes,
-									i = o.images;
-								n.setState({progress: 0, isLoadingImages: !0});
-								var a,
-									u = e.length,
-									s = i;
-								Object(c.mediaUpload)({
-									allowedTypes: ['image'],
-									filesList: e,
-									onFileChange: function (e) {
-										var t = e.filter(function (e) {
-											return Object(p.isBlobURL)(e.url);
-										});
-										if (0 === parseInt(o.columns)) {
-											var i = e.filter(function (e) {
-													return !0 !== Object(p.isBlobURL)(e.url);
-												}),
-												l = ((a = i.map(Wr)).length / u) * 100;
-											n.setState({progress: l, isLoadingImages: !0});
-										} else a = e.map(Wr);
-										if (s) {
-											envira_args.media_position;
-											var c = s.concat(a);
-											r({images: c});
-										} else r({images: a});
-										(void 0 !== t && 0 !== t.length) ||
-											(n.setState({isLoadingImages: !1, progress: 0}),
-											null === o.galleryId ? n.createGallery(a) : n.updateGallery(a));
-									}
-								});
-							}),
-							Kr(Xr(n), 'updateGallery', function (e) {
-								var t = n.props.attributes,
-									r = {gallery_data: {gallery: e}};
-								return a()({
-									path: '/wp/v2/envira-gallery/'.concat(t.galleryId),
-									method: 'PUT',
-									data: r
-								})
+					ua(this, l),
+					ga(ha((t = s.apply(this, arguments))), 'getActiveGallery', function (e) {
+						return null == e
+							? null
+							: i()({path: '/wp/v2/envira-gallery/' + e})
 									.then(function (e) {
 										return e;
 									})
 									.then(function (e) {
-										return n.props.setAttributes({images: e.gallery_data.gallery}), e;
+										return (
+											t.props.setAttributes({
+												title: e.gallery_data.config.title,
+												images: e.gallery_data.gallery,
+												columns: e.gallery_data.config.columns,
+												margins: 'custom',
+												custom_margins:
+													0 === parseInt(e.gallery_data.config.columns)
+														? e.gallery_data.config.justified_margins
+														: e.gallery_data.config.margin,
+												row_height: e.gallery_data.config.justified_row_height,
+												lazyload_enabled: e.gallery_data.config.lazy_loading,
+												lightbox_enabled: e.gallery_data.config.lightbox_enabled,
+												lightbox_theme: e.gallery_data.config.lightbox_theme,
+												isotope: e.gallery_data.config.isotope
+											}),
+											e.gallery_data
+										);
 									});
-							}),
-							(n.state = {progress: 0, isLoadingImages: !1}),
-							n
-						);
-					}
-					var n, r, i;
-					return (
-						(function (e, t) {
-							if ('function' != typeof t && null !== t)
-								throw new TypeError('Super expression must either be null or a function');
-							(e.prototype = Object.create(t && t.prototype, {
-								constructor: {value: e, writable: !0, configurable: !0}
-							})),
-								t && Zr(e, t);
-						})(t, e),
-						(n = t),
-						(r = [
-							{
-								key: 'componentDidMount',
-								value: function () {
-									(this._mounted = !0),
-										null !== this.props.attributes.galleryId &&
-											this.getActiveGallery(this.props.attributes.galleryId);
-								}
-							},
-							{
-								key: 'componentWillUnmount',
-								value: function () {
-									this._mounted = !1;
-								}
-							},
-							{
-								key: 'componentDidUpdate',
-								value: function (e) {
-									var t = this.props.attributes.galleryId;
-									this.props.isSelected || this.props.setAttributes({selectedImage: null}),
-										e.attributes.galleryId != t && this.getActiveGallery(t);
-								}
-							},
-							{
-								key: 'createGallery',
-								value: function (e) {
-									var t = this,
-										n = {
-											title: this.props.pageTitle,
-											status: 'publish',
-											gallery_data: {gallery: e}
-										};
-									return a()({path: '/wp/v2/envira-gallery', method: 'POST', data: n})
-										.then(function (e) {
-											return e;
-										})
-										.then(function (e) {
-											return t.props.setGallery(e.id), e;
-										});
-								}
-							},
-							{
-								key: 'renderToolbar',
-								value: function () {
-									return wp.element.createElement(pn, qr({onSelect: this.onSelect}, this.props));
-								}
-							},
-							{
-								key: 'renderControls',
-								value: function () {
-									return wp.element.createElement(cn, this.props);
-								}
-							},
-							{
-								key: 'renderBlock',
-								value: function () {
-									var e,
-										t = this.props,
-										n = t.clientId,
-										r = t.attributes,
-										i = r.galleryId,
-										a = r.isLoading,
-										u = r.images,
-										s = this.state,
-										l = s.isLoadingImages,
-										c = s.progress;
-									return (
-										l &&
-											(e = wp.element.createElement(f.Progress, {percent: c, status: 'success'})),
-										a
-											? wp.element.createElement(xr, null)
-											: null === i
-												? wp.element.createElement(
-														o.Fragment,
-														null,
-														e,
-														wp.element.createElement(zr, {
+					}),
+					ga(ha(t), 'onUpload', function (e) {
+						t.onFilesUpload(e.target.files);
+					}),
+					ga(ha(t), 'onSelect', function (e) {
+						var n = t.props.attributes,
+							r = e.map(sa);
+						null === n.galleryId ? t.createGallery(r) : t.updateGallery(r);
+					}),
+					ga(ha(t), 'onFilesUpload', function (e) {
+						var n = t.props,
+							r = n.setAttributes,
+							o = n.attributes,
+							i = o.images;
+						t.setState({progress: 0, isLoadingImages: !0});
+						var a,
+							s = e.length,
+							l = i;
+						(0, c.mediaUpload)({
+							allowedTypes: ['image'],
+							filesList: e,
+							onFileChange: function (e) {
+								var n = e.filter(function (e) {
+									return (0, u.isBlobURL)(e.url);
+								});
+								if (0 === parseInt(o.columns)) {
+									var i = e.filter(function (e) {
+											return !0 !== (0, u.isBlobURL)(e.url);
+										}),
+										c = ((a = i.map(sa)).length / s) * 100;
+									t.setState({progress: c, isLoadingImages: !0});
+								} else a = e.map(sa);
+								if (l) {
+									envira_args.media_position;
+									var p = l.concat(a);
+									r({images: p});
+								} else r({images: a});
+								(void 0 !== n && 0 !== n.length) ||
+									(t.setState({isLoadingImages: !1, progress: 0}),
+									null === o.galleryId ? t.createGallery(a) : t.updateGallery(a));
+							}
+						});
+					}),
+					ga(ha(t), 'updateGallery', function (e) {
+						var n = t.props.attributes,
+							r = {gallery_data: {gallery: e}};
+						return i()({path: '/wp/v2/envira-gallery/'.concat(n.galleryId), method: 'PUT', data: r})
+							.then(function (e) {
+								return e;
+							})
+							.then(function (e) {
+								return t.props.setAttributes({images: e.gallery_data.gallery}), e;
+							});
+					}),
+					(t.state = {progress: 0, isLoadingImages: !1}),
+					t
+				);
+			}
+			return (
+				(n = l),
+				(r = [
+					{
+						key: 'componentDidMount',
+						value: function () {
+							(this._mounted = !0),
+								null !== this.props.attributes.galleryId &&
+									this.getActiveGallery(this.props.attributes.galleryId);
+						}
+					},
+					{
+						key: 'componentWillUnmount',
+						value: function () {
+							this._mounted = !1;
+						}
+					},
+					{
+						key: 'componentDidUpdate',
+						value: function (e) {
+							var t = this.props.attributes.galleryId;
+							this.props.isSelected || this.props.setAttributes({selectedImage: null}),
+								e.attributes.galleryId != t && this.getActiveGallery(t);
+						}
+					},
+					{
+						key: 'createGallery',
+						value: function (e) {
+							var t = this,
+								n = {title: this.props.pageTitle, status: 'publish', gallery_data: {gallery: e}};
+							return i()({path: '/wp/v2/envira-gallery', method: 'POST', data: n})
+								.then(function (e) {
+									return e;
+								})
+								.then(function (e) {
+									return t.props.setGallery(e.id), e;
+								});
+						}
+					},
+					{
+						key: 'renderToolbar',
+						value: function () {
+							return wp.element.createElement(Gr, ca({onSelect: this.onSelect}, this.props));
+						}
+					},
+					{
+						key: 'renderControls',
+						value: function () {
+							return wp.element.createElement($r, this.props);
+						}
+					},
+					{
+						key: 'renderBlock',
+						value: function () {
+							var e,
+								n = this.props,
+								r = n.clientId,
+								o = n.attributes,
+								i = o.galleryId,
+								a = o.isLoading,
+								s = o.images,
+								l = this.state,
+								c = l.isLoadingImages,
+								u = l.progress;
+							return (
+								c && (e = wp.element.createElement(p.Progress, {percent: u, status: 'active'})),
+								a
+									? wp.element.createElement(Ui, null)
+									: null === i
+										? wp.element.createElement(
+												t.Fragment,
+												null,
+												e,
+												wp.element.createElement(ia, {
+													onFilesUpload: this.onFilesUpload,
+													onUpload: this.onUpload,
+													onSelect: this.onSelect,
+													clientId: r
+												})
+											)
+										: wp.element.createElement(
+												t.Fragment,
+												null,
+												e,
+												wp.element.createElement(
+													Ki,
+													ca(
+														{
 															onFilesUpload: this.onFilesUpload,
 															onUpload: this.onUpload,
 															onSelect: this.onSelect,
-															clientId: n
-														})
+															images: s
+														},
+														this.props
 													)
-												: wp.element.createElement(
-														o.Fragment,
-														null,
-														e,
-														wp.element.createElement(
-															Mr,
-															qr(
-																{
-																	onFilesUpload: this.onFilesUpload,
-																	onUpload: this.onUpload,
-																	onSelect: this.onSelect,
-																	images: u
-																},
-																this.props
-															)
-														)
-													)
-									);
-								}
-							},
-							{
-								key: 'render',
-								value: function () {
-									return wp.element.createElement(
-										o.Fragment,
-										null,
-										wp.element.createElement(vn, this.props),
-										this.renderToolbar(),
-										this.renderControls(),
-										this.renderBlock()
-									);
-								}
-							}
-						]) && $r(n.prototype, r),
-						i && $r(n, i),
-						t
-					);
-				})(o.Component),
-				Qr = Object(l.compose)([
-					Object(u.withSelect)(function (e) {
-						return {pageTitle: (0, e('core/editor').getEditedPostAttribute)('title')};
-					}),
-					Object(u.withDispatch)(function (e, t) {
-						var n = t.clientId;
-						return {
-							setGallery: function (t) {
-								e('core/block-editor').updateBlockAttributes(n, {galleryId: t});
-							}
-						};
-					})
-				])(Jr);
-			var eo,
-				to,
-				no,
-				ro = wp.element.createElement(
-					'svg',
-					((no = '0 0 448 512'),
-					(to = 'viewBox') in
-					(eo = {
-						width: '20px',
-						height: '20px',
-						viewBox: '0 0 100 100',
-						xmlns: 'http://www.w3.org/2000/svg'
-					})
-						? Object.defineProperty(eo, to, {
-								value: no,
-								enumerable: !0,
-								configurable: !0,
-								writable: !0
-							})
-						: (eo[to] = no),
-					eo),
-					wp.element.createElement('path', {
-						fill: '#7abd4e',
-						d: 'M0 32c477.6 0 366.6 317.3 367.1 366.3L448 480h-26l-70.4-71.2c-39 4.2-124.4 34.5-214.4-37C47 300.3 52 214.7 0 32zm79.7 46c-49.7-23.5-5.2 9.2-5.2 9.2 45.2 31.2 66 73.7 90.2 119.9 31.5 60.2 79 139.7 144.2 167.7 65 28 34.2 12.5 6-8.5-28.2-21.2-68.2-87-91-130.2-31.7-60-61-118.6-144.2-158.1z'
-					})
-				),
-				oo = {
-					id: 'envira-gallery',
-					title: Object(s.__)('Envira Gallery'),
-					description: Object(s.__)('Select a gallery below to add it to your page.'),
-					icon: ro,
-					category: 'common',
-					keywords: [Object(s.__)('Envira Gallery'), Object(s.__)('Photo'), Object(s.__)('Image')],
-					supports: {align: ['wide', 'full']},
-					attributes: {
-						galleryId: {type: 'int', default: null},
-						title: {type: 'string', default: ''},
-						columns: {type: 'string', default: 0},
-						row_height: {type: 'string', default: 100},
-						margins: {type: 'string', default: 1},
-						custom_margins: {type: 'string', default: 1},
-						lightbox_enabled: {type: 'boolean', default: !0},
-						lazyload_enabled: {type: 'boolean', default: !0},
-						titles_enabled: {type: 'boolean', default: !0},
-						captions_enabled: {type: 'boolean', default: !0},
-						isotope: {type: 'boolean', default: !0},
-						sort_order: {type: 'string', default: ''},
-						lightbox_theme: {type: 'string', default: 'base_dark'},
-						editMode: {type: 'boolean', default: !1},
-						isLoading: {type: 'boolean', default: !1},
-						selectedImage: {type: 'string', default: null},
-						images: {type: 'array', default: []}
+												)
+											)
+							);
+						}
 					},
-					edit: Qr,
-					save: function (e) {
-						var t = e.attributes.galleryId,
-							n = "[envira-gallery id='".concat(t, "']");
-						return t ? wp.element.createElement(o.RawHTML, null, n) : null;
+					{
+						key: 'render',
+						value: function () {
+							return wp.element.createElement(
+								t.Fragment,
+								null,
+								wp.element.createElement(eo, this.props),
+								this.renderToolbar(),
+								this.renderControls(),
+								this.renderBlock()
+							);
+						}
 					}
-				};
-			n(30);
-			Object(r.registerBlockType)('envira/envira-gallery', oo);
-		}
-	]));
+				]) && pa(n.prototype, r),
+				Object.defineProperty(n, 'prototype', {writable: !1}),
+				l
+			);
+		})(t.Component);
+		const ba = (0, l.compose)([
+				(0, a.withSelect)(function (e) {
+					return {pageTitle: (0, e('core/editor').getEditedPostAttribute)('title')};
+				}),
+				(0, a.withDispatch)(function (e, t) {
+					var n = t.clientId;
+					return {
+						setGallery: function (t) {
+							e('core/block-editor').updateBlockAttributes(n, {galleryId: t});
+						}
+					};
+				})
+			])(va),
+			ya = wp.element.createElement(
+				'svg',
+				{
+					id: 'envira-logo',
+					xmlns: 'http://www.w3.org/2000/svg',
+					width: '400',
+					height: '41.333',
+					viewBox: '0 0 400 41.333'
+				},
+				wp.element.createElement(
+					'g',
+					{id: 'Layer_1_1_'},
+					wp.element.createElement('path', {
+						d: 'M80.339,279.15c0.337,0.628,0.932,1.585,1.35,1.892c0.419,0.308,0.874,0.533-0.091,0.126 c-0.964-0.408-1.669-1.564-2.136-2.439c-0.359-0.673-0.668-1.286-1.338-1.741c-0.67-0.455,0.078-0.135,0.078-0.135 C79.427,277.451,79.871,278.276,80.339,279.15 M79.053,281.124c1.335,1.04,2.601,0.6,3.179,0.539l1.041,1.035h0.384l-1.196-1.188 c-0.009-0.712,1.636-5.325-5.441-5.325C77.792,278.841,77.719,280.084,79.053,281.124',
+						fill: '#7bc049',
+						transform: 'matrix(4.08032 0 0 4.08032 -309.725 -1118.87)'
+					}),
+					wp.element.createElement(
+						'g',
+						{transform: 'matrix(4.08032 0 0 4.08032 -299.725 -1118.87)', fill: '#231f20'},
+						wp.element.createElement('path', {
+							d: 'M82.952,276.099h4.718v0.455h-4.225v2.605h3.799v0.455h-3.799v2.662h4.273v0.455h-4.765V276.099z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M89.679,276.099h0.464l4.576,5.77v-5.77h0.474v6.632h-0.369l-4.671-5.893v5.893h-0.474V276.099z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M96.974,276.099h0.55l2.596,6.101l2.605-6.101h0.521l-2.918,6.679h-0.436L96.974,276.099z'
+						}),
+						wp.element.createElement('rect', {
+							x: '105.093',
+							y: '276.099',
+							width: '0.493',
+							height: '6.632'
+						}),
+						wp.element.createElement('path', {
+							d: 'M110.73,279.538c0.278,0,0.535-0.035,0.772-0.104c0.237-0.069,0.441-0.169,0.611-0.298 c0.171-0.129,0.305-0.287,0.403-0.474c0.098-0.186,0.147-0.399,0.147-0.639v-0.019c0-0.448-0.166-0.802-0.497-1.061 c-0.332-0.259-0.801-0.388-1.407-0.388h-2.264v2.984H110.73z M108.002,276.099h2.785c0.411,0,0.774,0.058,1.09,0.175 s0.575,0.276,0.777,0.478c0.158,0.158,0.281,0.343,0.369,0.554s0.133,0.437,0.133,0.677v0.019c0,0.278-0.049,0.526-0.147,0.744 c-0.098,0.218-0.234,0.406-0.407,0.564c-0.174,0.158-0.379,0.286-0.616,0.384c-0.237,0.098-0.494,0.166-0.772,0.204l2.189,2.833 h-0.625l-2.113-2.747h-0.019h-2.151v2.747h-0.493V276.099z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M119.721,280.429l-1.743-3.837l-1.753,3.837H119.721z M117.751,276.052h0.474l3.089,6.679h-0.54 l-0.843-1.857h-3.913l-0.843,1.857h-0.512L117.751,276.052z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M126.107,282.845c-0.518,0-0.988-0.087-1.412-0.261c-0.423-0.174-0.785-0.414-1.085-0.72 c-0.3-0.306-0.532-0.666-0.696-1.08c-0.164-0.414-0.246-0.864-0.246-1.35v-0.019c0-0.461,0.084-0.9,0.251-1.317 c0.167-0.417,0.403-0.782,0.706-1.094c0.303-0.313,0.665-0.561,1.085-0.744c0.42-0.183,0.88-0.275,1.378-0.275 c0.291,0,0.554,0.021,0.791,0.062c0.237,0.041,0.456,0.099,0.658,0.175c0.202,0.076,0.393,0.169,0.573,0.279 c0.18,0.111,0.355,0.238,0.526,0.384l-0.739,0.881c-0.126-0.107-0.256-0.205-0.388-0.294c-0.133-0.088-0.272-0.163-0.417-0.223 c-0.145-0.06-0.305-0.107-0.478-0.142c-0.174-0.035-0.365-0.052-0.573-0.052c-0.303,0-0.586,0.063-0.848,0.189 c-0.262,0.126-0.489,0.295-0.682,0.507c-0.193,0.212-0.344,0.46-0.455,0.744c-0.111,0.284-0.166,0.584-0.166,0.9v0.019 c0,0.341,0.054,0.657,0.161,0.947c0.107,0.291,0.261,0.54,0.46,0.748c0.199,0.208,0.436,0.373,0.711,0.493 c0.275,0.12,0.583,0.18,0.924,0.18c0.316,0,0.611-0.046,0.886-0.137s0.513-0.213,0.715-0.365v-1.241h-1.696v-1.014h2.823v2.785 c-0.164,0.139-0.346,0.272-0.545,0.398c-0.199,0.126-0.414,0.237-0.644,0.332c-0.231,0.095-0.478,0.169-0.744,0.223 C126.675,282.818,126.397,282.845,126.107,282.845z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M134.785,280.097l-1.146-2.653l-1.137,2.653H134.785z M133.118,276.052h1.08l2.918,6.679h-1.232 l-0.673-1.601h-3.136l-0.682,1.601H130.2L133.118,276.052z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M138.632,276.099h1.165v5.571h3.486v1.061h-4.652V276.099z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M144.875,276.099h1.165v5.571h3.486v1.061h-4.652V276.099z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M151.119,276.099h4.917v1.042h-3.752v1.724h3.325v1.042h-3.325v1.781h3.799v1.042h-4.964V276.099z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M160.716,279.387c0.417,0,0.748-0.099,0.995-0.298c0.246-0.199,0.37-0.469,0.37-0.81v-0.019 c0-0.36-0.12-0.633-0.36-0.82c-0.24-0.186-0.578-0.279-1.014-0.279h-1.696v2.226H160.716z M157.845,276.099h2.956 c0.417,0,0.786,0.058,1.108,0.175c0.322,0.117,0.591,0.279,0.805,0.488c0.177,0.183,0.313,0.395,0.407,0.635 c0.095,0.24,0.142,0.505,0.142,0.796v0.019c0,0.272-0.039,0.516-0.118,0.734c-0.079,0.218-0.188,0.411-0.327,0.578 c-0.139,0.167-0.305,0.309-0.497,0.426s-0.406,0.207-0.64,0.27l1.791,2.511h-1.374l-1.63-2.312h-0.019h-1.44v2.312h-1.165V276.099 z'
+						}),
+						wp.element.createElement('path', {
+							d: 'M167.026,280.116l-2.634-4.017h1.374l1.857,2.937l1.876-2.937h1.336l-2.634,3.989v2.643h-1.175 V280.116z'
+						})
+					)
+				)
+			);
+		var wa, Oa, _a;
+		const Sa = wp.element.createElement(
+				'svg',
+				((_a = '0 0 448 512'),
+				(Oa = 'viewBox') in
+				(wa = {
+					width: '20px',
+					height: '20px',
+					viewBox: '0 0 100 100',
+					xmlns: 'http://www.w3.org/2000/svg'
+				})
+					? Object.defineProperty(wa, Oa, {
+							value: _a,
+							enumerable: !0,
+							configurable: !0,
+							writable: !0
+						})
+					: (wa[Oa] = _a),
+				wa),
+				wp.element.createElement('path', {
+					fill: '#7abd4e',
+					d: 'M0 32c477.6 0 366.6 317.3 367.1 366.3L448 480h-26l-70.4-71.2c-39 4.2-124.4 34.5-214.4-37C47 300.3 52 214.7 0 32zm79.7 46c-49.7-23.5-5.2 9.2-5.2 9.2 45.2 31.2 66 73.7 90.2 119.9 31.5 60.2 79 139.7 144.2 167.7 65 28 34.2 12.5 6-8.5-28.2-21.2-68.2-87-91-130.2-31.7-60-61-118.6-144.2-158.1z'
+				})
+			),
+			xa = {
+				id: 'envira-gallery',
+				title: (0, s.__)('Envira Gallery'),
+				description: (0, s.__)('Select a gallery below to add it to your page.'),
+				icon: Sa,
+				category: 'common',
+				keywords: [(0, s.__)('Envira Gallery'), (0, s.__)('Photo'), (0, s.__)('Image')],
+				supports: {align: ['wide', 'full']},
+				attributes: {
+					galleryId: {type: 'int', default: null},
+					title: {type: 'string', default: ''},
+					columns: {type: 'string', default: 0},
+					row_height: {type: 'string', default: 100},
+					margins: {type: 'string', default: 1},
+					custom_margins: {type: 'string', default: 1},
+					lightbox_enabled: {type: 'boolean', default: !0},
+					lazyload_enabled: {type: 'boolean', default: !0},
+					titles_enabled: {type: 'boolean', default: !0},
+					captions_enabled: {type: 'boolean', default: !0},
+					isotope: {type: 'boolean', default: !0},
+					sort_order: {type: 'string', default: ''},
+					lightbox_theme: {type: 'string', default: 'base_dark'},
+					editMode: {type: 'boolean', default: !1},
+					isLoading: {type: 'boolean', default: !1},
+					selectedImage: {type: 'string', default: null},
+					images: {type: 'array', default: []}
+				},
+				edit: ba,
+				save: function (e) {
+					var n = e.attributes.galleryId,
+						r = "[envira-gallery id='".concat(n, "']");
+					return n ? wp.element.createElement(t.RawHTML, null, r) : null;
+				}
+			};
+		var Ea = n(106),
+			ka = {};
+		(ka.styleTagTransform = S()),
+			(ka.setAttributes = y()),
+			(ka.insert = v().bind(null, 'head')),
+			(ka.domAPI = m()),
+			(ka.insertStyleElement = O()),
+			d()(Ea.Z, ka),
+			Ea.Z && Ea.Z.locals && Ea.Z.locals,
+			(0, e.registerBlockType)('envira/envira-gallery', xa);
+	})(),
+		((window.wp = window.wp || {}).enviraGutenberg = r);
+})();

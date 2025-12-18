@@ -1,89 +1,37 @@
-@font-face {
-	font-family: 'envira';
-	src: url("../fonts/envira.eot");
-	src: url("../fonts/envira.eot?#iefix") format("embedded-opentype"), url("../fonts/envira.woff") format("woff"), url("../fonts/envira.ttf") format("truetype"), url("../fonts/envira.svg#envira") format("svg");
-	font-weight: normal;
-	font-style: normal; }
-   [class*='envira-']:before {
-	display: inline-block;
-	font-family: 'envira';
-	font-style: normal;
-	font-weight: normal;
-	line-height: 1;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale; }
-   
-.envira-configuration:before {
-content: '\0041'; }
+@import 'vars';
+@import 'mixins';
 
-.envira-leaf:before {
-content: '\0042'; }
+body.envira_page_envira-gallery-lite-welcome,
+body.envira_page_envira-gallery-lite-get-started,
+body.envira_page_envira-gallery-lite-upgrade,
+body.envira_page_envira-gallery-lite-partners,
+body.envira_page_envira-gallery-lite-litevspro {
+	background-color: rgb(255, 255, 255);
+	#envira-header {
+		height: 160px;
+	}
+	.nav-tab-wrapper {
+		border: none;
+		margin-top: -50px;
+	}
+	.nav-tab {
+		font-size: 16px;
+		border: none;
+		background: transparent;
+		padding: 10px 24px;
+		font-weight: 400;
+		margin-left: 20px;
+	}
+	.nav-tab-active {
+		background-color: white;
+		font-weight: 600;
+		border-top-left-radius: 6px;
+		border-top-right-radius: 6px;
+	}
+}
 
-.envira-lightbox:before {
-content: '\0044'; }
-
-.envira-misc:before {
-content: '\0045'; }
-
-.envira-mobile:before {
-content: '\0046'; }
-
-.envira-pagination:before {
-content: '\0047'; }
-
-.envira-proofing:before {
-content: '\0048'; }
-
-.envira-slideshow:before {
-content: '\0049'; }
-
-.envira-tags:before {
-content: '\004a'; } 
-
-.envira-thumbnails:before {
-content: '\004b'; }
-
-.envira-video:before {
-content: '\004c'; }
-
-.envira-watermark:before {
-content: '\004d'; }
-
-.envira-cloud-download:before {
-content: '\004e'; }
-
-.envira-toggle-on:before {
-content: '\004f'; }
-
-.envira-plus-circle:before {
-content: '\0050'; }
-
-.envira-down-arrow:before {
-content: '\0051'; }
-
-.envira-list:before {
-content: '\0052'; }
-
-.envira-grid:before {
-content: '\0053'; }
-
-.envira-pinterest-p:before {
-content: '\0054'; }
-
-.envira-whatsapp-p:before {
-content: '\0054'; }
-
-.envira-pencil:before {
-content: '\0055'; }
-
-.envira-close:before {
-content: '\0056'; }
-
-.envira-check:before {
-content: '\0057'; }
-  
 .envira-welcome-wrap {
-	padding: 20px 30px;	
+	padding: 30px 60px;
 	.nav-tab-wrapper {
 		a {
 			font-weight: 400;
@@ -124,7 +72,6 @@ content: '\0057'; }
 			line-height: 32px;
 			font-weight: 200;
 		}
-
 	}
 
 	.envira-welcome-sidebar {
@@ -135,7 +82,7 @@ content: '\0057'; }
 		.sidebox {
 			background: #e6e6e6;
 			padding: 20px;
-			font-size:  14px;
+			font-size: 14px;
 			margin-bottom: 20px;
 			h4 {
 				font-weight: 600;
@@ -153,7 +100,6 @@ content: '\0057'; }
 				margin: 10px 0 0;
 			}
 			input[type='checkbox'] {
-
 			}
 			.form-row {
 				input[type='checkbox'] {
@@ -186,27 +132,78 @@ content: '\0057'; }
 		}
 	}
 
-	.envira-welcome-main,
-	.envira-get-started-main,
-	.envira-support-main {
-		width: 75%;
-		float: left;
-	}
-
 	.envira-wrap {
 		padding: 20px;
 	}
-
 }
+.envira-panel {
+	display: flex;
+	background: white;
+	padding: 60px;
+	font-size: 16px;
+	line-height: 25px;
+	margin-bottom: 60px;
 
-.changelog-main {
-	padding: 0 10px;
+	h2 {
+		font-size: 2em;
+		font-weight: 500;
+		line-height: 1.2em;
+		margin-top: 0;
+		margin-bottom: 0;
+		text-transform: capitalize;
+	}
+	p {
+		font-size: 16px;
+		line-height: 20px;
+		a {
+			font-weight: 500;
+			color: #7cc048;
+			text-decoration: none;
+		}
+		a:hover {
+			text-decoration: underline;
+		}
+	}
 	ul {
 		list-style: disc;
 		list-style-position: inside;
+		&.list-of-links {
+			list-style: none;
+			a {
+				color: #7cc048;
+				text-decoration: none;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+	.feature-photo-column {
+		padding-left: 30px;
+		display: inherit;
+		img {
+			width: 100%;
+			margin: auto;
+		}
+		&.photo-left {
+			padding-left: 0;
+			padding-right: 30px;
+		}
+	}
+	&.mini-panel {
+		.feature-photo-column {
+			padding-top: 10px;
+			a {
+				margin: 0 auto;
+				height: auto;
+			}
+			img {
+				width: auto;
+				margin: 0 auto;
+			}
+		}
 	}
 }
-
 /*------------------------------------------------------------------------------
 * 1.0 Welcome Screen
 *----------------------------------------------------------------------------*/
@@ -214,15 +211,6 @@ content: '\0057'; }
 /*
 * 1.1 Version Badge
 */
-.envirabadge {
-	color: #d84800;
-	display: inline-block;
-	font: 400 150px/1 dashicons !important;
-}
-
-.envirabadge:before {
-	content: "\f448";
-}
 
 .about-wrap .envirabadge {
 	position: absolute;
@@ -238,7 +226,6 @@ content: '\0057'; }
 }
 
 @media only screen and (max-width: 500px) {
-
 	.about-wrap .envirabadge {
 		position: relative;
 		margin: 10px auto;
@@ -252,7 +239,6 @@ content: '\0057'; }
 */
 
 body.post-type-envira div.wrap.about-wrap {
-
 	padding-top: 20px;
 	padding-left: 20px;
 
@@ -270,7 +256,6 @@ body.post-type-envira div.wrap.about-wrap {
 	.nav-tab {
 		padding: 15px;
 	}
-
 }
 
 /*
@@ -318,10 +303,8 @@ body.post-type-envira div.wrap.about-wrap {
 .envira_page_envira-gallery-lite-welcome,
 .envira_page_envira-gallery-lite-get-started,
 .envira_page_envira-gallery-support {
-
 	.envira-features-section,
 	.envira-recent-section {
-
 		border-bottom: 1px solid #ccc;
 		clear: both;
 		margin-bottom: 20px;
@@ -343,7 +326,8 @@ body.post-type-envira div.wrap.about-wrap {
 			word-break: break-all;
 		}
 
-		span.dashicons { /* DELETE */
+		span.dashicons {
+			/* DELETE */
 			background-color: #fff;
 			border-radius: 50%;
 			clear: left;
@@ -369,7 +353,6 @@ body.post-type-envira div.wrap.about-wrap {
 			width: 80px;
 		}
 
-
 		h4.feature-title {
 			color: #7cc048;
 			font-size: 1.35em;
@@ -387,10 +370,8 @@ body.post-type-envira div.wrap.about-wrap {
 			padding: 3px 5px;
 			border-radius: 15%;
 			&.new {
-
 			}
 			&.updated {
-
 			}
 		}
 
@@ -409,19 +390,6 @@ body.post-type-envira div.wrap.about-wrap {
 			padding-bottom: 2em;
 		}
 
-		.envira-feature,
-		.envira-feature-imaged {
-			float: left;
-			margin-bottom: 3em;
-			margin-right: 4.799999999%;
-			width: 47.6%;
-		}
-
-		.envira-feature.opposite,
-		.envira-feature-imaged.anon {
-			margin-right: 0;
-		}
-		
 		.envira-feature code {
 			font-size: 0.95em;
 			line-height: 1.5;
@@ -435,223 +403,16 @@ body.post-type-envira div.wrap.about-wrap {
 				color: #7cc048;
 			}
 		}
-		
-
-	}
-
-	.envira-feature:after {
-		clear: both;
-		content: "";
-		margin-bottom: 2em;
-	}
-
-	.envira-feature-imaged p {
-		clear: left;
-		font-size: 1.1em;
 	}
 
 	.envira-feature-imaged img {
-		clear: left;
 	}
 
 	.envira-feature .feature-title {
 		font-size: 1em;
 		line-height: 1.5;
 		margin-bottom: 0;
-		margin-left: 110px;
 		margin-top: 0;
-		text-align: left;
-	}
-
-	.envira-feature p {
-		margin-left: 110px;
-	}
-
-}
-
-/*
-* 1.2.3 Changelog Section
-*/
-.envira_page_envira-gallery-lite-welcome,
-.envira_page_envira-gallery-lite-get-started,
-.envira_page_envira-gallery-support {
-	.envira-recent-section,
-	.envira-posts {
-		clear: both;
-		margin-bottom: 20px;
-		margin-top: 10px;
-		padding-bottom: 0;
-		h3 {
-
-			margin-top: 0;
-			color: #7cc048;
-			font-size: 1.50em;
-			line-height: 1.5;
-			font-weight: 500;
-		}
-		img {
-			&.post-image {
-				max-width: 100%;
-			}
-		}
-	}
-	.envira-recent-section {
-		padding-bottom: 20px;
-	}
-	.envira-recent-section:after {
-		clear: both;
-		content: "";
-		display: table;
-	}
-	.enviratwo-column div {
-		float: left;
-		margin-right: 4.799999999%;
-		position: relative;
-		width: 47.6%;
-	}
-	.envirathree-column .enviracolumn {
-		float: left;
-		margin-right: 5%;
-		position: relative;
-		width: 29.95%;
-	}
-	.enviratwo-column .enviracolumn:nth-of-type(2n),
-	.envirathree-column .enviracolumn:nth-of-type(3n) {
-		margin-right: 0;
-	}
-	.envira-recent {
-		margin-right: 0;
-		p {
-			margin-bottom: 0;
-		}
-	}
-	.envira-recent:after {
-		clear: both;
-		content: "";
-		display: table;
-	}
-	.envira-recent .title {
-		font-size: 14px;
-		margin-bottom: 0.75em;
-		margin-top: 0;
-	}
-	.envira-recent-url {
-		text-align: center;
-	}
-	.envira-assets {
-		clear: both;
-		margin-bottom: 3em;
-	}
-	article {
-		&.docs {
-			li {
-				width: 45%;
-				display: inline-block;
-			}
-		}
-	}
-}
-.envira_page_envira-gallery-support {
-	h3.headline-title {
-		margin-bottom: 1em;
-	}
-}
-
-.envira_page_envira-gallery-lite-welcome {
-	.envira-recent-section {
-		padding-bottom: 30px;
-		h3.headline-title {
-			margin-bottom: 1.25em;
-		}
-		&.last-section {
-			padding-top: 0px;
-			padding-bottom: 0;
-			h3 {
-				margin-bottom: 1.25em;
-			}
-		}
-	}
-}
-
-#changelog-envira-gallery {
-	h3 {
-		background: #7cc048;
-		color: white;
-		font-weight: 500;
-		width: 100%;
-		padding: 5px;
-	}
-	ul {
-		list-style: inside;
-		
-	}
-	li {
-		width: 80%;
-		vertical-align: top;
-	}
-}
-
-
-.envira-headline-button {
-	margin: 20px auto 0 auto;
-	.button.button-primary {
-		font-size: 17px;
-		line-height: 30px;
-		// margin: -15px 0 40px 0;
-		// padding: 0 60px;
-		// line-height: 60px;
-		// font-weight: 700;
-		// font-size: 21px;
-		// height: 60px;
-	}
-}
-
-div.label {
-	float: left;
-	margin-right: 10px;
-}
-div.icons-container {
-	display: table;
-	clear: both;
-}
-ul.social-icons {
-	float: left;
-	margin-top: 0px;
-	margin-bottom: 5px;
-	li {
-		float: left;
-		width: 20px;
-		height: 20px;
-		margin-right: 5px;
-		a {
-			width: 20px;
-			height: 20px;
-			background-size: 20px 20px;
-			text-decoration: none;
-			text-indent: -999em;
-			float: left;
-		}
-		a.facebook {
-			background-image: url(../images/icons/facebook-black.svg);
-			background-repeat: no-repeat;
-		}
-		a.twitter {
-			background-image: url(../images/icons/twitter-black.svg);
-			background-repeat: no-repeat;
-		}
-		a.instagram {
-			background-image: url(../images/icons/instagram-black.svg);
-			background-repeat: no-repeat;
-			opacity: 0.7;
-		}
-		a.youtube {
-			background-image: url(../images/icons/youtube-black.svg);
-			background-repeat: no-repeat;
-		}
-		a.pinterest {
-			background-image: url(../images/icons/pinterest-black.svg);
-			background-repeat: no-repeat;
-		}
 	}
 }
 
@@ -670,44 +431,94 @@ body.envira_page_envira-gallery-lite-welcome-addons {
 	#envira-addons .envira-addons-area .envira-addon p {
 		font-size: 18px;
 	}
-	
 }
-
 
 /*------------------------------------------------------------------------------
 * 3.0 Upgrade Screen
 *----------------------------------------------------------------------------*/
-
+.envira-lite-updates-panel {
+	display: block;
+	background-color: rgb(245, 245, 245);
+	border-radius: 6px;
+}
+.envira-pro-updates-panel {
+	display: block;
+}
+.envira-pro-updates-features {
+	display: flex;
+	.envira-feature {
+		display: flex;
+		flex-direction: column;
+		align-self: center;
+		padding: 20px;
+		text-align: center;
+		img {
+			max-height: 125px;
+			width: auto;
+			align-self: center;
+			margin-bottom: 15px;
+		}
+	}
+}
 .upgrade-wrap {
 	text-align: center;
-	h3 {
-		font-size: 28px;
+	margin-bottom: 60px;
+	h2 {
+		font-size: 32px;
 		line-height: 28px;
 		font-weight: 400;
 		margin: 35px auto 10px auto;
 	}
 	h4.headline-subtitle {
-		font-size: 20px;
+		font-size: 24px;
 		line-height: 24px;
 		font-weight: 200;
 		margin: 20px auto;
 		display: block;
 	}
 	a.button {
-		margin: 10px auto;
-		display: table;
-		clear: both;
+		font-size: 21px;
+		height: 50px;
+		line-height: 48px;
 	}
 }
 .upgrade-list {
-	display: table;
-	margin-bottom: 40px;
-	border-bottom: 1px solid #ccc;
-	padding-bottom: 35px;
-	ul {
-		width: 85%;
-		margin: 20px auto;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	column-gap: 30px;
+	border-radius: 6px;
+	padding: 60px;
+	background: rgb(245, 245, 245);
+	.interior {
+		background: $white;
+		border-radius: 6px;
+		padding: 30px;
+		text-align: center;
+		margin-bottom: 30px;
+		height: 354px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		a {
+			text-decoration: none;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			vertical-align: middle;
+			img {
+				max-height: 125px;
+			}
+			h5 {
+				font-size: 16px;
+				color: rgb(0, 0, 0);
+			}
+			p {
+				font-size: 18px;
+				color: rgb(0, 0, 0);
+			}
+		}
 	}
+
 	li {
 		width: 50%;
 		margin: 20px auto;
@@ -715,15 +526,19 @@ body.envira_page_envira-gallery-lite-welcome-addons {
 		display: block;
 		font-size: 16px;
 		line-height: 18px;
-		min-height: 75px;
-		.interior {
-			padding: 0 10px;
+		min-height: 315px;
+		&:nth-child(odd) {
 		}
+
 		h5 {
 			font-size: 18px;
 			line-height: 24px;
-			margin: 5px auto;
+			margin: 20px auto;
 			font-weight: 700;
+			a {
+				text-decoration: none;
+				color: $black;
+			}
 		}
 		p {
 			margin: 0;
@@ -772,9 +587,6 @@ body.envira_page_envira-gallery-lite-litevspro {
 	}
 	.litevspro-table-header {
 		background: #fff;
-		// border-bottom: 1px solid #DDDDDD;
-		border-right: 1px solid #DDDDDD;
-		border-left: 1px solid #DDDDDD;
 	}
 	.envira-admin-litevspro-section {
 		margin: 0 0 30px 0;
@@ -785,12 +597,12 @@ body.envira_page_envira-gallery-lite-litevspro {
 			padding-bottom: 0;
 		}
 		&.litevspro-table-header {
-			padding-bottom: 15px;
+			padding-bottom: 30px;
 		}
 	}
 	table tr td {
-		border-bottom: 1px solid #DDDDDD;
-		border-right: 1px solid #DDDDDD;
+		border-bottom: 1px solid #dddddd;
+		border-right: 1px solid #dddddd;
 		padding: 30px;
 		vertical-align: top;
 		width: 33%;
@@ -814,10 +626,15 @@ body.envira_page_envira-gallery-lite-litevspro {
 			font-size: 16px;
 			line-height: 18px;
 		}
-		h3.call-to-action {
+		.call-to-action {
 			font-size: 21px;
 			font-weight: 500;
 			text-align: center;
+			.button {
+				font-size: 28px;
+				height: 60px;
+				line-height: 58px;
+			}
 		}
 		span.envira-deal {
 			font-weight: 500;
@@ -830,21 +647,22 @@ body.envira_page_envira-gallery-lite-litevspro {
 		padding-top: 0;
 		table {
 			width: 100%;
+			background: rgb(245, 245, 245);
 			tr td:first-child {
-				border-left: 1px solid #DDDDDD;
+				border-left: 1px solid #dddddd;
 				border-bottom-color: rgb(221, 221, 221);
 				border-bottom-style: solid;
 				border-bottom-width: 1px;
 			}
 			tr td:last-child {
-				border-right: 1px solid #DDDDDD;
+				border-right: 1px solid #dddddd;
 				border-bottom-color: rgb(221, 221, 221);
 				border-bottom-style: solid;
 				border-bottom-width: 1px;
-				background-color: #F3F9FE;
+				background-color: #f3f9fe;
 			}
 			tr:first-child td {
-				border-top: 1px solid #DDD;
+				border-top: 1px solid #ddd;
 			}
 			th {
 				text-align: left;
@@ -853,15 +671,15 @@ body.envira_page_envira-gallery-lite-litevspro {
 				padding-left: 30px;
 				padding-bottom: 20px;
 				padding-top: 20px;
-				border-top: 1px solid #DDDDDD;
-				border-right: 1px solid #DDDDDD;
+				border-top: 1px solid #dddddd;
+				border-right: 1px solid #dddddd;
 				vertical-align: middle;
 			}
 			th:last-child {
-				border-right: 1px solid #DDDDDD;
+				border-right: 1px solid #dddddd;
 			}
 			th:first-child {
-				border-left: 1px solid #DDDDDD;
+				border-left: 1px solid #dddddd;
 			}
 			td {
 				background: #fff;
@@ -885,19 +703,15 @@ body.envira_page_envira-gallery-lite-litevspro {
 				background-position: 6px 6px;
 				background-image: url(../images/icons/litevspro/cross_red.svg);
 				background-size: 15px auto;
-				
-				
 			}
 			p.features-partial {
 				padding-left: 30px;
 				background-position: 6px 6px;
 				background-size: 15px auto;
 				background-image: url(../images/icons/litevspro/cross.svg);
-				
 			}
 		}
 	}
-
 }
 
 /*------------------------------------------------------------------------------
@@ -911,45 +725,27 @@ body.envira_page_envira-gallery-lite-litevspro {
 	}
 
 	.envira-admin-get-started-panel {
-		display: flex;
-		background: white;
-		padding: 20px;
-		font-size: 16px;
-		line-height: 25px;
-		margin-bottom: 20px;
-		h2 {
-			font-size: 2em;
-			font-weight: 500;
-			line-height: 1.2em;
-			margin-top: 0;
-			margin-bottom: 0;
-			text-transform: capitalize;
+		background: url('../images/envira-pattern.jpg') repeat repeat;
+		color: $white;
+		border-radius: 6px;
+
+		h3 {
+			padding: 0;
+			margin: 0 0 10px 0;
+		}
+		h2,
+		h3 {
+			color: white;
 		}
 		p {
-			font-size: 16px;
-			line-height: 20px;
-			a {
-				font-weight: 500;
-				color: #7cc048;
-				text-decoration: none;
-			}
-			a:hover {
-				text-decoration: underline;
-			}
+			font-size: 18px;
+			line-height: 1.5;
+			margin: 30px 0;
 		}
-		ul {
-			list-style: disc;
-			list-style-position: inside;
-			&.list-of-links {
-				list-style: none;
-				a {
-					color: #7cc048;
-					text-decoration: none;
-				}
-				a:hover {
-					text-decoration: underline;
-				}
-			}
+		.button.envira-button {
+			font-size: 21px;
+			height: 50px;
+			line-height: 48px;
 		}
 		.feature-photo-column {
 			padding-left: 30px;
@@ -965,18 +761,45 @@ body.envira_page_envira-gallery-lite-litevspro {
 				padding-right: 30px;
 			}
 		}
-		&.mini-panel {
-			.feature-photo-column {
-				padding-top: 10px;
-				a {
-					margin: 0 auto;
-					height: auto;
-				}
-				img {
-					width: auto;
-					margin: 0 auto;
-				}
+	}
+	.envira-admin-upgrade-panel {
+		background-color: rgb(245, 245, 245);
+		border-radius: 6px;
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+		overflow: hidden;
+		font-size: 18px;
+		p {
+			font-size: 18px;
+		}
+		.feature-photo-column {
+			position: relative;
+			margin-right: -120px;
+			margin-bottom: -540px;
+			width: 100%;
+			img {
+				position: absolute;
+				right: -30px;
+				top: 0;
 			}
+		}
+		.button.envira-button {
+			font-size: 21px;
+			height: 50px;
+			line-height: 48px;
+		}
+	}
+	.envira-admin-docs-panel {
+		background-color: rgb(245, 245, 245);
+		border-radius: 6px;
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+		overflow: hidden;
+		font-size: 18px;
+		.envira-admin-header {
+			display: flex;
+			vertical-align: middle;
+			align-items: center;
+			justify-content: space-between;
+			width: 100%;
 		}
 	}
 
@@ -985,7 +808,8 @@ body.envira_page_envira-gallery-lite-litevspro {
 		background: black;
 		color: white;
 		padding: 10px 0;
-		margin-bottom: 20px;
+		margin-bottom: 60px;
+		border-radius: 6px;
 		.banner-text {
 			display: block;
 			margin: 0 auto;
@@ -1001,7 +825,6 @@ body.envira_page_envira-gallery-lite-litevspro {
 			}
 		}
 		.banner-button {
-			
 			margin: auto;
 			max-width: 33%;
 			height: 100%;
@@ -1017,16 +840,129 @@ body.envira_page_envira-gallery-lite-litevspro {
 			}
 		}
 	}
+	.envira-help-section {
+		.button.envira-button {
+			height: 40px;
+			line-height: 40px;
+			font-size: 18px;
+		}
+	}
+}
+
+.envira-admin-3-col {
+	display: flex;
+	flex-wrap: wrap;
+	margin-bottom: 0px;
+	.envira-cols {
+		flex-grow: 1;
+		width: 26%;
+		text-align: center;
+		background-color: rgb(245, 245, 245);
+		border-radius: 6px;
+		padding: 3%;
+		margin-left: 20px;
+		&:first-child {
+			margin-left: 0;
+		}
+		h3 {
+			font-size: 24px;
+		}
+		p {
+			max-width: 80%;
+			font-size: 16px;
+			margin: 20px auto;
+		}
+	}
+}
+
+.lionsher-partners-wrap {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	column-gap: 30px;
+	padding-top: 30px;
+}
+.lionsher-partners {
+	background-color: #f5f5f5;
+	margin-bottom: 30px;
+	border-radius: 6px;
+}
+.lionsher-partners-main {
+	display: flex;
+	flex-direction: row;
+	padding: 30px 30px 20px;
+	flex-grow: 1;
+	text-align: left;
+	height: 120px;
+	h3 {
+		padding-top: 0;
+		margin-top: 0;
+	}
+	img {
+		padding-right: 15px;
+	}
+}
+.lionsher-partners-footer {
+	display: flex;
+	text-align: left;
+	align-items: center;
+	vertical-align: middle;
+	padding: 20px;
+	border-top: 1px solid rgb(230, 230, 230);
+
+	.lionsher-partners-install-wrap {
+		margin-left: auto;
+	}
+	.spinner {
+		display: none;
+	}
+	.lionsher-partners-button {
+		font-size: 16px !important;
+		height: 40px !important;
+		line-height: 38px !important;
+		border-radius: 6px !important;
+	}
+}
+
+.lionsher-partner-status {
+	font-weight: bold;
+	span {
+		font-weight: normal;
+	}
 }
 
 /*------------------------------------------------------------------------------
 * 1.0 Media Queries
 *----------------------------------------------------------------------------*/
 
-@media screen and ( max-width: 782px ) {
-
+@media screen and (max-width: 800px) {
+	.upgrade-list {
+		grid-template-columns: repeat(1, 1fr);
+	}
+	.lionsher-partners-wrap {
+		grid-template-columns: repeat(1, 1fr);
+	}
+	.envira-admin-3-col,
+	.envira-pro-updates-features {
+		display: block;
+	}
+	.feature-photo-column img {
+		display: none;
+	}
+	.envira-panel {
+		display: block;
+	}
+	.envira-get-started-section .envira-admin-upgrade-panel {
+		display: flex;
+		overflow: visible;
+	}
+	.envira-admin-3-col {
+		.envira-cols {
+			width: 100%;
+			margin: 0;
+			margin-bottom: 30px;
+		}
+	}
 	.envira-welcome-wrap {
-
 		.envira-welcome-sidebar {
 			float: none;
 			width: 100%;
@@ -1046,7 +982,6 @@ body.envira_page_envira-gallery-lite-litevspro {
 				text-indent: 0;
 			}
 		}
-
 	}
 
 	.enviraheadline-feature,
@@ -1055,7 +990,6 @@ body.envira_page_envira-gallery-lite-litevspro {
 		margin-left: 20px;
 		margin-right: 20px;
 	}
-	
 
 	.envira_page_envira-gallery-lite-welcome .enviraheadline-feature {
 		padding: 0;
@@ -1073,22 +1007,30 @@ body.envira_page_envira-gallery-lite-litevspro {
 		padding-bottom: 2em;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .envira-feature-with-images {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.envira-feature-with-images {
 		margin-bottom: 2em;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .headline-title {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.headline-title {
 		margin-bottom: 1em;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-recent-section .changelog-title {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-recent-section
+		.changelog-title {
 		font-size: 1.25em;
 		line-height: 1.5;
 		margin-bottom: 0.5em;
 		margin-top: 0.5em;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .feature-title,
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.feature-title,
 	.envira_page_envira-gallery-lite-welcome .envira-recent-section .title {
 		font-size: 1.25em;
 		line-height: 1.25;
@@ -1096,8 +1038,12 @@ body.envira_page_envira-gallery-lite-litevspro {
 		text-align: left;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .envira-feature,
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .envira-feature-imaged {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.envira-feature,
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.envira-feature-imaged {
 		clear: both;
 		float: left;
 		margin-bottom: 1em;
@@ -1107,15 +1053,23 @@ body.envira_page_envira-gallery-lite-litevspro {
 		width: 100%;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .envira-feature-imaged p {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.envira-feature-imaged
+		p {
 		font-size: 1em;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .envira-feature span {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.envira-feature
+		span {
 		margin-top: 0.33em;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-feature.opposite .feature-title,
+	.envira_page_envira-gallery-lite-welcome
+		.envira-feature.opposite
+		.feature-title,
 	.envira_page_envira-gallery-lite-welcome .envira-feature.opposite p {
 		float: none;
 	}
@@ -1130,7 +1084,9 @@ body.envira_page_envira-gallery-lite-litevspro {
 		margin-bottom: 0;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-recent-section .changelog-title {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-recent-section
+		.changelog-title {
 		margin-bottom: 0.5em;
 	}
 
@@ -1142,21 +1098,30 @@ body.envira_page_envira-gallery-lite-litevspro {
 		margin-bottom: 1em;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-recent-section .two-col > div,
-	.envira_page_envira-gallery-lite-welcome .envira-recent-section .three-col .col {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-recent-section
+		.two-col
+		> div,
+	.envira_page_envira-gallery-lite-welcome
+		.envira-recent-section
+		.three-col
+		.col {
 		margin-top: 0;
 		padding-bottom: 0.5em;
 		width: 100%;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envirathree-column .enviracolumn {
+	.envira_page_envira-gallery-lite-welcome
+		.envirathree-column
+		.enviracolumn {
 		width: 100%;
 	}
-
 }
 
-@media screen and ( max-width: 1400px ) {
-
+@media screen and (max-width: 1400px) {
+	.lionsher-partners-wrap {
+		grid-template-columns: repeat(2, 1fr);
+	}
 	.envira-admin-get-started-banner.middle,
 	.envira-admin-get-started-banner.bottom {
 		.banner-text {
@@ -1172,11 +1137,9 @@ body.envira_page_envira-gallery-lite-litevspro {
 			}
 		}
 	}
-
 }
 
-@media screen and ( max-width: 1120px ) {
-
+@media screen and (max-width: 1120px) {
 	.envira-admin-get-started-banner.middle,
 	.envira-admin-get-started-banner.bottom {
 		.banner-button {
@@ -1185,11 +1148,9 @@ body.envira_page_envira-gallery-lite-litevspro {
 			}
 		}
 	}
-
 }
 
-@media screen and ( max-width: 360px ) {
-
+@media screen and (max-width: 360px) {
 	.envira_page_envira-gallery-lite-welcome .enviraheadline {
 		text-align: center;
 	}
@@ -1204,14 +1165,20 @@ body.envira_page_envira-gallery-lite-litevspro {
 		width: 80px;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .enviraheadline-feature .headline-title,
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .headline-title {
+	.envira_page_envira-gallery-lite-welcome
+		.enviraheadline-feature
+		.headline-title,
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.headline-title {
 		font-size: 1.5em;
 		line-height: 1.5;
 		text-align: left;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .enviraheadline-feature .headline-title {
+	.envira_page_envira-gallery-lite-welcome
+		.enviraheadline-feature
+		.headline-title {
 		margin: 1em 0 0;
 	}
 
@@ -1221,15 +1188,21 @@ body.envira_page_envira-gallery-lite-litevspro {
 		width: auto;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .envira-feature {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.envira-feature {
 		text-align: center;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section span.dashicons {
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		span.dashicons {
 		float: none;
 	}
 
-	.envira_page_envira-gallery-lite-welcome .envira-features-section .feature-title,
+	.envira_page_envira-gallery-lite-welcome
+		.envira-features-section
+		.feature-title,
 	.envira_page_envira-gallery-lite-welcome .envira-features-section p {
 		margin-left: 0;
 		text-align: left;

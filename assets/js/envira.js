@@ -7,7 +7,6 @@ import './lib/touchsupport.js';
 import './lib/touchswipe.js';
 import './lib/mousewheel.js';
 import './lib/imagesloaded.js';
-import './lib/isotope.js';
 import './lib/fancybox.js';
 import './lib/responsivelyLazy.js';
 

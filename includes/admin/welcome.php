@@ -8,8 +8,6 @@
  * @author  Envira Gallery Team
  */
 
-// namespace Envira\Admin;
-
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,6 +24,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Envira_Welcome {
 
 	/**
+	 * Envira Welcome Pages.
+	 *
+	 * @var array
+	 */
+	public $pages = array(
+		'envira-gallery-lite-get-started',
+		'envira-gallery-lite-welcome',
+		'envira-gallery-lite-partners',
+		'envira-gallery-lite-upgrade',
+		'envira-gallery-lite-litevspro',
+	);
+
+	/**
 	 * Holds the submenu pagehook.
 	 *
 	 * @since 1.7.0
@@ -33,6 +44,15 @@ class Envira_Welcome {
 	 * @var string`
 	 */
 	public $hook;
+
+	/**
+	 * Helper method for installed plugins
+	 *
+	 * @since 1.7.0
+	 *
+	 * @var array
+	 */
+	public $installed_plugins;
 
 	/**
 	 * Primary class constructor.
@@ -53,12 +73,12 @@ class Envira_Welcome {
 
 		// Add scripts and styles.
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_styles' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
+
 		add_action( 'admin_head', array( $this, 'envira_menu_styles' ) );
 
 		// Misc.
 		add_action( 'admin_print_scripts', array( $this, 'disable_admin_notices' ) );
-
-		//echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/docs/how-to-configure-your-gallery-settings", "whatsnewtab", "checkoutourchangelog", "envira-changelog" ); exit;
 
 	}
 
@@ -82,26 +102,54 @@ class Envira_Welcome {
 	}
 
 	/**
+	 * Register and enqueue addons page specific JS.
+	 *
+	 * @since 1.5.0
+	 */
+	public function enqueue_admin_scripts() {
+		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'envira' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $this->pages ) ) { // @codingStandardsIgnoreLine
+
+			wp_register_script( ENVIRA_SLUG . '-welcome-script', plugins_url( 'assets/js/welcome.js', ENVIRA_FILE ), array( 'jquery' ), ENVIRA_VERSION, true );
+			wp_enqueue_script( ENVIRA_SLUG . '-welcome-script' );
+			wp_localize_script(
+				ENVIRA_SLUG . '-welcome-script',
+				'envira_gallery_welcome',
+				array(
+					'activate_nonce'   => wp_create_nonce( 'envira-gallery-activate-partner' ),
+					'active'           => __( 'Status: Active', 'envira-gallery-lite' ),
+					'activate'         => __( 'Activate', 'envira-gallery-lite' ),
+					'get_addons_nonce' => wp_create_nonce( 'envira-gallery-get-addons' ),
+					'activating'       => __( 'Activating...', 'envira-gallery-lite' ),
+					'ajax'             => admin_url( 'admin-ajax.php' ),
+					'deactivate'       => __( 'Deactivate', 'envira-gallery-lite' ),
+					'deactivate_nonce' => wp_create_nonce( 'envira-gallery-deactivate-partner' ),
+					'deactivating'     => __( 'Deactivating...', 'envira-gallery-lite' ),
+					'inactive'         => __( 'Status: Inactive', 'envira-gallery-lite' ),
+					'install'          => __( 'Install', 'envira-gallery-lite' ),
+					'install_nonce'    => wp_create_nonce( 'envira-gallery-install-partner' ),
+					'installing'       => __( 'Installing...', 'envira-gallery-lite' ),
+					'proceed'          => __( 'Proceed', 'envira-gallery-lite' ),
+				)
+			);
+		}
+	}
+
+	/**
 	 * Register and enqueue addons page specific CSS.
 	 *
 	 * @since 1.8.1
 	 */
 	public function enqueue_admin_styles() {
 
-		$welcome_pages = array( 'envira-gallery-lite-get-started', 'envira-gallery-lite-welcome', 'envira-gallery-lite-support', 'envira-gallery-lite-welcome-addons', 'envira-gallery-lite-changelog', 'envira-gallery-lite-upgrade', 'envira-gallery-lite-litevspro' );
-
-		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'envira' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $welcome_pages ) ) { // @codingStandardsIgnoreLine
+		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'envira' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $this->pages ) ) { // @codingStandardsIgnoreLine
 
 			wp_register_style( ENVIRA_SLUG . '-welcome-style', plugins_url( 'assets/css/welcome.css', ENVIRA_FILE ), array(), ENVIRA_VERSION );
 			wp_enqueue_style( ENVIRA_SLUG . '-welcome-style' );
 
-			// wp_register_style( ENVIRA_SLUG . '-addons-style', plugins_url( 'assets/css/addons.css', ENVIRA_FILE ), array(), ENVIRA_VERSION );
-			// wp_enqueue_style( ENVIRA_SLUG . '-addons-style' );
-
 		}
 
-        // Run a hook to load in custom styles.
-        do_action( 'envira_gallery_addons_styles' );
+		// Run a hook to load in custom styles.
+		do_action( 'envira_gallery_addons_styles' );
 
 	}
 
@@ -110,11 +158,11 @@ class Envira_Welcome {
 	 *
 	 * @since 1.8.1
 	 */
-	public function envira_menu_styles() { 
+	public function envira_menu_styles() {
 
 		if ( is_admin() ) {
 
-		?>
+			?>
 
 			<style>
 
@@ -130,13 +178,11 @@ class Envira_Welcome {
 
 			</style>
 
-		<?php
+			<?php
 
 		}
 
 	}
-
-
 
 	/**
 	 * Making page as clean as possible
@@ -147,9 +193,7 @@ class Envira_Welcome {
 
 		global $wp_filter;
 
-		$welcome_pages = array( 'envira-gallery-lite-get-started', 'envira-gallery-lite-welcome', 'envira-gallery-lite-support', 'envira-gallery-lite-changelog', 'envira-gallery-lite-upgrade' );
-
-		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'envira' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $welcome_pages ) ) { // @codingStandardsIgnoreLine
+		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'envira' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $this->pages ) ) { // @codingStandardsIgnoreLine
 
 			if ( isset( $wp_filter['user_admin_notices'] ) ) {
 				unset( $wp_filter['user_admin_notices'] );
@@ -162,6 +206,65 @@ class Envira_Welcome {
 			}
 		}
 
+	}
+
+	/**
+	 * Helper Method to get partner plugins
+	 *
+	 * @since 1.8.5
+	 *
+	 * @return array
+	 */
+	public function get_partners() {
+
+		$partners = array(
+			'shortpixel'            => array(
+				'name'        => 'ShortPixel Image Optimizer',
+				'description' => 'Speed up your website & boost your SEO by compressing old & new images and PDFs. AVIF & WebP convert and optimize support.',
+				'icon'        => plugins_url( 'assets/images/partners/shortpixel.png', ENVIRA_FILE ),
+				'url'         => 'https://downloads.wordpress.org/plugin/shortpixel-image-optimiser.zip',
+				'basename'    => 'shortpixel-image-optimiser/wp-shortpixel.php',
+			),
+			'soliloquy'             => array(
+				'name'        => 'Slider by Soliloquy – Responsive Image Slider for WordPress',
+				'description' => 'The best WordPress slider plugin. Drag & Drop responsive slider builder that helps you create a beautiful image slideshows with just a few clicks.',
+				'icon'        => plugins_url( 'assets/images/partners/soliloquy.png', ENVIRA_FILE ),
+				'url'         => 'https://downloads.wordpress.org/plugin/soliloquy-lite.zip',
+				'basename'    => 'soliloquy-lite/soliloquy-lite.php',
+			),
+			'envira-gallery-lite'   => array(
+				'name'        => 'PDF Embedder',
+				'description' => 'Embed PDF files directly into your posts and pages, with intelligent responsive resizing, and no third-party services or iframes.',
+				'icon'        => plugins_url( 'assets/images/partners/pdf-embedder.png', ENVIRA_FILE ),
+				'url'         => 'https://downloads.wordpress.org/plugin/pdf-embedder.zip',
+				'basename'    => 'pdf-embedder/pdf_embedder.php',
+			),
+			'google_drive_embedder' => array(
+				'name'        => 'Google Drive Embedder',
+				'description' => 'Browse for Google Drive documents and embed directly in your posts/pages. This WordPress plugin extends the Google Apps Login plugin so no extra user …',
+				'icon'        => plugins_url( 'assets/images/partners/google-drive.png', ENVIRA_FILE ),
+				'url'         => 'https://downloads.wordpress.org/plugin/google-drive-embedder.zip',
+				'basename'    => 'google-drive-embedder/google_drive_embedder.php',
+			),
+			'google_apps_login'     => array(
+				'name'        => 'Google Apps Login',
+				'description' => 'Simple secure login and user management through your Google Workspace for WordPress (uses secure OAuth2, and MFA if enabled)',
+				'icon'        => plugins_url( 'assets/images/partners/google-apps.png', ENVIRA_FILE ),
+				'url'         => 'https://downloads.wordpress.org/plugin/google-apps-login.zip',
+				'basename'    => 'google-apps-login/google_apps_login.php',
+
+			),
+			'all_in_one'            => array(
+				'name'        => 'All-In-One Intranet',
+				'description' => 'Instantly turn your WordPress installation into a private corporate intranet',
+				'icon'        => plugins_url( 'assets/images/partners/allinone.png', ENVIRA_FILE ),
+				'url'         => 'https://downloads.wordpress.org/plugin/all-in-one-intranet.zip',
+				'basename'    => 'all-in-one-intranet/basic_all_in_one_intranet.php',
+
+			),
+
+		);
+		return $partners;
 	}
 
 	/**
@@ -198,7 +301,7 @@ class Envira_Welcome {
 			ENVIRA_SLUG . '-litevspro',
 			array( $this, 'lite_vs_pro_page' )
 		);
-	
+
 		add_submenu_page(
 			'edit.php?post_type=envira',
 			$whitelabel . __( 'Welcome', 'envira-gallery-lite' ),
@@ -210,12 +313,12 @@ class Envira_Welcome {
 
 		add_submenu_page(
 			'edit.php?post_type=envira',
-			$whitelabel . __( 'Support', 'envira-gallery-lite' ),
-			'<span style="color:#FFA500"> ' . __( 'Support', 'envira-gallery-lite' ) . '</span>',
+			$whitelabel . __( 'Partners', 'envira-gallery-lite' ),
+			'<span style="color:#FFA500"> ' . __( 'Partners', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
-			ENVIRA_SLUG . '-support',
-			array( $this, 'support_page' )
-		); 
+			ENVIRA_SLUG . '-partners',
+			array( $this, 'partners_page' )
+		);
 
 	}
 
@@ -228,8 +331,8 @@ class Envira_Welcome {
 
 		// Switch welcome text based on whether this is a new installation or not.
 		$welcome_text = ( self::is_new_install() )
-			? esc_html( 'Thank you for installing Envira Lite! Envira provides great gallery features for your WordPress site!', 'envira-gallery-lite' )
-			: esc_html( 'Thank you for updating! Envira Lite %s has many recent improvements that you will enjoy.', 'envira-gallery-lite' );
+			? esc_html__( 'Thank you for installing Envira Lite! Envira provides great gallery features for your WordPress site!', 'envira-gallery-lite' )
+			: esc_html__( 'Thank you for updating! Envira Lite has many recent improvements that you will enjoy.', 'envira-gallery-lite' );
 
 		?>
 		<?php /* translators: %s: version */ ?>
@@ -341,108 +444,30 @@ class Envira_Welcome {
 				);
 				?>
 														">
-				<?php esc_html_e( 'Upgrade Envira Gallery', 'envira-gallery-lite' ); ?>
+				<?php esc_html_e( 'Unlock Pro', 'envira-gallery-lite' ); ?>
 			</a>
-
+			<a class="nav-tab
+			<?php
+			if ( isset( $_GET['page'] ) && 'envira-gallery-lite-partners' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) : // @codingStandardsIgnoreLine
+				?>
+				nav-tab-active<?php endif; ?>" href="
+				<?php
+				echo esc_url(
+					admin_url(
+						add_query_arg(
+							array(
+								'post_type' => 'envira',
+								'page'      => 'envira-gallery-lite-partners',
+							),
+							'edit.php'
+						)
+					)
+				);
+				?>
+														">
+				<?php esc_html_e( 'Partners', 'envira-gallery-lite' ); ?>
+			</a>
 		</h3>
-
-		<?php
-	}
-
-	/**
-	 * Output the sidebar.
-	 *
-	 * @since 1.8.5
-	 */
-	public function sidebar() {
-
-		global $wp_version;
-
-		if ( isset( $_GET['page'] ) && $_GET['page'] === 'envira-gallery-lite-litevspro' ) {
-			return;
-		}
-
-		?>
-
-			<div class="envira-welcome-sidebar">
-
-				<?php
-
-				if ( version_compare( PHP_VERSION, '5.6.0', '<' ) ) {
-
-					?>
-
-					<div class="sidebox warning php-warning">
-
-					<h4><?php esc_html_e( 'Please Upgrade Your PHP Version!', 'envira-gallery-lite' ); ?></h4>
-					<p><?php echo wp_kses( 'Your hosting provider is using PHP <strong>' . PHP_VERSION . '</strong>, an outdated and unsupported version. Soon Envira Gallery will need a minimum of PHP <strong>5.6</strong>.', wp_kses_allowed_html( 'post' ) ); ?></p>
-					<a target="_blank" href="https://enviragallery.com/docs/update-php" class="button button-primary">Learn More</a>
-
-					</div>
-
-				<?php } ?>
-
-				<?php
-
-				if ( ! empty( $wp_version ) && version_compare( $wp_version, '4.8', '<' ) ) {
-
-					?>
-
-				<div class="sidebox warning php-warning">
-
-					<h4><?php esc_html_e( 'Please Upgrade Your WordPress Version!', 'envira-gallery-lite' ); ?></h4>
-					<p><?php echo wp_kses( 'You are currently using WordPress <strong>' . $wp_version . '</strong>, an outdated version. Soon Envira Gallery will need a minimum of WordPress <strong>4.8</strong>.', wp_kses_allowed_html( 'post' ) ); ?></p>
-					<a target="_blank" href="https://enviragallery.com/docs/update-wordpress" class="button button-primary">Learn More</a>
-
-				</div>
-
-				<?php } ?>
-
-				<?php
-
-				if ( class_exists( 'Envira_Gallery' ) && envira_get_license_key() === false ) {
-
-					?>
-
-				<div class="sidebox">
-					<form id="envira-settings-verify-key" method="post" action="<?php echo esc_url( admin_url( 'edit.php?post_type=envira&page=envira-gallery-settings' ) ); ?>">
-						<h4><?php esc_html_e( 'Activate License Key', 'envira-gallery-lite' ); ?></h4>
-						<p><?php esc_html_e( 'License key to enable automatic updates for Envira. License key to enable automatic updates for Envira. ', 'send-system-info' ); ?></p>
-						<input type="password" name="envira-license-key" id="envira-settings-key" value="" />
-						<?php wp_nonce_field( 'envira-gallery-key-nonce', 'envira-gallery-key-nonce' ); ?>
-						<?php submit_button( __( 'Verify Key', 'envira-gallery-lite' ), 'primary', 'envira-gallery-verify-submit', false ); ?>
-					</form>
-				</div>
-
-					<?php
-
-				}
-				?>
-				<?php
-
-				$url = 'https://wordpress.org/support/plugin/envira-gallery-lite/reviews/';
-
-				?>
-					<div class="sidebox">
-
-							<h4><?php esc_html_e( 'We Need Your Help', 'envira-gallery-lite' ); ?></h4>
-							<?php /* translators: %1$s: url, %2$s url */ ?>
-							<p><?php echo sprintf( __( 'Please rate <strong>Envira Gallery</strong> <a href="%1$s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href="%2$s" target="_blank">WordPress.org</a> to help us spread the word. Thank you from the Envira Gallery team!', 'envira-gallery-lite' ), esc_url( $url ), esc_url( $url ) ); // @codingStandardsIgnoreLine ?></p>
-							<a target="_blank" href="<?php echo esc_url( $url ); ?>" class="button button-primary">Rate It</a>
-
-					</div>
-				<div class="sidebox">
-					<form action="https://enviragallery.us3.list-manage.com/subscribe/post?u=beaa9426dbd898ac91af5daca&amp;id=2ee2b5572e" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-						<h4><?php esc_html_e( 'Join 58,709 web developers, photographers and artists who already have a head start.', 'send-system-info' ); ?></h4>
-						<p><?php esc_html_e( 'Get free tips and resources on how to get the most out of Envira Gallery and WordPress delivered directly to your inbox.', 'send-system-info' ); ?></p>
-						<div class="form-row"><input type="text" value="" name="FNAME" placeholder="Name" id="mce-FNAME"></div>
-						<div class="form-row"><input type="email" placeholder="Email" name="EMAIL" required /></div>
-
-						<input type="submit" class="button button-primary" value="Sign Up" />
-					</form>
-				</div>
-			</div>
-
 
 		<?php
 	}
@@ -454,27 +479,26 @@ class Envira_Welcome {
 	 */
 	public function welcome_page() {
 		?>
-
+		<?php self::tab_navigation( __METHOD__ ); ?>
 		<div class="envira-welcome-wrap envira-welcome">
-
-				<div class="envira-title">
-
-					<?php self::welcome_text(); ?>
-
-				</div>
 
 				<div class="envira-welcome-main">
 
-					<?php self::tab_navigation( __METHOD__ ); ?>
-
 					<div class="envira-welcome-panel">
+					<div class="wraps upgrade-wrap">
+					<h2 class="headline-title">
 
+						<?php
+						/* translators: %s: plugin version */
+						printf( esc_html__( 'Welcome to Envira Gallery Lite %1$s', 'envira-gallery-lite' ), esc_html( self::display_version() ) );
+						?>
+					</h2>
+
+					<h4 class="headline-subtitle"><?php esc_html_e( 'Envira Gallery is the most beginner-friendly drag &amp; drop WordPress gallery plugin.', 'envira-gallery-lite' ); ?></h2>
+				</div>
 						<div class="wraps about-wsrap">
 
-							<div class="envira-recent-section">
-
-								<h3 class="headline-title"><?php esc_html_e( 'Envira Gallery is the most beginner-friendly drag &amp; drop WordPress gallery plugin.', 'envira-gallery-lite' ); ?></h3>
-
+							<div class="envira-panel envira-lite-updates-panel">
 								<h3 class="title"><?php esc_html_e( 'Recent Updates To Envira Lite:', 'envira-gallery-lite' ); ?></h3>
 
 								<div class="envira-recent envirathree-column">
@@ -498,19 +522,19 @@ class Envira_Welcome {
 							</div>
 
 
-							<div class="envira-recent-section last-section">
+							<div class="envira-panel envira-pro-updates-panel">
 
 								<h3>Recent Updates To Envira Pro:</h3>
-
+								<div class="envira-pro-updates-features">
 								<div class="envira-feature">
-									<img class="icon" src="https://enviragallery.com/wp-content/uploads/2015/08/drag-drop-icon.png" />
+									<img class="icon" src="<?php echo esc_url( trailingslashit( ENVIRA_URL ) . 'assets/images/drag-drop-icon.png' ); ?>" />
 									<h4 class="feature-title"><?php esc_html_e( 'Getting Better And Better!', 'envira-gallery-lite' ); ?></h4>
 									<?php /* translators: %1$s: url, %2$s url */ ?>
-									<p><?php printf( esc_html__( 'This latest update contains enhancements and improvements - some of which are based on your user feedback! Check out %1$s.', 'envira-gallery-lite' ), '<a target="_blank" href="' . Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/docs/how-to-configure-your-gallery-settings", "whatsnewtab", "checkoutourchangelog", "#envira-changelog" ) . '">our changelog</a>' ); ?></p>
+									<p><?php printf( esc_html__( 'This latest update contains enhancements and improvements - some of which are based on your user feedback! Check out %1$s.', 'envira-gallery-lite' ), '<a target="_blank" href="' . esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/docs/how-to-configure-your-gallery-settings', 'whatsnewtab', 'checkoutourchangelog', '#envira-changelog' ) . '">our changelog</a>' ) ); ?></p>
 								</div>
 
 								<div class="envira-feature opposite">
-									<img class="icon" src="https://enviragallery.com/wp-content/uploads/2015/10/proofing-icon.png" />
+									<img class="icon" src="<?php echo esc_url( trailingslashit( ENVIRA_URL ) . 'assets/images/proofing-icon.png' ); ?>" />
 									<h4 class="feature-title">
 										<?php esc_html_e( 'Proofing Addon', 'envira-gallery-lite' ); ?>
 									</h4>
@@ -528,332 +552,19 @@ class Envira_Welcome {
 								</div>
 
 								<div class="envira-feature opposite">
-								<img class="icon" src="https://enviragallery.com/wp-content/uploads/2020/09/audio_icon.png" style="border: 1px solid #000;" />
+								<img class="icon" src="<?php echo esc_url( trailingslashit( ENVIRA_URL ) . 'assets/images/audio_icon.png' ); ?>" style="border: 1px solid #000;" />
 								<h4 class="feature-title"><?php esc_html_e( 'Audio Addon', 'envira-gallery-lite' ); ?> <span class="badge updated">NEW</span> </h4>
 								<?php /* translators: %1$s: button */ ?>
-								<p><?php printf( esc_html__( 'This addon allows you to easily add an audio track (such as background music or a narration) to the lightboxes in your Envira galleries. %s', 'envira-gallery-lite' ), '<a target="_blank" href="' . Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/audio-addon/", "whatsnewtab", "audioaddonreadmore", "" ) . '">Read More</a>' ); ?></p>
+								<p><?php printf( esc_html__( 'This addon allows you to easily add an audio track (such as background music or a narration) to the lightboxes in your Envira galleries. %s', 'envira-gallery-lite' ), '<a target="_blank" href="' . esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/audio-addon/', 'whatsnewtab', 'audioaddonreadmore', '' ) . '">Read More</a>' ) ); ?></p>
 								</div>
-
+								</div>
 							</div>
-
-													
-
-
-
-							<?php $this->envira_assets(); ?>
 
 						</div>
 
 					</div>
 
 				</div>
-
-				<?php $this->sidebar(); ?>
-
-		</div> <!-- wrap -->
-
-		<?php
-	}
-
-	/**
-	 * Output the support screen.
-	 *
-	 * @since 1.8.1
-	 */
-	public function support_page() {
-		?>
-
-		<div class="envira-welcome-wrap envira-support">
-
-			<div class="envira-title">
-
-				<?php self::welcome_text(); ?>
-
-			</div>
-
-			<?php $this->sidebar(); ?>
-
-			<div class="envira-support-main">
-
-				<?php self::tab_navigation( __METHOD__ ); ?>
-
-				<div class="envira-support-panel">
-
-					<div class="wraps about-wsrap">
-
-						<h3 class="headline-title"><?php esc_html_e( 'Got A Question? We Can Help!', 'envira-gallery-lite' ); ?></h3>
-
-						<div class="envira-recent-section">
-
-							<h3 class="title"><?php esc_html_e( 'Functionality:', 'envira-gallery-lite' ); ?></h3>
-
-							<article class="docs">
-
-								<ul>
-									<li>
-									<a href="https://enviragallery.com/docs/how-to-add-animated-gifs-to-your-gallery/" title="How to Add Animated GIFs to Your Gallery">
-									How to Add Animated GIFs to Your Gallery							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/add-facebook-application-id/" title="How to Add Your Facebook Application ID to the Social Addon">
-									How to Add Your Facebook Application ID to the Social Addon							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/how-to-bulk-edit-gallery-images/" title="How to Bulk Edit Gallery Images">
-									How to Bulk Edit Gallery Images							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/justified-image-grid-gallery/" title="How to Create a Justified Image Grid Gallery">
-									How to Create a Justified Image Grid Gallery							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/import-export-galleries/" title="How to Import and Export Galleries">
-									How to Import and Export Galleries							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/supersize-addon/" title="How to Supersize Lightbox Images">
-									How to Supersize Lightbox Images							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/how-to-use-the-bulk-apply-settings/" title="How to Use the Bulk Apply Settings">
-									How to Use the Bulk Apply Settings							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/add-envira-gallery-widget/" title="How to Use the Envira Gallery Widget">
-									How to Use the Envira Gallery Widget							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/standalone-addon/" title="How to Use the Standalone Feature in Envira Gallery">
-									How to Use the Standalone Feature in Envira Gallery							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/display-tag-based-dynamic-gallery/" title="Display a Tag Based Dynamic Gallery">
-									Display a Tag Based Dynamic Gallery							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/display-image-thumbnails-random-order/" title="Display Image Thumbnails in a Random Order">
-									Display Image Thumbnails in a Random Order							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/lightbox-arrows-inside-outside/" title="Display Lightbox Nav Arrows Inside/Outside of Image">
-									Display Lightbox Nav Arrows Inside/Outside of Image							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/how-to-turn-off-the-lightbox-for-envira/" title="How to Turn Off the Lightbox for Envira">
-									How to Turn Off the Lightbox for Envira							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/using-a-wordpress-user-role/" title="Using A WordPress User Role">
-									Using A WordPress User Role							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/envira-gallery-lightbox-options/" title="Envira Gallery Lightbox Options">
-									Envira Gallery Lightbox Options							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/using-envira-galleries-and-page-builder-tabbed-content/" title="Using Envira Galleries and Page Builder Tabbed Content">
-									Using Envira Galleries and Page Builder Tabbed Content							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/how-to-enable-rtl-support/" title="How to Enable RTL Support">
-									How to Enable RTL Support							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/how-to-preview-envira-galleries/" title="How to Preview Envira Galleries">
-									How to Preview Envira Galleries							</a>
-									</li>
-									<li>
-									<a href="https://enviragallery.com/docs/enable-shortcodes-in-gallery-descriptions/" title="Enable Shortcodes in Gallery Descriptions">
-									Enable Shortcodes in Gallery Descriptions							</a>
-									</li>
-								</ul>
-								</article>
-
-								<div style="margin: 20px auto 0 auto;">
-									<a  target="_blank" href="https://enviragallery.com/categories/docs/functionality/" class="button button-primary">See More Guides On Functionality</a>
-								</div>
-
-								<h3 class="title" style="margin-top: 30px;"><?php esc_html_e( 'Addons:', 'envira-gallery-lite' ); ?></h3>
-
-								<article class="docs">
-									<ul>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-add-animated-gifs-to-your-gallery/" title="How to Add Animated GIFs to Your Gallery">
-										How to Add Animated GIFs to Your Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/add-facebook-application-id/" title="How to Add Your Facebook Application ID to the Social Addon">
-										How to Add Your Facebook Application ID to the Social Addon							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-bulk-edit-gallery-images/" title="How to Bulk Edit Gallery Images">
-										How to Bulk Edit Gallery Images							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/justified-image-grid-gallery/" title="How to Create a Justified Image Grid Gallery">
-										How to Create a Justified Image Grid Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/import-export-galleries/" title="How to Import and Export Galleries">
-										How to Import and Export Galleries							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/supersize-addon/" title="How to Supersize Lightbox Images">
-										How to Supersize Lightbox Images							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-use-the-bulk-apply-settings/" title="How to Use the Bulk Apply Settings">
-										How to Use the Bulk Apply Settings							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/add-envira-gallery-widget/" title="How to Use the Envira Gallery Widget">
-										How to Use the Envira Gallery Widget							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/standalone-addon/" title="How to Use the Standalone Feature in Envira Gallery">
-										How to Use the Standalone Feature in Envira Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/display-tag-based-dynamic-gallery/" title="Display a Tag Based Dynamic Gallery">
-										Display a Tag Based Dynamic Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/display-image-thumbnails-random-order/" title="Display Image Thumbnails in a Random Order">
-										Display Image Thumbnails in a Random Order							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/lightbox-arrows-inside-outside/" title="Display Lightbox Nav Arrows Inside/Outside of Image">
-										Display Lightbox Nav Arrows Inside/Outside of Image							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-turn-off-the-lightbox-for-envira/" title="How to Turn Off the Lightbox for Envira">
-										How to Turn Off the Lightbox for Envira							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/using-a-wordpress-user-role/" title="Using A WordPress User Role">
-										Using A WordPress User Role							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/envira-gallery-lightbox-options/" title="Envira Gallery Lightbox Options">
-										Envira Gallery Lightbox Options							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/using-envira-galleries-and-page-builder-tabbed-content/" title="Using Envira Galleries and Page Builder Tabbed Content">
-										Using Envira Galleries and Page Builder Tabbed Content							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-enable-rtl-support/" title="How to Enable RTL Support">
-										How to Enable RTL Support							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-preview-envira-galleries/" title="How to Preview Envira Galleries">
-										How to Preview Envira Galleries							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/enable-shortcodes-in-gallery-descriptions/" title="Enable Shortcodes in Gallery Descriptions">
-										Enable Shortcodes in Gallery Descriptions							</a>
-										</li>
-									</ul>
-								</article>
-
-								<div style="margin: 20px auto 0 auto;">
-									<a  target="_blank" href="https://enviragallery.com/categories/docs/addons/" class="button button-primary">See More Guides On Addons</a>
-								</div>
-
-								<h3 class="title" style="margin-top: 30px;"><?php esc_html_e( 'Styling:', 'envira-gallery-lite' ); ?></h3>
-
-								<article class="docs">
-									<ul>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-add-animated-gifs-to-your-gallery/" title="How to Add Animated GIFs to Your Gallery">
-										How to Add Animated GIFs to Your Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/add-facebook-application-id/" title="How to Add Your Facebook Application ID to the Social Addon">
-										How to Add Your Facebook Application ID to the Social Addon							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-bulk-edit-gallery-images/" title="How to Bulk Edit Gallery Images">
-										How to Bulk Edit Gallery Images							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/justified-image-grid-gallery/" title="How to Create a Justified Image Grid Gallery">
-										How to Create a Justified Image Grid Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/import-export-galleries/" title="How to Import and Export Galleries">
-										How to Import and Export Galleries							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/supersize-addon/" title="How to Supersize Lightbox Images">
-										How to Supersize Lightbox Images							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-use-the-bulk-apply-settings/" title="How to Use the Bulk Apply Settings">
-										How to Use the Bulk Apply Settings							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/add-envira-gallery-widget/" title="How to Use the Envira Gallery Widget">
-										How to Use the Envira Gallery Widget							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/standalone-addon/" title="How to Use the Standalone Feature in Envira Gallery">
-										How to Use the Standalone Feature in Envira Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/display-tag-based-dynamic-gallery/" title="Display a Tag Based Dynamic Gallery">
-										Display a Tag Based Dynamic Gallery							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/display-image-thumbnails-random-order/" title="Display Image Thumbnails in a Random Order">
-										Display Image Thumbnails in a Random Order							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/lightbox-arrows-inside-outside/" title="Display Lightbox Nav Arrows Inside/Outside of Image">
-										Display Lightbox Nav Arrows Inside/Outside of Image							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-turn-off-the-lightbox-for-envira/" title="How to Turn Off the Lightbox for Envira">
-										How to Turn Off the Lightbox for Envira							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/using-a-wordpress-user-role/" title="Using A WordPress User Role">
-										Using A WordPress User Role							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/envira-gallery-lightbox-options/" title="Envira Gallery Lightbox Options">
-										Envira Gallery Lightbox Options							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/using-envira-galleries-and-page-builder-tabbed-content/" title="Using Envira Galleries and Page Builder Tabbed Content">
-										Using Envira Galleries and Page Builder Tabbed Content							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-enable-rtl-support/" title="How to Enable RTL Support">
-										How to Enable RTL Support							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/how-to-preview-envira-galleries/" title="How to Preview Envira Galleries">
-										How to Preview Envira Galleries							</a>
-										</li>
-										<li>
-										<a href="https://enviragallery.com/docs/enable-shortcodes-in-gallery-descriptions/" title="Enable Shortcodes in Gallery Descriptions">
-										Enable Shortcodes in Gallery Descriptions							</a>
-										</li>
-									</ul>
-								</article>
-
-								<div style="margin: 20px auto 0 auto;">
-									<a target="_blank" href="https://enviragallery.com/categories/docs/styling/" class="button button-primary">See More Guides On Styling</a>
-								</div>
-
-								</div>
-
-								<hr/>
-
-				</div>
-
-			</div>
 
 		</div> <!-- wrap -->
 
@@ -867,43 +578,33 @@ class Envira_Welcome {
 	 */
 	public function help_page() {
 		?>
+		<?php self::tab_navigation( __METHOD__ ); ?>
 
 		<div class="envira-welcome-wrap envira-help">
 
-			<div class="envira-title">
-
-				<?php self::welcome_text(); ?>
-
-			</div>
-
-			<?php $this->sidebar(); ?>
-
 			<div class="envira-get-started-main">
-
-				<?php self::tab_navigation( __METHOD__ ); ?>
 
 				<div class="envira-get-started-section">
 
-						<div class="envira-admin-get-started-panel">
+						<div class="envira-admin-get-started-panel envira-panel">
 
 							<div class="section-text text-left">
+								<h3>Creating your first gallery</h3>
+								<h2>Welcome to Envira Gallery</h2>
 
-								<h2>Creating your first gallery</h2>
+								<p>Want to get started creating your first gallery? By following the step by step instructions in this walkthrough, you can easily publish your first gallery on your site. To begin, you’ll need to be logged into the WordPress admin area. Once there, click on Envira Gallery in the admin sidebar to go the Add New page. This will launch the Envira Gallery Builder.</p>
 
-								<p>Want to get started creating your first gallery? By following the step by step instructions in this walkthrough, you can easily publish your first gallery on your site.</p>
-
-								<p>To begin, you’ll need to be logged into the WordPress admin area. Once there, click on Envira Gallery in the admin sidebar to go the Add New page.</p>
-
-								<p>This will launch the Envira Gallery Builder.</p>
-
-								<ul class="list-of-links">
-									<li><a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-use-envira-gallery/", "gettingstartedtab", "howtouseenviragallery", "" ); ?>">How to get started with Envira Gallery</a></li>
-									<li><a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-optimize-image-galleries-for-mobile-using-envira-gallery", "gettingstartedtab", "howtooptimizeimagegalleriesformobile", "" ); ?>">How to optimize image galleries for mobile using Envira Gallery</a></li>
-									<li><a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-protect-your-website-from-image-theft/", "gettingstartedtab", "howtoprotectyourgalleriesfromimagetheft", "" ); ?>">How to protect your galleries and images from online theft</a></li>
-									<li><a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-sell-your-photos-in-wordpress", "gettingstartedtab", "howtosellyourphotosinwordpress", "" ); ?>">How to sell your photos in WordPress</a></li>
-									<li><a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-enhance-gallery-layouts-with-customizable-gallery-themes/", "gettingstartedtab", "howtoenhancegallerylayouts", "" ); ?>">How to enhance gallery layouts with customizable gallery themes</a></li>
-									</li>
-								</ul>
+								<a href="" class="button envira-button envira-secondary-button">
+								<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="15px"
+	height="15px"
+	fill="#7cc048"
+	viewBox="0 0 512 512"
+	>
+	<path d="M0 96l160-64v384L0 480zM192 16l160 96v368l-160-80zM384 112l128-96v384l-128 96z"></path>
+	</svg>
+								Read the Setup Guide</a>
 
 							</div>
 
@@ -913,13 +614,13 @@ class Envira_Welcome {
 
 						</div> <!-- panel -->
 
-						<div class="envira-admin-get-started-panel">
+						<div class="envira-admin-upgrade-panel envira-panel">
 
 							<div class="section-text-column text-left">
 
 								<h2>Upgrade to a complete Envira Gallery experience</h2>
 
-								<p>Get the most out of Envira Gallery by <a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'gettingstartedtab', 'upgradetounlockallitspowerfulfeatures' ); ?>">upgrading to unlock all of its powerful features</a>.</p>
+								<p>Get the most out of Envira Gallery by <a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'gettingstartedtab', 'upgradetounlockallitspowerfulfeatures' ) ); ?>">upgrading to unlock all of its powerful features</a>.</p>
 
 								<p>With Envira Gallery Pro, you can unlock amazing features like:</p>
 
@@ -932,83 +633,11 @@ class Envira_Welcome {
 									<li>Streamline your workflow by sharing your gallery images directly on your favorite social media networks </li>
 									</li>
 								</ul>
-
+								<a href="#" class="button envira-button envira-primary-button">Unlock Pro</a>
 							</div>
 
 							<div class="feature-photo-column">
-									<img class="feature-photo" src="<?php echo esc_url( plugins_url( 'assets/images/get-started/upgrade.png', ENVIRA_FILE ) ); ?>" />
-							</div>
-
-						</div> <!-- panel -->
-
-						<div class="envira-admin-get-started-banner middle">
-
-							<div class="banner-text">
-								<h3>Upgrade To Unleash the Power of Envira</h3>
-								<p>Pricing starts at just $29... What are you waiting for?</p>
-							</div>
-							<div class="banner-button">
-								<a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'getstartedtab', 'upgradenowbutton' ); ?>" class="button button-primary">Upgrade Now</a>
-							</div>
-
-						</div> <!-- banner -->
-
-						<div class="envira-admin-get-started-panel mini-panel">
-
-							<div class="feature-photo-column photo-left">
-								<a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-create-a-masonry-image-gallery-in-wordpress/", "gettingstartedtab", "createamasonrygallerybutton", "" ); ?>"><img class="feature-photo" src="<?php echo esc_url( plugins_url( 'assets/images/get-started/how-to-create-a-masonry-image-gallery-in-wordpress.jpg', ENVIRA_FILE ) ); ?>" /></a>
-							</div>
-
-							<div class="section-text-column text-left">
-
-								<h2>How to Create a Masonry Image Gallery in WordPress</h2>
-
-								<p>Do you want to create a masonry style gallery in WordPress? Sometimes you need to display full-view thumbnails without cropping the height or width. In this tutorial, we will share with you how to create a masonry image gallery in WordPress.</p>
-
-								<div class="banner-button">
-									<a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-create-a-masonry-image-gallery-in-wordpress/", "gettingstartedtab", "createamasonrygallerybutton", "" ); ?>" class="button button-primary">Read Documentation</a>
-								</div>
-
-							</div>
-
-						</div> <!-- panel -->
-
-						<div class="envira-admin-get-started-panel mini-panel">
-
-							<div class="feature-photo-column photo-left">
-								<a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-create-an-image-slider-for-your-wordpress-galleries/", "gettingstartedtab", "createimageslidersforyourgalleries", "" ); ?>"><img class="feature-photo" src="<?php echo esc_url( plugins_url( 'assets/images/get-started/how-to-create-image-slider-for-your-wordpress-galleries.jpg', ENVIRA_FILE ) ); ?>" /></a>
-							</div>
-
-							<div class="section-text-column text-left">
-
-								<h2>How to Create an Image Slider for Your WordPress Galleries</h2>
-
-								<p>Do you want to create an image slider in WordPress? Want to display your photo galleries in a slideshow? In this article, we will show you how to create an image slider for your WordPress galleries.</p>
-
-								<div class="banner-button">
-									<a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/how-to-create-an-image-slider-for-your-wordpress-galleries/", "gettingstartedtab", "createimageslidersforyourgalleries", "" ); ?>" class="button button-primary">Read Documentation</a>
-								</div>
-
-							</div>
-
-						</div> <!-- panel -->
-
-						<div class="envira-admin-get-started-panel mini-panel">
-
-							<div class="feature-photo-column photo-left">
-								<a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/add-gallery-tags-wordpress/", "gettingstartedtab", "addgallerytagsinwordpress", "" ); ?>"><img class="feature-photo" src="<?php echo esc_url( plugins_url( 'assets/images/get-started/add-gallery-tags-in-wordpress.jpg', ENVIRA_FILE ) ); ?>" /></a>
-							</div>
-
-							<div class="section-text-column text-left">
-
-								<h2>How to Make Your Images Easier for Visitors To Find</h2>
-
-								<p>Do you want to add tags to your images in WordPress galleries? With image tagging, you can give your visitors a way to sort through them easily. In this tutorial, we will share how to add gallery tags in WordPress by using Envira Gallery.</p>
-
-								<div class="banner-button">
-									<a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/add-gallery-tags-wordpress/", "gettingstartedtab", "addgallerytagsinwordpress", "" ); ?>" class="button button-primary">Read Documentation</a>
-								</div>
-
+									<img class="feature-photo" src="<?php echo esc_url( plugins_url( 'assets/images/envira-admin.png', ENVIRA_FILE ) ); ?>" />
 							</div>
 
 						</div> <!-- panel -->
@@ -1020,16 +649,58 @@ class Envira_Welcome {
 								<p>Customize and Publish in Minutes... What are you waiting for?</p>
 							</div>
 							<div class="banner-button">
-								<a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'getstartedtab', 'getenviragallerynowbutton' ); ?>" class="button button-primary">Get Envira Gallery Now</a>
+								<a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'getstartedtab', 'getenviragallerynowbutton' ) ); ?>" class="button button-primary">Get Envira Gallery Now</a>
 							</div>
 
 						</div> <!-- banner -->
+						<div class="envira-admin-3-col envira-help-section">
+							<div class="envira-cols">
+							<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="50px"
+	viewBox="0 0 512 512"
+	fill="#454346"
+	>
+	<path d="M432 0H48C21.6 0 0 21.6 0 48v416c0 26.4 21.6 48 48 48h384c26.4 0 48-21.6 48-48V48c0-26.4-21.6-48-48-48zm-16 448H64V64h352v384zM128 224h224v32H128zm0 64h224v32H128zm0 64h224v32H128zm0-192h224v32H128z"></path>
+	</svg>
+								<h3>Help and Documention</h3>
+								<p>The Envira Gallery wiki has helpful documentation, tips, tricks, and code snippets to help you get started.</p>
+								<a href="#" class="button envira-button envira-primary-button">Browse the docs</a>
+							</div>
+							<div class="envira-cols">
+							<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="50px"
+	viewBox="0 0 512 512"
+	fill="#A32323"
 
-
-					<?php //$this->envira_posts(); ?>
-
-					<?php $this->envira_assets(); ?>
-
+	>
+	<path d="M256 0C114.615 0 0 114.615 0 256s114.615 256 256 256 256-114.615 256-256S397.385 0 256 0zm-96 256c0-53.02 42.98-96 96-96s96 42.98 96 96-42.98 96-96 96-96-42.98-96-96zm302.99 85.738l-88.71-36.745C380.539 289.901 384 273.355 384 256s-3.461-33.901-9.72-48.993l88.71-36.745C473.944 196.673 480 225.627 480 256s-6.057 59.327-17.01 85.738zM341.739 49.01l-36.745 88.71C289.902 131.461 273.356 128 256 128s-33.901 3.461-48.993 9.72l-36.745-88.711C196.673 38.057 225.628 32 256 32c30.373 0 59.327 6.057 85.739 17.01zM49.01 170.262l88.711 36.745C131.462 222.099 128 238.645 128 256s3.461 33.901 9.72 48.993l-88.71 36.745C38.057 315.327 32 286.373 32 256s6.057-59.327 17.01-85.738zM170.262 462.99l36.745-88.71C222.099 380.539 238.645 384 256 384s33.901-3.461 48.993-9.72l36.745 88.71C315.327 473.942 286.373 480 256 480s-59.327-6.057-85.738-17.01z"></path>
+	</svg>
+								<h3>Get Support</h3>
+								<p>Submit a support ticket and our world class support will be in touch.</p>
+								<a href="#" class="button envira-button envira-primary-button">Unlock Pro</a>
+							</div>
+							<div class="envira-cols">
+							<svg
+	xmlns="http://www.w3.org/2000/svg"
+	x="0"
+	y="0"
+	version="1.1"
+	viewBox="0 0 256 256"
+	xmlSpace="preserve"
+	width="50px"
+	>
+	<path
+		fill="#7CC048"
+		d="M87.59 183.342c42.421 33.075 82.686 19.086 101.079 17.141l33.107 32.912H234l-38.011-37.781C195.696 172.965 247.988 26.3 23 26.3c24.504 84.486 22.163 123.991 64.59 157.042m40.886-62.735c10.723 19.952 29.62 50.381 42.937 60.168 13.302 9.789 27.772 16.947-2.893 4.004-30.661-12.982-53.056-49.711-67.895-77.54-11.414-21.39-21.243-40.903-42.528-55.348-21.284-14.479 2.477-4.298 2.477-4.298 38.9 18.989 53.003 45.217 67.902 73.014"
+	></path>
+	</svg>
+								<h3>Enjoying Envira Gallery?</h3>
+								<p>Submit a support ticket and our world class support will be in touch.</p>
+								<a href="#" class="button envira-button envira-primary-button">Leave a Review</a>
+							</div>
+						</div>
 			</div>
 
 		</div> <!-- wrap -->
@@ -1045,117 +716,163 @@ class Envira_Welcome {
 	 */
 	public function upgrade_page() {
 		?>
+		<?php self::tab_navigation( __METHOD__ ); ?>
 
 		<div class="envira-welcome-wrap envira-help">
 
-			<div class="envira-title">
-
-				<?php self::welcome_text(); ?>
-
-			</div>
-
-			<?php $this->sidebar(); ?>
-
 			<div class="envira-get-started-main">
 
-				<?php self::tab_navigation( __METHOD__ ); ?>
 
 				<div class="envira-get-started-panel">
 
 					<div class="wraps upgrade-wrap">
 
-						<h3 class="headline-title"><?php esc_html_e( 'Make Your Galleries Amazing!', 'envira-gallery-lite' ); ?></h3>
+						<h2 class="headline-title"><?php esc_html_e( 'Make Your Galleries Amazing!', 'envira-gallery-lite' ); ?></h2>
 
 						<h4 class="headline-subtitle"><?php esc_html_e( 'Upgrade To Envira Pro and can get access to our full suite of features.', 'envira-gallery-lite' ); ?></h4>
 
-						<a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'upgradeenviragallerytab', 'upgradetoenviraprobutton' ); ?>" class="button button-primary">Upgrade To Envira Pro</a>
+						<a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'upgradeenviragallerytab', 'upgradetoenviraprobutton' ) ); ?>" class="button envira-button envira-primary-button">Upgrade To Envira Pro</a>
 
 					</div>
 
 					<div class="upgrade-list">
 
-						<ul>
-							<li>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/albums-addon/", "upgradeenviragallerytab", "albumsaddon", "" ); ?>">Albums Addon</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/albums-addon/', 'upgradeenviragallerytab', 'albumsaddon', '' ) ); ?>">
+									<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/albums-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Albums Addon</h5>
 									<p>Organize your galleries in Albums, choose cover photos and more.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/demo/masonry-gallery-demo/", "upgradeenviragallerytab", "masonrygallery", "" ); ?>">Masonry Gallery</a></h5>
-									<p>Display your photo galleries in a masonry layout.</p>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/elementor-addon/', 'upgradeenviragallerytab', 'elementor', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/logo-elementor.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Elementor Addon</h5>
+									<p>Sync your image and video galleries directly inside the Elementor page builder.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/demo/envira-gallery-theme-demo/", "upgradeenviragallerytab", "gallerythemesandlayouts", "" ); ?>">Gallery Themes/Layouts</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/demo/envira-gallery-theme-demo/', 'upgradeenviragallerytab', 'gallerythemesandlayouts', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/gallery-templates-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Gallery Themes/Layouts</h5>
 									<p>Build responsive WordPress galleries that work on mobile, tablet and desktop devices.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/videos-addon/", "upgradeenviragallerytab", "videogalleries", "" ); ?>">Video Galleries</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/videos-addon/', 'upgradeenviragallerytab', 'videogalleries', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/videos-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Video Galleries</h5>
 									<p>Not just for photos! Embed YouTube, Vimeo, Wistia, DailyMotion, Facebook, Instagram, Twitch, VideoPress, and self-hosted videos in your gallery.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/social-addon/", "upgradeenviragallerytab", "socialaddon", "" ); ?>">Social Addon</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/social-addon/', 'upgradeenviragallerytab', 'socialaddon', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/social-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Social Addon</h5>
 									<p>Allows users to share photos via email, Facebook, Twitter, Pinterest, LinkedIn and WhatsApp.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/proofing-addon/", "upgradeenviragallerytab", "imageproofing", "" ); ?>">Image Proofing</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/proofing-addon/', 'upgradeenviragallerytab', 'imageproofing', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/proofing-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Image Proofing</h5>
 									<p>Client image proofing made easy for your photography business.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/woocommerce-addon/", "upgradeenviragallerytab", "ecommerce", "" ); ?>">Ecommerce</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/woocommerce-addon/', 'upgradeenviragallerytab', 'ecommerce', '' ) ); ?>">
+								<div class="feature-icon">
+
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/woo-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Ecommerce</h5>
 									<p>Instantly display and sell your photos with our native WooCommerce integration.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/deeplinking-addon/", "upgradeenviragallerytab", "deeplinking", "" ); ?>">Deeplinking</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/deeplinking-addon/', 'upgradeenviragallerytab', 'deeplinking', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/deeplinking-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Deeplinking</h5>
 									<p>Make your gallery SEO friendly and easily link to images with deeplinking.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/slideshow-addon/", "upgradeenviragallerytab", "slideshows", "" ); ?>">Slideshows</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/slideshow-addon/', 'upgradeenviragallerytab', 'slideshows', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/slideshow-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Slideshows</h5>
 									<p>Enable slideshows for your galleries, controls autoplay settings and more.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/lightroom-addon/", "upgradeenviragallerytab", "lightroomintegration", "" ); ?>">Lightroom Integration</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/lightroom-addon/', 'upgradeenviragallerytab', 'lightroomintegration', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/lightroom-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Lightroom Integration</h5>
 									<p>Automatically create & sync photo galleries from your Adobe Lightroom collections.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/addons/protection-addon/", "upgradeenviragallerytab", "downloadprotection", "" ); ?>">Download Protection</a></h5>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/addons/protection-addon/', 'upgradeenviragallerytab', 'downloadprotection', '' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/protection-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Download Protection</h5>
 									<p>Prevent visitors from downloading your images without permission.</p>
 								</div>
-							</li>
-							<li>
+								</a>
+							</div>
+							<div>
 								<div class="interior">
-									<h5><a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'upgradeenviragallerytab', 'dedicatedcustomersupport' ); ?>">Dedicated Customer Support... and much more!</a></h5>
-									<p>Top notch customer support and dozens of pro features.</p>
+								<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/features/image-compression/', 'upgradeenviragallerytab', 'imagecompression' ) ); ?>">
+								<div class="feature-icon">
+										<img src="<?php echo esc_url( plugins_url( 'assets/images/features/image-compress-icon.png', ENVIRA_FILE ) ); ?>" />
+									</div>
+									<h5>Image Compression</h5>
+									<p>Reduce the file size of your images and make your site run fast.</p>
 								</div>
-							</li>
+								</a>
+							</div>
 						</ul>
 
 					</div>
-
-					<div class="upgrade-video">
-						<iframe width="100%" src="https://www.youtube.com/embed/CLxxh_-7uFQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-					</div>
-
-					<?php $this->envira_assets(); ?>
 
 				</div>
 
@@ -1174,31 +891,23 @@ class Envira_Welcome {
 	 */
 	public function lite_vs_pro_page() {
 		?>
+		<?php self::tab_navigation( __METHOD__ ); ?>
 
 		<div class="envira-welcome-wrap envira-help">
 
-			<div class="envira-title">
-
-				<?php self::welcome_text(); ?>
-
-			</div>
-
-			<?php $this->sidebar(); ?>
-
 			<div class="envira-get-started-main">
 
-				<?php self::tab_navigation( __METHOD__ ); ?>
 
 				<div class="envira-get-started-panel">
 
 				<div id="envira-admin-litevspro" class="wrap envira-admin-wrap">
 
-				<div class="envira-admin-litevspro-section no-bottom litevspro-table-header">
-					<h3 class="centered">
+				<div class="wraps upgrade-wrap">
+					<h2 class="headline-title">
 						<strong>Lite</strong> vs <strong>Pro</strong>
-					</h3>
+					</h2>
 
-					<p class="centered">Get the most out of Envira by upgrading to Pro and unlocking all of the powerful features.</p>
+					<h4 class="headline-subtitle">Get the most out of Envira by upgrading to Pro and unlocking all of the powerful features.</h2>
 				</div>
 
 				<div class="envira-admin-litevspro-section no-bottom envira-admin-litevspro-section-table">
@@ -1221,7 +930,7 @@ class Envira_Welcome {
 									</td>
 									<td class="envira-admin-litevspro-pro-column">
 										<p class="features-full">
-											<strong>All Gallery Themes &amp; Layouts</strong> 
+											<strong>All Gallery Themes &amp; Layouts</strong>
 											More themes to make your Galleries unique and professional.
 										</p>
 									</td>
@@ -1239,18 +948,18 @@ class Envira_Welcome {
 									<td class="envira-admin-litevspro-pro-column">
 										<p class="features-full">
 											<strong>All Advanced Lightbox Features</strong>
-											Multiple themes for your Gallery Lightbox display, Titles, Transitions, Fullscreen, Counter, Thumbnails  
+											Multiple themes for your Gallery Lightbox display, Titles, Transitions, Fullscreen, Counter, Thumbnails
 										</p>
 									</td>
 								</tr>
-   
+
 								<tr class="envira-admin-columns">
 									<td class="envira-admin-litevspro-first-column">
 										<p>Mobile Features</p>
 									</td>
 									<td class="envira-admin-litevspro-lite-column">
 										<p class="features-partial">
-											<strong>Basic Mobile Gallery	</strong>
+											<strong>Basic Mobile Gallery  </strong>
 										</p>
 									</td>
 									<td class="envira-admin-litevspro-pro-column">
@@ -1260,11 +969,11 @@ class Envira_Welcome {
 								</tr>
 								<tr class="envira-admin-columns">
 									<td class="envira-admin-litevspro-first-column">
-										<p>Import/Export Options	</p>
+										<p>Import/Export Options </p>
 									</td>
 									<td class="envira-admin-litevspro-lite-column">
 										<p class="features-none">
-											<strong>Limited Import/Export	</strong>
+											<strong>Limited Import/Export </strong>
 										</p>
 									</td>
 									<td class="envira-admin-litevspro-pro-column">
@@ -1274,11 +983,11 @@ class Envira_Welcome {
 								</tr>
 								<tr class="envira-admin-columns">
 									<td class="envira-admin-litevspro-first-column">
-										<p>Video Galleries	</p>
+										<p>Video Galleries  </p>
 									</td>
 									<td class="envira-admin-litevspro-lite-column">
 										<p class="features-none">
-											<strong> No Videos	</strong>
+											<strong> No Videos  </strong>
 										</p>
 									</td>
 									<td class="envira-admin-litevspro-pro-column">
@@ -1288,11 +997,11 @@ class Envira_Welcome {
 								</tr>
 								<tr class="envira-admin-columns">
 									<td class="envira-admin-litevspro-first-column">
-										<p>Social Sharing	</p>
+										<p>Social Sharing   </p>
 									</td>
 									<td class="envira-admin-litevspro-lite-column">
 										<p class="features-none">
-											<strong>No Social Sharing	</strong>
+											<strong>No Social Sharing     </strong>
 										</p>
 									</td>
 									<td class="envira-admin-litevspro-pro-column">
@@ -1302,11 +1011,11 @@ class Envira_Welcome {
 								</tr>
 								<tr class="envira-admin-columns">
 									<td class="envira-admin-litevspro-first-column">
-										<p>Advanced Gallery Features	</p>
+										<p>Advanced Gallery Features  </p>
 									</td>
 									<td class="envira-admin-litevspro-lite-column">
 										<p class="features-none">
-											<strong>  No Advanced Features	</strong>
+											<strong>  No Advanced Features     </strong>
 										</p>
 									</td>
 									<td class="envira-admin-litevspro-pro-column">
@@ -1316,11 +1025,11 @@ class Envira_Welcome {
 								</tr>
 								<tr class="envira-admin-columns">
 									<td class="envira-admin-litevspro-first-column">
-										<p>Envira Gallery Addons 	</p>
+										<p>Envira Gallery Addons      </p>
 									</td>
 									<td class="envira-admin-litevspro-lite-column">
 										<p class="features-none">
-											<strong>  No Addons Included 	</strong>
+											<strong>  No Addons Included  </strong>
 										</p>
 									</td>
 									<td class="envira-admin-litevspro-pro-column">
@@ -1330,7 +1039,7 @@ class Envira_Welcome {
 								</tr>
 								<tr class="envira-admin-columns">
 									<td class="envira-admin-litevspro-first-column">
-										<p>Customer Support	</p>
+										<p>Customer Support </p>
 									</td>
 									<td class="envira-admin-litevspro-lite-column">
 										<p class="features-none">
@@ -1342,7 +1051,7 @@ class Envira_Welcome {
 											<strong> Priority Customer Support</strong>Dedicated prompt service via email from our top tier support team. Your request is assigned the highest priority</p>
 									</td>
 								</tr>
-								
+
 							</tbody>
 						</table>
 
@@ -1351,19 +1060,17 @@ class Envira_Welcome {
 				<div class="envira-admin-litevspro-section envira-admin-litevspro-section-hero">
 					<div class="envira-admin-about-section-hero-main no-border">
 						<h3 class="call-to-action">
-						<a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'litevsprotab', 'getenviragalleryprotoday' ); ?>" target="_blank" rel="noopener noreferrer">Get Envira Pro Today and Unlock all the Powerful Features					</a>
+						<a class="button envira-button envira-primary-button" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'litevsprotab', 'getenviragalleryprotoday' ) ); ?>" target="_blank" rel="noopener noreferrer">Get Envira Pro Today and Unlock all the Powerful Features!</a>
 					</h3>
 
 						<p>
-							<strong>Bonus:</strong> Envira Lite users get <span class="envira-deal 20-percent-off">20% off regular price</span>, using the code in the link above.
+							<strong>Bonus:</strong> Envira Lite users get <span class="envira-deal 20-percent-off">special discount</span>, using the code in the link above.
 						</p>
 					</div>
 				</div>
 
 				</div>
 
-					<?php $this->envira_assets(); ?>
-
 				</div>
 
 			</div>
@@ -1375,212 +1082,124 @@ class Envira_Welcome {
 	}
 
 	/**
-	 * Output the changelog screen.
+	 * Helper method to render partners page.
 	 *
-	 * @since 1.8.1
+	 * @return void
 	 */
-	public function changelog_page() {
+	public function partners_page() {
 
-		?>
+		self::tab_navigation( __METHOD__ );
 
-		<div class="envira-welcome-wrap envira-changelog">
+		$this->installed_plugins = get_plugins();
 
-			<div class="envira-title">
-
-				<?php self::welcome_text(); ?>
-
-			</div>
-
-			<?php $this->sidebar(); ?>
-
-			<div class="envira-welcome-main changelog-main">
-
-				<?php self::tab_navigation( __METHOD__ ); ?>
-
-				<div class="envira-welcome-panel">
-
-					<div class="wraps about-wsrap">
-
-						<?php $this->return_changelog(); ?>
-
-					</div>
-
-				</div>
-
-			</div>
-
-		</div> <!-- wrap -->
-
-
-		<?php
-	}
-
-	/**
-	 * Changelog display.
-	 *
-	 * @since 1.8.1
-	 */
-	public function return_changelog() {
-		?>
-
-			<div id="changelog-envira-gallery">
-
-			<h3>1.8.4.5 (10-31-2018)</h3>
-				<ul>
-				<li>Fix: Issue w/ standalone function and older versions of the Album addon.</li>
-				</ul>
-				<h3>1.8.4.4 (10-31-2018)</h3>
-				<ul>
-				<li>Added: When Lightbox is not in infinite loop, first previous and last next arrows no longer appear.</li>
-				<li>Fix: Gallery title shows in gallery toolbar instead of page title.</li>
-				<li>Fix: Minor bug fixes.</li>
-				</ul>
-				<h3>1.8.4.3 (10-18-2018)</h3>
-				<ul>
-				<li>Fix: Resolved issues for installs using older PHP versions.</li>
-				</ul>
-				
-			</div>
-
-		<?php
-	}
-
-	/**
-	 * Output the addon screen.
-	 *
-	 * @since 1.8.1
-	 */
-	public function addon_page() {
 		?>
 
 		<div class="envira-welcome-wrap envira-help">
 
-			<div class="envira-title">
-
-				<?php self::welcome_text(); ?>
-
-			</div>
-
-			<?php $this->sidebar(); ?>
-
 			<div class="envira-get-started-main">
 
-				<?php self::tab_navigation( __METHOD__ ); ?>
 
-				<h3>Unlock More Addons</h3>
+				<div class="envira-get-started-panel">
 
-				<?php do_action('envira_gallery_addons_section'); ?> 
+					<div class="wraps upgrade-wrap">
 
-			</div>
+						<h2 class="headline-title"><?php esc_html_e( 'See Our Partners!', 'envira-gallery-lite' ); ?></h2>
 
-		</div>
+						<h4 class="headline-subtitle"><?php esc_html_e( 'We have partnered with these amazing companies for further enhancement to your Envira Gallery experience.', 'envira-gallery-lite' ); ?></h4>
+						<div class="lionsher-partners-wrap">
+						<?php
+						foreach ( $this->get_partners() as $partner ) :
 
-		</div> <!-- wrap -->
+							$this->get_plugin_card( $partner );
 
-
-		<?php
-	}
-
-
-
-	/**
-	 * Returns a common row for posts from enviragallery.com.
-	 *
-	 * @since 1.8.5
-	 */
-	public function envira_posts() {
-		?>
-
-			<div class="envira-posts">
-
-				<h3 class="title"><?php esc_html_e( 'Helpful Articles For Beginners:', 'envira-gallery-lite' ); ?></h3>
-				<div class="envira-recent envirathree-column">
-
-
-					<div class="enviracolumn">
-						<img class="post-image" src="https://enviragallery.com/wp-content/uploads/2016/11/How-to-Fix-Flipped-or-Upside-Down-Images-in-WordPress-1.png" />
-						<h4 class="title"><?php esc_html_e( 'How to Fix Flipped or Upside Down Images in WordPress', 'envira-gallery-lite' ); ?></h4>
-						<?php /* Translators: %s */ ?>
-						<p><?php printf( esc_html__( 'Do the images you upload to WordPress appear flipped? In this tutorial, we will show you how to fix flipped or upside down images in WordPress. %s', 'envira-gallery-lite' ), '<a href="https://enviragallery.com/how-to-fix-flipped-or-upside-down-images-in-wordpress/" target="_blank">Read More</a>' ); ?></p>
+						endforeach;
+						?>
+						</div>
 					</div>
-
-					<div class="enviracolumn">
-						<img class="post-image" src="https://enviragallery.com/wp-content/uploads/2017/12/best-photo-editing-software-for-photographers.jpg" />
-						<h4 class="title"><?php esc_html_e( '17 Best Photo Editing Software for Photographers', 'envira-gallery-lite' ); ?></h4>
-						<?php /* Translators: %s */ ?>
-						<p><?php printf( esc_html__( 'Are you looking for professional photo editing software for your photos on Mac or Windows? In this guide, we will share the best photo editing software for photographers. %s', 'envira-gallery-lite' ), '<a href="https://enviragallery.com/best-photo-editing-software-for-photographers/" target="_blank">Read More</a>' ); ?></p>
-					</div>
-
-					<div class="enviracolumn">
-						<img class="post-image" src="https://enviragallery.com/wp-content/uploads/2018/09/vidoe-gallery.jpg" />
-						<h4 class="title"><?php esc_html_e( 'Announcing New Video Integrations', 'envira-gallery-lite' ); ?></h4>
-						<?php /* Translators: %s */ ?>
-						<p><?php printf( esc_html__( 'We’re pleased to introduce our expanded video gallery support options for Envira Gallery 1.8.1. More video platform integrations allow you to add more video sources for your galleries. %s', 'envira-gallery-lite' ), '<a href="https://enviragallery.com/announcing-new-video-integrations/" target="_blank">Read More</a>' ); ?></p>
-					</div>
-
-
 				</div>
-
 			</div>
-
+		</div>
 		<?php
+
 	}
 
-
 	/**
-	 * Returns a common footer
+	 * Helper method to get plugin card
 	 *
-	 * @since 1.8.5
+	 * @param mixed $plugin False or plugin data array.
+	 * @return void
 	 */
-	public function envira_assets() {
-		?>
+	public function get_plugin_card( $plugin = false ) {
 
-		<div class="envira-assets">
-			<p>
-				<?php esc_html_e( 'Learn more:', 'envira-gallery-lite' ); ?>&nbsp;<a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/blog/", "learnmore", "blog", "" ); ?>"><?php esc_html_e( 'Blog', 'envira-gallery-lite' ); ?></a>
-				&bullet; <a href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "https://enviragallery.com/docs/", "learnmore", "documentation", "" ); ?>"><?php esc_html_e( 'Documentation', 'envira-gallery-lite' ); ?></a>
-			<?php /* &bullet; <a href="https://enviragallery.com/dev/"><?php _ex( 'Development Blog', 'About screen, link to development blog', 'envira-gallery-lite' ); ?></a> */ ?>
-			</p>
+		if ( ! $plugin ) {
+			return;
+		}
+		$this->installed_plugins = get_plugins();
 
-			<div class="icons-container">
-				<div class="label"><?php esc_html_e( 'Social:', 'envira-gallery-lite' ); ?></div>
-
-				<ul class="social-icons">
-					<li class="facebook">
-						<a href="http://facebook.com/enviragallery" title="Facebook" target="_blank" class="facebook">
-							Facebook</a>
-					</li>
-					<li class="twitter">
-						<a href="http://twitter.com/enviragallery" title="Twitter" target="_blank" class="twitter">
-							Twitter</a>
-					</li>
-					<li class="youtube">
-						<a href="http://youtube.com/enviragallery" title="YouTube" target="_blank" class="youtube">
-							YouTube</a>
-					</li>
-					<li class="pinterest">
-						<a href="https://www.pinterest.com/enviragallery/" title="Pinterest" target="_blank" class="pinterest">
-							Pinterest</a>
-					</li>
-					<li class="instagram">
-						<a href="http://instagram.com/enviragallery" title="Instagram" target="_blank" class="instagram">
-							Instagram</a>
-					</li>
-				</ul>
-
-			</div>
-
-			<p>
-
-				<?php esc_html_e( 'Also by us: ', 'envira-gallery-lite' ); ?>
-
-				<a target="_blank" href="<?php echo Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( "http://soliloquywp.com", "alsobyus", "soliloquyslider", "" ); ?>"><?php esc_html_e( 'Soliloquy Slider', 'envira-gallery-lite' ); ?></a>
-
-			</p>
-
-		</div>
-
-		<?php
+		if ( ! isset( $this->installed_plugins[ $plugin['basename'] ] ) ) {
+			?>
+			<div class="lionsher-partners">
+				<div class="lionsher-partners-main">
+					<div>
+						<img src="<?php echo esc_attr( $plugin['icon'] ); ?>" width="64px" />
+					</div>
+					<div>
+						<h3><?php echo esc_html( $plugin['name'] ); ?></h3>
+						<p class="lionsher-partner-excerpt"><?php echo esc_html( $plugin['description'] ); ?></p>
+					</div>
+				</div>
+					<div class="lionsher-partners-footer">
+					<div class="lionsher-partner-status">Status:&nbsp;<span>Not Installed</span></div>
+						<div class="lionsher-partners-install-wrap">
+							<a href="#" target="_blank" class="button button-primary lionsher-partners-button lionsher-partners-install" data-url="<?php echo esc_url( $plugin['url'] ); ?>" data-basename="<?php echo esc_attr( $plugin['basename'] ); ?>">Install Plugin</a>
+							<span class="spinner lionsher-gallery-spinner"></span>
+						</div>
+					</div>
+				</div>
+			<?php
+		} else {
+			if ( is_plugin_active( $plugin['basename'] ) ) {
+				?>
+							<div class="lionsher-partners">
+							<div class="lionsher-partners-main">
+								<div>
+									<img src="<?php echo esc_attr( $plugin['icon'] ); ?>" width="64px" />
+								</div>
+								<div>
+									<h3><?php echo esc_html( $plugin['name'] ); ?></h3>
+								<p class="lionsher-partner-excerpt"><?php echo esc_html( $plugin['description'] ); ?></p>
+								</div>
+							</div>
+								<div class="lionsher-partners-footer">
+							<div class="lionsher-partner-status">Status:&nbsp;<span>Active</span></div>
+								<div class="lionsher-partners-install-wrap">
+							<a href="#" target="_blank" class="button button-primary lionsher-partners-button lionsher-partners-deactivate" data-url="<?php echo esc_url( $plugin['url'] ); ?>" data-basename="<?php echo esc_attr( $plugin['basename'] ); ?>">Deactivate</a>
+							<span class="spinner lionsher-gallery-spinner"></span>
+						</div>
+				</div>
+						</div>
+			<?php } else { ?>
+				<div class="lionsher-partners">
+							<div class="lionsher-partners-main">
+								<div>
+									<img src="<?php echo esc_attr( $plugin['icon'] ); ?>" width="64px" />
+								</div>
+								<div>
+									<h3><?php echo esc_html( $plugin['name'] ); ?></h3>
+								<p class="lionsher-partner-excerpt"><?php echo esc_html( $plugin['description'] ); ?></p>
+								</div>
+							</div>
+							<div class="lionsher-partners-footer">
+							<div class="lionsher-partner-status">Status:&nbsp;<span>Inactive</span></div>
+							<div class="lionsher-partners-install-wrap">
+							<a href="#" target="_blank" class="button button-primary lionsher-partners-button lionsher-partners-activate" data-url="<?php echo esc_url( $plugin['url'] ); ?>" data-basename="<?php echo esc_attr( $plugin['basename'] ); ?>">Activate</a>
+							<span class="spinner lionsher-gallery-spinner"></span>
+						</div>
+				</div>
+						</div>
+				<?php
+			}
+		}
 	}
 
 	/**
@@ -1619,4 +1238,5 @@ class Envira_Welcome {
 
 }
 
-$envira_welcome = new Envira_Welcome;
+
+$envira_welcome = new Envira_Welcome();

@@ -149,7 +149,7 @@
 @media (min-width: 600px) and (max-width: 767px) {
 	#envira-tabs-nav {
 		height: auto;
-		background-color: transparent;
+		background-color: rgba(0, 0, 0, 0);
 		margin: 5px 0 0 0;
 		padding: 0 10px;
 		display: table;

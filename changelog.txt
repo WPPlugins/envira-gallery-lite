@@ -1,6 +1,61 @@
 
 == Changelog ==
 
+1.8.4.6
+
+* Fixed: Javascript warnings when adding a gallery in the block editor.
+
+1.8.4.5
+
+* Fixed: Tweaked icon spacing and placement in image editor blocks.
+
+1.8.4.4
+
+* Fixed: Issue involving not being able to edit caption or title in the block editor for individual images in a gallery in certain layouts.
+
+1.8.4.3
+
+* Fixed: Issue involving fatal error when empying a gallery from the trash.
+
+1.8.4.2
+
+* Fixed: Corrected text box type and visual look of subscription form signup modal.
+
+1.8.4.1
+
+* Fixed: Resolved fatal error upon checking for active plugins upon loading.
+
+1.8.4.0
+
+* Fixed: Issue involving margin resets in block editor.
+* Fixed: Issue involving margin resets in block editor.
+* Fixed: Issue involving gallery button with Classic Editor.
+* Fixed: Resolved conflict with Enhanced Media Replace Pro.
+* Fixed: PHP 8.x and related notices and warnings.
+
+1.8.3.9
+
+* Updated: Images
+
+1.8.3.8
+
+* Updated: Getting Started area - new tab and updated CSS.
+
+1.8.3.7
+* Fixed: Issue regarding lightbox and uploaded WebP images.
+
+1.8.3.6
+* Updated: Removed Additional Marketing Copy
+* Added: WebP Support
+
+1.8.3.5
+* Updated: Expired Marketing Offer
+
+1.8.3.4
+
+* Updated: Promotional messages.
+* Fixed: PHP 8 related notices.
+
 1.8.3.3
 
 * Fixed: Improving metadata sanitization.

@@ -1,33 +1,3 @@
-/* ==========================================================================
-   metabox.css loads on any Envira Gallery and Album Create/Edit Screen
-
-   Any styles that will be used by the main Gallery / Album editor screen should be
-   added to this file
-   ========================================================================== */
-/* ==========================================================================
-   Imports
-   ========================================================================== */
-/* ==========================================================================
-   Variables SCSS
-   ========================================================================== */
-/* ==========================================================================
-   Mixins
-   ========================================================================== */
-/**
- * Media Query
- */
-/**
- * Border-Radius
- */
-/* ==========================================================================
-   Messages
-   ========================================================================== */
-body.post-type-envira {
-	/**
-	 * Add left and right margins to ensure the message notification horizontally lines up
-	 * with the metaboxes
-	 */
-}
 body.post-type-envira #message {
 	margin: 5px 20px 15px 20px;
 }
@@ -37,50 +7,8 @@ body.post-type-envira #wp-link-wrap {
 body.post-type-envira #wp-link-backdrop {
 	z-index: 160105 !important;
 }
-
-/* ==========================================================================
-   Form
-   - The envira-gallery class is assigned to the Gallery and Album Add/Edit screens form.
-   ========================================================================== */
 form#post.envira-gallery {
-	/**
-	 * Re-establish the left and right margins, so there's spacing between the Admin Menu
-	 * and the content
-	 */
 	margin: 0 20px;
-	/**
-	 * Defined so we override WordPress' default styles
-	 */
-}
-form#post.envira-gallery #poststuff {
-	/* ==========================================================================
-           Envira Gallery Shared Styles for Types and Settings
-           ========================================================================== */
-	/**
-	 * Intro Text
-	 */
-	/**
-	 * Help Video
-	 * - Can be placed inside p.envira-intro by JS, or outside p.envira-intro when
-	 * viewing the Images tab for a Dynamic or Default Gallery
-	 */
-	/**
-	 * Image Grid
-	 * - Used on the Images tab for Default Galleries, as well as the Preview Metabox
-	 */
-	/* ==========================================================================
-           Envira Gallery Type
-           ========================================================================== */
-	/* ==========================================================================
-           Envira Albums Drag & Drop Area
-           ========================================================================== */
-	/* ==========================================================================
-           Envira Gallery Settings
-           Envira Albums Settings
-           ========================================================================== */
-	/* ==========================================================================
-           Envira Gallery Preview Metabox
-           ========================================================================== */
 }
 form#post.envira-gallery #poststuff p.envira-intro {
 	margin: 0;
@@ -130,9 +58,6 @@ form#post.envira-gallery #poststuff div.envira-video-help a.envira-video-close {
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output {
 	width: 100%;
-	/**
-	 * List View
-	 */
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output li {
 	position: relative;
@@ -146,25 +71,6 @@ form#post.envira-gallery #poststuff ul.envira-gallery-images-output li {
 	-webkit-background-clip: padding-box;
 	background-clip: padding-box;
 	background: #f7f7f7;
-	/**
-	 * If, for some reason, the image doesn't exist or fails to load,
-	 * the placeholder logo is displayed
-	 */
-	/**
-	 * Metadata
-	 */
-	/**
-	 * Tick Icon
-	 */
-	/**
-	 * Edit / Delete Buttons
-	 */
-	/**
-	 * Selected state
-	 */
-	/**
-	 * Multiple selection sorting - stacks images when the user has selected more than one image + dragged them
-	 */
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output li img {
 	display: block;
@@ -188,12 +94,6 @@ form#post.envira-gallery #poststuff ul.envira-gallery-images-output li div.meta 
 	border-left: 1px solid #dfdfdf;
 	border-bottom: 1px solid #dfdfdf;
 	border-right: 1px solid #dfdfdf;
-	/**
-	 * Title
-	 */
-	/**
-	 * Additional metadata
-	 */
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output li div.meta div.title {
 	font-size: 12px;
@@ -203,10 +103,6 @@ form#post.envira-gallery #poststuff ul.envira-gallery-images-output li div.meta 
 	line-height: 18px;
 	margin: 8px 5px;
 	overflow: hidden;
-	/**
-	 * Hint
-	 * - Displays the full title on hover
-	 */
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output li div.meta div.title a.hint {
 	position: absolute;
@@ -267,7 +163,6 @@ form#post.envira-gallery #poststuff ul.envira-gallery-images-output li a.dashico
 	height: 25px;
 	line-height: 25px;
 	font-size: 18px;
-	/* Controls the icon size */
 	outline: none;
 	z-index: 20;
 	border-radius: 2px;
@@ -280,7 +175,7 @@ form#post.envira-gallery
 	li
 	a.dashicons.envira-gallery-modify-image {
 	background: #0085ba;
-	color: #ffffff;
+	color: #fff;
 }
 form#post.envira-gallery
 	#poststuff
@@ -289,7 +184,7 @@ form#post.envira-gallery
 	a.dashicons.envira-gallery-remove-image {
 	left: 35px;
 	background: #e02626;
-	color: #ffffff;
+	color: #fff;
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output li.selected {
 	width: 148px;
@@ -336,13 +231,6 @@ form#post.envira-gallery #poststuff ul.envira-gallery-images-output.list li {
 	border-radius: 2px;
 	-moz-border-radius: 2px;
 	-webkit-border-radius: 2px;
-	/**
-	 * Metadata
-	 */
-	/**
-	 * Checkbox
-	 * - Always display
-	 */
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output.list li img {
 	display: inline-block;
@@ -362,13 +250,6 @@ form#post.envira-gallery #poststuff ul.envira-gallery-images-output.list li div.
 	-webkit-box-sizing: border-box;
 	-moz-box-sizing: border-box;
 	box-sizing: border-box;
-	/**
-	 * Title
-	 */
-	/**
-	 * Additional metadata
-	 * - Displayed in list view
-	 */
 }
 form#post.envira-gallery #poststuff ul.envira-gallery-images-output.list li div.meta div.title {
 	display: block;
@@ -422,18 +303,6 @@ form#post.envira-gallery
 form#post.envira-gallery #poststuff #envira-gallery {
 	margin: 60px 0 20px 0;
 }
-form#post.envira-gallery #poststuff #envira-gallery {
-	/**
-	 * Hide the title bar of the metabox, so we have a seamless style
-	 */
-	/**
-	 * Tabs
-	 * - Move up vertically so they sit above the metabox
-	 */
-	/**
-	 * Tab Settings
-	 */
-}
 form#post.envira-gallery #poststuff #envira-gallery .handlediv {
 	display: none;
 }
@@ -442,40 +311,20 @@ form#post.envira-gallery #poststuff #envira-gallery .hndle {
 }
 form#post.envira-gallery #poststuff #envira-gallery h2.nav-tab-wrapper {
 	margin: -56px 0 0 -1px;
-	/* The height of the tab */
 	padding: 0;
 	border-bottom: none;
-	/**
-	 * Increase tab sizes and style
-	 */
 }
 form#post.envira-gallery #poststuff #envira-gallery h2.nav-tab-wrapper .nav-tab {
 	display: inline-block;
-	width: 49%;
+	width: 49.7%;
 	margin: 0;
 	padding: 15px 0;
 	text-align: center;
 	font-size: 16px;
 	border-color: #e5e5e5;
-	/* Matches the metabox border for a seamless UI */
 	background: #f5f5f5;
-	/**
-	 * Envira Gallery Icon
-	 */
-	/**
-	 * External Gallery Tab
-	 */
-	/**
-	 * Hover and Active States
-	 */
-	/**
-	 * Focus State
-	 * - Remove WordPress' blue focus box from tabs
-	 */
-	/**
-	 * Hides the radio input on a label
-	 * The radio input will be selected when the label is clicked
-	 */
+	border-top-left-radius: 6px;
+	border-top-right-radius: 6px;
 }
 form#post.envira-gallery
 	#poststuff
@@ -497,8 +346,8 @@ form#post.envira-gallery
 }
 form#post.envira-gallery #poststuff #envira-gallery h2.nav-tab-wrapper .nav-tab:hover,
 form#post.envira-gallery #poststuff #envira-gallery h2.nav-tab-wrapper .nav-tab.envira-active {
-	background: #ffffff;
-	border-bottom: 1px solid #ffffff;
+	background: #fff;
+	border-bottom: 1px solid #fff;
 }
 form#post.envira-gallery #poststuff #envira-gallery h2.nav-tab-wrapper .nav-tab:focus {
 	-webkit-box-shadow: none;
@@ -519,11 +368,6 @@ form#post.envira-gallery
 form#post.envira-gallery #poststuff #envira-gallery .inside {
 	margin: 0;
 	padding: 0;
-	/**
-	 * Native Envira Gallery Uploader / Select Files
-	 * - Styles the pluploader instance to look the way we want it
-	 * - Also see responsive styles at the end of this file
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -531,31 +375,7 @@ form#post.envira-gallery
 	.inside
 	#envira-gallery-native
 	#plupload-upload-ui {
-	/* Reserves the space needed for the drag-drop-area, which is loaded using JS */
 	height: 210px;
-	/**
-	 * A drag-drop-area div is always output, whether we're on a touch
-	 * device or not. WordPress will only style this div if its parent
-	 * has the .drag-drop class (i.e. touch devices won't get any CSS styling)
-	 *
-	 * The below CSS ensures that the drag drop area looks consistent
-	 * regardless of device used, and then adjusts the layout if drag-drop is supported.
-	 */
-	/**
-	 * Select Files from Other Sources Button
-	 */
-	/**
-	 * When the uploader supports drag and drop, a .drag-drop
-	 * class is appended to #drag-drop-area by WordPress
-	 *
-	 * We use this to show certain descriptions
-	 */
-	/**
-	 * Upload Progress Bar
-	 */
-	/**
-	 * Upload Progress Bar
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -594,9 +414,6 @@ form#post.envira-gallery
 	top: 50%;
 	left: 50%;
 	margin: -10px 0 0 -10px;
-	/**
-	 * "Drop Files here"
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -624,6 +441,21 @@ form#post.envira-gallery
 	top: 20px;
 	left: 0;
 	margin: 0;
+}
+form#post.envira-gallery
+	#poststuff
+	#envira-gallery
+	.inside
+	#envira-gallery-native
+	#plupload-upload-ui
+	#drag-drop-area
+	.drag-drop-inside
+	p.drag-drop-buttons
+	#plupload-browse-button {
+	border-radius: 6px;
+	border-color: #7cc048;
+	color: #fff;
+	background-color: #7cc048;
 }
 form#post.envira-gallery
 	#poststuff
@@ -767,9 +599,6 @@ form#post.envira-gallery
 	width: 100%;
 	margin: 5px auto;
 	border-radius: 10px;
-	/*                            background: #dfdfdf;
-                            background: rgba(0,0,0,.1);
-*/
 }
 form#post.envira-gallery
 	#poststuff
@@ -782,14 +611,7 @@ form#post.envira-gallery
 	height: 10px;
 	min-width: 20px;
 	width: 0;
-	/*                                background: #aaa;
-                                background: rgba(0,0,0,.2);*/
 	border-radius: 10px;
-	/*                                -webkit-transition: width 300ms;
-                                -moz-transition: width 300ms;
-                                -ms-transition: width 300ms;
-                                -o-transition: width 300ms;
-                                transition: width 300ms;*/
 }
 form#post.envira-gallery
 	#poststuff
@@ -846,21 +668,9 @@ form#post.envira-gallery
 }
 form#post.envira-gallery #poststuff #envira-gallery .inside div.envira-tab {
 	padding: 20px;
-	/**
-	 * External Gallery Tab Area
-	 */
 }
 form#post.envira-gallery #poststuff #envira-gallery .inside div.envira-tab#envira-gallery-external {
 	text-align: center;
-	/**
-	 * Header
-	 */
-	/**
-	 * External Gallery Types
-	 */
-	/**
-	 * Upgrade Button
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -891,20 +701,6 @@ form#post.envira-gallery
 	display: inline-block;
 	margin: 0 20px 0 0;
 	vertical-align: top;
-	/**
-	 * Pro uses a <label> element so the user can select the Gallery Type
-	 * Lite uses an <a> element so the user can go to the Upgrade URL
-	 */
-	/**
-	 * Hover State
-	 * Selected State
-	 */
-	/**
-	 * Featured Content
-	 */
-	/**
-	 * Instagram
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -1089,12 +885,6 @@ form#post.envira-gallery
 }
 form#post.envira-gallery #poststuff #envira-albums .inside #envira-types #envira-album-native {
 	position: relative;
-	/**
-	 * Galleries (Drop Target)
-	 */
-	/**
-	 * Drag & Drop Instructions
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -1177,19 +967,6 @@ form#post.envira-gallery
 form#post.envira-gallery #poststuff #envira-gallery-settings,
 form#post.envira-gallery #poststuff #envira-albums-settings {
 	background: #f7f7f7;
-	/* The background for tabs, full height */
-	/**
-	 * Clearfix
-	 */
-	/**
-	 * Hide the title bar of the metabox, so we have a seamless style
-	 */
-	/**
-	 * Tabs
-	 */
-	/**
-	 * Settings
-	 */
 }
 form#post.envira-gallery #poststuff #envira-gallery-settings:after,
 form#post.envira-gallery #poststuff #envira-albums-settings:after {
@@ -1223,12 +1000,6 @@ form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav l
 	width: 100%;
 	margin: 0;
 	padding: 0;
-	/**
-	 * Last Item
-	 */
-	/**
-	 * Tab Icons
-	 */
 }
 form#post.envira-gallery #poststuff #envira-gallery-settings ul#envira-tabs-nav li a,
 form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav li a {
@@ -1246,13 +1017,6 @@ form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav l
 	box-sizing: border-box;
 	transition: none;
 	-webkit-transition: none;
-	/**
-	 * Hover and Active States
-	 */
-	/**
-	 * Focus State
-	 * - Remove WordPress' blue focus box from tabs
-	 */
 }
 form#post.envira-gallery #poststuff #envira-gallery-settings ul#envira-tabs-nav li a:hover,
 form#post.envira-gallery #poststuff #envira-gallery-settings ul#envira-tabs-nav li a.envira-active,
@@ -1265,9 +1029,10 @@ form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav l
 	color: #444;
 	border-top: 1px solid #ddd;
 	border-bottom: 1px solid #ddd;
-	border-right: 1px solid #ffffff;
-	background-color: #ffffff;
+	border-right: 1px solid #fff;
+	background-color: #fff;
 	background-position: 20px center;
+	border-left: 5px solid #7cc048;
 }
 form#post.envira-gallery #poststuff #envira-gallery-settings ul#envira-tabs-nav li a:focus,
 form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav li a:focus {
@@ -1533,32 +1298,12 @@ form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav l
 form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs,
 form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs {
 	margin: 0 0 0 160px;
-	/* Must match #ul#envira-tabs-nav width */
 	padding: 20px;
 	-webkit-box-sizing: border-box;
 	-moz-box-sizing: border-box;
 	box-sizing: border-box;
-	background: #ffffff;
+	background: #fff;
 	border-left: 1px solid #ddd;
-	/**
-	 * Headings
-	 */
-	/**
-	 * All Tabs
-	 */
-	/**
-	 * Upsell/Upgrade Call To Actions
-	 */
-	/**
-	 * Tab: Images
-	 */
-	/**
-	 * Tab: Galleries
-	 * - Used on Albums
-	 */
-	/**
-	 * Clearfix
-	 */
 }
 form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs h2,
 form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs h2 {
@@ -1568,25 +1313,6 @@ form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs table.
 form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs table.form-table {
 	clear: none;
 	margin: 0 0 40px 0;
-	/**
-	 * Row padding
-	 */
-	/**
-	 * Sub Headings
-	 * - Used to denote an Addon's settings within a settings tab e.g. the Mobile tab
-	 */
-	/**
-	 * Full width labels (used for checkboxes that we don't want to be inline)
-	 */
-	/**
-	 * Full width textareas
-	 */
-	/**
-	 * Checkbox alignment
-	 */
-	/**
-	 * Descriptions
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -1841,26 +1567,9 @@ form#post.envira-gallery
 	display: inline-block;
 	margin-right: 20px;
 }
-form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs #envira-tab-images,
-form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs #envira-tab-images {
-	/**
-	 * Inline Navigation
-	 * - Select All
-	 * - List View / Grid View
-	 * - Edit / Delete Selected Items
-	 */
-	/**
-	 * Images
-	 * - Show move cursor
-	 */
-}
 form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs #envira-tab-images nav,
 form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs #envira-tab-images nav {
 	width: 100%;
-	/**
-	 * Edit / Delete Selected
-	 * - Hidden by default, shown by JS when image(s) are selected
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -1990,25 +1699,9 @@ form#post.envira-gallery
 	li {
 	cursor: move;
 }
-form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs #envira-tab-galleries,
-form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs #envira-tab-galleries {
-	/**
-	 * Inline Navigation
-	 * - Search
-	 */
-	/**
-	 * Images
-	 * - Show move cursor
-	 * - Hide Edit & Delete icons, as these are only displayed when the gallery is assigned to the Album
-	 */
-}
 form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs #envira-tab-galleries nav,
 form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs #envira-tab-galleries nav {
 	width: 100%;
-	/**
-	 * Bulk Action Buttons
-	 * - Hidden by default, shown by JS when galleries(s) are selected
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -2025,12 +1718,6 @@ form#post.envira-gallery
 	height: 40px;
 	margin: 20px 0;
 	position: relative;
-	/**
-	 * Add Galleries to Album Button
-	 */
-	/**
-	 * Search
-	 */
 }
 form#post.envira-gallery
 	#poststuff
@@ -2047,7 +1734,6 @@ form#post.envira-gallery
 	nav.envira-tab-options
 	a.envira-galleries-add {
 	display: none;
-	/* Displayed via JS when Galleries selected */
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -2140,14 +1826,6 @@ form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs:after {
 	display: table;
 	clear: both;
 }
-form#post.envira-gallery #poststuff #envira-gallery-preview {
-	/**
-	 * Clearfix
-	 */
-	/**
-	 * Hide the title bar of the metabox, so we have a seamless style
-	 */
-}
 form#post.envira-gallery #poststuff #envira-gallery-preview:after {
 	content: "";
 	display: table;
@@ -2163,56 +1841,8 @@ form#post.envira-gallery #poststuff #envira-gallery-preview .inside {
 	margin: 0;
 	padding: 20px;
 }
-
-/* ==========================================================================
-   Media Modal (Insert Images and Edit Metadata)
-   ========================================================================== */
-.media-modal {
-	/**
-	 * Header Buttons
-	 */
-	/**
-	 * Upload
-	 */
-	/**
-	 * Insert
-	 */
-	/**
-    * Attachments
-    * - Ensures that images fill each <li> attachment block, providing compatibility from WordPress 4.0 upwards
-    * - Removed as breaks 4.4, 4.5
-    ul.attachments {
-        li.attachment {
-            width: 20%;
-
-            img {
-                width: 100%;
-                height: 100%;
-            }
-        }
-    }
-    */
-	/**
-	 * Albums: Select Gallery Cover Image
-	 * - Add some top spacing so that a selected cover image that's on the first line of the results
-	 * doesn't have its checkmark cut off
-	 */
-	/**
-	 * Bulk Edit Attachments
-	 * - Restore cursor to default, so the user doesn't think they can click an image
-	 */
-	/**
-	 * Edit
-	 */
-}
 .media-modal .edit-attachment-frame .edit-media-header button.right {
 	border-right: 1px solid #ddd;
-}
-.media-modal .uploader-inline {
-	/**
-	 * Don't display the 'Select Files from Other Sources' button that we add to plupload
-	 * when we're in a modal.
-	 */
 }
 .media-modal .uploader-inline a.envira-media-library.button {
 	display: none;
@@ -2248,31 +1878,16 @@ form#post.envira-gallery #poststuff #envira-gallery-preview .inside {
 }
 .media-modal .attachment-details .attachment-info {
 	padding: 16px;
-	/**
-	 * Settings
-	 * - Contains one or more setting elements (Title, Alt etc)
-	 */
-	/**
-	 * Actions
-	 * - Save Button
-	 * - Spinner
-	 */
 }
 .media-modal .attachment-details .attachment-info .settings {
 	margin: 0;
 	padding: 0;
 	border: none;
-	/**
-	 * Individual Setting (Title, Alt etc)
-	 */
 }
 .media-modal .attachment-details .attachment-info .settings .setting {
 	margin: 0 0 20px 0;
 	padding: 0 0 20px 0;
 	border-bottom: 1px solid #ddd;
-	/**
-	 * Input
-	 */
 }
 .media-modal .attachment-details .attachment-info .settings .setting input[type="text"],
 .media-modal .attachment-details .attachment-info .settings .setting textarea {
@@ -2287,14 +1902,6 @@ form#post.envira-gallery #poststuff #envira-gallery-preview .inside {
 }
 .media-modal .attachment-details .attachment-info .settings .setting select {
 	margin: 0;
-}
-.media-modal .attachment-details .attachment-info .settings .setting span {
-	/**
-	 * Title
-	 */
-	/**
-	 * Description
-	 */
 }
 .media-modal .attachment-details .attachment-info .settings .setting span.name {
 	display: block;
@@ -2322,49 +1929,17 @@ form#post.envira-gallery #poststuff #envira-gallery-preview .inside {
 	font-style: italic;
 	color: #666;
 }
-.media-modal .attachment-details .attachment-info div.actions {
-	/**
-	 * Ensure button renders at correct height
-	 */
-}
 .media-modal .attachment-details .attachment-info div.actions a.button {
 	display: inline-block;
 }
-
-/* ==========================================================================
-   Retina
-   ========================================================================== */
 @media (-webkit-min-device-pixel-ratio: 1.25), (min-resolution: 120dpi) {
-	/**
-	 * WP media-views.css doesn't use .wp-core-ui for the x2 icons, therefore they never get applied
-	 */
 	.wp-core-ui a.check .media-modal-icon {
 		background-image: url(../../../../../wp-includes/images/uploader-icons-2x.png) !important;
 		-webkit-background-size: 134px 15px;
 		background-size: 134px 15px;
 	}
 }
-
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
 @media screen and (max-width: 1100px) {
-	/* ==========================================================================
-       Form
-       - The envira-gallery class is assigned to the Gallery and Album Add/Edit screens form.
-       ========================================================================== */
-	form#post.envira-gallery #poststuff #envira-gallery,
-	form#post.envira-gallery #poststuff #envira-albums {
-		/**
-		 * Tab Settings
-		 */
-	}
-	form#post.envira-gallery #poststuff #envira-gallery .inside,
-	form#post.envira-gallery #poststuff #envira-albums .inside {
-		/**
-		 * Native Envira Gallery
-		 */
-	}
 	form#post.envira-gallery
 		#poststuff
 		#envira-gallery
@@ -2440,27 +2015,7 @@ form#post.envira-gallery #poststuff #envira-gallery-preview .inside {
 		top: 145px;
 	}
 }
-
 @media screen and (max-width: 768px) {
-	/* ==========================================================================
-       Form
-       - The envira-gallery class is assigned to the Gallery and Album Add/Edit screens form.
-       ========================================================================== */
-	form#post.envira-gallery #poststuff {
-		/* ==========================================================================
-               Envira Gallery Settings
-               Envira Albums Settings
-               ========================================================================== */
-	}
-	form#post.envira-gallery #poststuff #envira-gallery-settings,
-	form#post.envira-gallery #poststuff #envira-albums-settings {
-		/**
-		 * Tabs
-		 */
-		/**
-		 * Settings
-		 */
-	}
 	form#post.envira-gallery #poststuff #envira-gallery-settings ul#envira-tabs-nav,
 	form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav {
 		width: 60px;
@@ -2498,6 +2053,5 @@ form#post.envira-gallery #poststuff #envira-gallery-preview .inside {
 	form#post.envira-gallery #poststuff #envira-gallery-settings #envira-tabs,
 	form#post.envira-gallery #poststuff #envira-albums-settings #envira-tabs {
 		margin: 0 0 0 60px;
-		/* Must match #ul#envira-tabs-nav width */
 	}
 }

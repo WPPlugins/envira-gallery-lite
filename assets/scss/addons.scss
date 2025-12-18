@@ -1,7 +1,7 @@
 /* ==========================================================================
    addons.css loads on all the Envira Addons Administration Screen
 
-   Any styles that will be used by the Addons section (or are useful to be 
+   Any styles that will be used by the Addons section (or are useful to be
    included for future use) should be added to this file.
 
    ========================================================================== */
@@ -9,23 +9,23 @@
 /* ==========================================================================
    Imports
    ========================================================================== */
-@import "vars";
-@import "mixins";
-@import "fonts";
+@import 'vars';
+@import 'mixins';
+@import 'fonts';
 
 /* ==========================================================================
    Header
    ========================================================================== */
 
 #addon-heading {
-    /**
+	/**
     * Clearfix
     */
-    &:after {
-        content: "";
-        display: table;
-        clear: both;
-    }
+	&:after {
+		content: '';
+		display: table;
+		clear: both;
+	}
 	h1 {
 		float: left;
 		@include mq(xs) {
@@ -123,18 +123,18 @@
 			float: left;
 			margin-right: 8px;
 			margin-top: 1px;
-			color: $green;			
+			color: $primary_color;
 		}
 	}
 	.envira-addon-upgrade-button {
-		background-color: $green;
+		background-color: $primary_color;
 		color: $white;
 		float: none !important;
 		margin: 0 auto;
 		display: table;
 		line-height: 25px;
 		&:hover {
-			background-color: #95dc5e;		
+			background-color: #95dc5e;
 			color: $white;
 			border-color: #95dc5e;
 		}
@@ -147,7 +147,7 @@
 			-webkit-transform: scaleX(-1);
 			transform: scaleX(-1);
 			filter: FlipH;
-			-ms-filter: "FlipH";				
+			-ms-filter: 'FlipH';
 		}
 	}
 	.envira-addon-title {
@@ -160,15 +160,14 @@
 	* - Unlicensed
 	*/
 	.envira-addons-area {
-
 		/**
         * Clearfix
         */
-        &:after {
-            content: "";
-            display: table;
-            clear: both;
-        }
+		&:after {
+			content: '';
+			display: table;
+			clear: both;
+		}
 
 		&.licensed {
 			margin: 20px 0 40px 0;
@@ -176,7 +175,7 @@
 			border-bottom: 1px solid #ddd;
 		}
 
-	    /**
+		/**
 	    * Addon Card
 	    */
 		.envira-addon {
@@ -197,7 +196,7 @@
 			&:nth-child(3n) {
 				margin-right: 0;
 			}
-			&:nth-child(3n+1) {
+			&:nth-child(3n + 1) {
 				clear: both;
 			}
 			@include mq(md) {
@@ -211,7 +210,6 @@
 				width: 100% !important;
 				min-height: 525px;
 			}
-
 
 			/**
 			* Thumbnail Image
@@ -267,17 +265,17 @@
 
 				/**
 				* Interior
-				*/			
+				*/
 				.interior {
 					padding: 20px;
-				    /**
+					/**
 				    * Clearfix
 				    */
-				    &:after {
-				        content: "";
-				        display: table;
-				        clear: both;
-				    }
+					&:after {
+						content: '';
+						display: table;
+						clear: both;
+					}
 				}
 
 				/**
@@ -285,10 +283,10 @@
 				*/
 				&.envira-addon-active {
 					.addon-status span {
-						color: $green;
+						color: $primary_color;
 					}
 					.interior.envira-addon-active .addon-status span {
-						color: $green;
+						color: $primary_color;
 					}
 					.interior.envira-addon-inactive .addon-status span {
 						color: #e82c20;
@@ -306,7 +304,7 @@
 						color: #e82c20;
 					}
 					.interior.envira-addon-active .addon-status span {
-						color: $green;
+						color: $primary_color;
 					}
 					.interior.envira-addon-inactive .addon-status span {
 						color: #e82c20;
@@ -324,7 +322,7 @@
 						color: #a3a4a5;
 					}
 					.interior.envira-addon-active .addon-status span {
-						color: $green;
+						color: $primary_color;
 					}
 					.interior.envira-addon-inactive .addon-status span {
 						color: #e82c20;
@@ -340,7 +338,7 @@
 				}
 				a.button {
 					float: right;
-	/*				margin-right: 30px;*/
+					/*                  margin-right: 30px;*/
 				}
 				span.envira-gallery-spinner {
 					position: absolute;
@@ -406,8 +404,11 @@
 					width: 30% !important;
 				}
 
-				.form-table input[type="text"],
-				.envira-addon .envira-addon-error .form-table input[type="password"] {
+				.form-table input[type='text'],
+				.envira-addon
+					.envira-addon-error
+					.form-table
+					input[type='password'] {
 					width: 100% !important;
 				}
 
@@ -464,7 +465,6 @@
 			display: block;
 		}
 	}
-
 }
 #envira-filter-form {
 	float: right;
@@ -494,7 +494,6 @@
 	.spinner {
 		float: left;
 	}
-
 }
 
 /**
@@ -502,13 +501,11 @@
 */
 .clearfix {
 	&:after {
-    	content: "";
-    	display: table;
-    	clear: both;
-    }
+		content: '';
+		display: table;
+		clear: both;
+	}
 }
-
-
 
 /* ==========================================================================
    Responsive Addons Styles
@@ -525,14 +522,14 @@
 			&:nth-child(2n) {
 				margin-right: 0;
 			}
-			&:nth-child(2n+1) {
+			&:nth-child(2n + 1) {
 				clear: both;
 			}
 
 			&:nth-child(3n) {
 				margin-right: 2%;
 			}
-			&:nth-child(3n+1) {
+			&:nth-child(3n + 1) {
 				clear: none;
 			}
 			.envira-addon-excerpt {
@@ -557,9 +554,7 @@
 	}
 }
 @media only screen and (max-width: 600px) {
-
 	#envira-addons-area {
-
 		.envira-addon {
 			width: 99%;
 			/**

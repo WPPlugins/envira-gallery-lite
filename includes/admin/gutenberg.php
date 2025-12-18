@@ -20,10 +20,27 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Envira_Gutenberg {
 
+	/**
+	 * Holds Singleton
+	 *
+	 * @var object
+	 */
 	public static $instance = null;
 
+	/**
+	 * Base Class.
+	 *
+	 * @var object
+	 */
 	public $base = null;
+
+	/**
+	 * Common Class
+	 *
+	 * @var object
+	 */
 	public $common = null;
+
 	/**
 	 * Flag to determine if media modal is loaded.
 	 *
@@ -33,7 +50,15 @@ class Envira_Gutenberg {
 	 */
 	public $loaded = false;
 
+	/**
+	 * Helper to store galleries.
+	 *
+	 * @since 1.8.5
+	 *
+	 * @var array
+	 */
 	public $galleries = array();
+
 	/**
 	 * Primary class constructor.
 	 *
@@ -41,7 +66,7 @@ class Envira_Gutenberg {
 	 */
 	public function __construct() {
 
-		$this->base = Envira_Gallery_Lite::get_instance();
+		$this->base   = Envira_Gallery_Lite::get_instance();
 		$this->common = Envira_Gallery_Common::get_instance();
 		add_action( 'enqueue_block_assets', array( $this, 'block_assets' ), 10 );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'editor_assets' ), 10 );
@@ -75,7 +100,7 @@ class Envira_Gutenberg {
 		$current_screen = get_current_screen();
 		if ( ! is_null( $current_screen ) && method_exists( $current_screen, 'is_block_editor' ) && $current_screen->is_block_editor() ) {
 			$request = new WP_REST_Request( 'GET', '/wp/v2/envira-gallery' );
-			$request->set_query_params( [ 'per_page' => 10 ] );
+			$request->set_query_params( array( 'per_page' => 10 ) );
 			$response        = rest_do_request( $request );
 			$server          = rest_get_server();
 			$this->galleries = $server->response_to_data( $response, false );
@@ -129,16 +154,16 @@ class Envira_Gutenberg {
 				'value' => $options['value'],
 			);
 		}
-		$options = array(
+		$options    = array(
 			'columns'         => $new_columns,
 			'lightbox_themes' => $new_lightbox,
 			'image_sizes'     => $new_sizes,
 			'sorting_options' => $this->common->get_sorting_options(),
-			'galleries'       => is_array( $this->galleries ) ? $this->galleries : [],
+			'galleries'       => is_array( $this->galleries ) ? $this->galleries : array(),
 		);
 		$args_array = array(
-			'options'    => $options,
-			'admin_url'   => admin_url(),
+			'options'   => $options,
+			'admin_url' => admin_url(),
 		);
 		wp_localize_script(
 			'envira_gutenberg-block-js',
@@ -148,22 +173,22 @@ class Envira_Gutenberg {
 
 	}
 
-    /**
-     * Returns the singleton instance of the class.
-     *
-     * @since 1.0.0
-     *
-     * @return object The Envira_Gallery_License object.
-     */
-    public static function get_instance() {
+	/**
+	 * Returns the singleton instance of the class.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return object The Envira_Gallery_License object.
+	 */
+	public static function get_instance() {
 
-        if ( ! isset( self::$instance ) && ! ( self::$instance instanceof Envira_Gutenberg ) ) {
-            self::$instance = new self();
-        }
+		if ( ! isset( self::$instance ) && ! ( self::$instance instanceof Envira_Gutenberg ) ) {
+			self::$instance = new self();
+		}
 
-        return self::$instance;
+		return self::$instance;
 
-    }
+	}
 
 }
 

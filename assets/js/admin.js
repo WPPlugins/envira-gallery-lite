@@ -12,9 +12,9 @@ jQuery(document).ready(function ($) {
 	/**
 	 * Copy to Clipboard
 	 */
-	if (typeof Clipboard !== 'undefined') {
+	if (typeof ClipboardJS !== 'undefined') {
 		$(document).on('click', '.envira-clipboard', function (e) {
-			var envira_clipboard = new Clipboard('.envira-clipboard');
+			var envira_clipboard = new ClipboardJS('.envira-clipboard');
 			e.preventDefault();
 		});
 	}
@@ -41,5 +41,20 @@ jQuery(document).ready(function ($) {
 				'json'
 			);
 		}
+	});
+
+	$('#envira-top-notification').on('click', '.envira-dismiss', function (e) {
+		e.preventDefault();
+
+		$(this).closest('div.envira-header-notification').fadeOut();
+		$.post(
+			envira_gallery_admin.ajax,
+			{
+				action: 'envira_gallery_ajax_dismiss_topbar',
+				nonce: envira_gallery_admin.dismiss_topbar_nonce
+			},
+			function (response) {},
+			'json'
+		);
 	});
 });

@@ -1,3 +1,28 @@
+.wp-core-ui .button.envira-button {
+	border-radius: 6px;
+}
+.wp-core-ui .envira-primary-button {
+	border-color: #7cc048;
+	color: #fff;
+	background-color: #7cc048;
+}
+.wp-core-ui .envira-primary-button:hover {
+	background: #95dc5e;
+	border-color: #95dc5e;
+	color: #fff;
+}
+.wp-core-ui .envira-secondary-button {
+	border-color: #f5f5f5;
+	color: #646464;
+	background-color: #f5f5f5;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+.wp-core-ui .envira-secondary-button:hover {
+	border-color: #ebebeb;
+	color: #646464;
+	background-color: #ebebeb;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
 body.post-type-envira #wpcontent,
 body.post-type-envira_album #wpcontent {
 	padding-left: 0;
@@ -192,8 +217,32 @@ body.post-type-envira_album.locale-fr-fr div.wrap a.page-title-action {
 #envira-header-temp {
 	position: relative;
 }
-#envira-header {
+#envira-top-notification {
+	position: relative;
 	background-color: #7cc048;
+	text-align: center;
+	color: #fff;
+	height: 40px;
+	vertical-align: middle;
+}
+#envira-top-notification p {
+	margin: 0;
+	padding: 0;
+	line-height: 40px;
+	font-size: 16px;
+}
+#envira-top-notification a {
+	color: #fff;
+}
+#envira-top-notification .envira-dismiss {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+}
+#envira-header {
+	background-color: #ebebeb;
+	background-image: url("../images/background.jpeg");
+	background-repeat: repeat;
 	height: 120px;
 }
 @media (max-width: 599px) {
@@ -203,13 +252,11 @@ body.post-type-envira_album.locale-fr-fr div.wrap a.page-title-action {
 }
 #envira-header h1.envira-logo {
 	margin: 0;
-	line-height: 120px;
+	line-height: 140px;
 	margin-left: 20px;
 }
 #envira-header h1.envira-logo img {
 	max-width: 339px;
-	height: auto;
-	width: 90%;
 }
 @media (min-width: 600px) and (max-width: 767px) {
 	#envira-header h1.envira-logo img {

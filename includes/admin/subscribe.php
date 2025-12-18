@@ -40,7 +40,7 @@ class Envira_Subscribe {
 	 */
 	public function subscribe() {
 
-		if ( ! function_exists('get_current_screen') ){
+		if ( ! function_exists( 'get_current_screen' ) ) {
 			return;
 		}
 
@@ -55,7 +55,7 @@ class Envira_Subscribe {
 		// Verify that we can do a check for reviews.
 		$subscribe = get_option( 'envira_gallery_subscribe' );
 
-		if ( false !== $subscribe && '' !== $subscribe ){
+		if ( false !== $subscribe && '' !== $subscribe ) {
 			return;
 		}
 		$gallery_count = wp_count_posts( 'envira' );
@@ -98,7 +98,7 @@ class Envira_Subscribe {
 				<p><strong><?php esc_html_e( 'Get Envira updates, photography tips, tutorials and resources straight to your mailbox.', 'envira-gallery-lite' ); ?></strong></p>
 				<p>
 				<form action="https://enviragallery.us3.list-manage.com/subscribe/post-json?u=beaa9426dbd898ac91af5daca&amp;id=2ee2b5572e&amp;c=?" method="get" id="envira-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-					<input class="envira-subscribe-field" type="name" name="FNAME" placeholder="First Name" required />
+					<input class="envira-subscribe-field" type="text" name="FNAME" placeholder="First Name" required />
 					<input class="envira-subscribe-field" type="email" name="EMAIL" placeholder="Email Address" required />
 					<input class="subscribe_hidden" name="GALLERYCOU" type="hidden" value="<?php echo absint( $gallery_count->publish ); ?>" />
 					<input type="checkbox" id="group_256" name="group[14349][256]" value="1" checked class="av-checkbox">
@@ -107,7 +107,7 @@ class Envira_Subscribe {
 			</p>
 			</div>
 			<div id="envira-subscribe-success">
-				<p><strong><?php esc_html_e('Thank you for subscribing to Envira Gallery', 'envira-gallery-lite' ); ?></strong></p>
+				<p><strong><?php esc_html_e( 'Thank you for subscribing to Envira Gallery', 'envira-gallery-lite' ); ?></strong></p>
 			</div>
 		</div>
 		<script type="text/javascript">
@@ -128,9 +128,9 @@ class Envira_Subscribe {
 						contentType: "application/json; charset=utf-8",
 						error       : function(err) { alert("Could not connect to the registration server."); },
 						success     : function(data) {
-		                	if (data.result != "success") {
+							if (data.result != "success") {
 								$('#envira-subscribe-error').show();
-		                    } else {
+							} else {
 								$.post( ajaxurl, {
 									action: 'envira_dismiss_subscribe'
 								});
@@ -169,4 +169,4 @@ class Envira_Subscribe {
 
 }
 
-$envira_subscirbe = new Envira_Subscribe;
+$envira_subscirbe = new Envira_Subscribe();

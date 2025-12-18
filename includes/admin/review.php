@@ -7,6 +7,12 @@
  * @package envira
  * @author  Devin Vinson
  */
+
+/**
+ * Review Class
+ *
+ * @since 1.1.4.5
+ */
 class Envira_Lite_Review {
 
 	/**
@@ -66,7 +72,7 @@ class Envira_Lite_Review {
 
 		add_action( 'admin_notices', array( $this, 'review' ) );
 		add_action( 'wp_ajax_envira_dismiss_review', array( $this, 'dismiss_review' ) );
-        add_filter( 'admin_footer_text',     array( $this, 'admin_footer'   ), 1, 2 );
+		add_filter( 'admin_footer_text', array( $this, 'admin_footer' ), 1, 2 );
 
 	}
 
@@ -75,14 +81,15 @@ class Envira_Lite_Review {
 	 * that graciously asks them to rate us.
 	 *
 	 * @since
-	 * @param string $text
+	 * @param string $text Footer text.
 	 * @return string
 	 */
 	public function admin_footer( $text ) {
 		global $current_screen;
-		if ( !empty( $current_screen->id ) && strpos( $current_screen->id, 'envira' ) !== false ) {
-			$url  = 'https://wordpress.org/support/plugin/envira-gallery-lite/reviews/?filter=5#new-post';
-			$text = sprintf( __( 'Please rate <strong>Envira Gallery</strong> <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href="%s" target="_blank">WordPress.org</a> to help us spread the word. Thank you from the Envira Gallery team!', 'wpforms' ), $url, $url );
+		if ( ! empty( $current_screen->id ) && strpos( $current_screen->id, 'envira' ) !== false ) {
+			$url = 'https://wordpress.org/support/plugin/envira-gallery-lite/reviews/?filter=5#new-post';
+			/* translators: %s: url */
+			$text = sprintf( __( 'Please rate <strong>Envira Gallery</strong> <a href="%1$s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href="%2$s" target="_blank">WordPress.org</a> to help us spread the word. Thank you from the Envira Gallery team!', 'envira-gallery-lite' ), $url, $url );
 		}
 		return $text;
 	}
@@ -96,18 +103,18 @@ class Envira_Lite_Review {
 
 		// Verify that we can do a check for reviews.
 		$review = get_option( 'envira_gallery_review' );
-		$time     = time();
-		$load     = false;
+		$time   = time();
+		$load   = false;
 
 		if ( ! $review ) {
 			$review = array(
-				'time'         => $time,
-				'dismissed' => false
+				'time'      => $time,
+				'dismissed' => false,
 			);
-			$load = true;
+			$load   = true;
 		} else {
 			// Check if it has been dismissed or not.
-			if ( (isset( $review['dismissed'] ) && ! $review['dismissed']) && (isset( $review['time'] ) && (($review['time'] + DAY_IN_SECONDS) <= $time)) ) {
+			if ( ( isset( $review['dismissed'] ) && ! $review['dismissed'] ) && ( isset( $review['time'] ) && ( ( $review['time'] + DAY_IN_SECONDS ) <= $time ) ) ) {
 				$load = true;
 			}
 		}
@@ -121,7 +128,7 @@ class Envira_Lite_Review {
 		update_option( 'envira_gallery_review', $review );
 
 		// Run through optins on the site to see if any have been loaded for more than a week.
-		$valid    = false;
+		$valid     = false;
 		$galleries = $this->base->get_galleries();
 
 		if ( ! $galleries ) {
@@ -130,10 +137,10 @@ class Envira_Lite_Review {
 
 		foreach ( $galleries as $gallery ) {
 
-			$data = get_post( $gallery['id']);
+			$data = get_post( $gallery['id'] );
 
 			// Check the creation date of the local optin. It must be at least one week after.
-			$created = isset( $data->post_date ) ? strtotime( $data->post_date ) + (7 * DAY_IN_SECONDS) : false;
+			$created = isset( $data->post_date ) ? strtotime( $data->post_date ) + ( 7 * DAY_IN_SECONDS ) : false;
 			if ( ! $created ) {
 				continue;
 			}
@@ -152,12 +159,12 @@ class Envira_Lite_Review {
 		// We have a candidate! Output a review message.
 		?>
 		<div class="notice notice-info is-dismissible envira-review-notice">
-			<p><?php _e( 'Hey, I noticed you created a photo gallery with Envira - that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?', 'envira-gallery-lite' ); ?></p>
-			<p><strong><?php _e( '~ Nathan Singh<br>CEO of Envira Gallery', 'envira-gallery-lite' ); ?></strong></p>
+			<p><?php esc_html_e( 'Hey, I noticed you created a photo gallery with Envira - that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?', 'envira-gallery-lite' ); ?></p>
+			<p><strong><?php esc_html_e( '~ Nathan Singh CEO of Envira Gallery', 'envira-gallery-lite' ); ?></strong></p>
 			<p>
-				<a href="https://wordpress.org/support/plugin/envira-gallery-lite/reviews/?filter=5#new-post" class="envira-dismiss-review-notice envira-review-out" target="_blank" rel="noopener"><?php _e( 'Ok, you deserve it', 'envira-gallery-lite' ); ?></a><br>
-				<a href="#" class="envira-dismiss-review-notice" target="_blank" rel="noopener"><?php _e( 'Nope, maybe later', 'envira-gallery-lite' ); ?></a><br>
-				<a href="#" class="envira-dismiss-review-notice" target="_blank" rel="noopener"><?php _e( 'I already did', 'envira-gallery-lite' ); ?></a><br>
+				<a href="https://wordpress.org/support/plugin/envira-gallery-lite/reviews/?filter=5#new-post" class="envira-dismiss-review-notice envira-review-out" target="_blank" rel="noopener"><?php esc_html_e( 'Ok, you deserve it', 'envira-gallery-lite' ); ?></a><br>
+				<a href="#" class="envira-dismiss-review-notice" target="_blank" rel="noopener"><?php esc_html_e( 'Nope, maybe later', 'envira-gallery-lite' ); ?></a><br>
+				<a href="#" class="envira-dismiss-review-notice" target="_blank" rel="noopener"><?php esc_html_e( 'I already did', 'envira-gallery-lite' ); ?></a><br>
 			</p>
 		</div>
 		<script type="text/javascript">
@@ -198,6 +205,13 @@ class Envira_Lite_Review {
 	}
 
 
+	/**
+	 * Singleton Instance
+	 *
+	 * @since 1.1.6.1
+	 *
+	 * @return object
+	 */
 	public static function get_instance() {
 
 		if ( ! isset( self::$instance ) && ! ( self::$instance instanceof Envira_Lite_Review ) ) {
