@@ -134,6 +134,7 @@ class Envira_Gallery_Common_Admin {
 	 * @return void
 	 */
 	public function add_upgrade_menu_item() {
+
 		global $submenu;
 
 		add_submenu_page(
@@ -143,6 +144,10 @@ class Envira_Gallery_Common_Admin {
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			esc_url( $this->get_upgrade_link( 'http://enviragallery.com/lite/', 'adminsidebar', 'unlockprosidebar' ) )
 		);
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 
 		$upgrade_link_position = key(
 			array_filter(

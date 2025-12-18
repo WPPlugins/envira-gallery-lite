@@ -553,27 +553,6 @@ class Envira_Gallery_Metaboxes {
 	}
 
 	/**
-	 * Callback for displaying the Preview metabox.
-	 *
-	 * @since 1.5.0
-	 *
-	 * @param object $post The current post object.
-	 */
-	public function meta_box_preview_callback( $post ) {
-
-		// Get the gallery data.
-		$data = get_post_meta( $post->ID, '_eg_gallery_data', true );
-
-		// Output the display based on the type of slider being created.
-		echo '<div id="envira-gallery-preview-main" class="envira-clear">';
-
-		$this->preview_display( $this->get_config( 'type', $this->get_config_default( 'type' ) ), $data );
-
-		echo '</div>
-              <div class="spinner"></div>';
-	}
-
-	/**
 	 * Callback for displaying the Gallery Code metabox.
 	 *
 	 * @since 1.5.0
