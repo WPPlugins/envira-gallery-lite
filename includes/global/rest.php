@@ -471,10 +471,14 @@ class Envira_Rest {
 	 */
 	public function usort_callback( $a, $b ) {
 		if ( isset( $a['width'] ) && isset( $b['width'] ) ) {
-			return intval( $a['width'] ) - intval( $b['width'] );
+			if ( intval( $a['width'] ) === intval( $b['width'] ) ) {
+				return 0;
+			}
+
+			return intval( $a['width'] ) > intval( $b['width'] ) ? 1 : -1;
 		}
 
-		return false;
+		return 0;
 
 	}
 	/**
