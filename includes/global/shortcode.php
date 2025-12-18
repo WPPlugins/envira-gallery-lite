@@ -1547,7 +1547,7 @@ class Envira_Gallery_Shortcode {
 		}
 
 		// Return if we are serving a full size image.
-		if ( 'default' === $image_siz || 'full_width' === $image_size ) {
+		if ( 'default' === $image_size || 'full_width' === $image_size ) {
 			return $item;
 		}
 
