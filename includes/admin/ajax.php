@@ -759,11 +759,13 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 			'thumb'   => '',
 		];
 	} else {
+		$src       = isset( $image['src'] ) ? $image['src'] : $image['url'];
+		$link      = isset( $image['link'] ) && wp_http_validate_url( $image['link'] ) ? $image['link'] : $src;
 		$new_image = [
 			'status'  => 'active',
-			'src'     => ( isset( $image['src'] ) ? $image['src'] : $image['url'] ),
+			'src'     => $src,
 			'title'   => $image['title'],
-			'link'    => $image['link'],
+			'link'    => $link,
 			'alt'     => $image['alt'],
 			'caption' => $image['caption'],
 			'thumb'   => '',
