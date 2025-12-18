@@ -121,7 +121,7 @@ jQuery(document).ready(function ($) {
 					);
 				}
 
-				$('#envira-gallery-' + event.gallery_id).enviratope('layout');
+				$('#envira-gallery-' + event.gallery_id).masonry('layout');
 			}
 		}
 	});
