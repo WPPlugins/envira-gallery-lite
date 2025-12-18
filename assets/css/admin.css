@@ -1261,27 +1261,27 @@ div.addon-tag:after {
 .envira-green {
 	color: #37993b;
 }
-.dialog-container,
-.dialog-overlay {
+#envira-gallery-settings .dialog-container,
+#envira-gallery-settings .dialog-overlay {
 	position: fixed;
 	top: 0;
 	right: 0;
 	bottom: 0;
 	left: 0;
 }
-.dialog-container {
+#envira-gallery-settings .dialog-container {
 	z-index: 2;
 	display: flex;
 }
-.dialog-container[aria-hidden="true"] {
+#envira-gallery-settings .dialog-container[aria-hidden="true"] {
 	display: none;
 }
-.dialog-overlay {
+#envira-gallery-settings .dialog-overlay {
 	background-color: rgba(43, 46, 56, 0.9);
 	animation: fade-in 200ms both;
 	opacity: 0.5;
 }
-.dialog-content {
+#envira-gallery-settings .dialog-content {
 	margin: auto;
 	z-index: 2;
 	position: relative;
@@ -1297,14 +1297,14 @@ div.addon-tag:after {
 	font-size: 1rem;
 	text-align: center;
 }
-.dialog-content p {
+#envira-gallery-settings .dialog-content p {
 	font-size: 1.2rem;
 	margin: 0 0 16px;
 }
-.dialog-content h3 {
+#envira-gallery-settings .dialog-content h3 {
 	font-size: 1.4rem;
 }
-.dialog-content .envira-dialog-btn.primary {
+#envira-gallery-settings .dialog-content .envira-dialog-btn.primary {
 	background-color: #7cc048;
 	color: #fff;
 	border: 0;
@@ -1315,7 +1315,7 @@ div.addon-tag:after {
 	outline: none;
 	padding: 11px 17px;
 }
-.dialog-content .envira-dialog-btn {
+#envira-gallery-settings .dialog-content .envira-dialog-btn {
 	background-color: #777;
 	color: #fff;
 	border: 0;
