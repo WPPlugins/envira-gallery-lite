@@ -122,7 +122,7 @@ body.post-type-envira_album div.wrap {
 body.post-type-envira div.wrap a.page-title-action,
 body.post-type-envira_album div.wrap a.page-title-action {
 	position: relative;
-	top: -53px;
+	top: -34px;
 	left: 115px;
 }
 body.post-type-envira div.wrap a.page-title-action:hover,
@@ -135,8 +135,6 @@ body.post-type-envira div.wrap > h1,
 body.post-type-envira div.wrap > h2,
 body.post-type-envira_album div.wrap > h1,
 body.post-type-envira_album div.wrap > h2 {
-	margin: 0 0 20px 0;
-	padding: 15px 0 10px;
 	background: #fff;
 	font-weight: 600;
 	font-size: 20px;
@@ -632,7 +630,7 @@ body.post-type-envira_album.post-php div.wrap > div.updated {
 	border-bottom: 1px solid #ddd;
 	display: flex;
 	margin: 0;
-	padding: 24px;
+	padding: 20px;
 	font-size: 14px;
 	color: rgba(60, 67, 74, 0.6);
 }
@@ -656,7 +654,7 @@ body.post-type-envira_album.post-php div.wrap > div.updated {
 	font-size: 12px;
 }
 .envira-notifications-list .envira-button {
-	padding: 8px 14px;
+	padding: 5px;
 	border-radius: 4px;
 	text-decoration: none;
 	font-size: 12px;
@@ -667,6 +665,11 @@ body.post-type-envira_album.post-php div.wrap > div.updated {
 }
 .envira-notifications-list .envira-button.envira-button-secondary {
 	border: 1px solid #ddd;
+}
+.envira-notifications-list .envira-notification-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 }
 .envira-button-text {
 	font-size: 12px;
@@ -1046,7 +1049,6 @@ div.addon-tag:after {
 	border-bottom: 4px solid #37993b;
 }
 .envira-settings-tab {
-	padding: 20px;
 	box-sizing: border-box;
 }
 .envira-settings-tab #envira-gallery-refresh-submit {

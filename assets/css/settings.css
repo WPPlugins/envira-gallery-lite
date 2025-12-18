@@ -6,7 +6,7 @@
 	float: left;
 }
 #envira-gallery-settings {
-	padding: 20px 0;
+	padding: 10px 0;
 }
 #envira-gallery-settings #envira-gallery-refresh-submit {
 	margin-left: 10px;
@@ -87,19 +87,19 @@
 }
 #envira-tabs .form-table th,
 #envira-tabs .form-table td {
-	padding-top: 40px;
-	padding-bottom: 40px;
+	padding-top: 15px;
+	padding-bottom: 15px;
 }
 @media (min-width: 768px) and (max-width: 991px) {
 	#envira-tabs .form-table th {
-		padding-top: 40px;
+		padding-top: 5px;
 		padding-bottom: 10px;
 		padding-right: 0px !important;
 	}
 }
 @media (min-width: 600px) and (max-width: 767px) {
 	#envira-tabs .form-table th {
-		padding-top: 40px;
+		padding-top: 5px;
 		padding-bottom: 10px;
 		padding-right: 0px !important;
 	}
