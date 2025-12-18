@@ -1216,6 +1216,11 @@ form#post.envira-gallery
 	background-image: url(images/icons/comments.svg);
 	background-size: 16px 16px;
 }
+form#post.envira-gallery #poststuff #envira-gallery-settings ul#envira-tabs-nav li.envira-search a,
+form#post.envira-gallery #poststuff #envira-albums-settings ul#envira-tabs-nav li.envira-search a {
+	background-image: url(images/icons/search.svg);
+	background-size: 16px 16px;
+}
 form#post.envira-gallery
 	#poststuff
 	#envira-gallery-settings
