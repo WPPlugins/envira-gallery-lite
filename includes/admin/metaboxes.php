@@ -20,6 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Envira_Gallery_Metaboxes {
 
+
+
+
 	/**
 	 * Holds the class object.
 	 *
@@ -94,6 +97,9 @@ class Envira_Gallery_Metaboxes {
 		add_action( 'envira_gallery_tab_pagination', [ $this, 'lite_pagination_tab' ] );
 		add_action( 'envira_gallery_tab_comments', [ $this, 'lite_comments_tab' ] );
 		add_action( 'envira_gallery_tab_search', [ $this, 'lite_search_tab' ] );
+		add_action( 'envira_gallery_tab_submissions', [ $this, 'lite_submissions_tab' ] );
+		add_action( 'envira_gallery_tab_related_galleries', [ $this, 'lite_related_galleries_tab' ] );
+		add_action( 'envira_gallery_tab_payment', [ $this, 'lite_payment_tab' ] );
 
 		// Save Gallery.
 		add_action( 'save_post', [ $this, 'save_meta_boxes' ], 10, 2 );
@@ -348,7 +354,7 @@ class Envira_Gallery_Metaboxes {
 		$screen = get_current_screen();
 
 		// Bail if we're not on the Envira Post Type screen.
-		if ( 'envira' !== $screen->post_type ) {
+		if ( ! $screen || 'envira' !== $screen->post_type ) {
 			return;
 		}
 
@@ -394,7 +400,11 @@ class Envira_Gallery_Metaboxes {
 	public function meta_box_css() {
 
 		?>
-		<style type="text/css">.misc-pub-section:not(.misc-pub-post-status) { display: none; }</style>
+		<style type="text/css">
+			.misc-pub-section:not(.misc-pub-post-status) {
+				display: none;
+			}
+		</style>
 		<?php
 
 		// Fire action for CSS on Envira post type screens.
@@ -628,7 +638,7 @@ class Envira_Gallery_Metaboxes {
 		echo '<div id="envira-gallery-main" class="envira-clear">';
 
 		// Allow Addons to display a WordPress-style notification message.
-		echo apply_filters( 'envira_gallery_images_tab_notice', '', $post ); //@codingStandardsIgnoreLine
+		echo apply_filters('envira_gallery_images_tab_notice', '', $post); //@codingStandardsIgnoreLine
 
 		// Output the tab panel for the Gallery Type.
 		$this->images_display( $this->get_config( 'type', $this->get_config_default( 'type' ) ), $post );
@@ -720,7 +730,7 @@ class Envira_Gallery_Metaboxes {
 			<?php
 			if ( ! empty( $gallery_data['gallery'] ) ) {
 				foreach ( $gallery_data['gallery'] as $id => $data ) {
-					echo $this->get_gallery_item( $id, $data, $post->ID ); //@codingStandardsIgnoreLine
+					echo $this->get_gallery_item($id, $data, $post->ID); //@codingStandardsIgnoreLine
 				}
 			}
 			?>
@@ -800,56 +810,98 @@ class Envira_Gallery_Metaboxes {
 								<ul class="thumbnails image_picker_selector">
 									<li>
 										<div class="thumbnail selected">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/automatic-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/automatic-layout.png' ); ?>" alt="<?php esc_attr_e( 'Automatic Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Automatic', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/mason-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/mason-layout.png' ); ?>" alt="<?php esc_attr_e( 'Mason Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Mason', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/grid-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/grid-layout.png' ); ?>" alt="<?php esc_attr_e( 'Grid Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Grid', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/square-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/square-layout.png' ); ?>" alt="<?php esc_attr_e( 'Square Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Square', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/blogroll-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/blogroll-layout.png' ); ?>" alt="<?php esc_attr_e( 'Blogroll Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Blogroll', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/bnb-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/bnb-layout.png' ); ?>" alt="<?php esc_attr_e( 'BnB Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'BnB', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/polaroid-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/polaroid-layout.png' ); ?>" alt="<?php esc_attr_e( 'Polaroid Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Polaroid', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/creative-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/creative-layout.png' ); ?>" alt="<?php esc_attr_e( 'Creative Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Creative', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 									<li>
 										<div class="thumbnail upgrade-to-pro">
-											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/vertical-focus-layout.png' ); ?>">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/vertical-focus-layout.png' ); ?>" alt="<?php esc_attr_e( 'Vertical Focus Layout', 'envira-gallery-lite' ); ?>">
 											<p><?php esc_html_e( 'Vertical Focus', 'envira-gallery-lite' ); ?></p>
+										</div>
+									</li>
+									<li>
+										<div class="thumbnail upgrade-to-pro">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/spread-hermony-layout.png' ); ?>" alt="<?php esc_attr_e( 'Spread Hermony Layout', 'envira-gallery-lite' ); ?>">
+											<p><?php esc_html_e( 'Spread Hermony', 'envira-gallery-lite' ); ?></p>
+										</div>
+									</li>
+									<li>
+										<div class="thumbnail upgrade-to-pro">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/grid-fixed-title-layout.png' ); ?>" alt="<?php esc_attr_e( 'Grid Fixed Title Layout', 'envira-gallery-lite' ); ?>">
+											<p><?php esc_html_e( 'Grid Fixed Title', 'envira-gallery-lite' ); ?></p>
+										</div>
+									</li>
+									<li>
+										<div class="thumbnail upgrade-to-pro">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/highlight-grid-layout.png' ); ?>" alt="<?php esc_attr_e( 'Highlight Grid Layout', 'envira-gallery-lite' ); ?>">
+											<p><?php esc_html_e( 'Highlight Grid', 'envira-gallery-lite' ); ?></p>
+										</div>
+									</li>
+									<li>
+										<div class="thumbnail upgrade-to-pro">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/vertical-line-grid-layout.png' ); ?>" alt="<?php esc_attr_e( 'Vertical Line Grid Layout', 'envira-gallery-lite' ); ?>">
+											<p><?php esc_html_e( 'Vertical Line Grid', 'envira-gallery-lite' ); ?></p>
+										</div>
+									</li>
+									<li>
+										<div class="thumbnail upgrade-to-pro">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/bento-grid-layout.png' ); ?>" alt="<?php esc_attr_e( 'Bento Grid', 'envira-gallery-lite' ); ?>">
+											<p><?php esc_html_e( 'Bento Grid', 'envira-gallery-lite' ); ?></p>
+										</div>
+									</li>
+									<li>
+										<div class="thumbnail upgrade-to-pro">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/horizontal-carousel-layout.png' ); ?>" alt="<?php esc_attr_e( 'Horizontal Carousel Layout', 'envira-gallery-lite' ); ?>">
+											<p><?php esc_html_e( 'Horizontal Carousel', 'envira-gallery-lite' ); ?></p>
+										</div>
+									</li>
+									<li>
+										<div class="thumbnail upgrade-to-pro">
+											<img class="image_picker_image" src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/horizontal-slider-layout.png' ); ?>" alt="<?php esc_attr_e( 'Horizontal Slider Layout', 'envira-gallery-lite' ); ?>">
+											<p><?php esc_html_e( 'Horizontal Slider', 'envira-gallery-lite' ); ?></p>
 										</div>
 									</li>
 								</ul>
@@ -863,7 +915,7 @@ class Envira_Gallery_Metaboxes {
 						<td>
 							<select id="envira-config-columns" name="_envira_gallery[columns]">
 								<?php foreach ( (array) $this->get_columns() as $i => $data ) : ?>
-									<option value="<?php echo esc_attr( $data['value'] ); ?>"<?php selected( $data['value'], $this->get_config( 'columns', $this->get_config_default( 'columns' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
+									<option value="<?php echo esc_attr( $data['value'] ); ?>" <?php selected( $data['value'], $this->get_config( 'columns', $this->get_config_default( 'columns' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
 								<?php endforeach; ?>
 							</select>
 							<p class="description"><?php esc_html_e( 'Determines the number of columns in the gallery. Automatic will attempt to fill each row as much as possible before moving on to the next row.', 'envira-gallery-lite' ); ?></p>
@@ -875,33 +927,33 @@ class Envira_Gallery_Metaboxes {
 					if ( ! isset( $post ) || 'auto-draft' === $post->post_status ) {
 						// make the lazy loading checkbox "checked", otherwise if this is a previous post don't force it.
 						?>
-					<tr id="envira-config-lazy-loading-box">
-						<th scope="row">
-							<label for="envira-config-lazy-loading"><?php esc_html_e( 'Enable Lazy Loading?', 'envira-gallery-lite' ); ?></label>
-						</th>
-						<td>
-						<label class="envira-toggle">
-							<input id="envira-config-lazy-loading" type="checkbox" class="envira-checkbox" name="_envira_gallery[lazy_loading]" value="<?php echo esc_attr( $this->get_config( 'lazy_loading', $this->get_config_default( 'lazy_loading' ) ) ); ?>" <?php checked( $this->get_config( 'lazy_loading', $this->get_config_default( 'lazy_loading' ) ), 1 ); ?> />
-							<span class="envira-switch"></span>
-							<span class="description"><?php esc_html_e( 'Enables or disables lazy loading, which helps with performance by loading thumbnails only when they are visible. See our documentation for more information.', 'envira-gallery-lite' ); ?></span>
-						</label>
-						</td>
-					</tr>
+						<tr id="envira-config-lazy-loading-box">
+							<th scope="row">
+								<label for="envira-config-lazy-loading"><?php esc_html_e( 'Enable Lazy Loading?', 'envira-gallery-lite' ); ?></label>
+							</th>
+							<td>
+								<label class="envira-toggle">
+									<input id="envira-config-lazy-loading" type="checkbox" class="envira-checkbox" name="_envira_gallery[lazy_loading]" value="<?php echo esc_attr( $this->get_config( 'lazy_loading', $this->get_config_default( 'lazy_loading' ) ) ); ?>" <?php checked( $this->get_config( 'lazy_loading', $this->get_config_default( 'lazy_loading' ) ), 1 ); ?> />
+									<span class="envira-switch"></span>
+									<span class="description"><?php esc_html_e( 'Enables or disables lazy loading, which helps with performance by loading thumbnails only when they are visible. See our documentation for more information.', 'envira-gallery-lite' ); ?></span>
+								</label>
+							</td>
+						</tr>
 
 					<?php } else { ?>
 
-					<tr id="envira-config-lazy-loading-box">
-						<th scope="row">
-							<label for="envira-config-lazy-loading"><?php esc_html_e( 'Enable Lazy Loading?', 'envira-gallery-lite' ); ?></label>
-						</th>
-						<td>
-						<label class="envira-toggle">
-							<input id="envira-config-lazy-loading" type="checkbox" class="envira-checkbox" name="_envira_gallery[lazy_loading]" value="<?php echo esc_attr( $this->get_config( 'lazy_loading', $this->get_config_default( 'lazy_loading' ) ) ); ?>" <?php checked( $this->get_config( 'lazy_loading' ), 1 ); ?> />
-							<span class="envira-switch"></span>
-							<span class="description"><?php esc_html_e( 'Enables or disables lazy loading, which helps with performance by loading thumbnails only when they are visible. See our documentation for more information.', 'envira-gallery-lite' ); ?></span>
-						</label>
-						</td>
-					</tr>
+						<tr id="envira-config-lazy-loading-box">
+							<th scope="row">
+								<label for="envira-config-lazy-loading"><?php esc_html_e( 'Enable Lazy Loading?', 'envira-gallery-lite' ); ?></label>
+							</th>
+							<td>
+								<label class="envira-toggle">
+									<input id="envira-config-lazy-loading" type="checkbox" class="envira-checkbox" name="_envira_gallery[lazy_loading]" value="<?php echo esc_attr( $this->get_config( 'lazy_loading', $this->get_config_default( 'lazy_loading' ) ) ); ?>" <?php checked( $this->get_config( 'lazy_loading' ), 1 ); ?> />
+									<span class="envira-switch"></span>
+									<span class="description"><?php esc_html_e( 'Enables or disables lazy loading, which helps with performance by loading thumbnails only when they are visible. See our documentation for more information.', 'envira-gallery-lite' ); ?></span>
+								</label>
+							</td>
+						</tr>
 
 					<?php } ?>
 
@@ -909,14 +961,16 @@ class Envira_Gallery_Metaboxes {
 						<th scope="row">
 							<label for="envira-config-lazy-loading-delay"><?php esc_html_e( 'Lazy Loading Delay', 'envira-gallery-lite' ); ?></label>
 						</th>
-							<td>
-								<input id="envira-config-lazy-loading-delay" type="number" name="_envira_gallery[lazy_loading_delay]" value="<?php echo esc_attr( $this->get_config( 'lazy_loading_delay', $this->get_config_default( 'lazy_loading_delay' ) ) ); ?>" /> <span class="envira-unit"><?php esc_html_e( 'milliseconds', 'envira-gallery-lite' ); ?></span>
-								<p class="description"><?php esc_html_e( 'Set a delay when new images are loaded', 'envira-gallery-lite' ); ?></p>
-							</td>
+						<td>
+							<input id="envira-config-lazy-loading-delay" type="number" name="_envira_gallery[lazy_loading_delay]" value="<?php echo esc_attr( $this->get_config( 'lazy_loading_delay', $this->get_config_default( 'lazy_loading_delay' ) ) ); ?>" /> <span class="envira-unit"><?php esc_html_e( 'milliseconds', 'envira-gallery-lite' ); ?></span>
+							<p class="description"><?php esc_html_e( 'Set a delay when new images are loaded', 'envira-gallery-lite' ); ?></p>
+						</td>
 					</tr>
 				</tbody>
 			</table>
-			<?php // New Automatic Layout / Justified Layout Options. ?>
+			<?php
+			// New Automatic Layout / Justified Layout Options.
+			?>
 			<div id="envira-config-justified-settings-box">
 				<table class="form-table" style="margin-bottom: 0;">
 					<tbody>
@@ -953,7 +1007,7 @@ class Envira_Gallery_Metaboxes {
 							<td>
 								<select id="envira-config-gallery-theme" name="_envira_gallery[gallery_theme]">
 									<?php foreach ( (array) $this->get_gallery_themes() as $i => $data ) : ?>
-										<option value="<?php echo esc_attr( $data['value'] ); ?>"<?php selected( $data['value'], $this->get_config( 'gallery_theme', $this->get_config_default( 'gallery_theme' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
+										<option value="<?php echo esc_attr( $data['value'] ); ?>" <?php selected( $data['value'], $this->get_config( 'gallery_theme', $this->get_config_default( 'gallery_theme' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
 									<?php endforeach; ?>
 								</select>
 								<p class="description"><?php esc_html_e( 'Sets the theme for the gallery display.', 'envira-gallery-lite' ); ?></p>
@@ -997,7 +1051,7 @@ class Envira_Gallery_Metaboxes {
 									<?php
 									foreach ( (array) $this->get_image_sizes() as $i => $data ) {
 										?>
-										<option value="<?php echo esc_attr( $data['value'] ); ?>"<?php selected( $data['value'], $this->get_config( 'image_size', $this->get_config_default( 'image_size' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
+										<option value="<?php echo esc_attr( $data['value'] ); ?>" <?php selected( $data['value'], $this->get_config( 'image_size', $this->get_config_default( 'image_size' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
 										<?php
 									}
 									?>
@@ -1019,18 +1073,18 @@ class Envira_Gallery_Metaboxes {
 								<label for="envira-config-crop"><?php esc_html_e( 'Crop Images?', 'envira-gallery-lite' ); ?></label>
 							</th>
 							<td>
-							<label class="envira-toggle">
-								<input id="envira-config-crop" type="checkbox" class="envira-checkbox" name="_envira_gallery[crop]" value="<?php echo esc_attr( $this->get_config( 'crop', $this->get_config_default( 'crop' ) ) ); ?>" <?php checked( $this->get_config( 'crop', $this->get_config_default( 'crop' ) ), 1 ); ?> />
-								<span class="envira-switch"></span>
-								<span class="description"><?php esc_html_e( 'If enabled, forces images to exactly match the sizes defined above for Image Dimensions and Mobile Dimensions.', 'envira-gallery-lite' ); ?></span>
-								<span class="description"><?php esc_html_e( 'If disabled, images will be resized to maintain their aspect ratio.', 'envira-gallery-lite' ); ?></span>
-							</label>
+								<label class="envira-toggle">
+									<input id="envira-config-crop" type="checkbox" class="envira-checkbox" name="_envira_gallery[crop]" value="<?php echo esc_attr( $this->get_config( 'crop', $this->get_config_default( 'crop' ) ) ); ?>" <?php checked( $this->get_config( 'crop', $this->get_config_default( 'crop' ) ), 1 ); ?> />
+									<span class="envira-switch"></span>
+									<span class="description"><?php esc_html_e( 'If enabled, forces images to exactly match the sizes defined above for Image Dimensions and Mobile Dimensions.', 'envira-gallery-lite' ); ?></span>
+									<span class="description"><?php esc_html_e( 'If disabled, images will be resized to maintain their aspect ratio.', 'envira-gallery-lite' ); ?></span>
+								</label>
 							</td>
 						</tr>
 					</tbody>
 				</table>
 
-		</div>
+			</div>
 		</div>
 		<?php
 
@@ -1102,13 +1156,13 @@ class Envira_Gallery_Metaboxes {
 					</tr>
 					<tr id="envira-config-lightbox-enabled-link">
 						<th scope="row">
-							<label for="envira-config-lightbox-enable-links"><?php esc_html_e( 'Enable Links?', 'envira-gallery' ); ?></label>
+							<label for="envira-config-lightbox-enable-links"><?php esc_html_e( 'Enable Links?', 'envira-gallery-lite' ); ?></label>
 						</th>
 						<td>
 							<label class="envira-toggle">
 								<input id="envira-config-lightbox-enable-links" type="checkbox" class="envira-checkbox" name="_envira_gallery[gallery_link_enabled]" value="<?php echo esc_html( $this->get_config_default( 'gallery_link_enabled' ) ); ?>" <?php checked( $this->get_config( 'gallery_link_enabled', $this->get_config_default( 'gallery_link_enabled' ) ), 1 ); ?> />
 								<span class="envira-switch"></span>
-								<span class="description"><?php esc_html_e( 'Enables or disables links only when the gallery lightbox is disabled.', 'envira-gallery' ); ?></span>
+								<span class="description"><?php esc_html_e( 'Enables or disables links only when the gallery lightbox is disabled.', 'envira-gallery-lite' ); ?></span>
 							</label>
 						</td>
 					</tr>
@@ -1125,7 +1179,7 @@ class Envira_Gallery_Metaboxes {
 							<td>
 								<select id="envira-config-lightbox-theme" name="_envira_gallery[lightbox_theme]">
 									<?php foreach ( (array) $this->get_lightbox_themes() as $i => $data ) : ?>
-										<option value="<?php echo esc_attr( $data['value'] ); ?>"<?php selected( $data['value'], $this->get_config( 'lightbox_theme', $this->get_config_default( 'lightbox_theme' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
+										<option value="<?php echo esc_attr( $data['value'] ); ?>" <?php selected( $data['value'], $this->get_config( 'lightbox_theme', $this->get_config_default( 'lightbox_theme' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
 									<?php endforeach; ?>
 								</select>
 								<p class="description"><?php esc_html_e( 'Sets the theme for the gallery lightbox display.', 'envira-gallery-lite' ); ?></p>
@@ -1151,7 +1205,7 @@ class Envira_Gallery_Metaboxes {
 							<td>
 								<select id="envira-config-lightbox-title-display" name="_envira_gallery[title_display]">
 									<?php foreach ( (array) $this->get_title_displays() as $i => $data ) : ?>
-										<option value="<?php echo esc_attr( $data['value'] ); ?>"<?php selected( $data['value'], $this->get_config( 'title_display', $this->get_config_default( 'title_display' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
+										<option value="<?php echo esc_attr( $data['value'] ); ?>" <?php selected( $data['value'], $this->get_config( 'title_display', $this->get_config_default( 'title_display' ) ) ); ?>><?php echo esc_html( $data['name'] ); ?></option>
 									<?php endforeach; ?>
 								</select>
 								<p class="description"><?php esc_html_e( 'Sets the display of the lightbox image\'s caption.', 'envira-gallery-lite' ); ?></p>
@@ -1235,12 +1289,12 @@ class Envira_Gallery_Metaboxes {
 						<td>
 							<input id="envira-config-slug" type="text" name="_envira_gallery[slug]" value="<?php echo esc_attr( $this->get_config( 'slug', $this->get_config_default( 'slug' ) ) ); ?>" />
 							<p class="description">
-							<?php
-							echo wp_kses(
-								__( '<strong>Unique</strong> internal gallery slug for identification and advanced gallery queries.', 'envira-gallery-lite' ),
-								[ 'strong' => [] ]
-							);
-							?>
+								<?php
+								echo wp_kses(
+									__( '<strong>Unique</strong> internal gallery slug for identification and advanced gallery queries.', 'envira-gallery-lite' ),
+									[ 'strong' => [] ]
+								);
+								?>
 							</p>
 						</td>
 					</tr>
@@ -1268,8 +1322,8 @@ class Envira_Gallery_Metaboxes {
 								$classes_output = sanitize_html_class( wp_unslash( $classes ) );
 							}
 							?>
-							<textarea id="envira-config-classes" rows="5" cols="75" name="_envira_gallery[classes]" placeholder="<?php esc_html_e( 'Enter custom gallery CSS classes here, one per line.', 'envira-gallery' ); ?>"><?php echo esc_html( $classes_output ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'Adds custom CSS classes to this gallery. Enter one class per line.', 'envira-gallery' ); ?></p>
+							<textarea id="envira-config-classes" rows="5" cols="75" name="_envira_gallery[classes]" placeholder="<?php esc_html_e( 'Enter custom gallery CSS classes here, one per line.', 'envira-gallery-lite' ); ?>"><?php echo esc_html( $classes_output ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Adds custom CSS classes to this gallery. Enter one class per line.', 'envira-gallery-lite' ); ?></p>
 						</td>
 					</tr>
 					<tr id="envira-config-rtl-box">
@@ -1321,14 +1375,17 @@ class Envira_Gallery_Metaboxes {
 	 */
 	public function lite_tabs( $tabs ) {
 
-		$tabs['mobile']     = __( 'Mobile', 'envira-gallery-lite' );
-		$tabs['videos']     = __( 'Videos', 'envira-gallery-lite' );
-		$tabs['social']     = __( 'Social', 'envira-gallery-lite' );
-		$tabs['tags']       = __( 'Tags', 'envira-gallery-lite' );
-		$tabs['animations'] = __( 'Animations', 'envira-gallery-lite' );
-		$tabs['pagination'] = __( 'Pagination', 'envira-gallery-lite' );
-		$tabs['comments']   = __( 'Comments', 'envira-gallery-lite' );
-		$tabs['search']     = __( 'Search', 'envira-gallery-lite' );
+		$tabs['mobile']            = __( 'Mobile', 'envira-gallery-lite' );
+		$tabs['videos']            = __( 'Videos', 'envira-gallery-lite' );
+		$tabs['social']            = __( 'Social', 'envira-gallery-lite' );
+		$tabs['tags']              = __( 'Tags', 'envira-gallery-lite' );
+		$tabs['animations']        = __( 'Animations', 'envira-gallery-lite' );
+		$tabs['pagination']        = __( 'Pagination', 'envira-gallery-lite' );
+		$tabs['comments']          = __( 'Comments', 'envira-gallery-lite' );
+		$tabs['search']            = __( 'Search', 'envira-gallery-lite' );
+		$tabs['submissions']       = __( 'Submissions', 'envira-gallery-lite' );
+		$tabs['related_galleries'] = __( 'Related Galleries', 'envira-gallery-lite' );
+		$tabs['payment']           = __( 'Payment', 'envira-gallery-lite' );
 		return $tabs;
 	}
 
@@ -1351,7 +1408,7 @@ class Envira_Gallery_Metaboxes {
 		<div class="upgrade-content">
 			<div class="hero-image-exterior">
 				<div class="interior">
-				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagemobile', 'mobilefeaturesimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/mobile.jpg' ); ?>" /></a>
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagemobile', 'mobilefeaturesimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/mobile.jpg' ); ?>" /></a>
 				</div>
 			</div>
 			<p>Build responsive WordPress galleries that work on mobile, tablet and desktop devices. You can even customize all aspects of your user's mobile gallery display experience to be different than desktop.</p>
@@ -1387,16 +1444,18 @@ class Envira_Gallery_Metaboxes {
 			<p>Video platform integrations allow you to add more video sources for your galleries. We’ve added integrations with all the most popular video sharing and video hosting providers.</p>
 			<div class="two-column-list">
 				<ul>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>">Self-hosted Videos</a> (MP4)</li>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>">YouTube</a> (with playlist and custom start time support)</li>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>">Vimeo</a></li>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>">Instagram</a> Feed Videos</li>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesocial', 'videoplatformlinks' ) ); ?>">Instagram</a> IGTV</li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">Self-hosted Videos</a> (MP4)</li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">YouTube</a> (with playlist and custom start time support)</li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">Vimeo</a></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">Instagram</a> Feed Videos</li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesocial', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">Instagram</a> IGTV</li>
 				</ul>
 				<ul>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>">Twitch</a></li>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>">VideoPress</a></li>
-					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>">DailyMotion</a></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">Twitch</a></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">VideoPress</a></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">DailyMotion</a></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">TikTok</a></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagevideos', 'videoplatformlinks' ) ); ?>" rel="noopener noreferrer">Google Photos</a></li>
 					<li><strong>...and more!</strong></li>
 				</ul>
 			</div>
@@ -1428,7 +1487,7 @@ class Envira_Gallery_Metaboxes {
 		<div class="upgrade-content">
 			<div class="hero-image-exterior">
 				<div class="interior">
-				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesocial', 'socialsharingaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/socialsharing.png' ); ?>" /></a>
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesocial', 'socialsharingaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/socialsharing.png' ); ?>" /></a>
 				</div>
 			</div>
 			<p>You can add social sharing buttons to your Gallery images and Lightbox images. Encourage your users to share your content via:</p>
@@ -1473,7 +1532,7 @@ class Envira_Gallery_Metaboxes {
 		<div class="upgrade-content">
 			<div class="hero-image-exterior">
 				<div class="interior">
-				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagetags', 'tagsaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/tags-addon.png' ); ?>" /></a>
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagetags', 'tagsaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/tags-addon.png' ); ?>" /></a>
 				</div>
 			</div>
 			<p>By upgrading to Envira Gallery Pro, you can add Tags to your gallery images (and categories to Albums). Allow users to filter your galleries by tag and so much more!</p>
@@ -1507,7 +1566,7 @@ class Envira_Gallery_Metaboxes {
 		<div class="upgrade-content">
 			<div class="hero-image-exterior">
 				<div class="interior">
-				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpageanimations', 'animationsaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/animations-addon.png' ); ?>" /></a>
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpageanimations', 'animationsaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/animations-addon.png' ); ?>" /></a>
 				</div>
 			</div>
 			<p>By upgrading to Envira Gallery Pro, you can add Animations to your gallery.</p>
@@ -1534,14 +1593,14 @@ class Envira_Gallery_Metaboxes {
 		?>
 
 		<div class="upgrade-header">
-			<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/pagination-icon.png' ); ?>" width="35"  />
+			<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/pagination-icon.png' ); ?>" width="35" />
 			<h2>Improve Large Gallery Experiences With Envira Pro!</h2>
 		</div>
 
 		<div class="upgrade-content">
 			<div class="hero-image-exterior">
 				<div class="interior">
-				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagepagination', 'paginationaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/pagination-addon.png' ); ?>" /></a>
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagepagination', 'paginationaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/pagination-addon.png' ); ?>" /></a>
 				</div>
 			</div>
 			<p>If you have a lot of photos in your gallery, you can split your Gallery across multiple pages! Customize a variety of aspects including how many items are shown per page, button text, left/right arrows, and more.</p>
@@ -1578,7 +1637,7 @@ class Envira_Gallery_Metaboxes {
 		?>
 
 		<div class="upgrade-header">
-			<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/comments-icon.png' ); ?>" width="35"  />
+			<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/comments-icon.png' ); ?>" width="35" />
 			<h2 class="upgrade-to-pro">Increase user engagement with the comments addon</h2>
 		</div>
 
@@ -1597,7 +1656,7 @@ class Envira_Gallery_Metaboxes {
 				</ul>
 				<ul>
 					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagecomments', 'moderation' ) ); ?>">Comments Moderation</a></li>
-					<li><strong>...and more!</strong></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagecomments', 'likes' ) ); ?>">Show Likes</a></li>
 				</ul>
 			</div>
 			<p class="upsell-comments"><strong>Bonus:</strong> Envira Lite users get a discount code for <span class="envira-green">50% off</span> regular price.</p>
@@ -1628,23 +1687,179 @@ class Envira_Gallery_Metaboxes {
 		<div class="upgrade-content">
 			<div class="hero-image-exterior">
 				<div class="interior">
-				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesearch', 'searchaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/search-addon.png' ); ?>" /></a>
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesearch', 'searchaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/search-addon.png' ); ?>" /></a>
 				</div>
 			</div>
 			<p><?php esc_html_e( 'Upgrade to Envira Gallery Pro to unlock advanced search capabilities, making it effortless for users to find their favorite images in your galleries!', 'envira-gallery-lite' ); ?></p>
 
 			<?php
-				printf(
-					'<p><strong>%s</strong> %s <span class="envira-green">%s</span> %s.</p>',
-					esc_html__( 'Bonus:', 'envira-gallery-lite' ),
-					esc_html__( 'Envira Lite users get a discount code for', 'envira-gallery-lite' ),
-					esc_html__( '50% off', 'envira-gallery-lite' ),
-					esc_html__( 'regular price', 'envira-gallery-lite' )
-				);
+			printf(
+				'<p><strong>%s</strong> %s <span class="envira-green">%s</span> %s.</p>',
+				esc_html__( 'Bonus:', 'envira-gallery-lite' ),
+				esc_html__( 'Envira Lite users get a discount code for', 'envira-gallery-lite' ),
+				esc_html__( '50% off', 'envira-gallery-lite' ),
+				esc_html__( 'regular price', 'envira-gallery-lite' )
+			);
 			?>
 
 			<div class="cta-buttons">
 				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'adminpagesearch', 'upgradetoenviraprobutton' ) ); ?>" target="_blank" class="button button-primary"><?php esc_html_e( 'Upgrade To Envira Pro', 'envira-gallery-lite' ); ?></a>
+			</div>
+		</div>
+
+		<?php
+	}
+
+	/**
+	 * Callback for displaying the settings UI for the Submissions tab.
+	 *
+	 * @since 1.13.4
+	 *
+	 * @param object $post The current post object.
+	 */
+	public function lite_submissions_tab( $post ) {
+		?>
+
+		<div class="upgrade-header">
+			<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/submissions-icon.png' ); ?>" width="35" />
+			<h2><?php esc_html_e( 'Let visitors upload their own photos with Envira Pro', 'envira-gallery-lite' ); ?></h2>
+		</div>
+
+		<div class="upgrade-content">
+			<div class="hero-image-exterior">
+				<div class="interior">
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesubmissions', 'submissionsaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/frontend-submissions-upsell.png' ); ?>" /></a>
+				</div>
+			</div>
+			<p><?php esc_html_e( 'Turn any gallery into a two-way experience. Visitors upload their own photos directly into your gallery — no account, no login required. Collect event photos, run contests, or build a community gallery in minutes.', 'envira-gallery-lite' ); ?></p>
+			<p><?php esc_html_e( 'Available submissions options include:', 'envira-gallery-lite' ); ?></p>
+			<div class="two-column-list">
+				<ul>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesubmissions', 'moderation' ) ); ?>"><?php esc_html_e( 'Hold-for-Moderation or Auto-Approve', 'envira-gallery-lite' ); ?></a></li>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesubmissions', 'spamprotection' ) ); ?>"><?php esc_html_e( 'Built-in Spam Protection', 'envira-gallery-lite' ); ?></a></li>
+				</ul>
+				<ul>
+					<li><a target="_blank" href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagesubmissions', 'gutenbergblock' ) ); ?>"><?php esc_html_e( 'Gutenberg Block or Shortcode', 'envira-gallery-lite' ); ?></a></li>
+					<li><strong><?php esc_html_e( '...and more!', 'envira-gallery-lite' ); ?></strong></li>
+				</ul>
+			</div>
+
+			<?php
+			printf(
+				'<p><strong>%s</strong> %s <span class="envira-green">%s</span> %s.</p>',
+				esc_html__( 'Bonus:', 'envira-gallery-lite' ),
+				esc_html__( 'Envira Lite users get a discount code for', 'envira-gallery-lite' ),
+				esc_html__( '50% off', 'envira-gallery-lite' ),
+				esc_html__( 'regular price', 'envira-gallery-lite' )
+			);
+			?>
+
+			<div class="cta-buttons">
+				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'adminpagesubmissions', 'upgradetoenviraprobutton' ) ); ?>" target="_blank" class="button button-primary"><?php esc_html_e( 'Upgrade To Envira Pro', 'envira-gallery-lite' ); ?></a>
+			</div>
+		</div>
+
+		<?php
+	}
+
+	/**
+	 * Lite: Upsell tab for the Related Galleries addon.
+	 *
+	 * @since 1.10.0
+	 *
+	 * @param object $post The current post object.
+	 */
+	public function lite_related_galleries_tab( $post ) {
+
+		?>
+
+		<div class="upgrade-header">
+			<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/related-galleries-icon.png' ); ?>" width="35" alt="" />
+			<h2><?php esc_html_e( 'Show Visitors More of Your Galleries', 'envira-gallery-lite' ); ?></h2>
+		</div>
+
+		<div class="upgrade-content">
+			<div class="hero-image-exterior">
+				<div class="interior">
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagerelatedgalleries', 'relatedgalleriesaddonimage' ) ); ?>" target="_blank">
+						<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/related-galleries-addon.png' ); ?>" alt="<?php esc_attr_e( 'Related Galleries Addon Banner Image', 'envira-gallery-lite' ); ?>" />
+					</a>
+				</div>
+			</div>
+			<p><?php esc_html_e( 'By upgrading to Envira Gallery Pro, you can automatically show visitors related galleries at the end of every gallery. No setup required — activate and it works everywhere.', 'envira-gallery-lite' ); ?></p>
+
+			<?php
+			printf(
+				'<p><strong>%1$s</strong> %2$s</p>',
+				esc_html__( 'Bonus:', 'envira-gallery-lite' ),
+				wp_kses(
+					__( 'Envira Lite users get a discount code for <span class="envira-green">50% off</span> regular price.', 'envira-gallery-lite' ),
+					[
+						'span' => [
+							'class' => [],
+						],
+					]
+				)
+			);
+			?>
+
+			<div class="cta-buttons">
+				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'adminpagerelatedgalleries', 'upgradetoenviraprobutton' ) ); ?>" target="_blank" class="button button-primary">
+					<?php esc_html_e( 'Upgrade To Envira Pro', 'envira-gallery-lite' ); ?>
+				</a>
+			</div>
+		</div>
+
+		<?php
+	}
+
+	/**
+	 * Lite: Callback for displaying the settings UI for the Payment tab.
+	 *
+	 * @since 1.12.7
+	 *
+	 * @param object $post The current post object.
+	 */
+	public function lite_payment_tab( $post ) {
+		?>
+
+		<div class="upgrade-header">
+			<img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/payment-icon.png' ); ?>" width="35" height="35" alt="" />
+			<h2><?php esc_html_e( 'Sell your photos with Envira Pro', 'envira-gallery-lite' ); ?></h2>
+		</div>
+
+		<div class="upgrade-content">
+			<div class="hero-image-exterior">
+				<div class="interior">
+					<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( 'https://enviragallery.com/lite', 'adminpagepayment', 'paymentaddonimage' ) ); ?>" target="_blank"><img src="<?php echo esc_url( trailingslashit( ENVIRA_LITE_URL ) . 'assets/images/payment-addon.png' ); ?>" alt="<?php esc_attr_e( 'Upgrade to Envira Gallery Pro to sell your photos', 'envira-gallery-lite' ); ?>" /></a>
+				</div>
+			</div>
+			<p><?php esc_html_e( 'Upgrade to Envira Gallery Pro to sell images straight from your galleries with secure, Stripe-powered payments — no third-party marketplace required.', 'envira-gallery-lite' ); ?></p>
+			<div class="two-column-list">
+				<ul>
+					<li><?php esc_html_e( 'Stripe-powered checkout', 'envira-gallery-lite' ); ?></li>
+					<li><?php esc_html_e( 'Sell images in multiple sizes', 'envira-gallery-lite' ); ?></li>
+					<li><?php esc_html_e( 'Set your own price per image', 'envira-gallery-lite' ); ?></li>
+				</ul>
+				<ul>
+					<li><?php esc_html_e( 'Instant, secure downloads after purchase', 'envira-gallery-lite' ); ?></li>
+					<li><?php esc_html_e( 'Track orders from your dashboard', 'envira-gallery-lite' ); ?></li>
+					<li><strong><?php esc_html_e( '...and more!', 'envira-gallery-lite' ); ?></strong></li>
+				</ul>
+			</div>
+
+			<?php
+			printf(
+				'<p><strong>%s</strong> %s <span class="envira-green">%s</span> %s.</p>',
+				esc_html__( 'Bonus:', 'envira-gallery-lite' ),
+				esc_html__( 'Envira Lite users get a discount code for', 'envira-gallery-lite' ),
+				esc_html__( '50% off', 'envira-gallery-lite' ),
+				esc_html__( 'regular price', 'envira-gallery-lite' )
+			);
+			?>
+
+			<div class="cta-buttons">
+				<a href="<?php echo esc_url( Envira_Gallery_Common_Admin::get_instance()->get_upgrade_link( false, 'adminpagepayment', 'upgradetoenviraprobutton' ) ); ?>" target="_blank" class="button button-primary"><?php esc_html_e( 'Upgrade To Envira Pro', 'envira-gallery-lite' ); ?></a>
 			</div>
 		</div>
 
@@ -1691,6 +1906,24 @@ class Envira_Gallery_Metaboxes {
 				$settings['config']['crop_width']    = isset( $_POST['_envira_gallery']['crop_width'] ) ? absint( $_POST['_envira_gallery']['crop_width'] ) > 0 ? absint( $_POST['_envira_gallery']['crop_width'] ) : $this->get_config_default( 'crop_width' ) : false;
 				$settings['config']['crop_height']   = isset( $_POST['_envira_gallery']['crop_height'] ) ? absint( $_POST['_envira_gallery']['crop_height'] ) > 0 ? absint( $_POST['_envira_gallery']['crop_height'] ) : $this->get_config_default( 'crop_height' ) : false;
 
+				// Validate type against registered types; prevents arbitrary hook names via do_action('envira_gallery_display_'.$type).
+				if ( isset( $_POST['_envira_gallery']['type'] ) ) {
+					$type        = sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['type'] ) );
+					$valid_types = array_keys( $this->get_envira_types( $post ) );
+					if ( in_array( $type, $valid_types, true ) ) {
+						$settings['config']['type'] = $type;
+					}
+				}
+
+				// Validate image_size against registered sizes; prevents storing an arbitrary size key.
+				if ( isset( $_POST['_envira_gallery']['image_size'] ) ) {
+					$image_size        = sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['image_size'] ) );
+					$valid_image_sizes = array_column( $this->get_image_sizes(), 'value' );
+					if ( in_array( $image_size, $valid_image_sizes, true ) ) {
+						$settings['config']['image_size'] = $image_size;
+					}
+				}
+
 				// Provide a filter to override settings.
 				$settings = apply_filters( 'envira_gallery_quick_edit_save_settings', $settings, $post_id, $post );
 
@@ -1699,7 +1932,6 @@ class Envira_Gallery_Metaboxes {
 
 				// Finally, flush all gallery caches to ensure everything is up to date.
 				Envira_Gallery_Common::get_instance()->flush_gallery_caches( $post_id, $settings['config']['slug'] );
-
 			}
 
 			return;
@@ -1734,7 +1966,9 @@ class Envira_Gallery_Metaboxes {
 		$settings['id'] = $post_id;
 
 		// Config.
-		$settings['config']['type']               = isset( $_POST['_envira_gallery']['type'] ) ? sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['type'] ) ) : $this->get_config_default( 'type' );
+		$type                                     = isset( $_POST['_envira_gallery']['type'] ) ? sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['type'] ) ) : '';
+		$valid_types                              = array_keys( $this->get_envira_types( $post ) );
+		$settings['config']['type']               = in_array( $type, $valid_types, true ) ? $type : $this->get_config_default( 'type' );
 		$settings['config']['columns']            = isset( $_POST['_envira_gallery']['columns'] ) ? preg_replace( '#[^a-z0-9-_]#', '', sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['columns'] ) ) ) : $this->get_config_default( 'columns' );
 		$settings['config']['gallery_theme']      = isset( $_POST['_envira_gallery']['gallery_theme'] ) ? preg_replace( '#[^a-z0-9-_]#', '', sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['gallery_theme'] ) ) ) : $this->get_config_default( 'gallery_theme' );
 		$settings['config']['crop_width']         = isset( $_POST['_envira_gallery']['crop_width'] ) ? absint( $_POST['_envira_gallery']['crop_width'] ) > 0 ? absint( $_POST['_envira_gallery']['crop_width'] ) : $this->get_config_default( 'crop_width' ) : $this->get_config_default( 'crop_width' );
@@ -1745,7 +1979,9 @@ class Envira_Gallery_Metaboxes {
 		$settings['config']['lazy_loading_delay'] = isset( $_POST['_envira_gallery']['lazy_loading_delay'] ) ? absint( $_POST['_envira_gallery']['lazy_loading_delay'] ) : $this->get_config_default( 'lazy_loading_delay' );
 		$settings['config']['gutter']             = isset( $_POST['_envira_gallery']['gutter'] ) ? absint( $_POST['_envira_gallery']['gutter'] ) : $this->get_config_default( 'gutter' );
 		$settings['config']['margin']             = isset( $_POST['_envira_gallery']['margin'] ) ? absint( $_POST['_envira_gallery']['margin'] ) : $this->get_config_default( 'margin' );
-		$settings['config']['image_size']         = isset( $_POST['_envira_gallery']['image_size'] ) ? sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['image_size'] ) ) : $this->get_config_default( 'image_size' );
+		$size                                     = isset( $_POST['_envira_gallery']['image_size'] ) ? sanitize_key( wp_unslash( $_POST['_envira_gallery']['image_size'] ) ) : '';
+		$valid_sizes                              = array_column( $this->get_image_sizes(), 'value' ); // Use get_image_sizes() to match Quick-Edit path — includes 'default' and filter-added custom sizes.
+		$settings['config']['image_size']         = in_array( $size, $valid_sizes, true ) ? $size : $this->get_config_default( 'image_size' );
 
 		// Automatic/Justified.
 		$settings['config']['justified_row_height'] = isset( $_POST['_envira_gallery']['justified_row_height'] ) ? absint( $_POST['_envira_gallery']['justified_row_height'] ) : 150;
@@ -1757,11 +1993,13 @@ class Envira_Gallery_Metaboxes {
 		$settings['config']['lightbox_image_size']  = isset( $_POST['_envira_gallery']['lightbox_image_size'] ) ? preg_replace( '#[^a-z0-9-_]#', '', sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['lightbox_image_size'] ) ) ) : $this->get_config_default( 'lightbox_image_size' );
 		$settings['config']['title_display']        = isset( $_POST['_envira_gallery']['title_display'] ) ? preg_replace( '#[^a-z0-9-_]#', '', sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['title_display'] ) ) ) : $this->get_config_default( 'title_display' );
 
-		// Misc.
+		// Misc. We are using a custom sanitize_html_class function to sanitize the classes.
 		$settings['config']['classes'] = isset( $_POST['_envira_gallery']['classes'] ) ? array_map(
 			function ( $custom_class ) {
 				return sanitize_html_class( wp_unslash( trim( $custom_class ) ) );
-}, explode("\n", $_POST['_envira_gallery']['classes'] ) ) : array(); // @codingStandardsIgnoreLine
+			},
+			explode( "\n", $_POST['_envira_gallery']['classes'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		) : array(); // @codingStandardsIgnoreLine
 		$settings['config']['rtl']     = isset( $_POST['_envira_gallery']['rtl'] ) ? 1 : 0;
 		$settings['config']['title']   = isset( $_POST['_envira_gallery']['title'] ) ? trim( wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['title'] ) ) ) ) : '';
 		$settings['config']['slug']    = isset( $_POST['_envira_gallery']['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['_envira_gallery']['slug'] ) ) : null;
@@ -1853,22 +2091,22 @@ class Envira_Gallery_Metaboxes {
 
 		// Allow addons to populate the item's data - for example, tags which are stored against the attachment.
 		$item               = apply_filters( 'envira_gallery_get_gallery_item', $item, $id, $post_id );
-		$item['alt']        = str_replace( '&quot;', '\"', $item['alt'] );
+		$item['alt']        = isset( $item['alt'] ) ? str_replace( '&quot;', '\"', $item['alt'] ) : '';
 		$item['_thumbnail'] = ( ! empty( $thumbnail[0] ) ) ? $thumbnail[0] : $item['src'];
 		// Never saved against the gallery item, just used for the thumbnail output in the Edit Gallery screen.
 
 		// JSON encode based on PHP version.
-		$json = version_compare( PHP_VERSION, '5.3.0' ) >= 0 ? wp_json_encode( $item, JSON_HEX_APOS ) : wp_json_encode( $item );
+		$json = wp_json_encode( $item, JSON_HEX_APOS );
 
 		// Buffer the output.
 		ob_start();
 		?>
-	<li id="<?php echo esc_attr( $id ); ?>" class="envira-gallery-image envira-gallery-status-<?php echo esc_attr( $item['status'] ); ?>" data-envira-gallery-image="<?php echo esc_attr( $id ); ?>" data-envira-gallery-image-model='<?php echo esc_html( htmlspecialchars( $json, ENT_QUOTES, 'UTF-8' ) ); ?>'>
-		<img src="<?php echo esc_url( $item['_thumbnail'] ); ?>" alt="<?php echo esc_attr( $item['alt'] ); ?>" />
-		<div class="meta">
-			<div class="title">
-				<span>
-					<?php
+		<li id="<?php echo esc_attr( $id ); ?>" class="envira-gallery-image envira-gallery-status-<?php echo esc_attr( $item['status'] ); ?>" data-envira-gallery-image="<?php echo esc_attr( $id ); ?>" data-envira-gallery-image-model='<?php echo esc_html( htmlspecialchars( $json, ENT_QUOTES, 'UTF-8' ) ); ?>'>
+			<img src="<?php echo esc_url( $item['_thumbnail'] ); ?>" alt="<?php echo esc_attr( $item['alt'] ); ?>" />
+			<div class="meta">
+				<div class="title">
+					<span>
+						<?php
 						$the_title = ( isset( $item['title'] ) ? $item['title'] : '' );
 
 						// Output Title.
@@ -1876,22 +2114,24 @@ class Envira_Gallery_Metaboxes {
 
 						// If the title exceeds 20 characters, the grid view will deliberately only show the first line of the title.
 						// Therefore we need to make it clear to the user that the full title is there by way of a hint.
+						?>
+					</span>
+					<a class="hint <?php echo ( ( strlen( $the_title ) > 20 ) ? '' : ' hidden' ); ?>" title="<?php echo ( isset( $the_title ) ? esc_attr( $the_title ) : '' ); ?>">...</a>
+				</div>
+				<div class="additional">
+					<?php
+					// Addons can add content to this meta section, which is displayed when in the List View.
+					echo apply_filters('envira_gallery_metabox_output_gallery_item_meta', '', $item, $id, $post_id); // @codingStandardsIgnoreLine
 					?>
-				</span>
-				<a class="hint <?php echo ( ( strlen( $the_title ) > 20 ) ? '' : ' hidden' ); ?>" title="<?php echo ( isset( $the_title ) ? esc_attr( $the_title ) : '' ); ?>">...</a>
+				</div>
 			</div>
-			<div class="additional">
-			<?php
-				// Addons can add content to this meta section, which is displayed when in the List View.
-				echo apply_filters( 'envira_gallery_metabox_output_gallery_item_meta', '', $item, $id, $post_id ); // @codingStandardsIgnoreLine
-			?>
-			</div>
-		</div>
 
-		<a href="#" class="check"><div class="media-modal-icon"></div></a>
-		<a href="#" class="dashicons dashicons-trash envira-gallery-remove-image" title="<?php esc_html_e( 'Remove Image from Gallery?', 'envira-gallery-lite' ); ?>"></a>
-		<a href="#" class="dashicons dashicons-edit envira-gallery-modify-image" title="<?php esc_html_e( 'Modify Image', 'envira-gallery-lite' ); ?>"></a>
-	</li>
+			<a href="#" class="check">
+				<div class="media-modal-icon"></div>
+			</a>
+			<a href="#" class="dashicons dashicons-trash envira-gallery-remove-image" title="<?php esc_html_e( 'Remove Image from Gallery?', 'envira-gallery-lite' ); ?>"></a>
+			<a href="#" class="dashicons dashicons-edit envira-gallery-modify-image" title="<?php esc_html_e( 'Modify Image', 'envira-gallery-lite' ); ?>"></a>
+		</li>
 		<?php
 		return ob_get_clean();
 	}
@@ -1934,19 +2174,11 @@ class Envira_Gallery_Metaboxes {
 		$images       = ! empty( $gallery_data['gallery'] ) ? $gallery_data['gallery'] : false;
 		$common       = Envira_Gallery_Common::get_instance();
 
-		// Populate variable if we are using <= PHP 5.3.
-		$php_version = explode( '.', phpversion() );
-
-		if ( $php_version[0] <= 5 && $php_version[1] <= 3 ) {
-			$is_using_old_php = true;
-		} else {
-			$is_using_old_php = false;
-		}
-
 		// Loop through the images and crop them.
 		if ( $images ) {
 			// Increase the time limit to account for large image sets and suspend cache invalidations.
-			if ( ! $is_using_old_php ) {
+			// Hosts can disable set_time_limit(), and since PHP 8 calling a disabled function is a fatal error.
+			if ( function_exists( 'set_time_limit' ) ) {
 				set_time_limit( Envira_Gallery_Common::get_instance()->get_max_execution_time() );
 			}
 
@@ -1962,8 +2194,26 @@ class Envira_Gallery_Metaboxes {
 
 				// Check the image is a valid URL.
 				// Some plugins decide to strip the blog's URL from the start of the URL, which can cause issues for Envira.
-				if ( strpos( $image[0], get_bloginfo( 'url' ) ) === false ) {
-					$image[0] = get_bloginfo( 'url' ) . '/' . $image[0];
+				//
+				// Prefix only when the src has no scheme at all. Two wrong tests were tried
+				// here before this one:
+				//
+				//   strpos( $image[0], get_bloginfo('url') ) === false  -  double-prefixed any
+				//   legitimately off-host URL, so an S3/CloudFront/iu-cdn.com src became
+				//   "https://site.com/https://cdn.example.com/...".
+				//
+				//   ! filter_var( $image[0], FILTER_VALIDATE_URL )  -  FILTER_VALIDATE_URL
+				//   returns false for any URL carrying non-ASCII bytes, and
+				//   sanitize_file_name() preserves those, so every Chinese/Japanese/Korean
+				//   filename got double-prefixed instead. That is envira-gallery-plugin#5189,
+				//   still open, and shortcode.php already carries a front-end workaround for
+				//   the damage it caused. crop_images() below carried that same test - do not
+				//   treat it as the model; it has been converted to this one too.
+				//
+				// A scheme test has neither failure mode, and also accepts protocol-relative
+				// "//host/path", which both earlier forms mangled.
+				if ( ! preg_match( '#^(?:[a-z][a-z0-9+.\-]*:)?//#i', $image[0] ) ) {
+					$image[0] = trailingslashit( get_bloginfo( 'url' ) ) . ltrim( $image[0], '/' );
 				}
 
 				// Generate the cropped image.
@@ -1971,13 +2221,108 @@ class Envira_Gallery_Metaboxes {
 
 				// If there is an error, possibly output error message, otherwise woot!
 				if ( is_wp_error( $cropped_image ) ) {
-					// If WP_DEBUG is enabled, and we're logged in, output an error to the user.
-					if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_user_logged_in() ) {
+					// An image on remote/stream-wrapped storage cannot be cropped at all -
+					// get_image_info() refuses to read it rather than stalling the request
+					// (see envira-gallery-plugin#5544). That is an expected condition, not a
+					// fault, and it applies to every image on an offloaded site.
+					//
+					// Record the un-cropped image as the thumb rather than leaving 'thumb'
+					// unset: an unset thumb still gets persisted below as '', which the
+					// shortcode passes straight through to data-thumbnail="", losing lightbox
+					// thumbnails entirely. And the die() below would abort save_meta_boxes()
+					// mid-flight - skipping crop_images(), the envira_gallery_saved_settings
+					// hook and flush_gallery_caches() - so a routine condition would break
+					// saving a gallery outright for any logged-in user with WP_DEBUG on.
+					// Fall back for ANY resize failure, not just the stream-wrapper one. Keying
+					// this on 'envira-gallery-error-remote-file' alone missed the most common
+					// offload setup: get_image_info() builds a local path whose file was
+					// deleted after upload and returns 'envira-gallery-error-no-file'
+					// instead. WP Offload Media with "remove local files" hits exactly that.
+					//
+					// Only fill an EMPTY thumb. resize_image() calls get_image_info() before
+					// its own file_exists( $dest_file_name ) early-return, so a missing
+					// SOURCE now errors even when the cropped derivative is still sitting on
+					// disk and still referenced. Assigning unconditionally overwrote that
+					// working thumbnail with the full-size original on every save, and
+					// update_post_meta() persisted it - unrecoverable from meta, and silent.
+					// Fill an empty thumb, and also replace one whose local derivative has
+					// since been deleted - otherwise a site that cropped locally and later
+					// enabled an offload plugin's "remove local files" keeps a 404 forever,
+					// because Envira's derivative is not an attachment and the offload
+					// plugin neither uploads nor rewrites it. Bounded: one file_exists() per
+					// image, on admin save only, and only for a thumb that is a local
+					// uploads URL - never a stream-wrapped or off-host one.
+					$existing_thumb = isset( $gallery_data['gallery'][ $id ]['thumb'] ) ? $gallery_data['gallery'][ $id ]['thumb'] : '';
+					$thumb_is_stale = false;
+
+					if ( ! empty( $existing_thumb ) ) {
+
+						$thumb_upload_dir = wp_upload_dir();
+
+						// wp_upload_dir()['error'] is checked, and the basedir must be
+						// readable, before a false from file_exists() is believed. Without
+						// that, "could not stat it" - an open_basedir restriction, a
+						// permissions change, a container path that no longer matches -
+						// reads as "the derivative was deleted", and the branch below then
+						// overwrites a working cropped thumb with the full-size original and
+						// persists it. Unknown must not mean stale.
+						if ( empty( $thumb_upload_dir['error'] ) && ! empty( $thumb_upload_dir['baseurl'] ) && ! empty( $thumb_upload_dir['basedir'] )
+							&& ! preg_match( '#^[a-z][a-z0-9+.\-]*://#i', $thumb_upload_dir['basedir'] )
+							&& is_readable( $thumb_upload_dir['basedir'] )
+							&& 0 === strpos( $existing_thumb, $thumb_upload_dir['baseurl'] ) ) {
+
+							$thumb_is_stale = ! file_exists( $thumb_upload_dir['basedir'] . substr( $existing_thumb, strlen( $thumb_upload_dir['baseurl'] ) ) );
+						}
+					}
+
+					if ( empty( $existing_thumb ) || $thumb_is_stale ) {
+						$gallery_data['gallery'][ $id ]['thumb'] = $image[0];
+					}
+
+					// Report unexpected failures, but never die() here. This runs inside
+					// save_meta_boxes(), so dying abandoned crop_images(), the
+					// envira_gallery_saved_settings hook and flush_gallery_caches() - turning a
+					// per-image resize failure into a half-saved gallery still serving stale
+					// output. A missing or unreadable source file is a routine condition on
+					// offloaded media, not a reason to abort a save.
+					$thumb_error_code = $cropped_image->get_error_code();
+
+					// Log every non-routine fault, un-gated, the way rest.php and
+					// shortcode.php do. This file had no logging at all, so an unresolvable
+					// uploads directory - which un-crops every image on the site - left an
+					// administrator saving a gallery with no dump and no log line, only
+					// quietly un-cropped thumbs.
+					if ( ! in_array( $thumb_error_code, $common->get_routine_resize_error_codes(), true ) ) {
+
+						$thumb_slug = preg_replace( '/[^A-Za-z0-9_.\-]/', '', (string) $thumb_error_code );
+
+						// Bounded per request like both sibling logs. The codes that reach
+						// here un-gated are site-wide by construction, and this is the only
+						// one of the three call sites that loops every image in the gallery -
+						// so without a budget a 300-image save wrote 300 lines, every save.
+						static $logged_thumb_failures = [];
+						static $thumb_failure_budget  = 0;
+
+						if ( $thumb_failure_budget < 10 && ! isset( $logged_thumb_failures[ (int) $id . '-' . $thumb_slug ] ) ) {
+
+							$logged_thumb_failures[ (int) $id . '-' . $thumb_slug ] = true;
+							++$thumb_failure_budget;
+
+							$common->log_once_per_day(
+								'thumb_crop',
+								(int) $id . '-' . $thumb_slug,
+								sprintf( 'Envira Gallery Lite: could not crop a thumbnail for attachment %d (%s); the full-size image is stored as the thumb.', (int) $id, $thumb_slug )
+							);
+						}
+					}
+
+					if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_user_logged_in()
+						&& ! in_array( $thumb_error_code, $common->get_undumped_resize_error_codes(), true ) ) {
+						// If WP_DEBUG is enabled, and we're logged in, output an error to the user.
 						echo '<pre>Envira: Error occured resizing image (these messages are only displayed to logged in WordPress users):<br />';
 						echo 'Error: ' . esc_html( $cropped_image->get_error_message() ) . '<br />';
-						echo 'Image: ' . esc_html( var_export( $image, true ) ) . '<br />'; //@codingStandardsIgnoreLine -- Not run in production
-						echo 'Args: ' . esc_html( var_export( $args, true ) ) . '</pre>'; //@codingStandardsIgnoreLine -- Not run in production
-						die();
+						echo 'Image: ' . esc_html(var_export($image, true)) . '<br />'; //@codingStandardsIgnoreLine -- Not run in production
+						echo 'Args: ' . esc_html(var_export($args, true)) . '</pre>'; //@codingStandardsIgnoreLine -- Not run in production
 					}
 				} else {
 					$gallery_data['gallery'][ $id ]['thumb'] = $cropped_image;
@@ -2009,19 +2354,11 @@ class Envira_Gallery_Metaboxes {
 		$images       = ! empty( $gallery_data['gallery'] ) ? $gallery_data['gallery'] : false;
 		$common       = Envira_Gallery_Common::get_instance();
 
-		// Populate variable if we are using <= PHP 5.3.
-		$php_version = explode( '.', phpversion() );
-
-		if ( $php_version[0] <= 5 && $php_version[1] <= 3 ) {
-			$is_using_old_php = true;
-		} else {
-			$is_using_old_php = false;
-		}
-
 		// Loop through the images and crop them.
 		if ( $images ) {
 			// Increase the time limit to account for large image sets and suspend cache invalidations.
-			if ( ! $is_using_old_php ) {
+			// Hosts can disable set_time_limit(), and since PHP 8 calling a disabled function is a fatal error.
+			if ( function_exists( 'set_time_limit' ) ) {
 				set_time_limit( Envira_Gallery_Common::get_instance()->get_max_execution_time() );
 			}
 			wp_suspend_cache_invalidation( true );
@@ -2035,7 +2372,9 @@ class Envira_Gallery_Metaboxes {
 
 				// Check the image is a valid URL.
 				// Some plugins decide to strip the blog's URL.
-				if ( ! filter_var( $image[0], FILTER_VALIDATE_URL ) ) {
+				// Scheme test, not FILTER_VALIDATE_URL: the latter rejects non-ASCII
+				// filenames and double-prefixes them (envira-gallery-plugin#5189).
+				if ( ! preg_match( '#^(?:[a-z][a-z0-9+.\-]*:)?//#i', $image[0] ) ) {
 					$image[0] = get_bloginfo( 'url' ) . '/' . $image[0];
 				}
 
@@ -2046,7 +2385,7 @@ class Envira_Gallery_Metaboxes {
 				if ( is_wp_error( $cropped_image ) ) {
 					// If debugging is defined, print out the error.
 					if ( defined( 'ENVIRA_GALLERY_CROP_DEBUG' ) && ENVIRA_GALLERY_CROP_DEBUG ) {
-						echo '<pre>' . esc_html( var_export( $cropped_image->get_error_message(), true ) ) . '</pre>'; //@codingStandardsIgnoreLine -- Not run in production
+						echo '<pre>' . esc_html(var_export($cropped_image->get_error_message(), true)) . '</pre>'; //@codingStandardsIgnoreLine -- Not run in production
 					}
 				}
 			}
@@ -2074,8 +2413,9 @@ class Envira_Gallery_Metaboxes {
 		global $id, $post;
 
 		// Get the current post ID. If ajax, grab it from the $_POST variable.
-		if ( defined( 'DOING_AJAX' ) && DOING_AJAX && array_key_exists( 'post_id', $_POST ) ) { // @codingStandardsIgnoreLine
-			$post_id = absint( wp_unslash( $_POST['post_id'] ) ); // @codingStandardsIgnoreLine
+		if ( defined( 'DOING_AJAX' ) && DOING_AJAX && array_key_exists( 'post_id', $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- get_config() is a read-only meta lookup helper; nonce verification is the responsibility of the AJAX action handler that calls this method.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- See note above; read-only helper, nonce belongs to calling AJAX handler. Value is sanitized with absint().
+			$post_id = absint( wp_unslash( $_POST['post_id'] ) );
 		} else {
 			$post_id = isset( $post->ID ) ? $post->ID : (int) $id;
 		}

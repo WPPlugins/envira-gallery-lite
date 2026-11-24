@@ -94,7 +94,7 @@ class Envira_Gallery_Addons {
 		$this->hook = add_submenu_page(
 			'edit.php?post_type=envira',
 			__( 'Envira Gallery Addons', 'envira-gallery-lite' ),
-			'<span style="color:#7cc048"> ' . __( 'Addons', 'envira-gallery-lite' ) . '</span>',
+			'<span style="color:#00ac53"> ' . __( 'Addons', 'envira-gallery-lite' ) . '</span>',
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
 			$this->base->plugin_slug . '-addons',
 			[ $this, 'addons_page' ]
@@ -430,8 +430,7 @@ class Envira_Gallery_Addons {
 	 * @return bool True if being refreshed, false otherwise.
 	 */
 	public function is_refreshing_addons() {
-
-		return isset( $_POST['envira-gallery-refresh-addons'] ); // @codingStandardsIgnoreLine
+		return $this->refresh_addons_action();
 	}
 
 	/**
@@ -443,7 +442,7 @@ class Envira_Gallery_Addons {
 	 */
 	public function refresh_addons_action() {
 
-		return isset( $_POST['envira-gallery-refresh-addons'] ) && wp_verify_nonce( sanitize_key( $_POST['envira-gallery-refresh-addons'] ), 'envira-gallery-refresh-addons' );
+		return isset( $_POST['envira-gallery-refresh-addons'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['envira-gallery-refresh-addons'] ) ), 'envira-gallery-refresh-addons' );
 	}
 
 	/**

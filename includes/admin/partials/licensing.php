@@ -5,6 +5,10 @@
  * @package Envira Gallery Lite
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 ?>
 <div class="envira-admin-content">
 	<div class="envira-admin-modal">
@@ -17,21 +21,21 @@
 		</p>
 		<div class="envira-admin-model-lists envira-clear">
 			<ul class="left">
-				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#7cc048"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
+				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#00ac53"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
 					<?php esc_html_e( 'Enable/Disable Licensing', 'envira-gallery-lite' ); ?></li>
-				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#7cc048"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
+				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#00ac53"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
 					<?php esc_html_e( 'Choose License Type', 'envira-gallery-lite' ); ?></li>
 			</ul>
 			<ul class="right">
-				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#7cc048"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
+				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#00ac53"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
 					<?php esc_html_e( 'Set Author/Creator Name', 'envira-gallery-lite' ); ?></li>
-				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#7cc048"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
+				<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#00ac53"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg></i>
 					<?php esc_html_e( 'Display License On The Galleries', 'envira-gallery-lite' ); ?></li>
 			</ul>
 		</div>
 		</div>
 		<div class="envira-admin-modal-bonus">
-			<svg class="check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#7cc048"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg>
+			<svg class="check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28px" height="28px" fill="#00ac53"><path d="M256 48a208 208 0 110 416 208 208 0 110-416zm0 464a256 256 0 100-512 256 256 0 100 512zm113-303c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"></path></svg>
 			<p>
 				<?php
 				printf(
@@ -81,32 +85,32 @@
 							<label for="licensing_type_cc-by" style="background-color: rgba(124, 192, 72, 0.34); border-color: rgb(124, 192, 72); flex-basis:40%;margin:10px 5px;padding:10px;border-radius:5px;">
 								<input type="radio" required="" name="licensing_type" id="licensing_type_cc-by" value="<?php esc_attr_e( 'cc-by', 'envira-gallery-lite' ); ?>" checked="checked">
 								<a href="<?php echo esc_url( 'https://creativecommons.org/licenses/by/4.0/' ); ?>" target="_blank"><?php esc_html_e( '4.0 International Deed', 'envira-gallery-lite' ); ?></a>
-								<?php esc_html_e( '(CC BY 4.0)', 'envira-gallery-lite' ); ?><p><img src="/wp-content/plugins/envira-gallery-lite/assets/images/icons/licensing/cc-by.svg" alt="<?php esc_attr_e( '(CC BY 4.0)', 'envira-gallery-lite' ); ?>" ></p>
+								<?php esc_html_e( '(CC BY 4.0)', 'envira-gallery-lite' ); ?><p><img src="<?php echo esc_url( plugins_url( 'assets/images/icons/licensing/cc-by.svg', ENVIRA_LITE_FILE ) ); ?>" alt="<?php esc_attr_e( '(CC BY 4.0)', 'envira-gallery-lite' ); ?>" ></p>
 							</label>
 							<label for="licensing_type_cc-by-nc" style=" border-color: rgb(124, 192, 72); flex-basis:40%;margin:10px 5px;padding:10px;border-radius:5px;">
 								<input type="radio" required="" name="licensing_type" id="licensing_type_cc-by-nc" value="<?php esc_attr_e( 'cc-by-nc', 'envira-gallery-lite' ); ?>">
 								<a href="<?php echo esc_url( 'https://creativecommons.org/licenses/by-nc/4.0/' ); ?>" target="_blank"><?php esc_html_e( 'NonCommercial 4.0 International', 'envira-gallery-lite' ); ?></a>
-								<?php esc_html_e( '(CC BY-NC 4.0)', 'envira-gallery-lite' ); ?><p><img src="/wp-content/plugins/envira-gallery-lite/assets/images/icons/licensing/cc-by-nc.svg" alt="<?php esc_attr_e( '(CC BY-NC 4.0)', 'envira-gallery-lite' ); ?>" ></p>
+								<?php esc_html_e( '(CC BY-NC 4.0)', 'envira-gallery-lite' ); ?><p><img src="<?php echo esc_url( plugins_url( 'assets/images/icons/licensing/cc-by-nc.svg', ENVIRA_LITE_FILE ) ); ?>" alt="<?php esc_attr_e( '(CC BY-NC 4.0)', 'envira-gallery-lite' ); ?>" ></p>
 							</label>
 							<label for="licensing_type_cc-by-nc-nd" style=" border-color: rgb(124, 192, 72); flex-basis:40%;margin:10px 5px;padding:10px;border-radius:5px;">
 								<input type="radio" required="" name="licensing_type" id="licensing_type_cc-by-nc-nd" value="<?php esc_attr_e( 'cc-by-nc-nd', 'envira-gallery-lite' ); ?>">
 								<a href="<?php echo esc_url( 'https://creativecommons.org/licenses/by-nc-nd/4.0/' ); ?>" target="_blank"><?php esc_html_e( 'NonCommercial 4.0 No Derivatives', 'envira-gallery-lite' ); ?></a>
-								<?php esc_html_e( '(CC BY-NC-SA 4.0)', 'envira-gallery-lite' ); ?><p><img src="/wp-content/plugins/envira-gallery-lite/assets/images/icons/licensing/cc-by-nc-nd.svg" alt="<?php esc_attr_e( '(CC BY-NC-SA 4.0)', 'envira-gallery-lite' ); ?>"></p>
+								<?php esc_html_e( '(CC BY-NC-SA 4.0)', 'envira-gallery-lite' ); ?><p><img src="<?php echo esc_url( plugins_url( 'assets/images/icons/licensing/cc-by-nc-nd.svg', ENVIRA_LITE_FILE ) ); ?>" alt="<?php esc_attr_e( '(CC BY-NC-SA 4.0)', 'envira-gallery-lite' ); ?>"></p>
 							</label>
 							<label for="licensing_type_cc-by-nc-sa" style=" border-color: rgb(124, 192, 72); flex-basis:40%;margin:10px 5px;padding:10px;border-radius:5px;">
 								<input type="radio" required="" name="licensing_type" id="licensing_type_cc-by-nc-sa" value="<?php esc_attr_e( 'cc-by-nc-sa', 'envira-gallery-lite' ); ?>">
 								<a href="<?php echo esc_url( 'https://creativecommons.org/licenses/by-nc-sa/4.0/' ); ?>" target="_blank"><?php esc_html_e( 'NonCommercial 4.0 ShareALike', 'envira-gallery-lite' ); ?></a>
-								<?php esc_html_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?><p><img src="/wp-content/plugins/envira-gallery-lite/assets/images/icons/licensing/cc-by-nc-sa.svg" alt="<?php esc_attr_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?>" ></p>
+								<?php esc_html_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?><p><img src="<?php echo esc_url( plugins_url( 'assets/images/icons/licensing/cc-by-nc-sa.svg', ENVIRA_LITE_FILE ) ); ?>" alt="<?php esc_attr_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?>" ></p>
 							</label>
 							<label for="licensing_type_cc-by-nd" style=" border-color: rgb(124, 192, 72); flex-basis:40%;margin:10px 5px;padding:10px;border-radius:5px;">
 								<input type="radio" required="" name="licensing_type" id="licensing_type_cc-by-nd" value="<?php esc_attr_e( 'cc-by-nd', 'envira-gallery-lite' ); ?>">
 								<a href="<?php echo esc_url( 'https://creativecommons.org/licenses/by-nd/4.0/' ); ?>" target="_blank"><?php esc_html_e( 'No Derivatives', 'envira-gallery-lite' ); ?></a>
-								<?php esc_html_e( '(CC BY-ND 4.0)', 'envira-gallery-lite' ); ?><p><img src="/wp-content/plugins/envira-gallery-lite/assets/images/icons/licensing/cc-by-nd.svg" alt="<?php esc_attr_e( '(CC BY-ND 4.0)', 'envira-gallery-lite' ); ?>" ></p>
+								<?php esc_html_e( '(CC BY-ND 4.0)', 'envira-gallery-lite' ); ?><p><img src="<?php echo esc_url( plugins_url( 'assets/images/icons/licensing/cc-by-nd.svg', ENVIRA_LITE_FILE ) ); ?>" alt="<?php esc_attr_e( '(CC BY-ND 4.0)', 'envira-gallery-lite' ); ?>" ></p>
 							</label>
 							<label for="licensing_type_cc-by-sa" style=" border-color: rgb(124, 192, 72); flex-basis:40%;margin:10px 5px;padding:10px;border-radius:5px;">
 								<input type="radio" required="" name="licensing_type" id="licensing_type_cc-by-sa" value="<?php esc_attr_e( 'cc-by-sa', 'envira-gallery-lite' ); ?>">
 								<a href="<?php echo esc_url( 'https://creativecommons.org/licenses/by-sa/4.0/' ); ?>" target="_blank"><?php esc_html_e( 'ShareALike', 'envira-gallery-lite' ); ?></a>
-								<?php esc_html_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?><p><img src="/wp-content/plugins/envira-gallery-lite/assets/images/icons/licensing/cc-by-sa.svg" alt="<?php esc_attr_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?>" ></p>
+								<?php esc_html_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?><p><img src="<?php echo esc_url( plugins_url( 'assets/images/icons/licensing/cc-by-sa.svg', ENVIRA_LITE_FILE ) ); ?>" alt="<?php esc_attr_e( '(CC BY-SA 4.0)', 'envira-gallery-lite' ); ?>" ></p>
 							</label>
 						</td>
 

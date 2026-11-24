@@ -8,6 +8,55 @@
  * @author  Envira Gallery Team
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Validates that a plugin download URL is safe to pass to Plugin_Upgrader.
+ *
+ * Why no domain allowlist:
+ *   The caller already holds the install_plugins capability (admin-level), which
+ *   means WordPress itself will let them install from any URL via the native UI or
+ *   WP-CLI. Restricting domains here adds friction without closing any real attack
+ *   vector that the capability check doesn't already close.
+ *
+ *   Internal-IP / SSRF attacks are already blocked by WP_HTTP::block_request(),
+ *   which rejects private RFC-1918 ranges, loopback, and cloud-metadata IPs before
+ *   the HTTP request is ever made.
+ *
+ * What we DO enforce:
+ *   - Must use HTTPS (prevents credential interception on the wire).
+ *   - Must end with .zip (Plugin_Upgrader only handles ZIP archives anyway).
+ *   - Must be a well-formed URL with a non-empty host.
+ *
+ * @since 1.12.6
+ *
+ * @param string $url The download URL supplied by the caller.
+ * @return bool True when the URL passes all checks, false otherwise.
+ */
+function envira_gallery_is_valid_plugin_download_url( string $url ): bool {
+	$parsed = wp_parse_url( $url );
+
+	// Must have a scheme and a host.
+	if ( empty( $parsed['scheme'] ) || empty( $parsed['host'] ) ) {
+		return false;
+	}
+
+	// Enforce HTTPS — plain HTTP exposes the ZIP to interception/tampering.
+	if ( 'https' !== strtolower( $parsed['scheme'] ) ) {
+		return false;
+	}
+
+	// Plugin archives are always ZIP files; anything else is unexpected.
+	$path = isset( $parsed['path'] ) ? strtolower( $parsed['path'] ) : '';
+	if ( ! str_ends_with( $path, '.zip' ) ) {
+		return false;
+	}
+
+	return true;
+}
+
 add_action( 'wp_ajax_envira_gallery_change_type', 'envira_gallery_ajax_change_type' );
 /**
  * Changes the type of gallery to the user selection.
@@ -15,18 +64,26 @@ add_action( 'wp_ajax_envira_gallery_change_type', 'envira_gallery_ajax_change_ty
  * @since 1.0.0
  */
 function envira_gallery_ajax_change_type() {
-
 	// Run a security check first.
-	check_admin_referer( 'envira-gallery-change-type', 'nonce' );
-
-	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
-	}
+	check_ajax_referer( 'envira-gallery-change-type', 'nonce' );
 
 	// Prepare variables.
 	$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
-	$post    = get_post( $post_id );
-	$type    = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : null;
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
+	}
+	$post = get_post( $post_id );
+	// Sanitize at ingestion; strips tags and control characters.
+	$type = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : null;
+
+	// Validate against registered types; prevents arbitrary hook names and reflected values.
+	$instance = Envira_Gallery_Metaboxes::get_instance();
+	// Keys are the type slugs ('default', addon slugs, etc.).
+	$valid_types = array_keys( $instance->get_envira_types( $post ) );
+	// Strict comparison; prevents type-juggling bypass.
+	if ( ! in_array( $type, $valid_types, true ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid gallery type.', 'envira-gallery-lite' ) ] );
+	}
 
 	// Retrieve the data for the type selected.
 	ob_start();
@@ -53,15 +110,29 @@ add_action( 'wp_ajax_envira_gallery_set_user_setting', 'envira_gallery_ajax_set_
 function envira_gallery_ajax_set_user_setting() {
 
 	// Run a security check first.
-	check_admin_referer( 'envira-gallery-set-user-setting', 'nonce' );
+	check_ajax_referer( 'envira-gallery-set-user-setting', 'nonce' );
 
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
 	}
 
+	// Allowlist map: only known settings and their permitted values are accepted.
+	// Prevents arbitrary key/value injection into user meta via set_user_setting().
+	$allowed_settings = [
+		// Only setting used by this plugin.
+		'envira_gallery_image_view' => [ 'grid', 'list' ],
+	];
+
 	// Prepare variables.
-	$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	// Sanitize key at ingestion.
+	$name = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	// Sanitize value at ingestion.
 	$value = isset( $_POST['value'] ) ? sanitize_text_field( wp_unslash( $_POST['value'] ) ) : '';
+
+	// Reject unknown keys or invalid values — strict comparison prevents type-juggling bypass.
+	if ( ! array_key_exists( $name, $allowed_settings ) || ! in_array( $value, $allowed_settings[ $name ], true ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid setting name or value.', 'envira-gallery-lite' ) ] );
+	}
 
 	// Set user setting.
 	set_user_setting( $name, $value );
@@ -69,6 +140,56 @@ function envira_gallery_ajax_set_user_setting() {
 	// Send back the response.
 	wp_send_json_success();
 	die();
+}
+
+/**
+ * Checks whether the current user may add an attachment to a gallery.
+ *
+ * Gallery items derive their src, title and caption from the attachment id, so an
+ * attachment the user may not use must not be added. The rule is the one the AJAX
+ * image writers already apply: an attachment the user uploaded, or any attachment
+ * for a user who can edit others' posts.
+ *
+ * An id already in the gallery is always allowed: re-sending it adds nothing, and
+ * refusing it would break re-saving a gallery that already holds someone else's
+ * image (added by an Editor, or before this check existed). "Already in" means a real
+ * item with a src, so a key that only carries status or meta does not count.
+ *
+ * @since 1.16.2
+ *
+ * @param int $attachment_id Attachment ID.
+ * @param int $gallery_id    Optional. Gallery the attachment is being added to.
+ * @return bool True if the user may use the attachment, or it is already in the gallery.
+ */
+function envira_gallery_user_can_insert_attachment( $attachment_id, $gallery_id = 0 ) {
+
+	if ( ! is_scalar( $attachment_id ) ) {
+		return false;
+	}
+
+	$attachment_id = absint( $attachment_id );
+	$gallery_id    = absint( $gallery_id );
+
+	if ( ! $attachment_id ) {
+		return false;
+	}
+
+	// Always an attachment: membership below only waives the ownership rule.
+	$attachment = get_post( $attachment_id );
+
+	if ( ! $attachment || 'attachment' !== $attachment->post_type ) {
+		return false;
+	}
+
+	if ( $gallery_id ) {
+		$gallery_data = get_post_meta( $gallery_id, '_eg_gallery_data', true );
+
+		if ( is_array( $gallery_data ) && ! empty( $gallery_data['gallery'][ $attachment_id ]['src'] ) ) {
+			return true;
+		}
+	}
+
+	return (int) $attachment->post_author === get_current_user_id() || current_user_can( 'edit_others_posts' );
 }
 
 add_action( 'wp_ajax_envira_gallery_load_image', 'envira_gallery_ajax_load_image' );
@@ -80,15 +201,23 @@ add_action( 'wp_ajax_envira_gallery_load_image', 'envira_gallery_ajax_load_image
 function envira_gallery_ajax_load_image() {
 
 	// Run a security check first.
-	check_admin_referer( 'envira-gallery-load-image', 'nonce' );
-
-	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
-	}
+	check_ajax_referer( 'envira-gallery-load-image', 'nonce' );
 
 	// Prepare variables.
 	$id      = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : null;
 	$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
+	}
+
+	$attachment = get_post( $id );
+	if ( ! $attachment || ( 'attachment' !== $attachment->post_type ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid attachment.', 'envira-gallery-lite' ) ] );
+	}
+	if ( (int) $attachment->post_author !== get_current_user_id() && ! current_user_can( 'edit_others_posts' ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You do not have permission to use this attachment.', 'envira-gallery-lite' ) ] );
+	}
 
 	// Set post meta to show that this image is attached to one or more Envira galleries.
 	$has_gallery = get_post_meta( $id, '_eg_has_gallery', true );
@@ -148,7 +277,7 @@ add_action( 'wp_ajax_envira_gallery_insert_images', 'envira_gallery_ajax_insert_
 function envira_gallery_ajax_insert_images() {
 
 	// Run a security check first.
-	check_admin_referer( 'envira-gallery-insert-images', 'nonce' );
+	check_ajax_referer( 'envira-gallery-insert-images', 'nonce' );
 
 	// Get the Envira Gallery ID.
 	$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
@@ -165,7 +294,40 @@ function envira_gallery_ajax_insert_images() {
 	$images = [];
 
 	if ( isset( $_POST['images'] ) ) {
-		$images = json_decode( sanitize_text_field( wp_unslash( $_POST['images'] ) ), true );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw JSON blob is decoded, then every field inside the loop below is individually sanitized (absint/esc_url_raw/sanitize_text_field/wp_kses_post) before use.
+		$images = json_decode( wp_unslash( $_POST['images'] ), true );
+		if ( ! is_array( $images ) ) {
+			$images = [];
+		}
+		foreach ( $images as $i => $image ) {
+			$images[ $i ] = [
+				'id'      => isset( $image['id'] ) ? absint( $image['id'] ) : 0,
+				'src'     => isset( $image['src'] ) ? esc_url_raw( $image['src'] ) : '',
+				'title'   => isset( $image['title'] ) ? sanitize_text_field( $image['title'] ) : '',
+				'alt'     => isset( $image['alt'] ) ? sanitize_text_field( $image['alt'] ) : '',
+				'caption' => isset( $image['caption'] ) ? wp_kses_post( $image['caption'] ) : '',
+				'link'    => isset( $image['link'] ) ? esc_url_raw( $image['link'] ) : '',
+				'url'     => isset( $image['url'] ) ? esc_url_raw( $image['url'] ) : '',
+			];
+		}
+	}
+
+	// Drop items the user may not add. Their URL is never stored, and the hooks
+	// below never see them.
+	$requested = count( $images );
+	$images    = array_values(
+		array_filter(
+			$images,
+			function ( $image ) use ( $post_id ) {
+				return envira_gallery_user_can_insert_attachment( $image['id'], $post_id );
+			}
+		)
+	);
+	$skipped   = $requested - count( $images );
+
+	// Every pick was refused: say so, rather than report success with nothing added.
+	if ( $requested > 0 && 0 === count( $images ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to add the selected images to this gallery.', 'envira-gallery-lite' ) ] );
 	}
 
 	// Grab and update any gallery data if necessary.
@@ -223,8 +385,22 @@ function envira_gallery_ajax_insert_images() {
 		$html .= Envira_Gallery_Metaboxes::get_instance()->get_gallery_item( $id, $data, $post_id );
 	}
 
+	$output = [ 'success' => $html ];
+
+	// Some picks were refused: tell the UI so the user knows why they are missing.
+	if ( $skipped > 0 ) {
+		$output['skipped'] = $skipped;
+		$output['message'] = esc_html(
+			sprintf(
+				/* translators: %d: number of images that were not added. */
+				_n( '%d selected image was not added because you are not allowed to use it.', '%d selected images were not added because you are not allowed to use them.', $skipped, 'envira-gallery-lite' ),
+				$skipped
+			)
+		);
+	}
+
 	// Output JSON and exit.
-	echo wp_json_encode( [ 'success' => $html ] );
+	echo wp_json_encode( $output );
 	die;
 }
 
@@ -237,7 +413,7 @@ add_action( 'wp_ajax_envira_gallery_sort_images', 'envira_gallery_ajax_sort_imag
 function envira_gallery_ajax_sort_images() {
 
 	// Run a security check first.
-	check_admin_referer( 'envira-gallery-sort', 'nonce' );
+	check_ajax_referer( 'envira-gallery-sort', 'nonce' );
 
 	// Get the Envira Gallery ID.
 	$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
@@ -251,8 +427,23 @@ function envira_gallery_ajax_sort_images() {
 	}
 
 	// Prepare variables.
-	$order        = isset( $_POST['order'] ) ? explode( ',', wp_unslash( $_POST['order'] ) ) : ''; // @codingStandardsIgnoreLine
+	$order        = isset( $_POST['order'] ) ? array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_POST['order'] ) ) ) ) ) : [];
 	$gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
+
+	$existing_ids = isset( $gallery_data['gallery'] ) ? array_keys( $gallery_data['gallery'] ) : [];
+	$order        = array_filter(
+		$order,
+		function ( $id ) use ( $existing_ids ) {
+			return in_array( $id, $existing_ids, true );
+		}
+	);
+
+	// Guard: if every submitted ID was filtered out but the gallery has images,
+	// something went wrong (race condition, stale tab, bad request) — abort rather
+	// than silently save an empty gallery and delete all images.
+	if ( empty( $order ) && ! empty( $existing_ids ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'No valid image IDs submitted for sorting.', 'envira-gallery-lite' ) ] );
+	}
 
 	// Copy the gallery config, removing the images
 	// Stops config from getting lost when sorting + not clicking Publish/Update.
@@ -286,12 +477,12 @@ function envira_gallery_ajax_remove_image() {
 	// Run a security check first.
 	check_admin_referer( 'envira-gallery-remove-image', 'nonce' );
 
-	if ( ! current_user_can( 'edit_posts' ) ) {
+	// Prepare variables.
+	$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
 		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
 	}
-
-	// Prepare variables.
-	$post_id      = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
 	$attach_id    = isset( $_POST['attachment_id'] ) ? absint( wp_unslash( $_POST['attachment_id'] ) ) : null;
 	$gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
 	$in_gallery   = get_post_meta( $post_id, '_eg_in_gallery', true );
@@ -392,7 +583,6 @@ add_action( 'wp_ajax_envira_gallery_save_meta', 'envira_gallery_ajax_save_meta' 
  * @since 1.0.0
  */
 function envira_gallery_ajax_save_meta() {
-
 	// Run a security check first.
 	check_ajax_referer( 'envira-gallery-save-meta', 'nonce' );
 
@@ -409,12 +599,19 @@ function envira_gallery_ajax_save_meta() {
 
 	// Prepare variables.
 	$attach_id    = isset( $_POST['attach_id'] ) ? absint( wp_unslash( $_POST['attach_id'] ) ) : null;
-	$meta         = isset( $_POST['meta'] ) ? array_map( 'sanitize_text_field', wp_unslash( (array) $_POST['meta'] ) ) : [];
+	$raw_meta     = isset( $_POST['meta'] ) ? wp_unslash( (array) $_POST['meta'] ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Array is allowlisted to known keys below, then each value is individually sanitized (wp_kses/sanitize_text_field/esc_url_raw/wp_kses_post) before save.
+	$meta         = array_intersect_key( $raw_meta, array_flip( [ 'src', 'title', 'alt', 'caption', 'link', 'link_new_window' ] ) );
 	$gallery_data = get_post_meta( $post_id, '_eg_gallery_data', true );
 
 	// Prevent invalid data from being saved.
 	if ( ! $post_id || ! $attach_id || empty( $meta['src'] ) ) {
 		wp_send_json_error( 'Unable to save' );
+	}
+
+	// Only edit an item already in the gallery. Adding one goes through insert_images,
+	// which checks the user against the attachment.
+	if ( ! is_array( $gallery_data ) || ! isset( $gallery_data['gallery'][ $attach_id ] ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'That image is not in this gallery.', 'envira-gallery-lite' ) ] );
 	}
 
 	$wp_kses_allowed_html = [
@@ -454,15 +651,21 @@ function envira_gallery_ajax_save_meta() {
 	}
 
 	if ( isset( $meta['alt'] ) ) {
-		$gallery_data['gallery'][ $attach_id ]['alt'] = trim( esc_html( $meta['alt'] ) );
+		// sanitize_text_field() strips HTML tags without encoding; esc_attr() at render handles encoding.
+		$gallery_data['gallery'][ $attach_id ]['alt'] = sanitize_text_field( trim( $meta['alt'] ) );
 	}
 
 	if ( isset( $meta['link'] ) ) {
-		$gallery_data['gallery'][ $attach_id ]['link'] = esc_url( $meta['link'] );
+		// Use esc_url_raw() (no HTML-encoding) so esc_url() at render doesn't double-encode &amp;.
+		$gallery_data['gallery'][ $attach_id ]['link'] = esc_url_raw( $meta['link'] );
 	}
 
 	if ( isset( $meta['link_new_window'] ) ) {
-		$gallery_data['gallery'][ $attach_id ]['link_new_window'] = trim( $meta['link_new_window'] );
+		$gallery_data['gallery'][ $attach_id ]['link_new_window'] = in_array( (string) $meta['link_new_window'], [ '0', '1' ], true ) ? $meta['link_new_window'] : '0';
+	}
+
+	if ( isset( $meta['caption'] ) ) {
+		$gallery_data['gallery'][ $attach_id ]['caption'] = wp_kses_post( $meta['caption'] );
 	}
 
 	// Allow filtering of meta before saving.
@@ -502,8 +705,38 @@ function envira_gallery_ajax_save_bulk_meta() {
 	}
 
 	// Prepare variables.
-	$image_ids = isset( $_POST['image_ids'] ) ? wp_unslash( $_POST['image_ids'] ) : array(); // @codingStandardsIgnoreLine - Array
-	$meta      = isset( $_POST['meta'] ) ? wp_unslash( $_POST['meta'] ) : array(); // @codingStandardsIgnoreLine - Array
+	$image_ids = isset( $_POST['image_ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['image_ids'] ) ) : array();
+	$image_ids = array_filter( $image_ids );
+
+	// Allowlist: only accept known meta keys to prevent arbitrary data storage (blocklist approach misses unknown keys).
+	$raw_meta = isset($_POST['meta']) ? (array) wp_unslash($_POST['meta']) : array(); // @codingStandardsIgnoreLine - Array
+	$meta     = array_intersect_key(
+		$raw_meta,
+		array(
+			'title'           => true,
+			'alt'             => true,
+			'link'            => true,
+			'link_new_window' => true,
+			'caption'         => true,
+		)
+	); // Allowlist: discard any keys not in this set.
+
+	// Sanitize each allowed field at point of ingestion to prevent stored XSS.
+	if ( isset( $meta['title'] ) ) {
+		$meta['title'] = wp_kses_post( $meta['title'] ); // Allow safe HTML (bold, italic, etc.) but strip script/event tags.
+	}
+	if ( isset( $meta['alt'] ) ) {
+		$meta['alt'] = sanitize_text_field( $meta['alt'] ); // Plain text only — alt attributes never need HTML.
+	}
+	if ( isset( $meta['link'] ) ) {
+		$meta['link'] = esc_url_raw( $meta['link'] ); // Sanitize URL for storage; esc_url() is for output only.
+	}
+	if ( isset( $meta['link_new_window'] ) ) {
+		$meta['link_new_window'] = (bool) $meta['link_new_window'] ? '1' : '0'; // Cast to boolean string to prevent arbitrary value storage.
+	}
+	if ( isset( $meta['caption'] ) ) {
+		$meta['caption'] = wp_kses_post( $meta['caption'] ); // Allow safe HTML but strip script/event tags.
+	}
 
 	// Check the required variables exist.
 	if ( empty( $post_id ) ) {
@@ -529,25 +762,29 @@ function envira_gallery_ajax_save_bulk_meta() {
 			continue;
 		}
 
-		// Update image metadata.
+		// Update image metadata. Values are already sanitized at ingestion above; assign directly.
 		if ( isset( $meta['title'] ) && ! empty( $meta['title'] ) ) {
-			$gallery_data['gallery'][ $image_id ]['title'] = trim( $meta['title'] );
+			$gallery_data['gallery'][ $image_id ]['title'] = $meta['title']; // Already sanitized via wp_kses_post() at ingestion.
 		}
 
 		if ( isset( $meta['alt'] ) && ! empty( $meta['alt'] ) ) {
-			$gallery_data['gallery'][ $image_id ]['alt'] = trim( esc_html( $meta['alt'] ) );
+			// $meta['alt'] already sanitize_text_field()'d above; esc_attr() at render handles encoding.
+			$gallery_data['gallery'][ $image_id ]['alt'] = trim( $meta['alt'] );
 		}
 
 		if ( isset( $meta['link'] ) && ! empty( $meta['link'] ) ) {
-			$gallery_data['gallery'][ $image_id ]['link'] = esc_url( $meta['link'] );
+			// $meta['link'] already esc_url_raw()'d above; esc_url() at render handles encoding.
+			$gallery_data['gallery'][ $image_id ]['link'] = $meta['link'];
 		}
 
-		if ( isset( $meta['link_new_window'] ) && ! empty( $meta['link_new_window'] ) ) {
-			$gallery_data['gallery'][ $image_id ]['link_new_window'] = trim( $meta['link_new_window'] );
+		if ( isset( $meta['link_new_window'] ) ) {
+			// Use isset() not empty(): empty('0') is true, which would prevent saving '0' (disabled).
+			// Value already cast to '0'/'1' at ingestion above.
+			$gallery_data['gallery'][ $image_id ]['link_new_window'] = $meta['link_new_window'];
 		}
 
 		if ( isset( $meta['caption'] ) && ! empty( $meta['caption'] ) ) {
-			$gallery_data['gallery'][ $image_id ]['caption'] = trim( $meta['caption'] );
+			$gallery_data['gallery'][ $image_id ]['caption'] = $meta['caption']; // Already sanitized via wp_kses_post() at ingestion.
 		}
 
 		// Allow filtering of meta before saving.
@@ -576,12 +813,12 @@ function envira_gallery_ajax_refresh() {
 	// Run a security check first.
 	check_admin_referer( 'envira-gallery-refresh', 'nonce' );
 
-	if ( ! current_user_can( 'edit_posts' ) ) {
-		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
-	}
-
 	// Prepare variables.
 	$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : null;
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
+	}
 	$gallery = '';
 
 	// Grab all gallery data.
@@ -614,7 +851,7 @@ function envira_gallery_ajax_load_gallery_data() {
 	$gallery_id = isset( $_POST['post_id'] ) ? absint( sanitize_key( $_POST['post_id'] ) ) : null;
 
 	if ( ! current_user_can( 'edit_post', $gallery_id ) ) {
-			wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
 	}
 
 	$gallery_data = get_post_meta( $gallery_id, '_eg_gallery_data', true );
@@ -622,6 +859,27 @@ function envira_gallery_ajax_load_gallery_data() {
 	// Send back the gallery data.
 	echo wp_json_encode( $gallery_data );
 	die;
+}
+
+/**
+ * Returns the basenames of all installed plugins whose folder starts with 'envira-'.
+ * Used to restrict activate/deactivate actions to known Envira addons, preventing
+ * privilege-escalation via arbitrary plugin-path injection (High08).
+ *
+ * @return string[] Indexed array of allowed plugin basenames, e.g. ['envira-albums/envira-albums.php'].
+ */
+function envira_gallery_get_allowed_addon_plugins() {
+	// get_plugins() returns only plugins present in the WP plugins directory — no filesystem traversal possible.
+	return array_keys(
+		array_filter(
+			get_plugins(),
+			static function ( $plugin_data, $plugin_file ) {
+				// Only allow plugins whose top-level folder (or single file) starts with 'envira-'.
+				return strpos( $plugin_file, 'envira-' ) === 0;
+			},
+			ARRAY_FILTER_USE_BOTH
+		)
+	);
 }
 
 add_action( 'wp_ajax_envira_gallery_install_addon', 'envira_gallery_ajax_install_addon' );
@@ -641,11 +899,22 @@ function envira_gallery_ajax_install_addon() {
 
 	// Install the addon.
 	if ( isset( $_POST['plugin'] ) ) {
-		$download_url = esc_url_raw( wp_unslash( $_POST['plugin'] ) );
+		$download_url = esc_url_raw( wp_unslash( $_POST['plugin'] ) ); // Sanitize URL at ingestion.
+
+		// Validate URL structure (HTTPS + .zip). No domain allowlist: the caller
+		// already holds install_plugins (admin-level) and can install from any host
+		// via native WP UI. Internal-IP SSRF is blocked by WP_HTTP::block_request().
+		if ( ! envira_gallery_is_valid_plugin_download_url( $download_url ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Invalid plugin URL. Must be an HTTPS .zip address.', 'envira-gallery-lite' ) ] );
+		}
+
 		global $hook_suffix;
 
 		// Set the current screen to avoid undefined notices.
 		set_current_screen();
+
+		$method = '';
+		$url    = esc_url( admin_url( 'edit.php?post_type=envira&page=envira-gallery-lite-addons' ) );
 
 		// Start output bufferring to catch the filesystem form if credentials are needed.
 		ob_start();
@@ -695,7 +964,6 @@ add_action( 'wp_ajax_envira_gallery_activate_addon', 'envira_gallery_ajax_activa
  * @since 1.0.0
  */
 function envira_gallery_ajax_activate_addon() {
-
 	// Run a security check first.
 	check_admin_referer( 'envira-gallery-activate', 'nonce' );
 
@@ -705,7 +973,31 @@ function envira_gallery_ajax_activate_addon() {
 
 	// Activate the addon.
 	if ( isset( $_POST['plugin'] ) ) {
-		$activate = activate_plugin( wp_unslash( $_POST['plugin'] ) );  // @codingStandardsIgnoreLine
+		// Sanitize at ingestion; strips tags and control characters.
+		$plugin = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+
+		// Reject path traversal sequences (e.g. "../") to prevent escaping the plugins directory.
+		if ( 0 !== validate_file( $plugin ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Invalid plugin path.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Restrict to the Envira addon namespace; prevents activating arbitrary installed plugins.
+		if ( 0 !== strpos( $plugin, 'envira-' ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Not an Envira addon.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Confirm the plugin is actually installed; prevents targeting guessed-but-absent basenames.
+		if ( ! array_key_exists( $plugin, get_plugins() ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Plugin not found.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Reject any basename not present in the allowed addon list BEFORE activating to prevent
+		// a non-permitted plugin from being silently activated before the check fires.
+		if ( ! in_array( $plugin, envira_gallery_get_allowed_addon_plugins(), true ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Plugin not permitted.', 'envira-gallery-lite' ) ] );
+		}
+
+		$activate = activate_plugin( $plugin );
 
 		if ( is_wp_error( $activate ) ) {
 			echo wp_json_encode( [ 'error' => $activate->get_error_message() ] );
@@ -734,7 +1026,25 @@ function envira_gallery_ajax_deactivate_addon() {
 
 	// Deactivate the addon.
 	if ( isset( $_POST['plugin'] ) ) {
-		$deactivate = deactivate_plugins( wp_unslash( $_POST['plugin'] ) );  // @codingStandardsIgnoreLine
+		// Sanitize at ingestion; strips tags and control characters.
+		$plugin = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+
+		// Reject path traversal sequences (e.g. "../") to prevent escaping the plugins directory.
+		if ( 0 !== validate_file( $plugin ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Invalid plugin path.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Restrict to the Envira addon namespace; prevents deactivating arbitrary installed plugins.
+		if ( 0 !== strpos( $plugin, 'envira-' ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Not an Envira addon.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Confirm the plugin is currently active; prevents operating on guessed-but-absent basenames.
+		if ( ! is_plugin_active( $plugin ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Plugin not active.', 'envira-gallery-lite' ) ] );
+		}
+
+		deactivate_plugins( $plugin );
 	}
 
 	echo wp_json_encode( true );
@@ -769,7 +1079,7 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 			'thumb'   => '',
 		];
 	} else {
-		$src       = isset( $image['src'] ) ? $image['src'] : ( ! empty( $image['url'] ) ? $image['url'] : $url_from_src );
+		$src       = ! empty( $image['src'] ) ? $image['src'] : ( ! empty( $image['url'] ) ? $image['url'] : $url_from_src );
 		$link      = isset( $image['link'] ) && wp_http_validate_url( $image['link'] ) ? $image['link'] : $src;
 		$new_image = [
 			'status'  => 'active',
@@ -793,7 +1103,6 @@ function envira_gallery_ajax_prepare_gallery_data( $gallery_data, $id, $image = 
 
 		// Add image, this will default to the end of the array.
 		$gallery_data['gallery'][ $id ] = $image;
-
 	}
 
 	// Filter and return.
@@ -875,6 +1184,20 @@ function envira_gallery_get_attachment_links() {
 	// Get required inputs.
 	$attachment_id = isset( $_POST['attachment_id'] ) ? absint( wp_unslash( $_POST['attachment_id'] ) ) : null;
 
+	if ( ! $attachment_id ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid attachment ID.', 'envira-gallery-lite' ) ] );
+	}
+
+	// Verify the attachment exists and is a valid attachment.
+	$attachment = get_post( $attachment_id );
+	if ( ! $attachment || 'attachment' !== $attachment->post_type ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid attachment.', 'envira-gallery-lite' ) ] );
+	}
+
+	if ( ! current_user_can( 'upload_files' ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to access attachments.', 'envira-gallery-lite' ) ] );
+	}
+
 	// Return the attachment's links.
 	wp_send_json_success(
 		[
@@ -901,9 +1224,9 @@ function envira_gallery_editor_get_galleries() {
 	}
 
 	// Get POSTed fields.
-	$search       = isset( $_POST['search'] ) ? (bool) wp_unslash( $_POST['search'] ) : false; // @codingStandardsIgnoreLine
-	$search_terms = isset( $_POST['search_terms'] ) ? sanitize_text_field( wp_unslash( $_POST['search_terms'] ) ) : ''; // @codingStandardsIgnoreLine
-	$prepend_ids  = isset( $_POST['prepend_ids'] ) ? stripslashes_deep( wp_unslash( $_POST['prepend_ids'] ) ) : array(); // @codingStandardsIgnoreLine
+	$search       = isset($_POST['search']) ? (bool) wp_unslash($_POST['search']) : false; // @codingStandardsIgnoreLine
+	$search_terms = isset($_POST['search_terms']) ? sanitize_text_field(wp_unslash($_POST['search_terms'])) : ''; // @codingStandardsIgnoreLine
+	$prepend_ids  = isset($_POST['prepend_ids']) ? stripslashes_deep(wp_unslash($_POST['prepend_ids'])) : array(); // @codingStandardsIgnoreLine
 	$results      = [];
 
 	// Get galleries.
@@ -921,7 +1244,7 @@ function envira_gallery_editor_get_galleries() {
 		}
 
 		if ( ! empty( $gallery['config']['title'] ) ) {
-			$gallery_title = $gallery['config']['title'];
+			$gallery_title = wp_specialchars_decode( $gallery['config']['title'], ENT_QUOTES );
 		} else {
 			$gallery_title = false;
 		}
@@ -954,8 +1277,22 @@ function envira_gallery_editor_get_galleries() {
 
 		// Get each Gallery.
 		foreach ( $prepend_ids as $gallery_id ) {
+			$gallery_id   = is_scalar( $gallery_id ) ? absint( $gallery_id ) : 0;
+			$gallery_post = $gallery_id ? get_post( $gallery_id ) : null;
+			$thumbnail    = false;
+
+			// Only galleries the user may see, as the shortcode allows: without this any id
+			// returned another user's private or draft gallery title, slug and first image.
+			if ( ! $gallery_post || ( 'publish' !== get_post_status( $gallery_post ) && ! current_user_can( 'read_post', $gallery_post->ID ) ) ) {
+				continue;
+			}
+
 			// Get gallery.
 			$gallery = get_post_meta( $gallery_id, '_eg_gallery_data', true );
+
+			if ( ! is_array( $gallery ) || empty( $gallery['id'] ) ) {
+				continue;
+			}
 
 			// Get gallery first image.
 			if ( isset( $gallery['gallery'] ) && ! empty( $gallery['gallery'] ) ) {
@@ -969,7 +1306,7 @@ function envira_gallery_editor_get_galleries() {
 			$prepend_results[] = [
 				'id'        => $gallery['id'],
 				'slug'      => $gallery['config']['slug'],
-				'title'     => $gallery['config']['title'],
+				'title'     => wp_specialchars_decode( $gallery['config']['title'], ENT_QUOTES ),
 				'thumbnail' => ( ( isset( $thumbnail ) && is_array( $thumbnail ) ) ? $thumbnail[0] : '' ),
 				'action'    => 'gallery', // Tells the editor modal whether this is a Gallery or Album for the shortcode output.
 			];
@@ -998,10 +1335,11 @@ function envira_gallery_move_media() {
 	check_admin_referer( 'envira-gallery-move-media', 'nonce' );
 
 	// Get the Envira Gallery ID.
-	$from_gallery_id = isset( $_POST['from_gallery_id'] ) ? absint( wp_unslash( $_POST['from_gallery_id'] ) ) : null;
+	// absint() always returns an integer; default to 0 and test for falsiness (null check was never true).
+	$from_gallery_id = isset( $_POST['from_gallery_id'] ) ? absint( wp_unslash( $_POST['from_gallery_id'] ) ) : 0;
 
-	if ( null === $from_gallery_id ) {
-		wp_send_json_error( [ 'message' => esc_html__( 'Invalid Post ID.', 'envira-gallery-lite' ) ] );
+	if ( ! $from_gallery_id ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid From Gallery ID.', 'envira-gallery-lite' ) ] );
 	}
 
 	if ( ! current_user_can( 'edit_post', $from_gallery_id ) ) {
@@ -1010,27 +1348,47 @@ function envira_gallery_move_media() {
 
 	// Get POSTed fields.
 	$to_gallery_id = isset( $_POST['to_gallery_id'] ) ? absint( $_POST['to_gallery_id'] ) : null;
-	$image_ids       = isset( $_POST['image_ids'] ) ? wp_unslash( $_POST['image_ids'] ) : array(); // @codingStandardsIgnoreLine
+	$image_ids       = isset($_POST['image_ids']) ? wp_unslash($_POST['image_ids']) : array(); // @codingStandardsIgnoreLine
 
 	if ( ! $from_gallery_id ) {
 		wp_send_json_error( __( 'The From Gallery ID has not been specified.', 'envira-gallery-lite' ) );
 	}
 	if ( ! $to_gallery_id ) {
-		wp_send_json_error( __( 'The From Gallery ID has not been specified.', 'envira-gallery-lite' ) );
+		wp_send_json_error( __( 'The To Gallery ID has not been specified.', 'envira-gallery-lite' ) );
 	}
-	if ( count( $image_ids ) === 0 ) {
-		wp_send_json_error( __( 'No images were selected to be moved between Galleries.', 'envira-gallery-lite' ) );
+
+	if ( ! current_user_can( 'edit_post', $to_gallery_id ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to edit galleries.', 'envira-gallery-lite' ) ] );
+	}
+
+	// Guard against a non-array POST value; would cause TypeError in PHP 8.
+	$raw_ids = isset( $_POST['image_ids'] ) ? wp_unslash( $_POST['image_ids'] ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below via absint().
+	if ( ! is_array( $raw_ids ) || empty( $raw_ids ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'No images were selected to be moved between Galleries.', 'envira-gallery-lite' ) ] );
+	}
+
+	// Cast each ID to a non-negative integer and discard zeros; array_values re-indexes after filter.
+	$image_ids = array_values( array_filter( array_map( 'absint', $raw_ids ) ) );
+	if ( empty( $image_ids ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'No valid image IDs provided.', 'envira-gallery-lite' ) ] );
 	}
 
 	// Get from and to Galleries.
 	$from_gallery = Envira_Gallery::get_instance()->get_gallery( $from_gallery_id );
 	$to_gallery   = Envira_Gallery::get_instance()->get_gallery( $to_gallery_id );
 
-	// Iterate through each image ID, adding the image to $to_gallery, then removing from $from_gallery.
+	// get_gallery() returns false when a post has no _eg_gallery_data meta; guard before use.
+	if ( ! is_array( $from_gallery ) || ! isset( $from_gallery['gallery'] ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Source gallery data not found.', 'envira-gallery-lite' ) ] );
+	}
+	if ( ! is_array( $to_gallery ) || ! isset( $to_gallery['gallery'] ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Destination gallery data not found.', 'envira-gallery-lite' ) ] );
+	}
+
+	// Move each image from the source gallery to the destination gallery.
 	foreach ( $image_ids as $image_id ) {
-		// Check the image exists in $from_gallery.
-		// If not, skip this image.
-		if ( ! isset( $from_gallery['gallery'][ $image_id ] ) ) {
+		// Use array_key_exists rather than isset so null-valued entries still count as present.
+		if ( ! array_key_exists( $image_id, $from_gallery['gallery'] ) ) {
 			continue;
 		}
 
@@ -1067,7 +1425,25 @@ function envira_activate_partner() {
 
 	// Activate the addon.
 	if ( isset( $_POST['basename'] ) ) {
-		$activate = activate_plugin( sanitize_text_field( wp_unslash( $_POST['basename'] ) ) );
+		// Sanitize; strips tags and control characters.
+		$plugin = sanitize_text_field( wp_unslash( $_POST['basename'] ) );
+
+		// Reject path traversal (e.g. "../") and absolute paths.
+		if ( 0 !== validate_file( $plugin ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Invalid plugin path.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Restrict to the Envira namespace; prevents targeting arbitrary plugins.
+		if ( 0 !== strpos( $plugin, 'envira-' ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Not an Envira addon.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Confirm the plugin is installed before attempting activation.
+		if ( ! array_key_exists( $plugin, get_plugins() ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Plugin not found.', 'envira-gallery-lite' ) ] );
+		}
+
+		$activate = activate_plugin( $plugin );
 
 		if ( is_wp_error( $activate ) ) {
 			echo wp_json_encode( [ 'error' => $activate->get_error_message() ] );
@@ -1098,7 +1474,25 @@ function envira_deactivate_partner() {
 
 	// Deactivate the addon.
 	if ( isset( $_POST['basename'] ) ) {
-		$deactivate = deactivate_plugins( wp_unslash( $_POST['basename'] ) );  // @codingStandardsIgnoreLine
+		// Sanitize; was wp_unslash() only before — no sanitization at all.
+		$plugin = sanitize_text_field( wp_unslash( $_POST['basename'] ) );
+
+		// Reject path traversal and absolute paths.
+		if ( 0 !== validate_file( $plugin ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Invalid plugin path.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Restrict to the Envira namespace; prevents deactivating arbitrary plugins.
+		if ( 0 !== strpos( $plugin, 'envira-' ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Not an Envira addon.', 'envira-gallery-lite' ) ] );
+		}
+
+		// Confirm the plugin is currently active before deactivating.
+		if ( ! is_plugin_active( $plugin ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Plugin not active.', 'envira-gallery-lite' ) ] );
+		}
+
+		deactivate_plugins( $plugin );
 	}
 
 	echo wp_json_encode( true );
@@ -1124,7 +1518,15 @@ function envira_install_partner() {
 	// Install the addon.
 	if ( isset( $_POST['download_url'] ) ) {
 
-		$download_url = esc_url_raw( wp_unslash( $_POST['download_url'] ) );
+		$download_url = esc_url_raw( wp_unslash( $_POST['download_url'] ) ); // Sanitize URL at ingestion.
+
+		// Validate URL structure (HTTPS + .zip). No domain allowlist: the caller
+		// already holds install_plugins (admin-level) and can install from any host
+		// via native WP UI. Internal-IP SSRF is blocked by WP_HTTP::block_request().
+		if ( ! envira_gallery_is_valid_plugin_download_url( $download_url ) ) {
+			wp_send_json_error( [ 'message' => esc_html__( 'Invalid plugin URL. Must be an HTTPS .zip address.', 'envira-gallery-lite' ) ] );
+		}
+
 		global $hook_suffix;
 
 		// Set the current screen to avoid undefined notices.
@@ -1262,6 +1664,10 @@ function envira_connect() {
 	}
 
 	$download_url = esc_url_raw( $valid_key->download_url );
+
+	if ( ! envira_gallery_is_valid_plugin_download_url( $download_url ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid plugin URL. Must be an HTTPS .zip address.', 'envira-gallery-lite' ) ] );
+	}
 
 	// Start output bufferring to catch the filesystem form if credentials are needed.
 	ob_start();

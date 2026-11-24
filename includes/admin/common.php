@@ -96,8 +96,12 @@ class Envira_Gallery_Common_Admin {
 		add_action( 'in_admin_footer', [ $this, 'footer_template' ] );
 		add_action( 'admin_footer', [ $this, 'notifications_template' ] );
 		add_action( 'admin_menu', [ $this, 'add_upgrade_menu_item' ], 99 );
+		add_action( 'admin_menu', [ $this, 'add_cdn_menu_item' ], 11 );
 		add_action( 'admin_head', [ $this, 'admin_inline_styles' ] );
 		add_action( 'admin_footer', [ $this, 'admin_sidebar_target' ] );
+
+		// Add action to output JS for Envira CDN menu item.
+		add_action( 'admin_footer', [ $this, 'admin_cdn_menu_target_blank' ] );
 	}
 
 	/**
@@ -107,7 +111,20 @@ class Envira_Gallery_Common_Admin {
 	 */
 	public function add_capabilities() {
 
-		( new \Envira\Admin\Envira_Capabilities() )->add_capabilities();
+		// Static, so this does not construct the deprecated class and emit its
+		// _deprecated_function() notice on every admin request. The constructor
+		// also hooked the list and edit-screen access guards, so register those
+		// here too.
+		\Envira\Admin\Envira_Capabilities::register_access_hooks();
+
+		// Same bail as Envira_Capabilities::add_capabilities(): the permissions
+		// settings save writes the capabilities itself.
+		// phpcs:ignore WordPress.Security.NonceVerification
+		if ( isset( $_POST['envira-permissions-nonce'] ) ) {
+			return;
+		}
+
+		\Envira\Admin\Envira_Capabilities::register_capabilities();
 	}
 
 	/**
@@ -120,10 +137,19 @@ class Envira_Gallery_Common_Admin {
 	public function admin_inline_styles() {
 		echo '<style>
 			.envira-sidebar-upgrade-pro {
-				background-color: #37993B;
+				background-color: #00ac53;
+			}
+			.envira-sidebar-upgrade-pro:hover {
+				background-color: #1c803d;
 			}
 			.envira-sidebar-upgrade-pro a {
 				color: #fff !important;
+			}
+			.cdn_new_badge {
+				color:#f18200;
+				vertical-align:super;
+				font-size:9px;
+				margin-left:3px;
 			}
 		</style>';
 	}
@@ -140,6 +166,7 @@ class Envira_Gallery_Common_Admin {
 		<script type="text/javascript">
 		jQuery(document).ready(function($) {
 			$('li.envira-sidebar-upgrade-pro a').attr('target','_blank');
+			$('a:has(.cdn_new_badge)').attr('target','_blank');
 		});
 		</script>
 		<?php
@@ -154,23 +181,28 @@ class Envira_Gallery_Common_Admin {
 
 		global $submenu;
 
-		add_submenu_page(
+		$upgrade_url = esc_url( $this->get_upgrade_link( 'http://enviragallery.com/lite/', 'adminsidebar', 'unlockprosidebar' ) );
+
+		$hook = add_submenu_page(
 			'edit.php?post_type=envira',
 			esc_html__( 'Upgrade to Pro', 'envira-gallery-lite' ),
 			esc_html__( 'Upgrade to Pro', 'envira-gallery-lite' ),
 			apply_filters( 'envira_gallery_menu_cap', 'manage_options' ),
-			esc_url( $this->get_upgrade_link( 'http://enviragallery.com/lite/', 'adminsidebar', 'unlockprosidebar' ) )
+			$upgrade_url
 		);
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		// Not added when the user lacks the filtered envira_gallery_menu_cap.
+		if ( ! $hook || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
+		// Match the slug add_submenu_page() stored: with a ShareASale ID the link is not on enviragallery.com.
+		$upgrade_slug          = plugin_basename( $upgrade_url );
 		$upgrade_link_position = key(
 			array_filter(
 				$submenu['edit.php?post_type=envira'],
-				static function ( $item ) {
-					return strpos( $item[2], 'http://enviragallery.com/lite/' ) !== false;
+				static function ( $item ) use ( $upgrade_slug ) {
+					return $upgrade_slug === $item[2];
 				}
 			)
 		);
@@ -182,6 +214,27 @@ class Envira_Gallery_Common_Admin {
 			$submenu['edit.php?post_type=envira'][ $upgrade_link_position ][] = 'envira-sidebar-upgrade-pro';
 		}
 		// phpcs:enable WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
+
+	/**
+	 * Add CDN menu item.
+	 *
+	 * @return void
+	 */
+	public function add_cdn_menu_item() {
+		global $submenu;
+		$utm = '?utm_source=envira-gallery-lite&utm_medium=lite-plugin&utm_campaign=admin-menu&utm_content=' . ENVIRA_LITE_VERSION;
+		// Only add if the submenu exists.
+		if ( isset( $submenu['edit.php?post_type=envira'] ) ) {
+			$submenu['edit.php?post_type=envira'][] = [
+				// Use HTML in the menu title, but be aware some WP versions may not render it.
+				'Envira CDN <span class="cdn_new_badge">NEW</span>',
+				'manage_options',
+				'https://enviragallery.com/cdn/' . $utm,
+				// Add a custom class to target with JS for opening in new tab
+				'cdn-menu-item-target-blank',
+			];
+		}
 	}
 
 	/**
@@ -422,7 +475,9 @@ class Envira_Gallery_Common_Admin {
 		wp_register_style( $this->base->plugin_slug . '-admin-style', plugins_url( 'assets/css/admin.css', $this->base->file ), [], $this->base->version );
 		wp_enqueue_style( $this->base->plugin_slug . '-admin-style' );
 
-		if ( 'envira_page_envira-gallery-settings' === $hook && isset( $_GET['post_type'] ) && 'envira' === $_GET['post_type'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		// Sanitize $_GET['post_type'] at the point of ingestion using sanitize_key() — fixes unvalidated input read (nonce verification N/A for enqueue hooks; sanitization is the correct mitigation here).
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( $_GET['post_type'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only query param used only for conditional style loading, not for data mutation; sanitized above.
+		if ( 'envira_page_envira-gallery-settings' === $hook && 'envira' === $post_type ) { // Uses sanitized $post_type instead of raw $_GET value.
 
 			wp_enqueue_style( 'envira-gallery-settings-style-css', plugins_url( 'assets/css/settings.css', $this->base->file ), false, $this->base->version );
 			wp_enqueue_style( 'envira-choice-css', plugins_url( 'assets/css/choices.css', $this->base->file ), false, $this->base->version );
@@ -491,7 +546,8 @@ class Envira_Gallery_Common_Admin {
 				'unlock_url'                 => esc_url( $this->get_upgrade_link( 'https://enviragallery.com/pricing', 'listgallery', 'unlock' ) ),
 				'unlock_title'               => esc_html__( 'Unlock All Features', 'envira-gallery-lite' ),
 				'unlock_text'                => esc_html__( 'Upgrade to Pro to get access to Albums, Protected Images,  Video Galleries, and more!', 'envira-gallery-lite' ),
-				'unlock_btn'                 => esc_html__( 'Unlock Gallery Features ' ),
+				'unlock_btn'                 => esc_html__( 'Upgrade to Pro', 'envira-gallery-lite' ),
+				'unlock_icon'                => plugins_url( 'assets/css/images/envira-green.png', $this->base->file ),
 			]
 		);
 
@@ -596,7 +652,12 @@ class Envira_Gallery_Common_Admin {
 
 			// Delete the resized image.
 			if ( file_exists( $file ) ) {
-				@unlink( $file ); // @codingStandardsIgnoreLine
+				$real_file    = realpath( $file ); // resolve canonical path — $metadata['file'] and $dims come from the DB and can be tampered with to contain ../ sequences
+				$real_basedir = realpath( $wp_upload_dir['basedir'] ); // resolve basedir with symlinks expanded for reliable prefix comparison
+				if ( $real_file && $real_basedir && 0 === strpos( $real_file, trailingslashit( $real_basedir ) ) ) {
+					// only unlink when the resolved path is confirmed inside the uploads directory
+					@unlink( $real_file ); // @codingStandardsIgnoreLine
+				}
 			}
 		}
 	}
@@ -722,6 +783,9 @@ class Envira_Gallery_Common_Admin {
 	 * - define( 'ENVIRA_GALLERY_SHAREASALE_ID', 1234 );
 	 * - get_option( 'envira_gallery_shareasale_id' ); (with the option being in the wp_options table)
 	 *
+	 * Additionally, you can completely override the final URL using:
+	 * - add_filter( 'envira_gallery_shareasale_entire_redirect_url', function( $url, $original_url, $medium, $button, $append, $shareasale_id ) { return 'your-custom-url'; } );
+	 *
 	 * utm_source = liteplugin
 	 * utm_medium = page
 	 * utm_campaign = what button was clicked, etc.
@@ -754,6 +818,9 @@ class Envira_Gallery_Common_Admin {
 		// Whether we have an ID or not, filter the ID.
 		$shareasale_id = apply_filters( 'envira_gallery_shareasale_id', $shareasale_id );
 
+		// Build the URL first, then allow it to be completely overridden
+		$final_url = '';
+
 		// If at this point we still don't have an ID, we really don't have one!
 		// Just return the standard upgrade URL.
 		if ( empty( $shareasale_id ) ) {
@@ -761,13 +828,18 @@ class Envira_Gallery_Common_Admin {
 				// prevent a possible typo.
 				$url = false;
 			}
-			$url = ( false !== $url ) ? trailingslashit( esc_url( $url ) ) : 'https://enviragallery.com/lite/';
-			return $url . '?utm_source=liteplugin&utm_medium=' . $medium . '&utm_campaign=' . $button . $append;
+			$url       = ( false !== $url ) ? trailingslashit( esc_url( $url ) ) : 'https://enviragallery.com/lite/';
+			$final_url = $url . '?utm_source=liteplugin&utm_medium=' . $medium . '&utm_campaign=' . $button . $append;
+		} else {
+			// If here, we have a ShareASale ID
+			// Build ShareASale URL with redirect.
+			$final_url = 'http://www.shareasale.com/r.cfm?u=' . $shareasale_id . '&b=566240&m=51693&afftrack=&urllink=enviragallery%2Ecom%2Flite%2F';
 		}
 
-		// If here, we have a ShareASale ID
-		// Return ShareASale URL with redirect.
-		return 'http://www.shareasale.com/r.cfm?u=' . $shareasale_id . '&b=566240&m=51693&afftrack=&urllink=enviragallery%2Ecom%2Flite%2F';
+		// Allow complete URL override via new filter
+		$final_url = apply_filters( 'envira_gallery_shareasale_entire_redirect_url', $final_url, $url, $medium, $button, $append, $shareasale_id );
+
+		return $final_url;
 	}
 
 	/**
@@ -864,6 +936,19 @@ class Envira_Gallery_Common_Admin {
 			<br/>
 			<span class="envira-posttype-dropdown-error"><?php esc_html_e( 'Please select a post type for conversion.', 'envira-gallery-lite' ); ?></span>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Add link target.
+	 */
+	public function admin_cdn_menu_target_blank() {
+		?>
+		<script type="text/javascript">
+			jQuery(document).ready(function($) {
+				$('span.cdn_new_badge').closest('li').find('a').attr('target', '_blank');
+			});
+		</script>
 		<?php
 	}
 
